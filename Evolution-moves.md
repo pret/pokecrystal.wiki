@@ -14,6 +14,7 @@ Create **data/pokemon/evolution_moves.asm**:
 
 ```diff
 +EvolutionMoves::
++	table_width 1, EvolutionMoves
 +	db NO_MOVE      ; BULBASAUR
 +	db NO_MOVE      ; IVYSAUR
 +	db PETAL_DANCE  ; VENUSAUR
@@ -105,6 +106,7 @@ Create **data/pokemon/evolution_moves.asm**:
 +	db ROLLING_KICK ; HITMONTOP
 +	...
 +	db NO_MOVE      ; CELEBI
++	assert_table_length NUM_POKEMON
 ```
 
 This is simply a table of 251 evolution moves, one for each Pokémon. I've left out the many `NO_MOVE`s, so make sure to complete the table correctly.
