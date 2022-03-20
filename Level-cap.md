@@ -217,7 +217,7 @@ But aren't we forgetting about another way to level up? That's right, rare candi
 
 ## 5. (Optional) Stop gaining experience at max level
 
-You'll notice that our max level Pokémon still get accounted for when dividing the experience among the battle participants, even though they can't get more experience. If yo want to modify this you'll have to go to [engine/battle/core.asm](../blob/master/engine/battle/core.asm) and change how it works:
+You'll notice that our max level Pokémon still get accounted for when dividing the experience among the battle participants, even though they can't gain more experience. If you want to modify this you'll have to go to [engine/battle/core.asm](../blob/master/engine/battle/core.asm) and change how it works:
 
 ```diff
  GiveExperiencePoints:
