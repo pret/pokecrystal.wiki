@@ -699,7 +699,7 @@ There's a table designed to convert Pokémon indices when transferring Pokémon 
 
 You'll find it in [data/pokemon/gen1_order.asm](../blob/master/data/pokemon/gen1_order.asm), so let's add a new entry:
 
-```
+```diff
  Pokered_MonIndices:
 	table_width 1, Pokered_MonIndices
 	db RHYDON
