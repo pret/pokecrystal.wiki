@@ -203,24 +203,7 @@ GetMapMusic::
 What we are doing here is essentially changing the register where these checks place the music constant in, be it the Rocket version or the normal version. In the original code, they put the constant in `de`, which is what is needed for the next functions, but the new code to switch the music at night changes the constant at `c`, which is where `GetMapField` puts it. Luckily, there's already code that changes the register of the music constant (the `ld e, c` / `ld d, 0` lines), so we simply need to anticipate where those checks jump to in the base code (the `.done`) by three lines and thus reuse that bit of code.
 
 ## 4. Adding the rest of the music
-The rest of the asm files for all overworld music of Gen 2 are in the files below:
-
-* [Azalea Town](https://pastebin.com/XjgQCb8i)
-* [Celadon City](https://pastebin.com/yWTPm3JP)
-* [Cherrygrove City](https://pastebin.com/cvqGKuZL)
-* [Ecruteak City](https://pastebin.com/wkaqEK5s)
-* [Goldenrod City](https://pastebin.com/gcYmZWRx)
-* [Lavender Town](https://pastebin.com/2eKU2GBr)
-* [Route 1](https://pastebin.com/HWSA7ANT)
-* [Route 3](https://pastebin.com/DFMV24yh)
-* [Route 12](https://pastebin.com/prD56yYV)
-* [Route 26](https://pastebin.com/BqSZhHme)
-* [Route 29](https://pastebin.com/SkHuzUcr)
-* [Route 30](https://pastebin.com/cQJVpiwr)
-* [Route 36](https://pastebin.com/uC6hEkJn)
-* [Route 37](https://pastebin.com/b39aVyFg)
-* [Route 42 / Lake of Rage](https://pastebin.com/eePvSnV9)
-* [Violet City](https://pastebin.com/E1gXs888)
+The rest of the asm files for all overworld music of Gen 2 I arranged myself can be found [on my ASM repository(https://github.com/TriteHexagon/Trite_ASM_Repository/tree/main/night_versions).
 
 And the updated night conversion table below:
 
@@ -256,7 +239,7 @@ ENDM
 
 Of course, you can use this same code to add any new pairs of Day/Night music by adding a new line.
 
-If you try to add all the songs in at the same time, the game will compile and work fine; however, a few songs might sound a bit weird. This because we still have to define the lower noise notes and the respective drumkits. Likewise, although the game will compile, the Viridian City music uses a custom wave, which will also have to be included; if you don't include this, the song will sound weird as well.
+If you try to add all the songs in at the same time, the game will compile and work fine; however, a few songs might sound a bit weird. This because we still have to define the lower noise notes and the respective drumkits. Likewise, although the game will compile, the Viridian City music uses a custom wave; if you don't include this, the song will sound weird as well (more on this later).
 
 ## 5. Adding softer drumkits
 
@@ -306,17 +289,17 @@ Drumkits:
 +	dw Snare11_Soft
 +Drumkit_Empty: ;8
 +Drumkit3S: ; 9
-+	dw Drum00
++	dw Drum21
 +	dw Snare12_Soft
 +	dw Snare13_Soft
 +	dw Snare14_Soft
 +	dw Kick1_Soft
 +	dw Triangle5_Soft
-+	dw Snare5_Soft
++	dw Drum20
 +	dw Drum27_Soft
 +	dw Drum28_Soft
 +	dw Drum29_Soft
-+	dw Snare9_Soft
++	dw Drum21
 +	dw Kick2_Soft
 +	dw Crash2_Soft
 ```
@@ -434,7 +417,7 @@ And add the new "softer" noise notes at the end of the same **drumkits.asm** fil
 +	endchannel
 ```
 
-You may notice the `Drumkit_Empty` on the list of drumkits. This is used to keep the offset between the normal and the softer versions of the drumkit 6 spaces apart (so drumkit $6 is the softer version of drumkit $0, drumkit $7 is the softer version of drumkit $1, etc); no song in the vanilla game uses drumkit $2, so we don't need to define this lower version. This isn't really necessary but this helps in case you need to add in a new Night version of your own.
+You may notice the `Drumkit_Empty` on the list of drumkits. This is used to keep the offset between the normal and the softer versions of the drumkit 6 spaces apart (so drumkit $6 is the softer version of drumkit $0, drumkit $7 is the softer version of drumkit $1, etc); no song in the vanilla game uses drumkit $2, so we don't need to define this lower version. This isn't really necessary but this helps in case you need to add in a new drumkit of your own.
 
 ## 6. Adding a custom wave
 
@@ -458,11 +441,11 @@ WaveSamples:
 +       dn  2,  3,  4,  4,  5,  6,  6,  7,  8,  9,  11, 11, 12, 12, 13, 7,  7, 13, 12, 12, 11, 11,  9,  8,  7,  6,  6,  5,  4,  4,  3,  2 ;A
 ```
 
-This new wave is a "softer" version of wave $4. The music is already pulling the wave from index A, so unless you have any extra custom waves, there shouldn't be an issue.
+This new wave is a "softer" version of wave $4. The music is already pulling the wave from index A, so unless you have any extra custom waves, there shouldn't be an issue. The definition of this specific wave can be found on the file itself.
 
 ## 7. Adding the Kanto Wild Battle Night theme
 
-Adding the Kanto Wild Battle theme works just like any other Night song. Replace the original song with [this file](https://pastebin.com/p19WcKbx) and add a new `Music_KantoWildBattleNight` pointer and `MUSIC_KANTO_WILD_BATTLE_NIGHT` constant.
+Adding the Kanto Wild Battle theme works just like any other Night song. Replace the original song with the respective file and add a new `Music_KantoWildBattleNight` pointer and `MUSIC_KANTO_WILD_BATTLE_NIGHT` constant.
 
 However, to actually make it load in-game, we need to add new code to switch the music at night, just like with the Johto Wild Battle Night.
 
