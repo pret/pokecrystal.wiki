@@ -258,6 +258,8 @@ Drumkits:
 +	dw Drumkit1S 
 +	dw Drumkit_Empty
 +	dw Drumkit3S
++	dw Drumkit4S
++	dw Drumkit5S
 ...
 +Drumkit0S: ;6
 +	dw Drum00   
@@ -302,6 +304,36 @@ Drumkits:
 +	dw Drum21
 +	dw Kick2_Soft
 +	dw Crash2_Soft
+
++Drumkit4S:
++	dw Drum00
++	dw Drum20
++	dw Snare13_Soft
++	dw Snare14_Soft
++	dw Kick1_Soft
++	dw Drum33_Soft
++	dw Triangle5_Soft
++	dw Drum35_Soft
++	dw Drum31_Soft
++	dw Drum32_Soft
++	dw Drum36_Soft
++	dw Kick2_Soft
++	dw Crash1
++Drumkit5S:
++	dw Drum00
++	dw Snare9_Soft
++	dw Snare10_Soft
++	dw Snare11_Soft
++	dw Drum27_Soft
++	dw Drum28_Soft 
++	dw Drum29_Soft  
++	dw Drum05      
++	dw Triangle1_Soft 
++	dw Crash1
++	dw Snare14_Soft 
++	dw Snare13_Soft
++	dw Kick2_Soft 
+
 ```
 
 And add the new "softer" noise notes at the end of the same **drumkits.asm** file:
@@ -342,6 +374,30 @@ And add the new "softer" noise notes at the end of the same **drumkits.asm** fil
 +Drum29_Soft:
 +	noise D_,  4, $81, $11
 +	noise D_,  4, $11, $00
++	endchannel
++
++Drum31_Soft:
++	noise D_,  4, $41, $21
++	noise D_,  4, $11, $11
++	endchannel
++
++Drum32_Soft:
++	noise D_,  4, $41, $50
++	noise D_,  4, $11, $11
++	endchannel
++
++Drum33_Soft: ; e8fa5
++	noise C#,  1, $91, $31
++	endchannel
++
++Drum35_Soft:
++	noise D_,  4, $71, $00
++	noise D_,  4, $11, $00
++	endchannel
++
++Drum36_Soft:
++	noise D_,  4, $71, $21
++	noise D_,  4, $11, $11
 +	endchannel
 +
 +Snare4_Soft:
