@@ -482,8 +482,8 @@ This is an alternative `loadOrangePage`, as opposed to the "Hello world!" exampl
 ```
 **Note:** If you're using an older version of 16b Pokecrystal, you'll want to replace the following with their appropriate 16b versions.
 
-`LANDMARK_EVENT     -> EVENT_LOCATION`
+`LANDMARK_EVENT`    -> `EVENT_LOCATION`
 
-`LANDMARK_GIFT      -> GIFT_LOCATION`
+`LANDMARK_GIFT`      -> `GIFT_LOCATION`
 
-`[wTextDecimalByte] -> [wDeciramBuffer]`
+`[wTextDecimalByte]` -> `[wDeciramBuffer]`
