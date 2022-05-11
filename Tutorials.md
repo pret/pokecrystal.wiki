@@ -113,6 +113,7 @@ Tutorials may use diff syntax to show edits:
 - [Replace stat experience with EVs](Replace-stat-experience-with-EVs)
 - [Don't gain experience at level 100](Don't-gain-experience-at-level-100)
 - [Erratic and Fluctuating experience growth rates](Erratic-and-Fluctuating-experience-growth-rates)
+- [Gain experience from catching Pokémon](Gain-experience-from-catching-Pokémon)
 - [Lose money proportional to badges and level](Lose-money-proportional-to-badges-and-level)
 - [Survive poisoning with 1 HP](Survive-poisoning-with-1-HP)
 - [Don't lose HP from poisoning in the overworld](Don't-lose-HP-from-poisoning-in-the-overworld)
@@ -129,16 +130,15 @@ Tutorials may use diff syntax to show edits:
 - [Show an icon for the current weather](Show-an-icon-for-the-current-weather)
 - [Puddles that splash when you walk](Puddles-that-splash-when-you-walk)
 - [Use G/S SGB palettes for maps](Use-GS-SGB-palettes-for-maps)
-- [Gain experience from catching Pokémon](Gain-experience-from-catching-Pokémon)
 - [Use unique colors for each thrown Poké Ball](Use-unique-colors-for-each-thrown-Poké-Ball)
 - [Smashing rocks has a chance to contain items](Smashing-rocks-has-a-chance-to-contain-items)
 - [How To Add a Pocket PC](How-To-Add-a-Pocket-PC)
 - [Add spinner tiles from Generation I Rocket Hideout](Add-spinner-tiles-from-Generation-I-Rocket-Hideout)
 - [Grant Grass-type Pokémon immunity to Powder/Spore-based moves](Grant-Grass-type-Pokémon-immunity-to-Powder-Spore-based-moves)
-- [Make time- and weather-sensitive moves only weather-dependent](Make-time-and-weather-sensitive-moves-only-weather-dependent)
 - [Add Hail as a new weather condition](Add-Hail-as-a-new-weather-condition)
 - [Battle Autoprompts](Battle-Autoprompts)
 - [SWSH Friendship Endure](SWSH-Friendship-Endure)
+- [Replace the Freeze status with Frostbite](Replace-the-Freeze-status-with-Frostbite)
 
 
 ## Custom features
