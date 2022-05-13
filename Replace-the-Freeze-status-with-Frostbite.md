@@ -468,7 +468,7 @@ And also let's go to [engine/battle/ai/scoring.asm](../blob/master/engine/battle
 
  AI_Smart_DefrostOpponent:
 -; Greatly encourage this move if enemy is frozen.
-+; Greatly encourage this move if enemy is frosbitten.
++; Greatly encourage this move if enemy is frostbitten.
  ; No move has EFFECT_DEFROST_OPPONENT, so this layer is unused.
  
  ...
@@ -494,7 +494,7 @@ And also let's go to [engine/battle/ai/scoring.asm](../blob/master/engine/battle
 	
  AI_Smart_FlameWheel:
 -; Use this move if the enemy is frozen.
-+; Use this move if the enemy is frosbitten.
++; Use this move if the enemy is frostbitten.
  ...
 ```
 
