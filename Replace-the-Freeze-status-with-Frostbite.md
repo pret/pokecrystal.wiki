@@ -100,7 +100,7 @@ Another trait of Frostbite is also halving the inflicted Pokémon's Special Atta
 +	and 1 << FRZ
 +	ret z
 +	ld hl, wBattleMonSpclAtk + 1
-+	jr. proceed
++	jr .proceed
 +
 +.enemy
 +	ld a, [wEnemyMonStatus]
