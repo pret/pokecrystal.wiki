@@ -288,7 +288,7 @@ GiveExperiencePoints:
 -.no_carry_stat_exp
 -	push hl
 -	push bc
--	ld a, MON_PKRUS
+-	ld a, MON_POKERUS
 -	call GetPartyParamLocation
 -	ld a, [hl]
 -	and a
@@ -321,7 +321,7 @@ GiveExperiencePoints:
 +; Give EVs
 +; e = 0 for no Pokerus, 1 for Pokerus
 +	ld e, 0
-+	ld hl, MON_PKRUS
++	ld hl, MON_POKERUS
 +	add hl, bc
 +	ld a, [hl]
 +	and a
