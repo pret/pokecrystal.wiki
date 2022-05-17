@@ -12,7 +12,7 @@ First, let's see how `wNoiseSampleDelay` is used.
 
 When a sample is first loaded, we come around to see if the delay is 0.  That means, if done right, a note can play at any frame within 256 of the last. If `wNoiseSampleDelay` is 0, we read the next sample in `ReadNoiseSample`.
 
-Here's the problem though. While register `a` is reduced to a 4-bit value, it's incremented before it gets stored into `ReadNoiseSample`.  Instead of 1-16 frames, it's raised to 2-17; no drum sound can last less than 2 frames. Here's the fix:
+Here's the problem though. While register `a` is reduced to a 4-bit value, it's incremented before it gets stored into `ReadNoiseSample`.  Instead of 1-16 frames, it's raised to 2-17; no drum sound can last less than 2 frames. Here's the fix in [https://github.com/pret/pokecrystal/blob/master/audio/engine.asm](audio/engine.asm):
 
 ```diff
 	ld a, [de] 
