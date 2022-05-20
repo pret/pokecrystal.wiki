@@ -78,7 +78,7 @@ Tutorials may use diff syntax to show edits:
 - [Expand the Town Map tileset](Expand-the-Town-Map-tileset)
 - [Increase Pokémon sprite animation size](Increase-Pokémon-sprite-animation-size)
 - [Color party menu icons by species](Color-party-menu-icons-by-species)
-- [Allow more trainer parties, with individual DVs, stat experience, nicknames, variable teams, etc.](Allow-more-trainer-parties,-with-individual-DVs,-stat-experience,-nicknames,-variable-teams,-etc.)
+- [Allow more trainer parties, with individual DVs, stat experience, nicknames, variable teams, etc.](Allow-more-trainer-parties,-with-individual-DVs,-stat-experience,-nicknames,-variable-teams,-etc)
 - [Colored trainer card badges](Colored-trainer-card-badges)
 - [Show the tops of leaders' heads on the trainer card](Show-the-tops-of-leaders-heads-on-the-trainer-card)
 - [Print text when you lose a trainer battle](Print-text-when-you-lose-a-trainer-battle)
