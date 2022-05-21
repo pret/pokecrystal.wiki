@@ -2,8 +2,8 @@ In [the tutorial to add a new map](Add-a-new-map-and-landmark), we covered the c
 
 The outdoor sprite sets are defined in [data/maps/outdoor_sprites.asm](../blob/master/data/maps/outdoor_sprites.asm). For example, here's the one for Olivine City's map group:
 
-```
-OlivineGroupSprites:
+```asm
+ OlivineGroupSprites:
 	db SPRITE_SUICUNE
 	db SPRITE_SILVER_TROPHY
 	db SPRITE_FAMICOM
@@ -89,7 +89,7 @@ Next, edit [engine/overworld/overworld.asm](../blob/master/engine/overworld/over
 
 Instead of counting `c` down from `MAX_OUTDOOR_SPRITES` to 0, now `AddOutdoorSprites` will continue until it finds a 0 list entry. (So don't forget to add them! We'll do so later.)
 
-Now that outdoor sprite lists can be arbitrarily long, it's more important to enforce the limit of how much RAM is even available. However, there happens to be a bug with the `LoadSpriteGFX` routine that ignores the `SPRITE_GFX_LIST_CAPACITY` limit. So be sure to [fix that](../blob/master/docs/bugs_and_glitches.md#loadspritegfx-does-not-limit-the-capacity-of-usedsprites).
+Now that outdoor sprite lists can be arbitrarily long, it's more important to enforce the limit of how much VRAM is even available. However, there happens to be a bug with the `LoadSpriteGFX` routine that ignores the `SPRITE_GFX_LIST_CAPACITY` limit. So be sure to [fix that](../blob/master/docs/bugs_and_glitches.md#loadspritegfx-does-not-limit-the-capacity-of-usedsprites).
 
 
 ## 2. Don't automatically sort outdoor sprite sets
@@ -407,12 +407,12 @@ Edit [data/maps/outdoor_sprites.asm](../blob/master/data/maps/outdoor_sprites.as
 
 Now it works! These new sets are easier to define and debug than before. For example, here's the one for Olivine City's map group:
 
-```
-; OlivineCity and Route40 are connected
-OlivineGroupSprites:
-; Route38, Route39, OlivineCity
-CianwoodGroupSprites:
-; Route40, Route41, CianwoodCity, BattleTowerOutside
+```asm
+ ; OlivineCity and Route40 are connected
+ OlivineGroupSprites:
+ ; Route38, Route39, OlivineCity
+ CianwoodGroupSprites:
+ ; Route40, Route41, CianwoodCity, BattleTowerOutside
 	db SPRITE_OLIVINE_RIVAL; variable sprite: becomes SPRITE_SILVER and SPRITE_SWIMMER_GUY
 	db SPRITE_POKEFAN_M
 	db SPRITE_LASS
