@@ -306,7 +306,7 @@ Great! Frostbite works! But there are some leftover routines from the old Freeze
 -	jr z, .enemy_first
 -	call .do_player_turn
 -	jr .do_enemy_turn
- 	...
+- 	...
 -.wild
 -
 -	call UpdateBattleHuds
