@@ -313,7 +313,7 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
 +	push bc
 +	push af
 +
-+	ld a, [wd265]
++	ld a, [wTempIconSpecies]
 +	ld [wCurPartySpecies], a
 +	call GetMenuMonIconPalette
 +	jr _ApplyMenuMonIconColor
@@ -324,7 +324,7 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
 +	push bc
 +	push af
 +
-+	ld a, [wd265]
++	ld a, [wTempIconSpecies]
 +	ld [wCurPartySpecies], a
 +	and a
 +	call GetMenuMonIconPalette_PredeterminedShininess
