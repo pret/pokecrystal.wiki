@@ -5,7 +5,7 @@ In ```ReadNoiseSample```, the first byte is split into a purely cosmetic hi nybb
 
 All the RBY percussion is already there, and drums that are two or more notes long indicate the same note length structure as in RBY. However, because of the way ```ReadNoiseSample``` stores this first byte, this length is one frame longer than intended, meaning minimum note length is two instead of one. This makes the old drums with two or more notes sound slower than they should be and therefore vice versa for newer songs that utilize this new behavior.
 
-To fix/tweak this, edit ```ReadNoiseSample```:
+To fix/tweak this, edit ```ReadNoiseSample``` in [audio/engine.asm](https://github.com/pret/pokecrystal/blob/master/audio/engine.asm):
 ```diff
 	inc de
 
