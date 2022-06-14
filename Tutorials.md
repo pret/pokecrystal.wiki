@@ -81,6 +81,7 @@ Tutorials may use diff syntax to show edits:
 - [Allow more trainer parties, with individual DVs, stat experience, nicknames, variable teams, etc.](Allow-more-trainer-parties,-with-individual-DVs,-stat-experience,-nicknames,-variable-teams,-etc)
 - [Colored trainer card badges](Colored-trainer-card-badges)
 - [Show the tops of leaders' heads on the trainer card](Show-the-tops-of-leaders-heads-on-the-trainer-card)
+- [Add a third trainer card page for Kanto badges](Add-a-third-trainer-card-page-for-Kanto-badges)
 - [Print text when you lose a trainer battle](Print-text-when-you-lose-a-trainer-battle)
 - [Correct grammar for plural trainers like Twins](Correct-grammar-for-plural-trainers-like-Twins)
 - [Make evening the fourth time of day](Make-evening-the-fourth-time-of-day)
@@ -174,7 +175,6 @@ Feel free to contribute one of these!
     - Evolution methods (location, held item, move, [etc](https://gitgud.io/pfero/axyllagame/commit/81914d43eb89195734caee724c0a40d4686a0bab))
     - More daily and weekly events
     - Third region
-    - Third trainer card page for Kanto badges
     - NPC or trainer which has a phone number with custom messages when called
 - Features from other generations
     - Implement dynamic overhead+underfoot bridges
