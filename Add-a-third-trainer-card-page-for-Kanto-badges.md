@@ -516,12 +516,11 @@ Here [at line 562](../blob/master/engine/menus/trainer_card.asm#L562):
     CardRightCornerGFX: INCBIN "gfx/trainer_card/card_right_corner.2bpp"
 ```
 
-Add these files to the /gfx/trainer_card directory and rename the existing files accordingly.
+Add these files to the [/gfx/trainer_card directory](../tree/master/gfx/trainer_card) and rename the existing files accordingly.
 
 ![kanto_badges](https://user-images.githubusercontent.com/9028176/173699896-7c40bf3a-c229-4c34-8364-1de8cd387168.png)
 
-![kanto_leaders](https://user-images.githubusercontent.com/9028176/173699897-6c11644d-3f8f-4fc7-97ad-981de541f245.png)
-
+![kanto_leaders](https://user-images.githubusercontent.com/9028176/173707206-b42e5415-8bcf-4400-8c71-f2bc3942dc1e.png)
 
 ### Load new OAM data
 
