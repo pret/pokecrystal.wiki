@@ -1,6 +1,6 @@
 The engine for the Trainer Card screen has unused (and incomplete) code intended to display a third page for the Kanto Badges. The following tutorial outlines the necessary steps to needed for restoring the feature.
 
-_Note: This tutorial assumes you have **not** implemented either [colored trainer card badges](../wiki/Colored-trainer-card-badges) or [show the tops of leaders heads on the trainer card](../wiki/Show-the-tops-of-leaders-heads-on-the-trainer-card). However, both of those can be implemented by following the steps listed in those tutorials, but substituting the existing Johto relevant code with the new Kanto relevant code from below._
+_Note: This tutorial assumes you have **not** implemented either [colored trainer card badges](../wiki/Colored-trainer-card-badges) or [show the tops of leaders heads on the trainer card](../wiki/Show-the-tops-of-leaders-heads-on-the-trainer-card). See the [appendix](#appendix) for more details. However, both of those can be implemented by following the steps listed in those tutorials, but substituting the existing Johto relevant code with the new Kanto relevant code from below._
 
 ## Table of Contents
 
@@ -14,6 +14,7 @@ _Note: This tutorial assumes you have **not** implemented either [colored traine
     * [Edit OAM data and include new gfx files](#edit-oam-data-and-include-new-gfx-files)
     * [Load new OAM data](#load-new-oam-data)
     * [Add code to reload palette data](#add-code-to-reload-palette-data)
+5. [Appendix](#appendix)
 
 ## Define new SGB and CGB color palette constant
 
@@ -403,54 +404,7 @@ Here [at line 562](../blob/master/engine/menus/trainer_card.asm#L562):
 
 	dw wJohtoBadges
 
-	; Zephyrbadge
-	db $68, $18, 0
-	db $00, $20, $24, $20 | (1 << 7)
-	db $00, $20, $24, $20 | (1 << 7)
-
-	; Hivebadge
-	db $68, $38, 0
-	db $04, $20, $24, $20 | (1 << 7)
-	db $04, $20, $24, $20 | (1 << 7)
-
-	; Plainbadge
-	db $68, $58, 0
-	db $08, $20, $24, $20 | (1 << 7)
-	db $08, $20, $24, $20 | (1 << 7)
-
-	; Fogbadge
-+	; X-flips on alternate cycles.
-	db $68, $78, 0
--	db $0c, $20, $24, $20 | (1 << 7)
--	db $0c, $20, $24, $20 | (1 << 7)
-+	db $0c,            $20, $24, $20 | (1 << 7)
-+	db $0c | (1 << 7), $20, $24, $20 | (1 << 7)
-
-	; Mineralbadge
-	db $80, $38, 0
-	db $10, $20, $24, $20 | (1 << 7)
-	db $10, $20, $24, $20 | (1 << 7)
-
-	; Stormbadge
-+	; X-flips on alternate cycles.
-	db $80, $18, 0
--	db $14, $20, $24, $20 | (1 << 7)
--	db $14, $20, $24, $20 | (1 << 7)
-+	db $14,            $20, $24, $20 | (1 << 7)
-+	db $14 | (1 << 7), $20, $24, $20 | (1 << 7)
-
-	; Glacierbadge
-	db $80, $58, 0
-	db $18, $20, $24, $20 | (1 << 7)
-	db $18, $20, $24, $20 | (1 << 7)
-
-	; Risingbadge
--	; X-flips on alternate cycles.
-	db $80, $78, 0
--	db $1c,            $20, $24, $20 | (1 << 7)
--	db $1c | (1 << 7), $20, $24, $20 | (1 << 7)
-+	db $1c, $20, $24, $20 | (1 << 7)
-+	db $1c, $20, $24, $20 | (1 << 7)
+	...
 
 +   TrainerCard_KantoBadgesOAM:
 +   ; Template OAM data for Kanto badges on the trainer card.
@@ -463,44 +417,44 @@ Here [at line 562](../blob/master/engine/menus/trainer_card.asm#L562):
 +
 +	; Boulderbadge
 +	db $68, $18, 0
-+	db $00, $20, $24, $20 | (1 << 7)
-+	db $00, $20, $24, $20 | (1 << 7)
++	db $00, $20 | (1 << 7), $24, $20
++	db $00, $20 | (1 << 7), $24, $20
 +
 +	; Cascadebadge
 +	db $68, $38, 0
-+	db $04, $20, $24, $20 | (1 << 7)
-+	db $04, $20, $24, $20 | (1 << 7)
++	db $04, $20 | (1 << 7), $24, $20
++	db $04, $20 | (1 << 7), $24, $20
 +
 +	; Thunderbadge
 +	db $68, $58, 0
-+	db $08, $20, $24, $20 | (1 << 7)
-+	db $08, $20, $24, $20 | (1 << 7)
++	db $08, $20 | (1 << 7), $24, $20
++	db $08, $20 | (1 << 7), $24, $20
 +
 +	; Rainbowbadge
 +	db $68, $78, 0
-+	db $0c, $20, $24, $20 | (1 << 7)
-+	db $0c, $20, $24, $20 | (1 << 7)
++	db $0c, $20 | (1 << 7), $24, $20
++	db $0c, $20 | (1 << 7), $24, $20
 +
 +	; Soulbadge
 +	db $80, $18, 0
-+	db $10, $20, $24, $20 | (1 << 7)
-+	db $10, $20, $24, $20 | (1 << 7)
++	db $10, $20 | (1 << 7), $24, $20
++	db $10, $20 | (1 << 7), $24, $20
 +
 +	; Marshbadge
 +	db $80, $38, 0
-+	db $14, $20, $24, $20 | (1 << 7)
-+	db $14, $20, $24, $20 | (1 << 7)
++	db $14, $20 | (1 << 7), $24, $20
++	db $14, $20 | (1 << 7), $24, $20
 +
 +	; Volcanobadge
 +	db $80, $58, 0
-+	db $18, $20, $24, $20 | (1 << 7)
-+	db $18, $20, $24, $20 | (1 << 7)
++	db $18, $20 | (1 << 7), $24, $20
++	db $18, $20 | (1 << 7), $24, $20
 +
 +	; Earthbadge
 +	; X-flips on alternate cycles.
 +	db $80, $78, 0
-+	db $1c,            $20, $24, $20 | (1 << 7)
-+	db $1c | (1 << 7), $20, $24, $20 | (1 << 7)
++	db $1c,            $20 | (1 << 7), $24, $20
++	db $1c | (1 << 7), $20 | (1 << 7), $24, $20
 
     CardStatusGFX: INCBIN "gfx/trainer_card/card_status.2bpp"
 
@@ -518,9 +472,14 @@ Here [at line 562](../blob/master/engine/menus/trainer_card.asm#L562):
 
 Add these files to the [/gfx/trainer_card directory](../tree/master/gfx/trainer_card) and rename the existing files accordingly.
 
+**kanto_leaders.png**
+
+![kanto_leaders](https://user-images.githubusercontent.com/9028176/173718925-f35f2b30-aef5-452f-8b9a-1ebecbc8684a.png)
+
+**kanto_badges.png**
+
 ![kanto_badges](https://user-images.githubusercontent.com/9028176/173699896-7c40bf3a-c229-4c34-8364-1de8cd387168.png)
 
-![kanto_leaders](https://user-images.githubusercontent.com/9028176/173707206-b42e5415-8bcf-4400-8c71-f2bc3942dc1e.png)
 
 ### Load new OAM data
 
@@ -641,3 +600,26 @@ And again [at line 187](../blob/master/engine/menus/trainer_card.asm#L187), this
 	lb bc, BANK(LeaderGFX2), 86
 	...
 ```
+
+## Appendix
+
+If you want to follow the tutorial to make [colored trainer card badges](../wiki/Colored-trainer-card-badges), here is the palette data:
+
+Create **gfx/trainer_card/kanto_badges.pal**:
+
+```
++	RGB 31, 31, 31, 23, 22, 22, 14, 13, 13, 00, 00, 00 ; Boulder Badge
++	RGB 31, 31, 31, 19, 31, 30, 00, 23, 30, 00, 00, 00 ; Cascade Badge
++	RGB 31, 31, 31, 31, 26, 05, 31, 11, 00, 00, 00, 00 ; Thunder Badge
++	RGB 31, 31, 31, 31, 31, 14, 00, 29, 07, 00, 00, 00 ; Rainbow Badge
++	RGB 31, 31, 31, 31, 19, 30, 31, 09, 30, 00, 00, 00 ; Marsh Badge
++	RGB 31, 31, 31, 31, 22, 04, 19, 13, 01, 00, 00, 00 ; Soul Badge
++	RGB 31, 31, 31, 31, 17, 23, 31, 00, 06, 00, 00, 00 ; Volcano Badge
++	RGB 31, 31, 31, 19, 30, 12, 00, 16, 06, 00, 00, 00 ; Earth Badge
+```
+
+If you want to follow the tutorial to [show the tops of leaders heads](../wiki/Show-the-tops-of-leaders-heads-on-the-trainer-card), here is the updated gfx file:
+
+**kanto_leaders.png**
+
+![kanto_leaders](https://user-images.githubusercontent.com/9028176/173707206-b42e5415-8bcf-4400-8c71-f2bc3942dc1e.png)
