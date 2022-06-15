@@ -1,6 +1,6 @@
 In DPPt and SuMo/USUM, the music for most areas of the overworld changes during the night, helping with the immersion in the game. In the original GSC, the only music that changes during the night is the [Johto Wild Battle](https://youtu.be/VGuuR0kQIgg) theme, [to a slower and "softer" theme](https://youtu.be/NlG-uj4GMnQ) (not even HGSS ported this music over). In this tutorial, we'll extrapolate the changes applied to that music to every overworld theme in the game, and implement a system that changes the music automatically during the night. We'll also add a new night version of the Kanto Wild Battle theme.
 
-Before starting, please make sure to fix this [design flaw](https://github.com/pret/pokecrystal/blob/2910b9a6c21862ed422227846481fafff15a8f7c/docs/design_flaws.md#music-ids-64-and-80-or-above-have-special-behavior) or else you won't be able to properly follow the tutorial.
+Before starting, please make sure to fix this [design flaw](https://github.com/pret/pokecrystal/blob/master/docs/design_flaws.md#music-ids-64-and-80-or-above-have-special-behavior) or else you won't be able to properly follow the tutorial.
 
 ## Contents
 
