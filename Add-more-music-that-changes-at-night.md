@@ -205,7 +205,7 @@ GetMapMusic::
 What we are doing here is essentially changing the register where these checks place the music constant in, be it the Rocket version or the normal version. In the original code, they put the constant in `de`, which is what is needed for the next functions, but the new code to switch the music at night changes the constant at `c`, which is where `GetMapField` puts it. Luckily, there's already code that changes the register of the music constant (the `ld e, c` / `ld d, 0` lines), so we simply need to anticipate where those checks jump to in the base code (the `.done`) by three lines and thus reuse that bit of code.
 
 ## 4. Adding the rest of the music
-The rest of the asm files for all overworld music of Gen 2 I arranged myself can be found [on my ASM repository(https://github.com/TriteHexagon/Trite_ASM_Repository/tree/main/night_versions).
+The rest of the asm files for all overworld music of Gen 2 I arranged myself can be found [on my ASM repository](https://github.com/TriteHexagon/Trite_ASM_Repository/tree/main/night_versions).
 
 And the updated night conversion table below:
 
