@@ -12,8 +12,7 @@ _Note: This tutorial assumes you have **not** implemented either [colored traine
 4. [Modify the trainer card engine code](#modify-the-trainer-card-engine-code)
     * [Alter jump table navigation code](#alter-jump-table-navigation-code)
     * [Edit OAM data and include new GFX files](#edit-oam-data-and-include-new-gfx-files)
-    * [Load new OAM data](#load-new-oam-data)
-    * [Add code to reload palette data](#add-code-to-reload-palette-data)
+    * [Load per page palette and OAM data](#load-per-page-palette-and-oam-data)
 5. [Appendix](#appendix)
 
 ## Define new SGB and CGB color palette constant
@@ -480,64 +479,7 @@ Add these files to the [/gfx/trainer_card directory](../tree/master/gfx/trainer_
 
 ![kanto_badges](https://user-images.githubusercontent.com/9028176/173699896-7c40bf3a-c229-4c34-8364-1de8cd387168.png)
 
-### Load new OAM data
-
-Here under `TrainerCard_Page2_LoadGFX`:
-
-```diff
-    TrainerCard_Page2_LoadGFX:
-	...
-	call Request2bpp
-+	ld hl, TrainerCard_JohtoBadgesOAM
-	call TrainerCard_Page2_3_InitObjectsAndStrings
-	call TrainerCard_IncrementJumptable
-	ret
-
-    TrainerCard_Page2_Joypad:
-	ld hl, TrainerCard_JohtoBadgesOAM
-	call TrainerCard_Page2_3_AnimateBadges
-	...
-```
-
-And here under `TrainerCard_Page3_LoadGFX`:
-
-```diff
-    TrainerCard_Page3_LoadGFX:
-	...
-	call Request2bpp
-+	ld hl, TrainerCard_KantoBadgesOAM
-	call TrainerCard_Page2_3_InitObjectsAndStrings
-	call TrainerCard_IncrementJumptable
-	ret
-
-    TrainerCard_Page3_Joypad:
--	ld hl, TrainerCard_JohtoBadgesOAM
-+	ld hl, TrainerCard_KantoBadgesOAM
-	call TrainerCard_Page2_3_AnimateBadges
-	...
-```
-
-Then we must change the routine `TrainerCard_Page2_3_InitObjectsAndStrings` so it works with either OAM data set:
-
-```diff
-    TrainerCard_Page2_3_InitObjectsAndStrings:
-+	push hl
-	hlcoord 2, 8
-	ld de, .BadgesTilemap
-	call TrainerCardSetup_PlaceTilemapString
-	hlcoord 2, 10
-	ld a, $29
-	ld c, 4
-	...
-	xor a
-	ld [wTrainerCardBadgeFrameCounter], a
--	ld hl, TrainerCard_JohtoBadgesOAM
-+	pop hl
-	call TrainerCard_Page2_3_OAMUpdate
-	ret
-```
-
-### Add code to reload palette data
+### Load per page palette and OAM data
 
 Here under `TrainerCard_Page1_LoadGFX`:
 
@@ -578,10 +520,19 @@ Here under `TrainerCard_Page2_LoadGFX`:
 	ld de, BadgeGFX
 	ld hl, vTiles0 tile $00
 	lb bc, BANK(BadgeGFX), 44
+	call Request2bpp
++	ld hl, TrainerCard_JohtoBadgesOAM
+	call TrainerCard_Page2_3_InitObjectsAndStrings
+	call TrainerCard_IncrementJumptable
+	ret
+
+    TrainerCard_Page2_Joypad:
+	ld hl, TrainerCard_JohtoBadgesOAM
+	call TrainerCard_Page2_3_AnimateBadges
 	...
 ```
 
-And again under `TrainerCard_Page3_LoadGFX`, this time with our new constant:
+And here under `TrainerCard_Page3_LoadGFX`, this time with our new Kanto constant and Kanto OAM data:
 
 ```diff
     TrainerCard_Page3_LoadGFX:
@@ -597,7 +548,37 @@ And again under `TrainerCard_Page3_LoadGFX`, this time with our new constant:
 	ld de, LeaderGFX2
 	ld hl, vTiles2 tile $29
 	lb bc, BANK(LeaderGFX2), 86
+	call Request2bpp
++	ld hl, TrainerCard_KantoBadgesOAM
+	call TrainerCard_Page2_3_InitObjectsAndStrings
+	call TrainerCard_IncrementJumptable
+	ret
+
+    TrainerCard_Page3_Joypad:
+-	ld hl, TrainerCard_JohtoBadgesOAM
++	ld hl, TrainerCard_KantoBadgesOAM
+	call TrainerCard_Page2_3_AnimateBadges
 	...
+```
+
+Then we must change the routine `TrainerCard_Page2_3_InitObjectsAndStrings` so it works with either OAM data set:
+
+```diff
+    TrainerCard_Page2_3_InitObjectsAndStrings:
++	push hl
+	hlcoord 2, 8
+	ld de, .BadgesTilemap
+	call TrainerCardSetup_PlaceTilemapString
+	hlcoord 2, 10
+	ld a, $29
+	ld c, 4
+	...
+	xor a
+	ld [wTrainerCardBadgeFrameCounter], a
+-	ld hl, TrainerCard_JohtoBadgesOAM
++	pop hl
+	call TrainerCard_Page2_3_OAMUpdate
+	ret
 ```
 
 ## Appendix
