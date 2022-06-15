@@ -607,7 +607,7 @@ If you want to follow the tutorial to make [colored trainer card badges](../wiki
 
 Create **gfx/trainer_card/kanto_badges.pal**:
 
-```
+```diff
 +	RGB 31, 31, 31, 23, 22, 22, 14, 13, 13, 00, 00, 00 ; Boulder Badge
 +	RGB 31, 31, 31, 19, 31, 30, 00, 23, 30, 00, 00, 00 ; Cascade Badge
 +	RGB 31, 31, 31, 31, 26, 05, 31, 11, 00, 00, 00, 00 ; Thunder Badge
