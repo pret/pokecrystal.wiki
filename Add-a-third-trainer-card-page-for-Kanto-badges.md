@@ -37,7 +37,7 @@ First, define a new constant in [constants/scgb_constants.asm](../blob/master/co
     ...
 ```
 
-## 2. Reuse the SGB palette routine
+## Reuse the SGB palette routine
 
 Open [engine/gfx/sgb_layouts.asm](../blob/master/engine/gfx/sgb_layouts.asm)
 
