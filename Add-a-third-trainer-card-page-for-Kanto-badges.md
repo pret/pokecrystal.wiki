@@ -4,20 +4,15 @@ _Note: This tutorial assumes you have **not** implemented either [colored traine
 
 ## Table of Contents
 
-1. [Define new SGB and CGB color palette constant](#define-new-sgb-and-cgb-color-palette-constant)
-2. [Reuse the SGB palette routine](#reuse-the-sgb-palette-routine)
-3. [Create the CGB palette routine](#create-the-cgb-palette-routine)
-    * [Change trainer constants](#change-trainer-constants)
-    * [Change background palette assignments](#change-background-palette-assignments)
-4. [Modify the trainer card engine code](#modify-the-trainer-card-engine-code)
-    * [Alter jump table navigation code](#alter-jump-table-navigation-code)
-    * [Edit OAM data and include new GFX files](#edit-oam-data-and-include-new-gfx-files)
-    * [Load per page palette and OAM data](#load-per-page-palette-and-oam-data)
-5. [Appendix](#appendix)
+1. [Define new SGB and CGB color palette constant](#1-define-new-sgb-and-cgb-color-palette-constant)
+2. [Reuse the SGB palette routine](#2-reuse-the-sgb-palette-routine)
+3. [Create the CGB palette routine](#3-create-the-cgb-palette-routine)
+4. [Modify the trainer card engine code](#4-modify-the-trainer-card-engine-code)
+5. [Appendix](#5-appendix)
 
-## Define new SGB and CGB color palette constant
+## 1. Define new SGB and CGB color palette constant
 
-First, define a new constant in [constants/scgb_constants.asm](../blob/master/constants/scgb_constants.asm):
+First, we need to define a new constant in [constants/scgb_constants.asm](../blob/master/constants/scgb_constants.asm):
 
 ```diff
     ; CGBLayoutJumptable indexes (see engine/gfx/cgb_layouts.asm)
@@ -37,7 +32,7 @@ First, define a new constant in [constants/scgb_constants.asm](../blob/master/co
     ...
 ```
 
-## Reuse the SGB palette routine
+## 2. Reuse the SGB palette routine
 
 Open [engine/gfx/sgb_layouts.asm](../blob/master/engine/gfx/sgb_layouts.asm)
 
@@ -73,11 +68,19 @@ And then add the new label to the existing routine `SGB_TrainerCard`:
 	ret
 ```
 
-## Create the CGB palette routine
+## 3. Create the CGB palette routine
 
 Open [engine/gfx/cgb_layouts.asm](../blob/master/engine/gfx/cgb_layouts.asm)
 
-These are the routines for loading palette data when running the game in Color Game Boy mode. Naturally, these functions are quite a degree more complicated. Same as before, we need to associate the new constant with a routine that will load the desired palette.
+These are the routines for loading palette data when running the game in Color Game Boy mode. Naturally, these functions are quite a degree more complicated than their SGB counterparts. Same as before, we need to associate the new constant with a routine that will load the desired palette. Except, this time a new routine will have to be created.
+
+1. [Create CGB jump table pointer](#3-1-create-cgb-jump-table-pointer)
+2. [Change trainer constants](#3-2-change-trainer-constants)
+3. [Change background palette assignments](#3-3-change-background-palette-assignments)
+
+
+
+### 3.1. Create CGB jump table pointer
 
 Associate a routine pointer for the new constant in the `CGBLayoutJumptable` table:
 
@@ -115,7 +118,7 @@ Then create the new routine label `_CGB_TrainerCardKanto` between the existing r
 
 Next, we will be copy & pasting the existing code from `_CGB_TrainerCard` to our new routine `_CGB_TrainerCardKanto`, but with the following changes:
 
-### Change trainer constants
+### 3.2. Change trainer constants
 
 In the first half of the code, change all the Johto trainer constants to the corresponding Kanto trainer constants. Note that palettes 0 and 1 are reserved for the male and female player palettes. This only leaves 6 open palettes for 8 gym leaders. In much the same way that the old code reuses the same palette for Kris, Falkner, and Claire; Chris will share a palette with Misty, and Lt.Surge with Erika.
 
@@ -168,7 +171,7 @@ In the first half of the code, change all the Johto trainer constants to the cor
 	ret
 ```
 
-### Change background palette assignments
+### 3.3. Change background palette assignments
 
 In the second half we will keep most of the same code, save for changing the palette $id that we load into each section of the screen. We will also take this moment to refactor a leftover remnant of code from GS that recolors the upper right hand corner by moving that logic to the end. It might not be a bad idea to do the same for the existing code as well.
 
@@ -275,11 +278,17 @@ In the second half we will keep most of the same code, save for changing the pal
 	ret
 ```
 
-## Modify the trainer card engine code
+## 4. Modify the trainer card engine code
 
 Open [engine/menus/trainer_card.asm](../blob/master/engine/menus/trainer_card.asm)
 
-### Alter jump table navigation code
+These are the routines that control the trainer card screen. Everything from drawing the graphics, handling input and screen state navigation, and displaying the correct data in each screen state. Scrolling through this code, you will find many references to a page 3 and Kanto badges. At one point in development it must have been planned for a page 3 that displays Kanto badges to be included. However, since the feature was scrapped, most of the code is in an incomplete state. To restore the missing page 3, we need to complete the following:
+
+1. [Fix jump table navigation code](#4-1-fix-jump-table-navigation-code)
+2. [Edit OAM data and include new GFX files](#4-2-edit-oam-data-and-include-new-gfx-files)
+3. [Load per-page palette and OAM data](#4-3-load-per-page-palette-and-oam-data)
+
+### 4.1. Fix jump table navigation code
 
 First, we can remove this unused Kanto check under `TrainerCard_Page1_Joypad`:
 
@@ -386,7 +395,7 @@ Third, alter the navigation code for the Kanto page under `TrainerCard_Page3_Joy
 	ret
 ```
 
-### Edit OAM data and include new GFX files
+### 4.2. Edit OAM data and include new GFX files
 
 We need to define the OAM data for the Kanto badge screen. This data defines which wram address has the badge count to use (Johto or Kanto) as well as the individual tile data for each badge. Copy the code under `TrainerCard_JohtoBadgesOAM` into a new label `TrainerCard_KantoBadgesOAM`:
 
@@ -479,7 +488,7 @@ Add these files to the [/gfx/trainer_card directory](../tree/master/gfx/trainer_
 
 ![kanto_badges](https://user-images.githubusercontent.com/9028176/173699896-7c40bf3a-c229-4c34-8364-1de8cd387168.png)
 
-### Load per page palette and OAM data
+### 4.3. Load per-page palette and OAM data
 
 Here under `TrainerCard_Page1_LoadGFX`:
 
@@ -581,9 +590,11 @@ Then we must change the routine `TrainerCard_Page2_3_InitObjectsAndStrings` so i
 	ret
 ```
 
-## Appendix
+## 5. Appendix
 
-If you want to follow the tutorial to make [colored trainer card badges](../wiki/Colored-trainer-card-badges), here is the palette data:
+### [Colored trainer card badges](../wiki/Colored-trainer-card-badges)
+
+If you want to follow the tutorial to display colored trainer card badges, here is the palette data for the kanto badges:
 
 Create **gfx/trainer_card/kanto_badges.pal**:
 
@@ -598,7 +609,9 @@ Create **gfx/trainer_card/kanto_badges.pal**:
 +	RGB 31,31,31, 19,30,12, 00,16,06, 00,00,00 ; Earth Badge
 ```
 
-If you want to follow the tutorial to [show the tops of leaders heads](../wiki/Show-the-tops-of-leaders-heads-on-the-trainer-card), here is the updated gfx file:
+### [Show the tops of leader's heads](../wiki/Show-the-tops-of-leaders-heads-on-the-trainer-card)
+
+If you want to follow the tutorial to show the tops of leaders heads, here is an updated gfx file with the blank tiles restored:
 
 **kanto_leaders.png**
 
