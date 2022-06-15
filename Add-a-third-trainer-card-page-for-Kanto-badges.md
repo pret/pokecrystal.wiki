@@ -1,6 +1,6 @@
-The engine for the Trainer Card screen has unused (and incomplete) code intended to display a third page for the Kanto Badges. The following tutorial outlines the necessary steps to needed for restoring the feature.
+The engine for the Trainer Card screen has unused (and incomplete) code intended to display a third page for the Kanto Badges. The following tutorial outlines the necessary steps needed for restoring the feature.
 
-_Note: This tutorial assumes you have **not** implemented either [colored trainer card badges](../wiki/Colored-trainer-card-badges) or [show the tops of leaders heads on the trainer card](../wiki/Show-the-tops-of-leaders-heads-on-the-trainer-card). See the [appendix](#appendix) for more details. However, both of those can be implemented by following the steps listed in those tutorials, but substituting the existing Johto relevant code with the new Kanto relevant code from below._
+_Note: This tutorial assumes you have **not** implemented either [colored trainer card badges](../wiki/Colored-trainer-card-badges) or [show the tops of leaders heads on the trainer card](../wiki/Show-the-tops-of-leaders-heads-on-the-trainer-card). However, both of those can be implemented by following the steps listed in those tutorials, but substituting the existing Johto relevant code with the new Kanto relevant code from below. See the [appendix](#appendix) for additional details._
 
 ## Table of Contents
 
@@ -11,14 +11,14 @@ _Note: This tutorial assumes you have **not** implemented either [colored traine
     * [Change background palette assignments](#change-background-palette-assignments)
 4. [Modify the trainer card engine code](#modify-the-trainer-card-engine-code)
     * [Alter jump table navigation code](#alter-jump-table-navigation-code)
-    * [Edit OAM data and include new gfx files](#edit-oam-data-and-include-new-gfx-files)
+    * [Edit OAM data and include new GFX files](#edit-oam-data-and-include-new-gfx-files)
     * [Load new OAM data](#load-new-oam-data)
     * [Add code to reload palette data](#add-code-to-reload-palette-data)
 5. [Appendix](#appendix)
 
 ## Define new SGB and CGB color palette constant
 
-First, define a new constant in [constants/scgb_constants.asm](../blob/master/constants/scgb_constants.asm#L1):
+First, define a new constant in [constants/scgb_constants.asm](../blob/master/constants/scgb_constants.asm):
 
 ```diff
     ; CGBLayoutJumptable indexes (see engine/gfx/cgb_layouts.asm)
@@ -34,7 +34,8 @@ First, define a new constant in [constants/scgb_constants.asm](../blob/master/co
 	const SCGB_BILLS_PC
 	const SCGB_UNOWN_PUZZLE
  	...
-DEF NUM_SCGB_LAYOUTS EQU const_value
+    DEF NUM_SCGB_LAYOUTS EQU const_value
+    ...
 ```
 
 ## 2. Reuse the SGB palette routine
@@ -43,7 +44,7 @@ Open [engine/gfx/sgb_layouts.asm](../blob/master/engine/gfx/sgb_layouts.asm)
 
 These are the routines for loading palette data when running the game in Super Game Boy mode. We need to associate the new constant with a routine that will load the correct palette. Luckily for us, we can just point to and reuse the existing routine.
 
-Associate a routine pointer for the new constant [here at line 24](../blob/master/engine/gfx/sgb_layouts.asm#L24):
+Associate a routine pointer for the new constant in the `SGBLayoutJumptable` table:
 
 ```diff
     SGBLayoutJumptable:
@@ -59,9 +60,10 @@ Associate a routine pointer for the new constant [here at line 24](../blob/maste
 	dw .SGB_UnownPuzzle
  	...
  	assert_table_length NUM_SCGB_LAYOUTS
+    ...
 ```
 
-And then add the new label to the existing routine [here at line 402](../blob/master/engine/gfx/sgb_layouts.asm#L402):
+And then add the new label to the existing routine `SGB_TrainerCard`:
 
 ```diff
     .SGB_Unused0D:
@@ -78,7 +80,7 @@ Open [engine/gfx/cgb_layouts.asm](../blob/master/engine/gfx/cgb_layouts.asm)
 
 These are the routines for loading palette data when running the game in Color Game Boy mode. Naturally, these functions are quite a degree more complicated. Same as before, we need to associate the new constant with a routine that will load the desired palette.
 
-Associate a routine pointer for the new constant [here at line 31](../blob/master/engine/gfx/cgb_layouts.asm#L31):
+Associate a routine pointer for the new constant in the `CGBLayoutJumptable` table:
 
 ```diff
     CGBLayoutJumptable:
@@ -94,9 +96,10 @@ Associate a routine pointer for the new constant [here at line 31](../blob/maste
 	dw _CGB_UnownPuzzle
  	...
  	assert_table_length NUM_SCGB_LAYOUTS
+    ...
 ```
 
-Then create the new routine label `_CGB_TrainerCardKanto:` between the existing routine [at line 617](../blob/master/engine/gfx/sgb_layouts.asm#L617) and the the routine [at line 722](../blob/master/engine/gfx/sgb_layouts.asm#L722):
+Then create the new routine label `_CGB_TrainerCardKanto` between the existing routine `_CGB_TrainerCard` and the routine `_CGB_MoveList`:
 
 ```diff
     _CGB_TrainerCard:
@@ -111,7 +114,7 @@ Then create the new routine label `_CGB_TrainerCardKanto:` between the existing 
 	ret
 ```
 
-Next, we will be copy & pasting the existing code from `_CGB_TrainerCard:` to our new routine `_CGB_TrainerCardKanto:`, but with the following changes:
+Next, we will be copy & pasting the existing code from `_CGB_TrainerCard` to our new routine `_CGB_TrainerCardKanto`, but with the following changes:
 
 ### Change trainer constants
 
@@ -124,11 +127,11 @@ In the first half of the code, change all the Johto trainer constants to the cor
     
     _CGB_TrainerCardKanto:
 	ld de, wBGPals1
-	xor a ; CHRIS
+-	xor a ; CHRIS
+-	xor a ; CHRIS & MISTY
 	call GetTrainerPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
--	ld a, FALKNER ; KRIS
-+	ld a, FALKNER ; KRIS & MISTY
+	ld a, FALKNER ; KRIS
 	call GetTrainerPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
 -	ld a, BUGSY
@@ -229,12 +232,12 @@ In the second half we will keep most of the same code, save for changing the pal
 	call FillBoxCGB
 	hlcoord 6, 14, wAttrmap
 	lb bc, 2, 4
--	ld a, $6
-+	ld a, $5 ; Sabrina
+-	ld a, $6 ; jasmine
++	ld a, $5 ; sabrina
 	call FillBoxCGB
 	hlcoord 10, 14, wAttrmap
 	lb bc, 2, 4
--	ld a, $7 ; jasmine
+-	ld a, $7 ; pryce
 +	ld a, $6 ; blaine
 	call FillBoxCGB
 -	; clair uses kris's palette
@@ -245,14 +248,14 @@ In the second half we will keep most of the same code, save for changing the pal
 	hlcoord 14, 14, wAttrmap
 	lb bc, 2, 4
 -	ld a, $1
-+	ld a, $7 ; Blue
++	ld a, $7 ; blue
 	call FillBoxCGB
 +	; top-right corner still uses the border's palette
 +	ld a, [wPlayerGender]
 +	and a
-+	ld a, $1 ; Kris (F)
++	ld a, $1 ; kris
 +	jr z, .got_gender3
-+	ld a, $0 ; Chris (M)
++	ld a, $0 ; chris
     .got_gender3
 -	pop af
 -	ld c, $0
@@ -279,7 +282,7 @@ Open [engine/menus/trainer_card.asm](../blob/master/engine/menus/trainer_card.as
 
 ### Alter jump table navigation code
 
-First, we can remove this unused Kanto check [at line 131](../blob/master/engine/menus/trainer_card.asm#L131):
+First, we can remove this unused Kanto check under `TrainerCard_Page1_Joypad`:
 
 ```diff
 	...
@@ -300,7 +303,7 @@ First, we can remove this unused Kanto check [at line 131](../blob/master/engine
 	...
 ```
 
-Second, alter the navigation code for the Johto page [at line 157](../blob/master/engine/menus/trainer_card.asm#L157) such that pressing A or Right navigates to the third page when the player has 1 or more Kanto badges:
+Second, alter the navigation code for the Johto page under `TrainerCard_Page2_Joypad` such that pressing A or Right navigates to the third page when the player has 1 or more Kanto badges:
 
 ```diff
 	...
@@ -308,7 +311,7 @@ Second, alter the navigation code for the Johto page [at line 157](../blob/maste
 	ld hl, TrainerCard_JohtoBadgesOAM
 	call TrainerCard_Page2_3_AnimateBadges
 	ld hl, hJoyLast
-+	ld a, [hl]
+	ld a, [hl]
 +	and D_LEFT
 +	jr nz, .pressed_left
 +	ld a, [wKantoBadges]
@@ -316,7 +319,7 @@ Second, alter the navigation code for the Johto page [at line 157](../blob/maste
 +	jr nz, .has_kanto_badges
 +	ld a, [hl]
 	and A_BUTTON
-	jr nz, .quit
+	jr nz, .Quit
 -	ld a, [hl]
 -	and D_LEFT
 -	jr nz, .d_left
@@ -325,11 +328,6 @@ Second, alter the navigation code for the Johto page [at line 157](../blob/maste
 +	ld a, [hl]
 +	and D_RIGHT | A_BUTTON
 +	jr nz, .pressed_right_a
-+	ret
-+
-+   .quit
-+	ld a, TRAINERCARDSTATE_QUIT
-+	ld [wJumptableIndex], a
 +	ret
 
 -   .d_left
@@ -347,16 +345,16 @@ Second, alter the navigation code for the Johto page [at line 157](../blob/maste
 	ld [wJumptableIndex], a
 	ret
 
--   .Quit:
--	ld a, TRAINERCARDSTATE_QUIT
--	ld [wJumptableIndex], a
--	ret
+    .Quit:
+	ld a, TRAINERCARDSTATE_QUIT
+	ld [wJumptableIndex], a
+	ret
 
     TrainerCard_Page3_LoadGFX:
 	...
 ```
 
-Third, alter the navigation code for the Kanto page [at line 205](../blob/master/engine/menus/trainer_card.asm#L205) such that pressing A quits and pressing right does not loop back around to the first page:
+Third, alter the navigation code for the Kanto page under `TrainerCard_Page3_Joypad` such that pressing A quits and pressing right does not loop back around to the first page:
 
 ```diff
 	...
@@ -389,9 +387,11 @@ Third, alter the navigation code for the Kanto page [at line 205](../blob/master
 	ret
 ```
 
-### Edit OAM data and include new gfx files
+### Edit OAM data and include new GFX files
 
-Here [at line 562](../blob/master/engine/menus/trainer_card.asm#L562):
+We need to define the OAM data for the Kanto badge screen. This data defines which wram address has the badge count to use (Johto or Kanto) as well as the individual tile data for each badge. Copy the code under `TrainerCard_JohtoBadgesOAM` into a new label `TrainerCard_KantoBadgesOAM`:
+
+_Note: In the example below, the Kanto badges have their int1-int3 tiles x-flipped opposite of the Johto badges. This creates the illusion as if they were spinning the opposite way. This is purely a cosmetic change to make them unique._
 
 ```diff
     TrainerCard_JohtoBadgesOAM:
@@ -480,10 +480,9 @@ Add these files to the [/gfx/trainer_card directory](../tree/master/gfx/trainer_
 
 ![kanto_badges](https://user-images.githubusercontent.com/9028176/173699896-7c40bf3a-c229-4c34-8364-1de8cd387168.png)
 
-
 ### Load new OAM data
 
-Here [at line 139](../blob/master/engine/menus/trainer_card.asm#L139):
+Here under `TrainerCard_Page2_LoadGFX`:
 
 ```diff
     TrainerCard_Page2_LoadGFX:
@@ -500,7 +499,7 @@ Here [at line 139](../blob/master/engine/menus/trainer_card.asm#L139):
 	...
 ```
 
-And here [at line 187](../blob/master/engine/menus/trainer_card.asm#L187):
+And here under `TrainerCard_Page3_LoadGFX`:
 
 ```diff
     TrainerCard_Page3_LoadGFX:
@@ -518,7 +517,7 @@ And here [at line 187](../blob/master/engine/menus/trainer_card.asm#L187):
 	...
 ```
 
-Then we must change this routine so it works with either OAM data set. Here [at line 308](../blob/master/engine/menus/trainer_card.asm#L308):
+Then we must change the routine `TrainerCard_Page2_3_InitObjectsAndStrings` so it works with either OAM data set:
 
 ```diff
     TrainerCard_Page2_3_InitObjectsAndStrings:
@@ -540,7 +539,7 @@ Then we must change this routine so it works with either OAM data set. Here [at 
 
 ### Add code to reload palette data
 
-Here [at line 104](../blob/master/engine/menus/trainer_card.asm#L104):
+Here under `TrainerCard_Page1_LoadGFX`:
 
 ```diff
     TrainerCard_Page1_LoadGFX:
@@ -559,7 +558,7 @@ Here [at line 104](../blob/master/engine/menus/trainer_card.asm#L104):
 	...
 ```
 
-Here [at line 139](../blob/master/engine/menus/trainer_card.asm#L139):
+Here under `TrainerCard_Page2_LoadGFX`:
 
 ```diff
     TrainerCard_Page2_LoadGFX:
@@ -582,7 +581,7 @@ Here [at line 139](../blob/master/engine/menus/trainer_card.asm#L139):
 	...
 ```
 
-And again [at line 187](../blob/master/engine/menus/trainer_card.asm#L187), this time with our new constant:
+And again under `TrainerCard_Page3_LoadGFX`, this time with our new constant:
 
 ```diff
     TrainerCard_Page3_LoadGFX:
