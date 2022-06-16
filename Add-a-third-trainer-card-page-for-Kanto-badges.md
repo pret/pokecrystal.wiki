@@ -130,7 +130,7 @@ In the first half of the code, change all the Johto trainer constants to the cor
     _CGB_TrainerCardKanto:
 	ld de, wBGPals1
 -	xor a ; CHRIS
--	xor a ; CHRIS & MISTY
++	xor a ; CHRIS & MISTY
 	call GetTrainerPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
 	ld a, FALKNER ; KRIS
