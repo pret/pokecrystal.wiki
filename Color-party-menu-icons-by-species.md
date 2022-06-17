@@ -419,7 +419,6 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
 +	swap a
 +.shiny
 +	and $f
-+	ld l, a
 +	ret
 ```
 
