@@ -316,6 +316,7 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
 +	ld a, [wTempIconSpecies]
 +	ld [wCurPartySpecies], a
 +	call GetMenuMonIconPalette
++	ld hl, wVirtualOAMSprite00Attributes
 +	jr _ApplyMenuMonIconColor
 +
 +SetMenuMonIconColor_NoShiny:
@@ -328,6 +329,7 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
 +	ld [wCurPartySpecies], a
 +	and a
 +	call GetMenuMonIconPalette_PredeterminedShininess
++	ld hl, wVirtualOAMSprite00Attributes
 +	jr _ApplyMenuMonIconColor
 +
 +LoadPartyMenuMonIconColors:
