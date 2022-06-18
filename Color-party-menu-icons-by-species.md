@@ -510,7 +510,7 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
 
 Also we need to edit [engine/menus/naming_screen.asm](../blob/master/engine/menus/naming_screen.asm) to load the appropiate DV values to `wTempMonDVs` (which is used by `NamingScreen_InitAnimatedMonIcon` in the previous file we edited), and this depends whether the Pokémon we receive/catch ends up in the player's party or in a box. For this, let's to go `NamingScreen`:
 
-```
+```diff
  NamingScreen:
 	...
 
