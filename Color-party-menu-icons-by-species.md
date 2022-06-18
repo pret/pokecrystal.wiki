@@ -13,7 +13,7 @@
 
 ## 1. Define the eight icon palettes
 
-Edit [constants/icon_constants.asm](../blob/master/constants/icon_constants.asm), adding this to the end:
+First we'll define the constants we need for our eight palettes. Let's edit [constants/icon_constants.asm](../blob/master/constants/icon_constants.asm), adding them at the end of the file:
 
 ```diff
 +; party menu icon palettes
@@ -28,7 +28,7 @@ Edit [constants/icon_constants.asm](../blob/master/constants/icon_constants.asm)
 +	const PAL_ICON_PURPLE ; 7
 ```
 
-Then edit [gfx/stats/party_menu_ob.pal](../blob/master/gfx/stats/party_menu_ob.pal); delete the entire content and replace it with this:
+Then edit [gfx/stats/party_menu_ob.pal](../blob/master/gfx/stats/party_menu_ob.pal) to add the respective colors; delete the entire content and replace it with this:
 
 ```diff
 +	RGB 27,31,27, 31,19,10, 31,07,01, 00,00,00 ; red
@@ -54,7 +54,7 @@ Finally, edit [engine/gfx/color.asm](../blob/master/engine/gfx/color.asm):
  	ret
 ```
 
-These will be the eight possible colors for all 251 Pokémon (and Eggs). You can choose any colors you want, but the first two will have to be red and blue respectively, since the Fly map uses those for the player sprite at the same time as it shows the Flying Pokémon. (`InitPartyMenuOBPals` used to *only* load those first two, since they're all that was needed: Chris and the Pokémon were red, Kris was blue.)
+These will be the eight possible colors for all 251 Pokémon (and Eggs). You can choose any colors you want, but the first two will have to be red and blue respectively, since the Fly map uses those for the player sprite at the same time as it shows the flying Pokémon. (`InitPartyMenuOBPals` used to *only* load those first two, since they were all that was needed: Chris and the Pokémon were red, Kris was blue.)
 
 (If you've followed [the tutorial to edit the player colors](Edit-the-male-and-female-player-colors), and/or [the tutorial to add a third player choice](Add-a-new-player-gender), that's fine; just make sure that the possible player colors all correspond to identical Pokémon icon colors.)
 
@@ -64,7 +64,7 @@ These will be the eight possible colors for all 251 Pokémon (and Eggs). You can
 Create **data/pokemon/menu_icon_pals.asm**:
 
 ```diff
-+icon_pals: MACRO
++MACRO icon_pals
 +	dn PAL_ICON_\1, PAL_ICON_\2
 +ENDM
 +
@@ -111,7 +111,7 @@ This defines the normal and shiny color for each Pokémon. Note that `EGG` (inde
 
 ## 3. Allow sprite animations to have dynamic palette attributes
 
-The sprite animation engine has certain data for Pokémon icons, Pokémon holding items, and Pokémon holding Mail. This data is accessed at certain points in the code, like the party menu and the Fly map, and is hard-coded to use `PAL_OW_RED`. To change the color based on species, we need to achieve two sub-goals: get the right color corresponding to the current Pokémon species and whether it's shiny; apply that color to the sprite animation; and don't then force the animation to be red. Let's take those in reverse order; it's easier.
+The sprite animation engine has certain data for Pokémon icons, Pokémon holding items, and Pokémon holding Mail. This data is accessed at certain points in the code, like the party menu and the Fly map, and is hard-coded to use `PAL_OW_RED`. To change the color based on species, we need to achieve two sub-goals: get the right color corresponding to the current Pokémon species and apply that color to the sprite animation; and don't then force the animation to be red. Let's take those in reverse order; it's easier.
 
 Edit [engine/gfx/sprites.asm](../blob/master/engine/gfx/sprites.asm):
 
@@ -121,7 +121,7 @@ Edit [engine/gfx/sprites.asm](../blob/master/engine/gfx/sprites.asm):
  	; fourth byte: attributes
  	; [de] = GetSpriteOAMAttr([hl])
 +	ld a, [hl]
-+	cp -1 ; use whatever attributes were already loaded (for party icons)
++	cp -1
 +	jr z, .skip_attributes
  	call GetSpriteOAMAttr
  	ld [de], a
@@ -209,7 +209,7 @@ Edit [data/sprite_anims/framesets.asm](../blob/master/data/sprite_anims/frameset
  	dorestart
 ```
 
-Edit [data/sprite_anims/oam.asm](../blob/master/data/sprite_anims/oam.asm):
+And edit [data/sprite_anims/oam.asm](../blob/master/data/sprite_anims/oam.asm):
 
 ```diff
  SpriteAnimOAMData:
@@ -284,7 +284,7 @@ Edit [data/sprite_anims/oam.asm](../blob/master/data/sprite_anims/oam.asm):
 +	dbsprite  0,  0,  0,  0, $03, -1
 ```
 
-Now Pokémon icon sprites will use whatever palette index was already loaded, except for their held item or Mail graphics, which will use `PAL_ICON_RED`. Of course, items and Mail could use differents colors instead.
+Now Pokémon icon sprites will use whatever palette index was already loaded, except for their held item or Mail graphics, which will use `PAL_ICON_RED`. Of course, items and Mail could use differents colors instead, but that's also out of the scope of the tutorial.
 
 
 ## 5. Load the correct icon palettes for species and shininess
@@ -508,7 +508,49 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
  	ret
 ```
 
-And edit [wram.asm](../blob/master/wram.asm):
+Also we need to edit [engine/menus/naming_screen.asm](../blob/master/engine/menus/naming_screen.asm) to load the appropiate DV values to `wTempMonDVs` (which is used by `NamingScreen_InitAnimatedMonIcon` in the previous file we edited), and this depends whether the Pokémon we receive/catch ends up in the player's party or in a box. For this, let's to go `NamingScreen`:
+
+```
+ NamingScreen:
+	...
+
+ .Pokemon:
+	ld a, [wCurPartySpecies]
+	ld [wTempIconSpecies], a
+
++	; Is it a PartyMon or a BoxMon?
++	ld a, [wMonType]
++	and a
++	jr z, .party_mon
++
++	ld hl, sBoxMon1DVs
++	jr .start
++
++.party_mon
++	ld a, MON_DVS
++	call GetPartyParamLocation
++.start
++	ld a, [wMonType]
++	cp BOXMON
++	ld a, BANK(sBox)
++	call z, OpenSRAM
++	ld de, wTempMonDVs
++	ld a, [hli]
++	ld [de], a
++	inc de
++	ld a, [hl]
++	ld [de], a
++	ld a, [wMonType]
++	cp BOXMON
++	call z, CloseSRAM
+ 	ld hl, LoadMenuMonIcon
+ 	ld a, BANK(LoadMenuMonIcon)
+ 	ld e, MONICON_NAMINGSCREEN
+ 	rst FarCall
+	...
+```
+
+And finally edit [ram/wram.asm](../blob/master/ram/wram.asm):
 
 ```diff
  wHandlePlayerStep:: db
@@ -524,10 +566,10 @@ That code will load the correct icon colors on certain screens: the party menu, 
 
 ## 6. Fix a bank overflow error
 
-We're done implementing the new palettes, but `make` won't build the ROM:
+We're done implementing the new palettes, but probably we'll have this error when building the ROM:
 
 ```
-ERROR: main.asm(324) -> engine/gfx/mon_icons.asm(556) -> gfx/icons.asm(40):
+ ERROR: main.asm(324) -> engine/gfx/mon_icons.asm(556) -> gfx/icons.asm(40):
     Section 'bank23' is too big (max size = 0x4000 bytes, reached 0x403F).
 ```
 
