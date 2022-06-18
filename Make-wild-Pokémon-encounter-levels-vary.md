@@ -448,10 +448,10 @@ Also in [engine/pokegear/radio.asm](../blob/master/engine/pokegear/radio.asm):
 Finally, edit [constants/pokemon_data_constants.asm](../blob/master/constants/pokemon_data_constants.asm):
 
 ```diff
--GRASS_WILDDATA_LENGTH EQU 2 + 3 + NUM_GRASSMON * 2 * 3
--WATER_WILDDATA_LENGTH EQU 2 + 1 + NUM_WATERMON * 2
-+GRASS_WILDDATA_LENGTH EQU 2 + 3 + NUM_GRASSMON * 4 * 3
-+WATER_WILDDATA_LENGTH EQU 2 + 1 + NUM_WATERMON * 4
+-DEF GRASS_WILDDATA_LENGTH EQU 2 + 3 + NUM_GRASSMON * 2 * 3
+-DEF WATER_WILDDATA_LENGTH EQU 2 + 1 + NUM_WATERMON * 2
++DEF GRASS_WILDDATA_LENGTH EQU 2 + 3 + NUM_GRASSMON * 4 * 3
++DEF WATER_WILDDATA_LENGTH EQU 2 + 1 + NUM_WATERMON * 4
 ```
 
 About this last edit, since the encounter tables now have more bytes the data length of each one is bigger, so we needed to adjust the related constants.
@@ -554,7 +554,7 @@ Method #1 made use of the surf variance code in a more complex way, allowing for
 
 Head on over to `ChooseWildEncounter` in [engine/overworld/wildmons.asm](https://github.com/pret/pokecrystal/blob/master/engine/overworld.wildmons.asm):
 
-```
+```asm
  ; If the Pokemon is encountered by surfing, we need to give the levels some variety.
 	call CheckOnWater
 	jr nz, .ok
