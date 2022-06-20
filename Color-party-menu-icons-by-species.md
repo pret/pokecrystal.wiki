@@ -644,6 +644,7 @@ Edit [gfx/icons.asm](../blob/master/gfx/icons.asm):
 
 *Now* it builds correctly!
 
-![Screenshot](screenshots/party-menu-icon-colors.png)
+![party-menu-icon-colors](https://user-images.githubusercontent.com/3067727/174610601-b987cf4f-fa6b-4ba2-bbf1-dd7c16fc47c7.png)
+
 
 This is totally compatible with [the tutorial to add a unique icon for each Pokémon](Add-a-new-party-menu-icon); in that tutorial, we just split [gfx/icons.asm](../blob/master/gfx/icons.asm) into more than one section, and change how the graphics' bank is determined.
