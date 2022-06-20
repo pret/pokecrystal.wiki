@@ -613,7 +613,16 @@ INCLUDE "gfx/pokegear/pokegear_f.pal"
 + 	ret
 ```
 
-The player's palette, whether you are playing as Chris or Kris, is automatically reloaded after the flying animation ends.
+Now we need to reset the OBJ 0 palette to its red color after the player landed. To do this, edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm)
+
+```diff
+.ReturnFromFly:
++	ld e, PAL_OW_RED
++	farcall SetFirstOBJPalette
+	farcall RespawnPlayer
+```
+
+Please note that this method is not compatible with ["Make overworld sprites darker at night"](Tips-and-tricks\#make-overworld-sprites-darker-at-night)
 
 ## 7. Fix a bank overflow error
 
