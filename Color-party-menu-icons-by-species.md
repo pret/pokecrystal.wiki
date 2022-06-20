@@ -8,7 +8,8 @@
 3. [Allow sprite animations to have dynamic palette attributes](#3-allow-sprite-animations-to-have-dynamic-palette-attributes)
 4. [Make party icons' sprite animation data use dynamic palettes](#4-make-party-icons-sprite-animation-data-use-dynamic-palettes)
 5. [Load the correct icon palettes for species and shininess](#5-load-the-correct-icon-palettes-for-species-and-shininess)
-6. [Fix a bank overflow error](#6-fix-a-bank-overflow-error)
+6. [Make the overworld Fly animation use the right palette](#6-make-the-overworld-fly-animation-use-the-right-palette)
+7. [Fix a bank overflow error](#7-fix-a-bank-overflow-error)
 
 
 ## 1. Define the eight icon palettes
@@ -564,7 +565,57 @@ And finally edit [ram/wram.asm](../blob/master/ram/wram.asm):
 That code will load the correct icon colors on certain screens: the party menu, nickname screen, move list, and Fly map. Notably, the trade animation and overworld Fly animation do *not* load the new palettes. That's because those screens use some of the sprite palettes for their own elements (the trade tube, and other overworld sprites), so not all the possible species would have their correct colors available. There are different possible ways to overcome this, such as redesigning the trade and Fly animations, or converting some icon palettes on those screens, but that's left as an exercise for the reader. ;)
 
 
-## 6. Fix a bank overflow error
+## 6. Make the overworld Fly animation use the right palette
+
+So far, the overworld fly animation still uses the OBJ 0 palette (the red one). An easy way to fix that, is to override the colors of this palette.
+We will make the palette change happen at the same time as the Pokémon sprite is loaded, which happens in `FlyFunction_GetMonIcon` in [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm)
+
+```diff
+FlyFunction_GetMonIcon:
+	push de
+	ld a, [wTempIconSpecies]
+	call ReadMonMenuIcon
+	ld [wCurIcon], a
+	pop de
+	ld a, e
+	call GetIcon_a
+
++	; Editing the OBJ 0 palette so that the flying Pokémon has the right colors.
++	ld a, MON_DVS
++	call GetPartyParamLocation ; HL now points to the params of the curPartyMon, which is needed by GetMenuMonIconPalette.
++	call GetMenuMonIconPalette ; Returns in A the index of PartyMenuOBPals to use.
++	add a
++	add a
++	add a ; A x 8.
++	ld e, a ; SetFirstOBJPalette takes its offset parameter in E.
++	farcall SetFirstOBJPalette
+	ret
+```
+
+The function `SetFirstOBJPalette` will be placed at the end of [engine/gfx/color.asm](../blob/master/engine/gfx/color.asm)
+
+```diff
+FemalePokegearPals:
+INCLUDE "gfx/pokegear/pokegear_f.pal"
++
++; Input: E must contain the offset of the selected palette from PartyMenuOBPals.
++SetFirstOBJPalette::
++	ld hl, PartyMenuOBPals
++	ld d, 0
++	add hl, de
++ 	ld de, wOBPals1
++	ld bc, 1 palettes
++	ld a, BANK(wOBPals1)
++	call FarCopyWRAM
++	ld a, TRUE
++ 	ldh [hCGBPalUpdate], a
++ 	call ApplyPals
++ 	ret
+```
+
+The player's palette, whether you are playing as Chris or Kris, is automatically reloaded after the flying animation ends.
+
+## 7. Fix a bank overflow error
 
 We're done implementing the new palettes, but probably we'll have this error when building the ROM:
 
