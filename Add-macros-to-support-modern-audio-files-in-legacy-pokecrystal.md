@@ -116,3 +116,5 @@ Edit [`macros/script/audio.asm`](https://github.com/pret/pokecrystal/blob/abee21
 +sound_call   EQUS "callchannel"
 +sound_jump   EQUS "jumpchannel"
 ```
+
+For documentation referring to the music commands in that commit, please refer to it's [music_commands.md](https://github.com/pret/pokecrystal/blob/abee217ce0e29331f1ac691fd1d4edeacf2295f9/docs/music_commands.md)
