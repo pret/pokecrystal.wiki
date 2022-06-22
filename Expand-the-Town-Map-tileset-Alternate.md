@@ -2,7 +2,7 @@
 
 [This is an alternative tutorial](Expand-the-Town-Map-tileset-Alternate) on how to expand the Town Map's tileset. It has more changes but allows you to keep the Pokégear and Town Map images separate and keeps the Pokégear tiles from being loaded when they don't need to be. This tutorial supports only adding another 32 tiles. If you need any more, follow the main tutorial.
 
-[The main tutorial](Edit-the-Town-Map) is less involved, however doesn't allow for the Pokégear and Town Map separation like in this tutorial.
+[The main tutorial](Expand-the-Town-Map-tileset) is less involved, however doesn't allow for the Pokégear and Town Map separation like in this tutorial.
 
 
 ## Contents
