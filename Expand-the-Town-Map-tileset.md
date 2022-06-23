@@ -190,7 +190,7 @@ And edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.
 + 	ret
 ```
 
-```
+```diff
 _FlyMap:
 	call ClearBGPalettes
 	call ClearTilemap
@@ -210,7 +210,7 @@ _FlyMap:
 	call Request1bpp
 ```
 
-```
+```diff
 Pokedex_GetArea:
 ; e: Current landmark
 	ld a, [wTownMapPlayerIconLandmark]
