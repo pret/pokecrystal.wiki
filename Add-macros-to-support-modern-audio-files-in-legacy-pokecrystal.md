@@ -10,9 +10,9 @@ To add support for modern audio files to work in pokecrystal from these versions
 
 For documentation referring to the music commands in these commits, please refer to their music_commands.md for more information:
 
-08/27/2019 (abee217) [music_commands.md](https://github.com/pret/pokecrystal/blob/abee217ce0e29331f1ac691fd1d4edeacf2295f9/docs/music_commands.md)
-
 12/28/2017 (b9a68fe) [music_commands.md](https://github.com/pret/pokecrystal/blob/b9a68fec2589eb6969be63e6ed1eb3fca312c307/docs/music_commands.md)
+
+08/27/2019 (abee217) [music_commands.md](https://github.com/pret/pokecrystal/blob/abee217ce0e29331f1ac691fd1d4edeacf2295f9/docs/music_commands.md)
 
 Otherwise please refer to the music_commands.md in the repo you're using for more information.
 
