@@ -4,7 +4,7 @@
 
 [This alternate tutorial](Expand-the-Town-Map-tileset-Alternate) shows another way to do the same thing. It's more involved, but allows the Town Map tiles to be consecutive before the Pokégear tiles.
 
-Note: If you did the [Expand tilesets from 192 to 255 tiles](Expand-tilesets-from-192-to-255-tiles) tutorial, the change at `LoadTownMapGFX` requires you to keep the change there at `150`. The appropriate change for that tutorial is below.
+Note: If you did the [Expand tilesets from 192 to 255 tiles](Expand-tilesets-from-192-to-255-tiles) tutorial, the change at `LoadTownMapGFX` requires you to keep the change there at `96`. The appropriate change for that tutorial is below.
 
 ## Contents
 
@@ -185,26 +185,14 @@ And edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.
  	ret
 ```
 
-If you followed the [Expand tilesets from 192 to 255 tiles](Expand-tilesets-from-192-to-255-tiles) tutorial, instead edit `LoadTownMapGFX` in [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm) to be:
-
-```diff
- LoadTownMapGFX:
- 	ld hl, TownMapGFX
- 	ld de, vTiles2
--	lb bc, BANK(TownMapGFX), 96
-+	lb bc, BANK(TownMapGFX), 150
- 	call DecompressRequest2bpp
- 	ret
-```
-
-or if this tutorial was carried out beforehand:
+If you followed the [Expand tilesets from 192 to 255 tiles](Expand-tilesets-from-192-to-255-tiles) tutorial, keep `LoadTownMapGFX` how it was instead of changing it, or revert the edit below if you did the change already and followed that tutorial:
 
 ```diff
  LoadTownMapGFX:
  	ld hl, TownMapGFX
  	ld de, vTiles2
 -	lb bc, BANK(TownMapGFX), 127
-+	lb bc, BANK(TownMapGFX), 150
++	lb bc, BANK(TownMapGFX), 96
  	call DecompressRequest2bpp
  	ret
 ```
