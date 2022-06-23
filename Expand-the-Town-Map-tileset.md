@@ -4,8 +4,6 @@
 
 [This alternate tutorial](Expand-the-Town-Map-tileset-Alternate) shows another way to do the same thing. It's more involved, but allows the Town Map tiles to be consecutive before the Pokégear tiles.
 
-Note: If you did the [Expand tilesets from 192 to 255 tiles](Expand-tilesets-from-192-to-255-tiles) tutorial, the change at `LoadTownMapGFX` requires you to keep the change there at `96`. The appropriate change for that tutorial is below.
-
 ## Contents
 
 1. [Combine the Town Map and Pokégear graphics](#1-combine-the-town-map-and-pokégear-graphics)
@@ -180,22 +178,66 @@ And edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.
  	ld hl, TownMapGFX
  	ld de, vTiles2
 -	lb bc, BANK(TownMapGFX), 96
-+	lb bc, BANK(TownMapGFX), 127
++	lb bc, BANK(TownMapGFX), 50
  	call DecompressRequest2bpp
  	ret
-```
 
-If you followed the [Expand tilesets from 192 to 255 tiles](Expand-tilesets-from-192-to-255-tiles) tutorial, keep `LoadTownMapGFX` how it was instead of changing it, or revert the edit below if you did the change already and followed that tutorial:
-
-```diff
- LoadTownMapGFX:
- 	ld hl, TownMapGFX
- 	ld de, vTiles2
--	lb bc, BANK(TownMapGFX), 127
++ LoadTownMapGFX2:
++ 	ld hl, TownMapGFX
++ 	ld de, vTiles2
 +	lb bc, BANK(TownMapGFX), 96
- 	call DecompressRequest2bpp
- 	ret
++ 	call DecompressRequest2bpp
++ 	ret
 ```
+
+```
+_FlyMap:
+	call ClearBGPalettes
+	call ClearTilemap
+	call ClearSprites
+	ld hl, hInMenu
+	ld a, [hl]
+	push af
+	ld [hl], $1
+	xor a
+	ldh [hBGMapMode], a
+	farcall ClearSpriteAnims
+-	call LoadTownMapGFX
++	call LoadTownMapGFX2
+	ld de, FlyMapLabelBorderGFX
+	ld hl, vTiles2 tile $30
+	lb bc, BANK(FlyMapLabelBorderGFX), 6
+	call Request1bpp
+```
+
+```
+Pokedex_GetArea:
+; e: Current landmark
+	ld a, [wTownMapPlayerIconLandmark]
+	push af
+	ld a, [wTownMapCursorLandmark]
+	push af
+	ld a, e
+	ld [wTownMapPlayerIconLandmark], a
+	call ClearSprites
+	xor a
+	ldh [hBGMapMode], a
+	ld a, $1
+	ldh [hInMenu], a
+	ld de, PokedexNestIconGFX
+	ld hl, vTiles0 tile $7f
+	lb bc, BANK(PokedexNestIconGFX), 1
+	call Request2bpp
+	call .GetPlayerOrFastShipIcon
+	ld hl, vTiles0 tile $78
+	ld c, 4
+	call Request2bpp
+-	call LoadTownMapGFX
++	call LoadTownMapGFX2
+	call FillKantoMap
+	call .PlaceString_MonsNest
+```
+
 
 Now we're done! With extra tiles and custom colors, your project can have a really unique Town Map:
 
