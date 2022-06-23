@@ -2,9 +2,9 @@ This wiki page will provide a method for using modern audio files in older pokec
 
 ## Contents
 
-1. Support for pokecrystal xx/xx/xxxx xxxxxxx - 08/27/2019 [abee217](https://github.com/pret/pokecrystal/commit/abee217ce0e29331f1ac691fd1d4edeacf2295f9)
+1. Support for pokecrystal 12/28/2017 [b9a68fec2](https://github.com/pret/pokecrystal/commit/b9a68fec2589eb6969be63e6ed1eb3fca312c307) - 08/27/2019 [abee217](https://github.com/pret/pokecrystal/commit/abee217ce0e29331f1ac691fd1d4edeacf2295f9)
 
-## Support for pokecrystal xx/xx/xxxx xxxxxxx - 08/27/2019 [abee217](https://github.com/pret/pokecrystal/commit/abee217ce0e29331f1ac691fd1d4edeacf2295f9) 
+## Support for pokecrystal 12/28/2017 [b9a68fec2](https://github.com/pret/pokecrystal/commit/b9a68fec2589eb6969be63e6ed1eb3fca312c307) - 08/27/2019 [abee217](https://github.com/pret/pokecrystal/commit/abee217ce0e29331f1ac691fd1d4edeacf2295f9) 
 
 To add support for modern audio files to work in pokecrystal from these versions all you need to do is add some new MACROs and modify a couple existing macros.
 
@@ -109,12 +109,56 @@ Edit [`macros/script/audio.asm`](https://github.com/pret/pokecrystal/blob/abee21
 +	dn 8 - \2, \3 % 12 ; octave, pitch
 +ENDM
 +
-+sound_ret    EQUS "endchannel"
-+duty_cycle   EQUS "dutycycle"
-+pitch_offset EQUS "tone"
-+sound_loop   EQUS "loopchannel"
-+sound_call   EQUS "callchannel"
-+sound_jump   EQUS "jumpchannel"
++square_note: MACRO
++	db \1 ; length
++	if \3 < 0
++		dn \2, %1000 | (\3 * -1) ; volume envelope
++	else
++		dn \2, \3
++	endc
++	dw \4 ; frequency
++ENDM
++
++noise_note: MACRO
++	db \1 ; length
++	if \3 < 0
++		dn \2, %1000 | (\3 * -1) ; volume envelope
++	else
++		dn \2, \3 ; volume envelope
++	endc
++	db \4 ; frequency
++ENDM
++
++duty_cycle_pattern: MACRO
++	db sound_duty_cmd
++	db (\1 << 6) | (\2 << 4) | (\3 << 2) | (\4 << 0) ; duty cycle pattern
++ENDM
++
++pitch_sweep: MACRO
++	db soundinput_cmd
++	if \2 < 0
++		dn \1, %1000 | (\2 * -1) ; pitch sweep
++	else
++		dn \1, \2 ; pitch sweep
++	endc
++ENDM
++
++sfx_toggle_noise: MACRO
++	db sfxtogglenoise_cmd
++	if _NARG > 0
++		db \1 ; drum kit
++	endc
++ENDM
++
++sound_ret        EQUS "endchannel"
++duty_cycle       EQUS "dutycycle"
++pitch_offset     EQUS "tone"
++sound_loop       EQUS "loopchannel"
++sound_call       EQUS "callchannel"
++sound_jump       EQUS "jumpchannel"
++toggle_sfx       EQUS "togglesfx"
++sfx_priority_on  EQUS "sfxpriorityon"
++sfx_priority_off EQUS "sfxpriorityoff"
 ```
 
 For documentation referring to the music commands in that commit, please refer to it's [music_commands.md](https://github.com/pret/pokecrystal/blob/abee217ce0e29331f1ac691fd1d4edeacf2295f9/docs/music_commands.md)
