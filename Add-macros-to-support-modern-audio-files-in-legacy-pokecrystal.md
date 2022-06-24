@@ -1,20 +1,10 @@
 This wiki page will provide a method for using modern audio files in older pokecrystal versions without the requirement to actually having to merge pokecrystal PRs and updating lots of files unrelated to music macros.
 
-## Contents
-
-1. Support for pokecrystal 12/28/2017 [b9a68fe](https://github.com/pret/pokecrystal/commit/b9a68fec2589eb6969be63e6ed1eb3fca312c307) - 08/27/2019 [abee217](https://github.com/pret/pokecrystal/commit/abee217ce0e29331f1ac691fd1d4edeacf2295f9)
-
 ## Support for pokecrystal 12/28/2017 [b9a68fe](https://github.com/pret/pokecrystal/commit/b9a68fec2589eb6969be63e6ed1eb3fca312c307) - 08/27/2019 [abee217](https://github.com/pret/pokecrystal/commit/abee217ce0e29331f1ac691fd1d4edeacf2295f9) 
 
 To add support for modern audio files to work in pokecrystal from these versions all you need to do is add some new MACROs and modify a couple existing macros.
 
-For documentation referring to the music commands in these commits, please refer to their music_commands.md for more information:
-
-12/28/2017 (b9a68fe) [music_commands.md](https://github.com/pret/pokecrystal/blob/b9a68fec2589eb6969be63e6ed1eb3fca312c307/docs/music_commands.md)
-
-08/27/2019 (abee217) [music_commands.md](https://github.com/pret/pokecrystal/blob/abee217ce0e29331f1ac691fd1d4edeacf2295f9/docs/music_commands.md)
-
-Otherwise please refer to the music_commands.md in the repo you're using for more information.
+Documentation for the old audio commands can be found in [music_commands.md (2019)](https://github.com/pret/pokecrystal/blob/abee217ce0e29331f1ac691fd1d4edeacf2295f9/docs/music_commands.md) as well as the wiki's [Sound engine commands (2019)](https://github.com/pret/pokecrystal/wiki/Sound-engine-commands-(2019)).
 
 Replace [`macros/script/audio.asm`](https://github.com/pret/pokecrystal/blob/abee217ce0e29331f1ac691fd1d4edeacf2295f9/macros/scripts/audio.asm) with the following:
 
