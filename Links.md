@@ -19,4 +19,3 @@ This page contains links to user-created content that could be useful for people
 ## Documents
 
 - [Trainer AI in GSC](https://pastebin.com/EjAW76cx) - Details the behavior of the AI in human-readable form.
-- [Sound engine commands](Sound-engine-commands) - Describes all commands that are used by the sound engine.
