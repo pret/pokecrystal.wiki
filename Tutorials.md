@@ -15,6 +15,7 @@ Tutorials may use diff syntax to show edits:
 - [Upgrades to existing features](#upgrades-to-existing-features)
 - [Removing features](#removing-features)
 - [Features from different generations](#features-from-different-generations)
+- [Legacy Compatibility](#legacy-compatibility)
 - [Assembly programming](#assembly-programming)
 - [To do](#to-do)
 
@@ -151,7 +152,10 @@ Tutorials may use diff syntax to show edits:
 - [Disable jumping over ledges onto obstacle tiles or NPCs](Disable-jumping-over-ledges-onto-obstacle-tiles-or-NPCs)
 - [Add more music that changes at night](Add-more-music-that-changes-at-night)
 - [Tweak ReadNoiseSample so Generation I music sounds proper](Fix-ReadNoiseSample-instrumentation-distorting-percussion)
-- [Add support for modern audio macros in legacy pokecrystal](Add-macros-to-support-modern-audio-files-in-legacy-pokecrystal)
+
+
+## Legacy Compatability
+- [Add macros to support modern audio files in legacy pokecrystal](Add-macros-to-support-modern-audio-files-in-legacy-pokecrystal)
 
 
 ## Assembly programming
