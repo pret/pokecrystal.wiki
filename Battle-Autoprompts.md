@@ -46,17 +46,17 @@ We first need to edit [charmap.asm](../blob/master/charmap.asm) to make the auto
 Next, we edit [macros/scripts/text.asm](../blob/master/macros/scripts/text.asm) to add new macros that we'll be using for autoprompts.
 
 ```diff
-text   		EQUS "db TX_START,"    		; Start writing text.
-next   		EQUS "db \"<NEXT>\","  		; Move a line down.
-line   		EQUS "db \"<LINE>\"," 		; Start writing at the bottom line.
-page   		EQUS "db \"@\","      		; Start a new Pokédex page.
-para   		EQUS "db \"<PARA>\","  		; Start a new paragraph.
-+ autopara  	EQUS "db \"<ATPRA>\"," 		; Automatically start a new paragraph.
-cont   		EQUS "db \"<CONT>\","  		; Scroll to the next line.
-+ scroll   	EQUS "db \"<SCROLL>\","  	; Scroll to the next line, pausing shortly.
-done   		EQUS "db \"<DONE>\""   		; End a text box.
-+ autodone   	EQUS "db \"<ATDNE>\"" 		; Automatically ends a text box.
-prompt 		EQUS "db \"<PROMPT>\"" 		; Prompt the player to end a text box (initiating some other event).
+DEF text   		EQUS "db TX_START,"    		; Start writing text.
+DEF next   		EQUS "db \"<NEXT>\","  		; Move a line down.
+DEF line   		EQUS "db \"<LINE>\"," 		; Start writing at the bottom line.
+DEF page   		EQUS "db \"@\","      		; Start a new Pokédex page.
+DEF para   		EQUS "db \"<PARA>\","  		; Start a new paragraph.
++ DEF autopara  	EQUS "db \"<ATPRA>\"," 		; Automatically start a new paragraph.
+DEF cont   		EQUS "db \"<CONT>\","  		; Scroll to the next line.
++ DEF scroll   	EQUS "db \"<SCROLL>\","  	; Scroll to the next line, pausing shortly.
+DEF done   		EQUS "db \"<DONE>\""   		; End a text box.
++ DEF autodone   	EQUS "db \"<ATDNE>\"" 		; Automatically ends a text box.
+DEF prompt 		EQUS "db \"<PROMPT>\"" 		; Prompt the player to end a text box (initiating some other event).
 ```
 
 ## 3. Make functions for the new macros
