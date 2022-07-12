@@ -160,11 +160,9 @@ Edit [wram.asm](../blob/master/wram.asm):
 
  wNumBalls:: db ; d8d7
  wBalls:: ds MAX_BALLS * 2 + 1 ; d8d8
- wBallsEnd::
 
 +wNumBerries:: db
 +wBerries:: ds MAX_BERRIES * 2 + 1
-+wBerriesEnd::
 ```
 
 Every pocket has a <code>w<i>Name</i>PocketCursor</code> and a <code>w<i>Name</i>PocketScrollPosition</code> byte for scrolling through it, a <code>wNum<i>Names</i></code> byte that stores how many items are in it, and a <code>w<i>Names</i></code>–<code>w<i>Names</i>End</code> array for storing its items. `wTMsHMs` and `wKeyItems` are special, but normal item-storage pockets like `wItems` and `wBalls` have two bytes per possible item (one for the ID, one for the quantity) plus a byte for the end-of-list marker.
@@ -365,7 +363,7 @@ And edit `GetPocketCapacity`:
  .not_pc
 +	ld c, MAX_BERRIES
 +	ld a, e
-+	cp LOW(wBerries)
++	cp LOW(wNumBerries)
 +	jr nz, .not_berries
 +	ld a, d
 +	cp HIGH(wNumBerries)
@@ -609,9 +607,9 @@ Just like before, we insert the Berry pocket between the Ball and Key Item pocke
  ; entries correspond to *_POCKET constants
  	dw .ItemsPocket
  	dw .BallsPocket
++	dw .BerryPocket
  	dw .KeyItemsPocket
  	dw .TMHMPocket
-+	dw .BerryPocket
 
  ...
 
@@ -648,7 +646,7 @@ Just like before, we insert the Berry pocket between the Ball and Key Item pocke
 +	ret
 ```
 
-Here's a jumptable for when the Pack is opened to deposit or sell an item; it has entries for each individual pocket, less complicated than the previous jumptables with their intermediate `INIT` states. As usual, we just look at how the other pockets work and do what they do but with the word "Berry" in the right places.
+Here's a jumptable for when the Pack is opened to deposit or sell an item; it has entries for each individual pocket, less complicated than the previous jumptables with their intermediate `INIT` states. Since `DepositeSellPack` isn't hardcoded like the others, we will move `dw .BerryPocket` to after `dw .BallsPocket` in order to nagivate the pockets in the same order as the overworld. As usual, we just look at how the other pockets work and do what they do but with the word "Berry" in the right places.
 
 ```diff
  .d_left
