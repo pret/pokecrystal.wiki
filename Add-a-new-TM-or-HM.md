@@ -273,7 +273,7 @@ This functionality is unused in the final game, so deleting or commenting out th
 In older versions of pokecrystal, one additional step is needed.  Head over to [data/pokemon/base_stats.asm](../blob/master/data/pokemon/base_stats.asm).  The bytes needed for learnable moves are defined here, so we need to manually allocate the additional bytes.
 
 ```diff
-rept 3 ; TM01-TM24 (24/24)
+ rept 3 ; TM01-TM24 (24/24)
 	db _tms1 & $ff
  _tms1 = _tms1 >> 8
  endr
