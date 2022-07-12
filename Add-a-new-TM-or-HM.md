@@ -270,4 +270,23 @@ Additionally, the label wBaseUnusedFrontpic is used once in [home/pokemon.asm](.
 ```
 This functionality is unused in the final game, so deleting or commenting out the entire function should create no issues.
 
+In older versions of pokecrystal, one additional step is needed.  Head over to [data/pokemon/base_stats.asm](../blob/master/data/pokemon/base_stats.asm).  The bytes needed for learnable moves are defined here, so we need to manually allocate the additional bytes.
+
+```diff
+rept 3 ; TM01-TM24 (24/24)
+	db _tms1 & $ff
+_tms1 = _tms1 >> 8
+endr
+rept 3 ; TM25-TM48 (24/24)
+	db _tms2 & $ff
+_tms2 = _tms2 >> 8
+endr
+-rept 2 ; TM49-TM50 + HM01-HM07 + MT01-MT03 (12/16)
++rept 3 ; TM49-TM50 + HM01-HM07 + MT01-MT03 (12/16)
+	db _tms3 & $ff
+_tms3 = _tms3 >> 8
+endr
+```
+This gives you room for eight moves.  If you need more room you'll have to add a ``_tms4`` segment above this section.
+
 That gives you enough free space for seven extra base data bytes per Pokémon. Plus the eight that are already used for learnable moves, that's up to 15 `tmhm` bytes, which would allow 120 learnable moves: easily enough for the 100 TMs of Gen 7, plus HMs and tutors. If you somehow need *even more* than that, you can figure out how to save more bytes by packing the base data more compactly.
