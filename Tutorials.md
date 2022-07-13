@@ -76,7 +76,7 @@ Tutorials may use diff syntax to show edits:
 - [Allow more than 15 `object_event`s per map](Allow-more-than-15-object_events-per-map)
 - [Improve the outdoor sprite system](Improve-the-outdoor-sprite-system)
 - [Improve the event initialization system](Improve-the-event-initialization-system)
-- [Expand the Town Map tileset](Expand-the-Town-Map-tileset)
+- [Expand the Town Map tileset](Expand-the-Town-Map-tileset) [Alternate](Expand-the-Town-Map-tileset-Alternate)
 - [Increase Pokémon sprite animation size](Increase-Pokémon-sprite-animation-size)
 - [Color party menu icons by species](Color-party-menu-icons-by-species)
 - [Allow more trainer parties, with individual DVs, stat experience, nicknames, variable teams, etc.](Allow-more-trainer-parties,-with-individual-DVs,-stat-experience,-nicknames,-variable-teams,-etc)
