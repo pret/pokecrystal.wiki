@@ -97,6 +97,7 @@ Tutorials may use diff syntax to show edits:
 - [Modify existing gender formula](Modify-existing-gender-formula)
 - [Force Set battle style or forbid item usage in battle](Force-Set-battle-style-or-forbid-item-usage-in-battle)
 - [Make new battle text to distinguish status move misses and fails](Make-new-battle-text-to-distinguish-status-move-misses-and-fails)
+- [Restore and localize the Japanese move grammar table](Restore-and-localize-the-Japanese-move-grammar-table)
 
 
 ## Removing features
