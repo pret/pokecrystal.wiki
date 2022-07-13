@@ -26,6 +26,7 @@ WikiTI's advice fully applies here:
   - [Set `a` to some constant minus `a`](#set-a-to-some-constant-minus-a)
   - [Set `a` to one constant or another depending on the carry flag](#set-a-to-one-constant-or-another-depending-on-the-carry-flag)
   - [Add to or subtract from `a` when the carry flag is set](#add-to-or-subtract-from-a-when-the-carry-flag-is-set)
+  - [Add to or subtract from `a` when the carry flag is not set](#add-to-or-subtract-from-a-when-the-carry-flag-is-not-set)
   - [Toggle `a` between two different constants](#toggle-a-between-two-different-constants)
   - [Divide `a` by 8 (shift `a` right 3 bits)](#divide-a-by-8-shift-a-right-3-bits)
   - [Divide `a` by 16 (shift `a` right 4 bits)](#divide-a-by-16-shift-a-right-4-bits)
