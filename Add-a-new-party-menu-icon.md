@@ -88,7 +88,7 @@ It's common to want a unique icon for each Pokémon, like the ones from this set
 
 ![Screenshot](screenshots/minidex.gif)
 
-Or [this set](https://twitter.com/emimonserrate/status/861218520184623105) of the original 151 (plus Missingno!) by Emi Monserrate ([here are its still frames](screenshots/pokemon-rb-emi-party-icons.png)). (Found via [Eevee's proof of concept](https://github.com/eevee/pokered/tree/new-icons).)
+Or [this set](https://twitter.com/emimonserrate/status/861218520184623105) of the original 151 (plus Missingno!) by Emi Monserrate ([here are its still frames](screenshots/pokemon-rb-emi-party-icons.png)). (Found via [Eevee's proof of concept](https://github.com/eevee/pokered/tree/new-icons).) Or [this set](https://twitter.com/luigitko/status/1501979255001038850) of the original 151 (plus some Unown) by LuigiTKO. Or, of course, your own custom icons. :)
 
 But when you add all 251 icons at once, `make` gives an error:
 
