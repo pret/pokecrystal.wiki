@@ -1,4 +1,4 @@
-In Gen 2 (and Gen 3), some types were always physical and some were always special. Here's how to implement the physical/special split from Gen 4 and up.
+In generations 2 and 3 some types were always physical and some were always special. Here's how to implement the physical/special split from Gen 4 and up.
 
 (The code for this feature was adapted from [Pokémon Fractal](https://gitgud.io/pfero/axyllagame/) (the Axyllia region) and [Polished Crystal](https://github.com/Rangi42/polishedcrystal).)
 
@@ -23,7 +23,7 @@ Edit [constants/type_constants.asm](../blob/master/constants/type_constants.asm)
 ```diff
  	const_def
 -
--PHYSICAL EQU const_value
+-DEF PHYSICAL EQU const_value
  	const NORMAL
  	const FIGHTING
  	const FLYING
@@ -35,12 +35,12 @@ Edit [constants/type_constants.asm](../blob/master/constants/type_constants.asm)
  	const GHOST
  	const STEEL
 
- UNUSED_TYPES EQU const_value
+ DEF UNUSED_TYPES EQU const_value
  	const_next 19
  	const CURSE_TYPE
- UNUSED_TYPES_END EQU const_value
+ DEF UNUSED_TYPES_END EQU const_value
 
--SPECIAL EQU const_value
+-DEF SPECIAL EQU const_value
  	const FIRE
  	const WATER
  	const GRASS
@@ -49,12 +49,12 @@ Edit [constants/type_constants.asm](../blob/master/constants/type_constants.asm)
  	const ICE
  	const DRAGON
  	const DARK
- TYPES_END EQU const_value
+ DEF TYPES_END EQU const_value
 +
-+TYPE_MASK EQU %00111111
-+PHYSICAL  EQU %01000000
-+SPECIAL   EQU %10000000
-+STATUS    EQU %11000000
++DEF TYPE_MASK EQU %00111111
++DEF PHYSICAL  EQU %01000000
++DEF SPECIAL   EQU %10000000
++DEF STATUS    EQU %11000000
 ```
 
 We're going to store each move's type and category in the same byte. This works well for two reasons:
@@ -68,7 +68,7 @@ We're going to store each move's type and category in the same byte. This works 
 Edit [data/moves/moves.asm](../blob/master/data/moves/moves.asm):
 
 ```diff
-move: MACRO
+ MACRO move
 	db \1 ; animation
 	db \2 ; effect
 	db \3 ; power
@@ -80,19 +80,21 @@ move: MACRO
 +	db \6 percent ; accuracy
 +	db \7 ; pp
 +	db \8 percent ; effect chance
-ENDM
+ ENDM
 
-Moves:
-; entries correspond to constants/move_constants.asm
+ Moves:
+ ; entries correspond to move ids (see constants/move_constants.asm)
+ 	table_width MOVE_LENGTH, Moves
 -	move POUND,        EFFECT_NORMAL_HIT,         40, NORMAL,   100, 35,   0
 -	...
 -	move BEAT_UP,      EFFECT_BEAT_UP,            10, DARK,     100, 10,   0
 +	move POUND,        EFFECT_NORMAL_HIT,         40, NORMAL,   PHYSICAL, 100, 35,   0
 +	...
 +	move BEAT_UP,      EFFECT_BEAT_UP,            10, DARK,     PHYSICAL, 100, 10,   0
+ 	assert_table_length NUM_ATTACKS
 ```
 
-You'll have to assign the right category—`PHYSICAL`, `SPECIAL`, or `STATUS`—to all 251 moves, right after their types. There's a file which already does this with the default pokecrystal moves [here](https://pastebin.com/ZnX1imv9). (Note: that file also changes Curse's type from `CURSE_T` to `GHOST`.)
+You'll have to assign the right category—`PHYSICAL`, `SPECIAL`, or `STATUS`—to all 251 moves, right after their types. There's a file which already does this with the default pokecrystal moves [here](https://pastebin.com/AFRnDwRr).
 
 
 ## 3. Mask out the category in `PrintMoveType`
@@ -371,7 +373,7 @@ This is based on the routines in [engine/pokemon/types.asm](../blob/master/engin
 Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
 
 ```diff
-+	callfar UpdateMoveData
++	farcall UpdateMoveData
 +	ld a, [wPlayerMoveStruct + MOVE_ANIM]
 +	ld b, a
 +	farcall GetMoveCategoryName
