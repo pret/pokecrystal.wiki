@@ -26,7 +26,7 @@ Stat experience for each stat is a two-byte quantity from 0 to 65,535, with a si
 Edit [macros/wram.asm](../blob/master/macros/wram.asm):
 
 ```diff
- box_struct: MACRO
+ MACRO box_struct
  \1Species::        db
  \1Item::           db
  \1Moves::          ds NUM_MOVES
@@ -65,38 +65,38 @@ And edit [constants/pokemon_data_constants.asm](../blob/master/constants/pokemon
 ```diff
  ; party_struct members (see macros/wram.asm)
  rsreset
- MON_SPECIES            rb
- MON_ITEM               rb
- MON_MOVES              rb NUM_MOVES
- MON_ID                 rw
- MON_EXP                rb 3
--MON_STAT_EXP           rw NUM_EXP_STATS
+ DEF MON_SPECIES            rb
+ DEF MON_ITEM               rb
+ DEF MON_MOVES              rb NUM_MOVES
+ DEF MON_ID                 rw
+ DEF MON_EXP                rb 3
+-DEF MON_STAT_EXP           rw NUM_EXP_STATS
 -rsset MON_STAT_EXP
--MON_HP_EXP             rw
--MON_ATK_EXP            rw
--MON_DEF_EXP            rw
--MON_SPD_EXP            rw
--MON_SPC_EXP            rw
-+MON_EVS                rb NUM_STATS
+-DEF MON_HP_EXP             rw
+-DEF MON_ATK_EXP            rw
+-DEF MON_DEF_EXP            rw
+-DEF MON_SPD_EXP            rw
+-DEF MON_SPC_EXP            rw
++DEF MON_EVS                rb NUM_STATS
 +rsset MON_EVS
-+MON_HP_EV              rb
-+MON_ATK_EV             rb
-+MON_DEF_EV             rb
-+MON_SPD_EV             rb
-+MON_SAT_EV             rb
-+MON_SDF_EV             rb
-+                       rb_skip 4
- MON_DVS                rw
++DEF MON_HP_EV              rb
++DEF MON_ATK_EV             rb
++DEF MON_DEF_EV             rb
++DEF MON_SPD_EV             rb
++DEF MON_SAT_EV             rb
++DEF MON_SDF_EV             rb
++                           rb_skip 4
+ DEF MON_DVS                rw
  ...
- PARTYMON_STRUCT_LENGTH EQU _RS
+ DEF PARTYMON_STRUCT_LENGTH EQU _RS
 
- NICKNAMED_MON_STRUCT_LENGTH EQU PARTYMON_STRUCT_LENGTH + MON_NAME_LENGTH
- REDMON_STRUCT_LENGTH EQU 44
+ DEF NICKNAMED_MON_STRUCT_LENGTH EQU PARTYMON_STRUCT_LENGTH + MON_NAME_LENGTH
+ DEF REDMON_STRUCT_LENGTH EQU 44
 
  ...
 
 +; significant EV values
-+MAX_EV EQU 252
++DEF MAX_EV EQU 252
 ```
 
 By replacing the 10 stat experience bytes with 6 EV bytes, we've freed up 4 bytes in `box_struct`. That's valuable space, since it gets saved when Pokémon are deposited in the PC. Making use of it is beyond the scope of this tutorial, so we'll leave it as padding for now.
@@ -106,7 +106,7 @@ By replacing the 10 stat experience bytes with 6 EV bytes, we've freed up 4 byte
 
 When you knock out a Pokémon, the stat experience you gain is equal to its base stats. That doesn't work for EVs; each species has its own set of EV yields, with a gain of 0 to 3 for each stat. That means we can store each stat's gain in two bits, so six stats will fit in two bytes. Conveniently, there are two unused bytes in base data that we can replace.
 
-Edit [wram.asm](../blob/master/wram.asm):
+Edit [ram/wram.asm](../blob/master/ram/wram.asm):
 
 ```diff
  ; corresponds to the data/pokemon/base_stats/*.asm contents
@@ -140,51 +140,54 @@ Edit [wram.asm](../blob/master/wram.asm):
  wBaseEggGroups:: db
  wBaseTMHM:: flag_array NUM_TM_HM_TUTOR
  wCurBaseDataEnd::
+ 	assert wCurBaseDataEnd - wCurBaseData == BASE_DATA_SIZE
 ```
+
 Edit [constants/pokemon_data_constants.asm](../blob/master/constants/pokemon_data_constants.asm):
 
 ```diff
  ; base data struct members (see data/pokemon/base_stats/*.asm)
  rsreset
- BASE_DEX_NO      rb
- BASE_STATS       rb NUM_STATS
+ DEF BASE_DEX_NO      rb
+ DEF BASE_STATS       rb NUM_STATS
  rsset BASE_STATS
- BASE_HP          rb
- BASE_ATK         rb
- BASE_DEF         rb
- BASE_SPD         rb
- BASE_SAT         rb
- BASE_SDF         rb
-+BASE_EVS         rw
+ DEF BASE_HP          rb
+ DEF BASE_ATK         rb
+ DEF BASE_DEF         rb
+ DEF BASE_SPD         rb
+ DEF BASE_SAT         rb
+ DEF BASE_SDF         rb
++DEF BASE_EVS         rw
 +rsset BASE_EVS
-+BASE_HP_ATK_DEF_SPD_EVS  rb
-+BASE_SAT_SDF_EVS         rb
- BASE_TYPES       rw
++DEF BASE_HP_ATK_DEF_SPD_EVS  rb
++DEF BASE_SAT_SDF_EVS         rb
+ DEF BASE_TYPES       rw
  rsset BASE_TYPES
- BASE_TYPE_1      rb
- BASE_TYPE_2      rb
- BASE_CATCH_RATE  rb
- BASE_EXP         rb
- BASE_ITEMS       rw
+ DEF BASE_TYPE_1      rb
+ DEF BASE_TYPE_2      rb
+ DEF BASE_CATCH_RATE  rb
+ DEF BASE_EXP         rb
+ DEF BASE_ITEMS       rw
  rsset BASE_ITEMS
- BASE_ITEM_1      rb
- BASE_ITEM_2      rb
- BASE_GENDER      rb
+ DEF BASE_ITEM_1      rb
+ DEF BASE_ITEM_2      rb
+ DEF BASE_GENDER      rb
 -                 rb_skip
- BASE_EGG_STEPS   rb
+ DEF BASE_EGG_STEPS   rb
 -                 rb_skip
- BASE_PIC_SIZE    rb
- BASE_FRONTPIC    rw
- BASE_BACKPIC     rw
- BASE_GROWTH_RATE rb
- BASE_EGG_GROUPS  rb
- BASE_TMHM        rb (NUM_TM_HM_TUTOR + 7) / 8
- BASE_DATA_SIZE EQU _RS
+ DEF BASE_PIC_SIZE    rb
+ DEF BASE_FRONTPIC    rw
+ DEF BASE_BACKPIC     rw
+ DEF BASE_GROWTH_RATE rb
+ DEF BASE_EGG_GROUPS  rb
+ DEF BASE_TMHM        rb (NUM_TM_HM_TUTOR + 7) / 8
+ DEF BASE_DATA_SIZE EQU _RS
 ```
+
 Edit [data/pokemon/base_stats.asm](../blob/master/data/pokemon/base_stats.asm):
 
 ```diff
-+evs: MACRO
++MACRO evs
 +	db (\1 << 6) | (\2 << 4) | (\3 << 2) | \4
 +	db (\5 << 6) | (\6 << 4)
 +ENDM
@@ -261,7 +264,7 @@ That will format all the base data files correctly, but with zero EV yields. You
 Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
 
 ```diff
-GiveExperiencePoints:
+ GiveExperiencePoints:
 	...
 
 -; give stat exp
@@ -319,7 +322,7 @@ GiveExperiencePoints:
 -	dec c
 -	jr nz, .stat_exp_loop
 +; Give EVs
-+; e = 0 for no Pokerus, 1 for Pokerus
++; e = 0 for no Pokérus, 1 for Pokérus
 +	ld e, 0
 +	ld hl, MON_POKERUS
 +	add hl, bc
@@ -780,8 +783,8 @@ At this point all stats use EVs instead of Stat Exp, but the total EV limit form
 
 ```diff
  ; significant EV values
- MAX_EV EQU 252
-+MAX_TOTAL_EV EQU 510
+ DEF MAX_EV EQU 252
++DEF MAX_TOTAL_EV EQU 510
 ```
 
 Next edit `GiveExperiencePoints` in [engine/battle/core.asm](../blob/master/engine/battle/core.asm) again:
@@ -795,7 +798,8 @@ Next edit `GiveExperiencePoints` in [engine/battle/core.asm](../blob/master/engi
 +	push hl
 +	ld d, a
 +	ld a, c
-+.find_correct_ev_address  ; If address of first EV is changed, find the correct one.
++.find_correct_ev_address
++	; If address of first EV is changed, find the correct one.
 +	cp NUM_STATS
 +	jr z, .found_address
 +	dec hl
