@@ -170,5 +170,29 @@ While not strictly a requirement, there's some additional code here for some aud
 +	jp Pokedex_GetSGBLayout
 ```
 
+Before we finish, we need to clear the toggle before exiting the Pokédex or else it'll show a Shiny entry whenever we get a new Pokémon (whether it's Shiny or not). In the same file, go and edit `Pokedex`:
+
+```diff
+ Pokedex:
+	...
+
+ .exit
+	ld de, SFX_READ_TEXT_2
+	call PlaySFX
+	call WaitSFX
+	call ClearSprites
+	ld a, [wCurDexMode]
+	ld [wLastDexMode], a
+ 
++	ld a, [wPokedexShinyToggle]
++	xor a
++	ld [wPokedexShinyToggle], a
+ 
+ 	pop af
+ 	ldh [hInMenu], a
+	...
+```
+
 And there you go! Our new Pokédex Shiny toggle is completely functional!
+
 ![Screenshot](https://i.imgur.com/4wZmDUu.png)
