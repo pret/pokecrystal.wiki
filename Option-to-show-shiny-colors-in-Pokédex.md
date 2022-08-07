@@ -2,7 +2,7 @@ This implementation was adapted from Crystal Clear. It requires only one WRAM by
 
 Fortunately, there is space for this in the existing Pokédex structure. For posterity's sake, we'll also clean up the related 1.1 differences. You can quickly find these two spots in [ram/wram.asm](../blob/master/ram/wram.asm) by searching for `_CRYSTAL11` in your editor of choice.
 
-## Content
+## Contents
 
 1. [Create the Pokédex Shiny toggle](#1-create-the-pok%C3%A9dex-shiny-toggle)
 2. [Change palette depending on toggle state](#2-change-palette-depending-on-toggle-state)
