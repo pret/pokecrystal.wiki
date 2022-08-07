@@ -131,7 +131,7 @@ Edit [engine/gfx/sprites.asm](../blob/master/engine/gfx/sprites.asm):
  	inc de
  	ld a, e
  	ld [wCurSpriteOAMAddr], a
- 	cp LOW(wVirtualOAMEnd)
+ 	cp LOW(wShadowOAMEnd)
  	jr nc, .reached_the_end
  	dec c
  	jr nz, .loop
@@ -169,45 +169,45 @@ Edit [data/sprite_anims/framesets.asm](../blob/master/data/sprite_anims/frameset
 
 ```diff
  .Frameset_PartyMon:
--	frame SPRITE_ANIM_OAMSET_RED_WALK_1,  8
--	frame SPRITE_ANIM_OAMSET_RED_WALK_2,  8
-+	frame SPRITE_ANIM_OAMSET_PARTY_MON_1,  8
-+	frame SPRITE_ANIM_OAMSET_PARTY_MON_2,  8
- 	dorestart
+-	oamframe SPRITE_ANIM_OAMSET_RED_WALK_1,  8
+-	oamframe SPRITE_ANIM_OAMSET_RED_WALK_2,  8
++	oamframe SPRITE_ANIM_OAMSET_PARTY_MON_1,  8
++	oamframe SPRITE_ANIM_OAMSET_PARTY_MON_2,  8
+ 	oamrestart
 
  .Frameset_PartyMonWithMail:
- 	frame SPRITE_ANIM_OAMSET_PARTY_MON_WITH_MAIL_1,  8
- 	frame SPRITE_ANIM_OAMSET_PARTY_MON_WITH_MAIL_2,  8
- 	dorestart
+ 	oamframe SPRITE_ANIM_OAMSET_PARTY_MON_WITH_MAIL_1,  8
+ 	oamframe SPRITE_ANIM_OAMSET_PARTY_MON_WITH_MAIL_2,  8
+ 	oamrestart
 
  .Frameset_PartyMonWithItem:
- 	frame SPRITE_ANIM_OAMSET_PARTY_MON_WITH_ITEM_1,  8
- 	frame SPRITE_ANIM_OAMSET_PARTY_MON_WITH_ITEM_2,  8
- 	dorestart
+ 	oamframe SPRITE_ANIM_OAMSET_PARTY_MON_WITH_ITEM_1,  8
+ 	oamframe SPRITE_ANIM_OAMSET_PARTY_MON_WITH_ITEM_2,  8
+ 	oamrestart
 
  .Frameset_PartyMonFast:
--	frame SPRITE_ANIM_OAMSET_RED_WALK_1,  4
--	frame SPRITE_ANIM_OAMSET_RED_WALK_2,  4
-+	frame SPRITE_ANIM_OAMSET_PARTY_MON_1,  4
-+	frame SPRITE_ANIM_OAMSET_PARTY_MON_2,  4
- 	dorestart
+-	oamframe SPRITE_ANIM_OAMSET_RED_WALK_1,  4
+-	oamframe SPRITE_ANIM_OAMSET_RED_WALK_2,  4
++	oamframe SPRITE_ANIM_OAMSET_PARTY_MON_1,  4
++	oamframe SPRITE_ANIM_OAMSET_PARTY_MON_2,  4
+ 	oamrestart
 
  .Frameset_PartyMonWithMailFast:
- 	frame SPRITE_ANIM_OAMSET_PARTY_MON_WITH_MAIL_1,  4
- 	frame SPRITE_ANIM_OAMSET_PARTY_MON_WITH_MAIL_2,  4
- 	dorestart
+ 	oamframe SPRITE_ANIM_OAMSET_PARTY_MON_WITH_MAIL_1,  4
+ 	oamframe SPRITE_ANIM_OAMSET_PARTY_MON_WITH_MAIL_2,  4
+ 	oamrestart
 
  .Frameset_PartyMonWithItemFast:
- 	frame SPRITE_ANIM_OAMSET_PARTY_MON_WITH_ITEM_1,  4
- 	frame SPRITE_ANIM_OAMSET_PARTY_MON_WITH_ITEM_2,  4
- 	dorestart
+ 	oamframe SPRITE_ANIM_OAMSET_PARTY_MON_WITH_ITEM_1,  4
+ 	oamframe SPRITE_ANIM_OAMSET_PARTY_MON_WITH_ITEM_2,  4
+ 	oamrestart
 
  .Frameset_RedWalk:
- 	frame SPRITE_ANIM_OAMSET_RED_WALK_1,  8
- 	frame SPRITE_ANIM_OAMSET_RED_WALK_2,  8
- 	frame SPRITE_ANIM_OAMSET_RED_WALK_1,  8
- 	frame SPRITE_ANIM_OAMSET_RED_WALK_2,  8, OAM_X_FLIP
- 	dorestart
+ 	oamframe SPRITE_ANIM_OAMSET_RED_WALK_1,  8
+ 	oamframe SPRITE_ANIM_OAMSET_RED_WALK_2,  8
+ 	oamframe SPRITE_ANIM_OAMSET_RED_WALK_1,  8
+ 	oamframe SPRITE_ANIM_OAMSET_RED_WALK_2,  8, OAM_X_FLIP
+ 	oamrestart
 ```
 
 And edit [data/sprite_anims/oam.asm](../blob/master/data/sprite_anims/oam.asm):
@@ -217,18 +217,18 @@ And edit [data/sprite_anims/oam.asm](../blob/master/data/sprite_anims/oam.asm):
  ; entries correspond to SPRITE_ANIM_OAMSET_* constants
 	table_width 3, SpriteAnimOAMData
  	; vtile offset, data pointer
- 	dbw $00, .OAMData_RedWalk                  ; SPRITE_ANIM_OAMSET_RED_WALK_1
- 	dbw $04, .OAMData_RedWalk                  ; SPRITE_ANIM_OAMSET_RED_WALK_2
+ 	spriteanimoam $00, .OAMData_RedWalk                  ; SPRITE_ANIM_OAMSET_RED_WALK_1
+ 	spriteanimoam $04, .OAMData_RedWalk                  ; SPRITE_ANIM_OAMSET_RED_WALK_2
  	...
- 	dbw $00, .OAMData_PartyMonWithMail1        ; SPRITE_ANIM_OAMSET_PARTY_MON_WITH_MAIL_1
- 	dbw $00, .OAMData_PartyMonWithMail2        ; SPRITE_ANIM_OAMSET_PARTY_MON_WITH_MAIL_2
- 	dbw $00, .OAMData_PartyMonWithItem1        ; SPRITE_ANIM_OAMSET_PARTY_MON_WITH_ITEM_1
- 	dbw $00, .OAMData_PartyMonWithItem2        ; SPRITE_ANIM_OAMSET_PARTY_MON_WITH_ITEM_2
+ 	spriteanimoam $00, .OAMData_PartyMonWithMail1        ; SPRITE_ANIM_OAMSET_PARTY_MON_WITH_MAIL_1
+ 	spriteanimoam $00, .OAMData_PartyMonWithMail2        ; SPRITE_ANIM_OAMSET_PARTY_MON_WITH_MAIL_2
+ 	spriteanimoam $00, .OAMData_PartyMonWithItem1        ; SPRITE_ANIM_OAMSET_PARTY_MON_WITH_ITEM_1
+ 	spriteanimoam $00, .OAMData_PartyMonWithItem2        ; SPRITE_ANIM_OAMSET_PARTY_MON_WITH_ITEM_2
  	...
- 	dbw $04, .OAMData_GameFreakLogo4_11        ; SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_10
- 	dbw $00, .OAMData_GameFreakLogo4_11        ; SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_11
-+	dbw $00, .OAMData_PartyMon                 ; SPRITE_ANIM_OAMSET_PARTY_MON_1
-+	dbw $04, .OAMData_PartyMon                 ; SPRITE_ANIM_OAMSET_PARTY_MON_2
+ 	spriteanimoam $04, .OAMData_GameFreakLogo4_11        ; SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_10
+ 	spriteanimoam $00, .OAMData_GameFreakLogo4_11        ; SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_11
++	spriteanimoam $00, .OAMData_PartyMon                 ; SPRITE_ANIM_OAMSET_PARTY_MON_1
++	spriteanimoam $04, .OAMData_PartyMon                 ; SPRITE_ANIM_OAMSET_PARTY_MON_2
 	assert_table_length NUM_SPRITE_ANIM_OAMSETS
 
  ...
@@ -285,7 +285,7 @@ And edit [data/sprite_anims/oam.asm](../blob/master/data/sprite_anims/oam.asm):
 +	dbsprite  0,  0,  0,  0, $03, -1
 ```
 
-Now Pokémon icon sprites will use whatever palette index was already loaded, except for their held item or Mail graphics, which will use `PAL_ICON_RED`. Of course, items and Mail could use differents colors instead, but that's also out of the scope of the tutorial.
+Now Pokémon icon sprites will use whatever palette index was already loaded, except for their held item or Mail graphics, which will use `PAL_ICON_RED`. Of course, items and Mail could use different colors instead, but that's also out of the scope of the tutorial.
 
 
 ## 5. Load the correct icon palettes for species and shininess
@@ -317,7 +317,7 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
 +	ld a, [wTempIconSpecies]
 +	ld [wCurPartySpecies], a
 +	call GetMenuMonIconPalette
-+	ld hl, wVirtualOAMSprite00Attributes
++	ld hl, wShadowOAMSprite00Attributes
 +	jr _ApplyMenuMonIconColor
 +
 +SetMenuMonIconColor_NoShiny:
@@ -330,7 +330,7 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
 +	ld [wCurPartySpecies], a
 +	and a
 +	call GetMenuMonIconPalette_PredeterminedShininess
-+	ld hl, wVirtualOAMSprite00Attributes
++	ld hl, wShadowOAMSprite00Attributes
 +	jr _ApplyMenuMonIconColor
 +
 +LoadPartyMenuMonIconColors:
@@ -357,7 +357,7 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
 +	ld a, MON_DVS
 +	call GetPartyParamLocation
 +	call GetMenuMonIconPalette
-+	ld hl, wVirtualOAMSprite00Attributes
++	ld hl, wShadowOAMSprite00Attributes
 +	push af
 +	ld a, [wCurPartyMon]
 +	swap a
@@ -525,16 +525,14 @@ Also we need to edit [engine/menus/naming_screen.asm](../blob/master/engine/menu
 +	jr z, .party_mon
 +
 +	ld hl, sBoxMon1DVs
++	ld a, BANK(sBox)
++	call OpenSRAM
 +	jr .start
 +
 +.party_mon
 +	ld a, MON_DVS
 +	call GetPartyParamLocation
 +.start
-+	ld a, [wMonType]
-+	cp BOXMON
-+	ld a, BANK(sBox)
-+	call z, OpenSRAM
 +	ld de, wTempMonDVs
 +	ld a, [hli]
 +	ld [de], a
@@ -567,36 +565,36 @@ That code will load the correct icon colors on certain screens: the party menu, 
 
 ## 6. Make the overworld Fly animation use the right palette
 
-So far, the overworld fly animation still uses the OBJ 0 palette (the red one). An easy way to fix that, is to override the colors of this palette.
+So far, the overworld fly animation still uses the OBJ 0 palette (the red one). An easy way to fix it is to override the colors of this palette.
 We will make the palette change happen at the same time as the Pokémon sprite is loaded, which happens in `FlyFunction_GetMonIcon` in [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm)
 
 ```diff
-FlyFunction_GetMonIcon:
-	push de
-	ld a, [wTempIconSpecies]
-	call ReadMonMenuIcon
-	ld [wCurIcon], a
-	pop de
-	ld a, e
-	call GetIcon_a
-
-+	; Editing the OBJ 0 palette so that the flying Pokémon has the right colors.
+ FlyFunction_GetMonIcon:
+ 	push de
+ 	ld a, [wTempIconSpecies]
+ 	call ReadMonMenuIcon
+ 	ld [wCurIcon], a
+ 	pop de
+ 	ld a, e
+ 	call GetIcon_a
+ 
++	; Edit the OBJ 0 palette so that the flying Pokémon has the right colors.
 +	ld a, MON_DVS
-+	call GetPartyParamLocation ; HL now points to the params of the curPartyMon, which is needed by GetMenuMonIconPalette.
-+	call GetMenuMonIconPalette ; Returns in A the index of PartyMenuOBPals to use.
++	call GetPartyParamLocation
++	call GetMenuMonIconPalette
 +	add a
 +	add a
-+	add a ; A x 8.
-+	ld e, a ; SetFirstOBJPalette takes its offset parameter in E.
++	add a
++	ld e, a
 +	farcall SetFirstOBJPalette
 	ret
 ```
 
-The function `SetFirstOBJPalette` will be placed at the end of [engine/gfx/color.asm](../blob/master/engine/gfx/color.asm)
+We're calling `SetFirstOBJPalette` but it doesn't exist yet, so let's create and put it at the end of [engine/gfx/color.asm](../blob/master/engine/gfx/color.asm):
 
 ```diff
-FemalePokegearPals:
-INCLUDE "gfx/pokegear/pokegear_f.pal"
+ FemalePokegearPals:
+ INCLUDE "gfx/pokegear/pokegear_f.pal"
 +
 +; Input: E must contain the offset of the selected palette from PartyMenuOBPals.
 +SetFirstOBJPalette::
@@ -609,20 +607,19 @@ INCLUDE "gfx/pokegear/pokegear_f.pal"
 +	call FarCopyWRAM
 +	ld a, TRUE
 + 	ldh [hCGBPalUpdate], a
-+ 	call ApplyPals
-+ 	ret
++ 	jp ApplyPals
 ```
 
 Now we need to reset the OBJ 0 palette to its red color after the player landed. To do this, edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm)
 
 ```diff
-.ReturnFromFly:
+ .ReturnFromFly:
 +	ld e, PAL_OW_RED
 +	farcall SetFirstOBJPalette
 	farcall RespawnPlayer
 ```
 
-Please note that this method is not compatible with ["Make overworld sprites darker at night"](Tips-and-tricks\#make-overworld-sprites-darker-at-night)
+Please note that this method is not compatible with ["Make overworld sprites darker at night"](Tips-and-tricks\#make-overworld-sprites-darker-at-night).
 
 ## 7. Fix a bank overflow error
 
