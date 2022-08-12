@@ -20,6 +20,6 @@ Base branches are typically not very portable and are designed for user's to use
 
 Fix branches are similar to base branches yet can either be a romhack with a commit used for fixes for a particular bug or a branch exclusive to bugfixes.
 
-- [pokecrystal/fixed_bugs_glitches_and_flaws](https://github.com/etdv-thevoid/pokecrystal/tree/fixed_bugs_glitches_and_flaws) - Vanilla pokecrystal, but with all documented [bugs & glitches](https://pret.github.io/pokecrystal/bugs_and_glitches.html) and [design flaws](https://pret.github.io/pokecrystal/design_flaws.html) fixed.
+- [pokeindigo/fixed_bugs_glitches_and_flaws](https://github.com/etdv-thevoid/pokeindigo/tree/fixed_bugs_glitches_and_flaws) - Vanilla pokecrystal, but with all documented [bugs & glitches](https://pret.github.io/pokecrystal/bugs_and_glitches.html) and [design flaws](https://pret.github.io/pokecrystal/design_flaws.html) fixed.
 
 - [pokegscrystal](https://github.com/thegsproj/pokegscrystal) - Aims to port Gold and Silver to the Crystal engine, has the fix for caught level in https://github.com/thegsproj/pokegscrystal/pull/8.
