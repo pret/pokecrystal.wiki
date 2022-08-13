@@ -79,6 +79,7 @@ Edit [gfx/overworld/npc_sprites.pal](../blob/master/gfx/overworld/npc_sprites.pa
  	RGB 15,14,24, 08,13,19, 00,11,13, 00,00,00 ; tree
  	RGB 15,14,24, 12,09,15, 08,04,05, 00,00,00 ; rock
 ```
+This change will also affect Pokégear icons, cursor and character sprites will become darker at night.
 
 
 ## Enemy trainers have maximum happiness for a powerful Return
