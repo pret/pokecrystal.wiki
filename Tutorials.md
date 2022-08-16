@@ -152,7 +152,7 @@ Tutorials may use diff syntax to show edits:
 - [Wall-to-wall carpeting in your room](Wall-to-wall-carpeting-in-your-room)
 - [Disable jumping over ledges onto obstacle tiles or NPCs](Disable-jumping-over-ledges-onto-obstacle-tiles-or-NPCs)
 - [Add more music that changes at night](Add-more-music-that-changes-at-night)
-- [Tweak ReadNoiseSample so Generation I music sounds properly](Fix-ReadNoiseSample-instrumentation-distorting-percussion)
+- [Tweak ReadNoiseSample so Generation I music sounds properly](Fix-ReadNoiseSample-'inc-a'-distorting-channel-4-percussion)
 
 
 ## Legacy Compatibility
