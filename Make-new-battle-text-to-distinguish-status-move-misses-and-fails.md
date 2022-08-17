@@ -62,6 +62,11 @@ First, edit [data/text/battle.asm](../blob/master/data/text/battle.asm) again:
 ```diff
 ...
 
+AlreadyAsleepText:
+	text "<TARGET>'s"
+	line "already asleep!"
+	prompt
+
 +AlreadyBurnedText:
 +	text "<TARGET>'s"
 +	line "already burned!"
