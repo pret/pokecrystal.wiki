@@ -175,7 +175,7 @@ BattleCommand_Poison:
 ...
 
 .do_poison
--	ld hl, DidntAffect1Text
+	ld hl, AvoidStatusText
 -	ld a, BATTLE_VARS_STATUS_OPP
 -	call GetBattleVar
 -	and a
