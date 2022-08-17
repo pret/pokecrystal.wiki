@@ -15,7 +15,7 @@ Additionally, it is mildly annoying to have to talk to trainers after battling t
 
 
 ## 1. Remove the fight count check
-The code to be changed is in the map file where the trainer is located - Route 36 in our case - so open and edit [maps/Route36.asm](../blob/master/maps/Route36.asm):
+The code to be changed is in the map file where the trainer is located - Route 36 for our example - so open and edit [maps/Route36.asm](../blob/master/maps/Route36.asm):
 
 ```diff
 .ChooseRematch:
@@ -48,13 +48,13 @@ The code to be changed is in the map file where the trainer is located - Route 3
 	end
 ```
 
-The script no longer checks for the count using `readmem`, thus the corresponding functions are no longer necessary; the code will simply perform the event/flag checks in order. You will need to edit the equivalent code in each map file for every trainer that you want to have ignore the fight count check.
+This script no longer checks for the count using `readmem`, thus the corresponding functions are no longer necessary; the code will simply perform the event/flag checks in order. You will need to edit the equivalent code in each map file for every trainer that you want to have ignore the fight count check.
 
 Also, we removed the `loadmem wAlanFightCount` line since we don't need to increase the counter anymore. Make sure to also delete the counter increase below each `.LoadFight` in the other map files. 
 
 
 ## 2. Make trainers automatically offer their phone number after battle
-We will accomplish this by removing every instance of `endifjustbattled` (simply ends the script after battle, which we don't want) in every rematch script. This forces rematch trainers to automatically offer their phone number after battle, rather than requiring the player to speak to trainers after battle to obtain it. Simply do the following:
+We will accomplish this by removing every instance of `endifjustbattled` (simply ends the script after battle, which we don't want) in every rematch script. This forces rematch trainers to automatically offer their phone number after battle rather than requiring the player to speak to trainers after battle to obtain it. Simply do the following:
 
 ```diff
 TrainerSchoolboyAlan1:
@@ -71,8 +71,8 @@ Again, you will need remove this code from every rematch trainer script. And tha
 Optionally, you can remove the counter variables in [wram.asm](../blob/master/wram.asm), as these map files were the only places where they were being used. Removing those variables can free up to 28 bytes. Be sure to replace them with something else, or padding with a `ds`, or you will end up shifting all variables stored after, therefore rendering your save file corrupted.
 
 ## 3. Tips
-The events that are checked in order to determine which party to load can be easily modified by swapping a `checkflag` ______ or `checkevent` ______ with any other listed in either [flypoints.asm](../blob/master/data/maps/flypoints.asm) or [event_flags.asm](../blob/master/constants/event_flags.asm). This is especially useful if you wish to add rematch parties or simply upgrade rematch parties more frequently, progression-wise. 
+The events that are checked in order to determine which party to load can be easily modified by swapping a `checkflag` ______ or `checkevent` ______ with any other listed in either [flypoints.asm](../blob/master/data/maps/flypoints.asm) or [event_flags.asm](../blob/master/constants/event_flags.asm). This is especially useful if you wish to add rematch parties or simply have rematch parties updated more frequently, progression-wise. 
 
-Also, when modifying rematch parties, keep in mind that not all of them correspond to the map file code as neatly as they do for Schoolboy Alan, where `ALAN1` is loaded for the initial fight, `ALAN2` for the first rematch, `ALAN3` for the second rematch, etc. For example, some will load "`TRAINERNAME3`" for the initial fight, so you must make sure that you enter the initial party data (in trainers/parties.asm) in the field for the given trainer's third party; generally, `TRAINERNAME3` will correspond to the third field for a given trainer name starting from the top of the parties file. The exact trainer that is loaded is indicated below each `.Loadfight` (directly below the code we edited). For example: `loadtrainer SCHOOLBOY, ALAN2`.
+Also, when modifying rematch parties, keep in mind that not all of them correspond to the map file code as neatly as they do for Schoolboy Alan, where `ALAN1` is loaded for the initial fight, `ALAN2` for the first rematch, `ALAN3` for the second rematch, etc. For example, some will load "`TRAINERNAME3`" for the initial fight, so you must make sure that you enter the initial party data (in trainers/parties.asm) in the field for the given trainer's third party. However, `TRAINERNAME3` will generally correspond to the third field for a given trainer starting from the top of the parties file. The exact trainer that is loaded is indicated below each `.Loadfight` (directly below the code we edited). For example: `loadtrainer SCHOOLBOY, ALAN2`.
 
 Finally, for a list of rematchable trainers to help you find and change all of their codes, see the third header (Phone) on this page: [https://www.serebii.net/crystal/pokegear.shtml](https://www.serebii.net/crystal/pokegear.shtml) 
