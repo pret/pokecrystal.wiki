@@ -1,10 +1,17 @@
-This page contains a list of user created "Patch Branches" and "Base Branches".
+This page contains a list of user created branches:
+
+- [Patch Branches](#patch-branches)
+- [Base Branches](#base-branches)
+- [Fix Branches](#fix-branches)
 
 ## Patch Branches
 
 Patch branches are typically used to generate a `.patch` file that may be applied to other rom hacks. Often patch branches are too complicated for a Tutorial, but simple enough to be applied using `git apply <generated.patch>`. It is recommended you read the documentation for the patch branch for install directions or important notes.
 
 - [GS-Intro-Movie.md](https://github.com/thegsproj/pokegscrystal/blob/GS-Intro-Movie/docs/gs_intro_movie.md) - Brings the Intro Movie from `pokegold` to `pokecrystal`, by (Vulcandth)
+
+- [pokecrystal_patched](https://github.com/etdv-thevoid/pokecrystal/tree/patched) - Vanilla `pokecrystal`, but with all documented [bugs and glitches](https://pret.github.io/pokecrystal/bugs_and_glitches.html) fixed and all [design flaws](https://pret.github.io/pokecrystal/design_flaws.html) corrected; by (TheVoid)
+  * An up-to-date `.patch` file can be download [**here**](https://github.com/pret/pokecrystal/compare/master...etdv-thevoid:pokecrystal:patched.patch)
 
 ## Base Branches
 
@@ -19,8 +26,5 @@ Base branches are typically not very portable and are designed for user's to use
 ## Fix Branches
 
 Fix branches are similar to base branches yet can either be a romhack with a commit used for fixes for a particular bug or a branch exclusive to bugfixes.
-
-- [pokeindigo/pokecrystal_patched](https://github.com/etdv-thevoid/pokeindigo/tree/pokecrystal_patched) - Vanilla pokecrystal, but with all documented [bugs & glitches](https://pret.github.io/pokecrystal/bugs_and_glitches.html) and [design flaws](https://pret.github.io/pokecrystal/design_flaws.html) fixed.
-  * Optionally, you can download the [.patch file](https://github.com/pret/pokecrystal/compare/master...etdv-thevoid:pokeindigo:pokecrystal_patched.patch) to apply these changes to a fresh copy of pokecrystal.
 
 - [pokegscrystal](https://github.com/thegsproj/pokegscrystal) - Aims to port Gold and Silver to the Crystal engine, has the fix for caught level in https://github.com/thegsproj/pokegscrystal/pull/8.
