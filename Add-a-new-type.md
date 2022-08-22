@@ -19,7 +19,7 @@ Gen 2 was before the physical/special split, so the types after `SPECIAL` count 
 Edit [constants/type_constants.asm](../blob/master/constants/type_constants.asm):
 
 ```diff
- SPECIAL EQU const_value
+ DEF SPECIAL EQU const_value
  	const FIRE
  	const WATER
  	const GRASS
@@ -29,7 +29,7 @@ Edit [constants/type_constants.asm](../blob/master/constants/type_constants.asm)
  	const DRAGON
  	const DARK
 +	const FAIRY
- TYPES_END EQU const_value
+ DEF TYPES_END EQU const_value
 ```
 
 (If you're using an old version of pokecrystal where the `EGG_FAIRY` egg group constant was still called `FAIRY`, you'll have to name the type something different, like `FAIRY_TYPE` or `FAERIE`.)
@@ -42,10 +42,12 @@ Edit [data/types/names.asm](../blob/master/data/types/names.asm):
 ```diff
  TypeNames:
  ; entries correspond to types (see constants/type_constants.asm)
+	table_width 2, TypeNames
  	dw Normal
  	...
  	dw Dark
 +	dw Fairy
+	assert_table_length TYPES_END
 
  Normal:    db "NORMAL@"
  ...
@@ -107,10 +109,12 @@ Edit [data/types/search_types.asm](../blob/master/data/types/search_types.asm):
 ```diff
  PokedexTypeSearchConversionTable:
  ; entries correspond with PokedexTypeSearchStrings (see data/types/search_strings.asm)
+	table_width 1, PokedexTypeSearchConversionTable
  	db NORMAL
  	...
  	db STEEL
 +	db FAIRY
+	assert_table_length NUM_TYPES
 ```
 
 Edit [data/types/search_strings.asm](../blob/master/data/types/search_strings.asm):
@@ -118,11 +122,13 @@ Edit [data/types/search_strings.asm](../blob/master/data/types/search_strings.as
 ```diff
  PokedexTypeSearchStrings:
  ; entries correspond with PokedexTypeSearchConversionTable (see data/types/search_types.asm)
+	table_width POKEDEX_TYPE_STRING_LENGTH, PokedexTypeSearchStrings
  	db "  ----  @"
  	db " NORMAL @"
  	...
  	db " STEEL  @"
 +	db " FAIRY  @"
+	assert_table_length NUM_TYPES + 1
 ```
 
 
@@ -161,8 +167,8 @@ At this point we're technically done: all the canon aspects of the Fairy type ar
 Edit [constants/item_data_constants.asm](../blob/master/constants/item_data_constants.asm):
 
 ```diff
- const_value set 50
- 	const HELD_NORMAL_BOOST
+	const_next 50
+	const HELD_NORMAL_BOOST
  	...
  	const HELD_STEEL_BOOST
 +	const HELD_FAIRY_BOOST
@@ -185,6 +191,7 @@ Edit [data/items/attributes.asm](../blob/master/data/items/attributes.asm):
 ```diff
  ItemAttributes:
  ; entries correspond to constants/item_constants.asm
+	table_width ITEMATTR_STRUCT_LENGTH, ItemAttributes
  ...
  ; POLKADOT_BOW
 -	item_attribute 100, HELD_NORMAL_BOOST, 10, CANT_SELECT, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
