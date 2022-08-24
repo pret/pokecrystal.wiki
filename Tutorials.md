@@ -153,6 +153,7 @@ Tutorials may use diff syntax to show edits:
 - [Disable jumping over ledges onto obstacle tiles or NPCs](Disable-jumping-over-ledges-onto-obstacle-tiles-or-NPCs)
 - [Add more music that changes at night](Add-more-music-that-changes-at-night)
 - [Tweak ReadNoiseSample so Generation I music sounds properly](Fix-ReadNoiseSample-'inc-a'-distorting-channel-4-percussion)
+- [Create Battle Palettes for Different Times of Day](Create-Battle-Palettes-for-Different-Times-of-Day)
 
 
 ## Legacy Compatibility
