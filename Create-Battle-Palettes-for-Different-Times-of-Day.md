@@ -1,0 +1,246 @@
+In gen II, the color palette of the overworld changes depending on the time of day, but this is not reflected in battles. Here, we will learn how to make a battle palette for night battles.
+
+
+## Contents
+
+1. [Create a New wram Label](#1-create-a-new-wram-label)
+2. [Load the Time into wBattleTimeOfDay](#2-load-the-time-into-wbattletimeofday)
+3. [Create PALRGB_NIGHT](#3-create-palrgb-night)
+4. [Edit LoadPalette_White_Col1_Col2_Black](#4-edit-loadpalette-white-col1-col2-black)
+5. [Mask Out R, G, and B and Edit Colors](#5-mask-out-r-g-b-and-edit-colors)
+6. [Bonus: Add Additional Checks for Indoors and Caves](#6-add-additional-checks-for-indoors-and-caves)
+
+## 1. Create a New wram Label
+
+Edit [ram/wram.asm](../blob/master/ram/wram.asm):
+
+```diff
+ wMapTimeOfDay:: db
++wBattleTimeOfDay:: db
+
+-	ds 3
++       ds 2
+```
+
+We're going to store a numeric value in wBattleTimeOfDay, and load it at a later point to determine what palette we should load. It is important that this label be created in WRAM0, so it can be called in any bank.
+
+
+## 2. Load the Time into wBattleTimeOfDay
+
+Edit [engine/battle/start_battle.asm](../blob/master/engine/battle/start_battle.asm):
+
+```diff
+ FindFirstAliveMonAndStartBattle:
++       ld a, [wTimeOfDay]
++	cp NITE_F
++       jr z, .nightpal
++
++.daypal
++       ld a, 0
++	ld [wBattleTimeOfDay], a
++       jr .timeofdaypalset
++
++.nightpal
++       ld a, 1
++	ld [wBattleTimeOfDay], a
++
++.timeofdaypalset
+	xor a
+```
+
+Then edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
+
+```diff
+ CleanUpBattleRAM:
+	call BattleEnd_HandleRoamMons
+	xor a
++	ld [wBattleTimeOfDay], a
+	ld [wLowHealthAlarm], a
+```
+
+Here, we are setting up for the Time of Day to be read at the start of battle, and loaded into our label. Day = 0, and Night = 1 in this example. We also want to make sure the label is cleared at the end of the battle.
+
+
+## 3. Create PALRGB_NIGHT
+
+Create the desired battle background color palette in [constants/gfx_constants.asm](../blob/master/constants/gfx_constants.asm):
+
+```diff
+ DEF PALRGB_WHITE EQU palred 31 + palgreen 31 + palblue 31 ; $7fff
++DEF PALRGB_NIGHT EQU palred 15 + palgreen 15 + palblue 20
+
+```
+
+This is the color that will replace the normal 'white' battle BG color. For night colors, we are taking half from red and green, and a bit less from blue.
+
+
+## 4. Edit LoadPalette_White_Col1_Col2_Black 
+
+Edit LoadPalette_White_Col1_Col2_Black in [engine/gfx/color.asm](../blob/master/engine/gfx/color.asm):
+
+```diff
+ LoadPalette_White_Col1_Col2_Black:
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wBGPals1)
+	ldh [rSVBK], a
+
++       ld a, [wBattleTimeOfDay]
++       and a
++	jr z, .day
++
++       ld a, LOW(PALRGB_NIGHT)
++	ld [de], a
++	inc de
++	ld a, HIGH(PALRGB_NIGHT)
++	ld [de], a
++	inc de
++
++       call NightColors
++	ld c, 2 * PAL_COLOR_SIZE
++
++	jr .black
++
++.day
+	ld a, LOW(PALRGB_WHITE)
+	ld [de], a
+	inc de
+	ld a, HIGH(PALRGB_WHITE)
+	ld [de], a
+	inc de
+
+	ld c, 2 * PAL_COLOR_SIZE
+.loop
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec c
+	jr nz, .loop
+
++.black
+	xor a
+```
+
+Now, we are editing the function that loads the palettes. Add a check for our label, and if it does not pass the day check, it will fall through and begin to load our night color modification. Now comes the tricky part; dissecting and modifying the middle colors.
+
+
+## 5. Mask Out R, G, and B and Edit Colors
+
+Edit [engine/gfx/color.asm](../blob/master/engine/gfx/color.asm) again to create NightColors: & NightColorSwap:
+
+```diff
++NightColors:
++	call NightColorSwap
++	
++; b = gggrrrrr, c = 0bbbbbGG	
++.loop
++	ld a, b
++	ld [de], a
++	inc de
++	inc hl
++	
++	ld a, c
++       ld [de], a
++	inc de
++	inc hl
++	
++	call NightColorSwap
++	
++; b = gggrrrrr, c = 0bbbbbGG
++.loop2
++	ld a, b
++	ld [de], a
++	inc hl
++	inc de
++	
++	ld a, c
++	ld [de], a
++	inc hl
++	inc de
++	
++	ret
++	
++NightColorSwap:
++	push de
++	
++; red
++	ld a, [hl] ; gggrrrrr
++	and $1f ; 00011111 -> 000rrrrr
++	
++	ld e, a ; red in e
++	
++;green
++	ld a, [hli] ; gggrrrrr
++	and $e0 ; 11100000 -> ggg00000
++	ld b, a 
++	ld a, [hl] ; 0bbbbbGG
++	and 3 ; 00000011 -> 000000GG
++	or b ; 000000GG + ggg00000
++	swap a ; ggg0 00GG -> 00GGggg0
++	rrca ; 000GGggg
++	
++	ld d, a ; green in d
++
++;blue
++	ld a, [hld] ; 0bbbbbGG
++	and $7c ; 1111100 -> 0bbbbb00
++	
++	ld c, a ; blue in c
++
++;modify colors here
++	srl e ; 1/2 red
++	srl d ; 1/2 green
++
++; 3/4 blue	
++	ld a, c
++	rrca ; 1/2
++	ld b, a
++	rrca ; 1/4
++	add b ; 2/4 + 1/4 = 3/4
++	and %01111100 ; mask the blue bits
++	ld c, a
++
++;reassemble green
++	ld a, d
++	rlca ; 00GGggg0
++	swap a ; 00GG ggg0 -> ggg000GG
++	and $e0 ; 11100000 -> ggg00000
++	ld b, a
++	ld a, d
++	rlca ; 00GGggg0
++	swap a ; 00GG ggg0 -> ggg000GG
++	and 3 ; 00000011 -> 000000GG
++	ld d, a
++	
++;red in e, low green in b, high green in d, blue in c
++	ld a, e 
++	or b ; 000rrrrr + ggg00000
++	ld b, a ; gggrrrrr
++	ld a, d
++	or c ; 0bbbbb00 + 000000GG
++	ld c, a ; 0bbbbbGG
++	pop de
++	ret
+```
+
+Each color is stored in two pairs, gggrrrrr and 0bbbbbGG. Since we want to modify the 3 RGB values individually, we need to mask out each color and store them in e, d, and c before we can adjust them. Then we must reassemble them before we finish.
+
+
+## 6. Bonus: Add Additional Checks for Indoors and Caves
+
+Edit [engine/battle/start_battle.asm](../blob/master/engine/battle/start_battle.asm) again:
+
+```diff
+ FindFirstAliveMonAndStartBattle:
++      call GetMapEnvironment
++      cp CAVE
++      jr z, .nightpal
++      cp INDOOR
++      jr z, .daypal
++
+       ld a, [wTimeOfDay]
+```
+
+And that's it!
+
+![](https://cdn.discordapp.com/attachments/646082363666726912/1011861944367583252/bgb00092.PNG)![](https://cdn.discordapp.com/attachments/646082363666726912/1011861944724111412/bgb00095.PNG)
