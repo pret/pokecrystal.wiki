@@ -187,7 +187,22 @@ Edit [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmons.as
 	ret
 ```
 
-Note that  fishing swarms aren't used in Crystal, so we're just reusing some of their leftovers here.
+Lastly, edit [data/wild/swarm_water.asm](../blob/master/data/wild/swarm_water.asm):
+
+```diff
+SwarmWaterWildMons:
+
+-	; No swarms encountered while surfing in Crystal
++       ; qwilfish
++       map_id ROUTE_32
++       db 6 percent ; encounter rate
++	db 15, QWILFISH
++	db 20, QWILFISH
++	db 20, TENTACRUEL
+```
+
+
+Note that surfing swarms are possible, so I chose to replace the single fishing swarm and just reuse some of the leftovers of that here.
 
 
 ## 2. Implement System for Increased Shiny Odds
@@ -216,6 +231,8 @@ Create [engine/battle/swarm_shiny.asm](../blob/master/engine/battle/swarm_shiny.
 +       jz z, .yanma
 +       cp LANDMARK_DARK_CAVE
 +	jr z, .dunsparce
++       cp LANDMARK_ROUTE_32
++	jr z, .qwilfish
 +       jr .skipshine
 +
 +.yanma
@@ -226,6 +243,11 @@ Create [engine/battle/swarm_shiny.asm](../blob/master/engine/battle/swarm_shiny.
 +.dunsparce
 +       ld a, [wCurPartySpecies]
 +       cp DUNSPARCE
++       jr nz, .skipshine
++       jr .rollshiny
++.qwilfish
++       ld a, [wCurPartySpecies]
++       cp QWILFISH
 +       jr nz, .skipshine
 +       ;fallthrough
 +.rollshiny
@@ -301,9 +323,10 @@ Edit [maps/[whereveryouwant].asm](../blob/master/maps):
 +	opentext
 +	checkflag ENGINE_SWARM
 +	iftrue .skiprandomswarm
-+	random 1
++	random 2
 +	ifequal 0, .dunsparce
 +	ifequal 1, .yanma
++       ifequal 2, .qwilfish
 +
 +.dunsparce
 +	setflag ENGINE_SWARM
@@ -317,6 +340,14 @@ Edit [maps/[whereveryouwant].asm](../blob/master/maps):
 +	setflag ENGINE_SWARM
 +	swarm ROUTE_35
 +	writetext SwarmYanmaText
++	waitbutton
++	closetext
++	end
++
++.qwilfish
++	setflag ENGINE_SWARM
++	swarm ROUTE_32
++	writetext SwarmQwilfishText
 +	waitbutton
 +	closetext
 +	end
@@ -345,6 +376,16 @@ Edit [maps/[whereveryouwant].asm](../blob/master/maps):
 +	para "Oh yes! There's a"
 +	line "swarm of YANMA"
 +	cont "on ROUTE 35."
++	done
++	
++SwarmQwilfishText:
++	text "Let me see…"
++	line "What did the news"
++	cont "say?"
++
++	para "Oh yes! There's a"
++	line "swarm of QWILFISH"
++	cont "on ROUTE 32."
 +	done
 +
 +SkipSwarmText:
@@ -448,7 +489,7 @@ Edit [data/wild/swarm_grass.asm](../blob/master/data/wild/swarm_grass.asm):
 Edit [engine/battle/swarm_shiny.asm](../blob/master/engine/battle/swarm_shiny.asm):
 
 ```diff
-	jr z, .dunsparce
+	jr z, .qwilfish
 +       cp LANDMARK_ROUTE_37
 +	jr z, .vulpix
         jr .skipshine
@@ -464,6 +505,15 @@ Edit [engine/battle/swarm_shiny.asm](../blob/master/engine/battle/swarm_shiny.as
 Edit [maps/[whereveryouwant].asm](../blob/master/maps):
 
 ```diff
+-	random 2
++	random 3
+	ifequal 0, .dunsparce
+	ifequal 1, .yanma
+        ifequal 2, .qwilfish
++       ifequal 3, .vulpix
+
+(...)
+
 +.vulpix
 +	setflag ENGINE_SWARM
 +	swarm ROUTE_37
