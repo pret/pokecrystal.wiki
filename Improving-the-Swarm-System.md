@@ -323,7 +323,7 @@ Edit [maps/[whereveryouwant].asm](../blob/master/maps):
 +	opentext
 +	checkflag ENGINE_SWARM
 +	iftrue .skiprandomswarm
-+	random 2
++	random 3
 +	ifequal 0, .dunsparce
 +	ifequal 1, .yanma
 +       ifequal 2, .qwilfish
@@ -505,8 +505,8 @@ Edit [engine/battle/swarm_shiny.asm](../blob/master/engine/battle/swarm_shiny.as
 Edit [maps/[whereveryouwant].asm](../blob/master/maps):
 
 ```diff
--	random 2
-+	random 3
+-	random 3
++	random 4
 	ifequal 0, .dunsparce
 	ifequal 1, .yanma
         ifequal 2, .qwilfish
