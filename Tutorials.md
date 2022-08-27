@@ -154,6 +154,7 @@ Tutorials may use diff syntax to show edits:
 - [Add more music that changes at night](Add-more-music-that-changes-at-night)
 - [Tweak ReadNoiseSample so Generation I music sounds properly](Fix-ReadNoiseSample-'inc-a'-distorting-channel-4-percussion)
 - [Create Battle Palettes for Different Times of Day](Create-Battle-Palettes-for-Different-Times-of-Day)
+- [Improving the Swarm System](Improving-the-Swarm-System)
 
 
 ## Legacy Compatibility
