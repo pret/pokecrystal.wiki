@@ -402,7 +402,7 @@ Edit [maps/[whereveryouwant].asm](../blob/master/maps):
 +object_event  2,  3, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SwarmGrampsScript, -1
 ```
 
-Another improvement that has been made here is to create an npc that the player can talk directly with to trigger a swarm, once per day. No more walking in and out of your house after changing DST, hoping some one will call you.
+Another improvement that has been made here is to create an npc that the player can talk directly with to trigger a swarm, once per day. No more repetitively changing DST, hoping someone will call you.
 
 
 ## 4. Remove Old Phone Call Swarm Triggers
@@ -458,33 +458,33 @@ Should you want to add more swarms, it is now as simple as this-
 Edit [data/wild/swarm_grass.asm](../blob/master/data/wild/swarm_grass.asm):
 
 ```diff
-; Vulpix swarm
-	map_id ROUTE_37
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
-	; morn
-	db 13, LEDYBA
-	db 14, VULPIX
-	db 15, PIDGEY
-	db 16, VULPIX
-	db 15, PIDGEOTTO
-	db 15, VULPIX
-	db 15, LEDIAN
-	; day
-	db 13, PIDGEY
-	db 14, VULPIX
-	db 15, PIDGEY
-	db 16, VULPIX
-	db 15, PIDGEOTTO
-	db 15, VULPIX
-	db 15, PIDGEY
-	; nite
-	db 13, SPINARAK
-	db 14, VULPIX
-	db 15, HOOTHOOT
-	db 16, VULPIX
-	db 15, NOCTOWL
-	db 15, VULPIX
-	db 15, ARIADOS
++; Vulpix swarm
++	map_id ROUTE_37
++	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
++	; morn
++	db 13, LEDYBA
++	db 14, VULPIX
++	db 15, PIDGEY
++	db 16, VULPIX
++	db 15, PIDGEOTTO
++	db 15, VULPIX
++	db 15, LEDIAN
++	; day
++	db 13, PIDGEY
++	db 14, VULPIX
++	db 15, PIDGEY
++	db 16, VULPIX
++	db 15, PIDGEOTTO
++	db 15, VULPIX
++	db 15, PIDGEY
++	; nite
++	db 13, SPINARAK
++	db 14, VULPIX
++	db 15, HOOTHOOT
++	db 16, VULPIX
++	db 15, NOCTOWL
++	db 15, VULPIX
++	db 15, ARIADOS
 ```
 Edit [engine/battle/swarm_shiny.asm](../blob/master/engine/battle/swarm_shiny.asm):
 
