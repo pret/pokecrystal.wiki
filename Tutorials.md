@@ -114,6 +114,7 @@ Tutorials may use diff syntax to show edits:
 
 - [Physical/Special split](Physical-Special-split)
 - [Replace stat experience with EVs](Replace-stat-experience-with-EVs)
+- [Generation 6 Experience System](Generation-6-Experience-System)
 - [Don't gain experience at level 100](Don't-gain-experience-at-level-100)
 - [Erratic and Fluctuating experience growth rates](Erratic-and-Fluctuating-experience-growth-rates)
 - [Gain experience from catching Pokémon](Gain-experience-from-catching-Pokémon)
