@@ -65,7 +65,7 @@ Edit [engine/events/poisonstep.asm](../blob/master/engine/events/poisonstep.asm)
  	end
 -
 -.whiteout
--	farsjump Script_OverworldWhiteout
+-	farsjump OverworldWhiteoutScript
 
 -.CheckWhitedOut:
 +.CheckRecovered:
@@ -79,7 +79,7 @@ Edit [engine/events/poisonstep.asm](../blob/master/engine/events/poisonstep.asm)
  	jr z, .mon_not_fainted
  	ld c, HAPPINESS_POISONFAINT
  	farcall ChangeHappiness
- 	farcall GetPartyNick
+ 	farcall GetPartyNickname
 -	ld hl, .PoisonFaintText
 +	ld hl, .PoisonRecoveryText
  	call PrintText
@@ -99,11 +99,11 @@ Edit [engine/events/poisonstep.asm](../blob/master/engine/events/poisonstep.asm)
 
 -.PoisonFaintText:
 +.PoisonRecoveryText:
- 	text_far UnknownText_0x1c0acc
+ 	text_far _PoisonFaintText
  	text_end
 -
--.PoisonWhiteOutText:
--	text_far UnknownText_0x1c0ada
+-.PoisonWhiteoutText: ; unreferenced
+-	text_far _PoisonWhiteoutText
 -	text_end
 ```
 
