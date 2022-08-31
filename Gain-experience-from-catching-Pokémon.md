@@ -20,6 +20,7 @@ Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
  	ld a, [wBattleResult]
  	and BATTLERESULT_BITMASK
  	ld [wBattleResult], a ; WIN
++	; fallthrough
 +ApplyExperienceAfterEnemyCaught:
  	call IsAnyMonHoldingExpShare
  	jr z, .skip_exp
