@@ -79,19 +79,15 @@ Anyway, just edit one file, [engine/battle/core.asm](../blob/master/engine/battl
  	ld a, [wBattleParticipantsNotFainted]
  	ld b, a
  	ld c, PARTY_LENGTH
- 	ld d, 0
- .count_loop
+-	ld d, 0
++	ld de, 0
+.count_loop
 +	push bc
 +	push de
-+	ld a, [wPartyCount]
-+	cp c
-+	jr c, .no_mon
-+	ld a, c
-+	dec a
++	ld a, e
 +	ld hl, wPartyMon1Level
 +	call GetPartyLocation
 +	ld a, [hl]
-+.no_mon
 +	cp MAX_LEVEL
 +	pop de
 +	pop bc
@@ -103,14 +99,13 @@ Anyway, just edit one file, [engine/battle/core.asm](../blob/master/engine/battl
  	xor a
  	srl b
  	adc d
- 	ld d, a
+  	ld d, a
 +.no_exp
- 	dec c
++	inc e
+	dec c
  	jr nz, .count_loop
  	cp 2
  	ret c
 ```
 
-The first edit there skips experience gain for level 100 Pokémon. The second edit skips counting those Pokémon toward the divisor, just as if they were fainted, so all the experience points will be evenly divided among participants that can actually benefit.
-
-(If you're studying how it works, notice that the logic around `jr c, .no_mon` relies on `PARTY_LENGTH` &lt; `MAX_LEVEL`, i.e. 6 &lt; 100. This is a safe assumption that allows for more efficient code.)
+The first edit there skips experience gain for level 100 Pokémon. The second edit skips counting those Pokémon toward the divisor, just as if they were fainted, so all the experience points will be evenly divided among participants that can actually benefit from it.
