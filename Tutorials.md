@@ -143,6 +143,7 @@ Tutorials may use diff syntax to show edits:
 - [Battle Autoprompts](Battle-Autoprompts)
 - [SWSH Friendship Endure](SWSH-Friendship-Endure)
 - [Replace the Freeze status with Frostbite](Replace-the-Freeze-status-with-Frostbite)
+- [Regional forms](Regional-forms)
 
 
 ## Custom features
