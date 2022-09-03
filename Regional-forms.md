@@ -52,7 +52,7 @@ Create **data/pokemon/dex_numbers.asm**:
 +	db "???@@"
 ```
 
-There are three things of note here: One, the last line is 157, corresponding to Hisuian Typhlosion; two, there are a few extra spots at the end to account for the rest of the spaces ([data/pokemon/names.asm](../blob/master/data/pokemon/names.asm) does something similar); and three, there are two padding @'s instead of just one; this is in case you want to add an extra symbol to mark a regional form, like 157h, as is done in Fool's Gold.
+There are three things of note here: One, the last number is 157, corresponding to Hisuian Typhlosion; two, there are a few extra spots at the end to account for the rest of the spaces ([data/pokemon/names.asm](../blob/master/data/pokemon/names.asm) does something similar); and three, there are two padding @'s instead of just one; this is in case you want to add an extra symbol to mark a regional form, like 157h, as is done in Fool's Gold.
 
 Edit [home/names.asm](../blob/master/home/names.asm):
 
