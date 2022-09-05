@@ -7,6 +7,7 @@ As was requested, here is a tutorial for reworking the swarm system, and adding 
 3. [Create an NPC for Triggering a Daily Swarm](#3-create-an-npc-for-triggering-a-daily-swarm)
 4. [Remove Old Phone Call Swarm Triggers](#4-remove-old-phone-call-swarm-triggers)
 5. [Add New Swarms](#5-add-new-swarms)
+6. [Bonus: Multiple Swarms on Same Route](#6-bonus-multiple-swarms-on-same-route)
 
 ## 1. Rework Base Swarm System
 
@@ -655,3 +656,154 @@ Edit [maps/[whereveryouwant].asm](../blob/master/maps):
 And that should be all.
 
 ![](https://cdn.discordapp.com/attachments/646082363666726912/1012914583339552829/bgb00009.png)![](https://cdn.discordapp.com/attachments/646082363666726912/1012914583859634256/bgb00010.png)![](https://cdn.discordapp.com/attachments/646082363666726912/1012914584417484840/bgb00096.png)
+
+
+## 6. Bonus: Multiple Swarms on Same Route
+
+Per request, here we will explore how to add an additional swarm to a route that already has one.
+Start off by repurposing the now unused Dunsparce swarm flag.
+
+Edit [constants/engine_flags.asm](../blob/master/constants/engine_flags.asm):
+
+```diff
+ ; wSwarmFlags
+-	const ENGINE_DUNSPARCE_SWARM
++       const ENGINE_ALT_SWARM
+```
+
+Edit [constants/wram_constants.asm](../blob/master/constants/wram_constants.asm):
+
+```diff
+-	const SWARMFLAGS_DUNSPARCE_SWARM_F ; 2
++       const SWARMFLAGS_ALT_SWARM_F       ; 2
+```
+
+Edit [data/events/engine_flags.asm](../blob/master/data/events/engine_flags.asm):
+
+```diff
+-	engine_flag wSwarmFlags, SWARMFLAGS_DUNSPARCE_SWARM_F
++       engine_flag wSwarmFlags, SWARMFLAGS_ALT_SWARM_F
+```
+
+Edit [maps/Route33.asm](../blob/master/maps/Route33.asm):
+
+```diff
+-	checkflag ENGINE_DUNSPARCE_SWARM
+-	iftrue .Swarm
+```
+
+Now we're going to add some code to set and check for the ALT_SWARM flag to determine if the swarm is the secondary swarm on the route, and how to handle it.
+
+Create [data/wild/swarm_grass_alt.asm](../blob/master/data/wild/swarm_grass_alt.asm):
+
+```diff
++; Pokémon swarms in grass
++
++SwarmGrassWildMonsAlt:
++
++; Murkrow swarm
++	map_id ROUTE_37
++	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
++	; morn
++	db 12, MURKROW
++	db 14, MURKROW
++	db 13, MURKROW
++	db 10, ABRA
++	db 12, MURKROW
++	db 10, DITTO
++	db 12, YANMA
++	; day
++	db 12, MURKROW
++	db 14, MURKROW
++	db 13, MURKROW
++	db 10, ABRA
++	db 12, MURKROW
++	db 10, DITTO
++	db 12, YANMA
++	; nite
++	db 12, MURKROW
++	db 14, MURKROW
++	db 13, MURKROW
++	db 10, ABRA
++	db 12, MURKROW
++	db 10, DITTO
++	db 12, YANMA
++
++	db -1 ; end
+```
+
+Edit [maps/[whereveryouwant].asm](../blob/master/maps):
+
+```diff
+-	random 4
++	random 5
+	ifequal 0, .dunsparce
+	ifequal 1, .yanma
+        ifequal 2, .qwilfish
+        ifequal 3, .vulpix
++       ifequal 4, .murkrow
+
+(...)
+
++.murkrow
++       setflag ENGINE_ALT_SWARM
++	setflag ENGINE_SWARM
++	swarm ROUTE_35
++	writetext SwarmMurkrowText
++	waitbutton
++	closetext
++	end
+
+(...)
+
++SwarmMurkrowText:
++	text "Let me see…"
++	line "What did the news say?"
++
++	para "Oh yes! There's a"
++	line "swarm of MURKROW"
++	cont "on ROUTE 35."
++	done
+```
+
+Edit [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmons.asm):
+
+```diff
+ _GrassWildmonLookup:
++	ld hl, SwarmGrassWildMonsAlt
++	push hl
++	ld hl, wSwarmFlags
++	bit SWARMFLAGS_ALT_SWARM_F, [hl]
++	pop hl
++	jr nz, .nextgrass
+        ld hl, SwarmGrassWildMons
++.nextgrass
+        ld bc, GRASS_WILDDATA_LENGTH
+        call _SwarmWildmonCheck
+        ret c
+
+(...)
+
+ INCLUDE "data/wild/swarm_grass.asm"
++INCLUDE "data/wild/swarm_grass_alt.asm"
+```
+
+Edit [engine/battle/swarm_shiny.asm](../blob/master/engine/battle/swarm_shiny.asm):
+
+```diff
+ .yanma
++	ld hl, wSwarmFlags
++	bit SWARMFLAGS_ALT_SWARM_F, [hl]
++	jr nz, .murkrow
+        ld a, [wCurPartySpecies]
+
+(...)
+
++.murkrow
++       ld a, [wCurPartySpecies]
++       cp MURKROW
++       jr nz, .skipshine
++       jr .rollshiny
+```
+
+And now two swarms on the same route are functional. If for some reason you should want to add a third, you can repurpose the Yanma swarm flag the same way.
