@@ -5,10 +5,10 @@ In gen II, the color palette of the overworld changes depending on the time of d
 
 1. [Create a New wram Label](#1-create-a-new-wram-label)
 2. [Load the Time into wBattleTimeOfDay](#2-load-the-time-into-wbattletimeofday)
-3. [Create PALRGB_NIGHT](#3-create-palrgb-night)
-4. [Edit LoadPalette_White_Col1_Col2_Black](#4-edit-loadpalette-white-col1-col2-black)
-5. [Mask Out R, G, and B and Edit Colors](#5-mask-out-r-g-b-and-edit-colors)
-6. [Bonus: Add Additional Checks for Indoors and Caves](#6-add-additional-checks-for-indoors-and-caves)
+3. [Create PALRGB_NIGHT](#3-create-palrgb_night)
+4. [Edit LoadPalette_White_Col1_Col2_Black](#4-edit-loadpalette_white_col1_col2_black)
+5. [Mask Out R, G, and B and Edit Colors](#5-mask-out-r-g-and-b-and-edit-colors)
+6. [Bonus: Add Additional Checks for Indoors and Caves](#6-bonus-add-additional-checks-for-indoors-and-caves)
 
 ## 1. Create a New wram Label
 
