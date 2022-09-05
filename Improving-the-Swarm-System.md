@@ -282,6 +282,17 @@ Create [engine/battle/swarm_shiny.asm](../blob/master/engine/battle/swarm_shiny.
 +	ret
 ```
 
+Edit [main.asm](../blob/master/main.asm):
+
+```diff
+ INCLUDE "engine/battle/link_result.asm"
++
++
++SECTION "Own Section", ROMX
++
++INCLUDE "engine/battle/swarm_shiny.asm"
+```
+
 Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
 
 ```diff
