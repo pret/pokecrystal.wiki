@@ -410,42 +410,160 @@ Another improvement that has been made here is to create an npc that the player 
 Edit [engine/phone/scripts/ralph.asm](../blob/master/engine/phone/scripts/ralph.asm):
 
 ```diff
- .CheckSwarm:
--	farscall PhoneScript_Random5
--	ifequal 0, Ralph_SetUpSwarm
--	farsjump Phone_GenericCall_Male
-+	end
+	farscall PhoneScript_AnswerPhone_Male
+-	checkflag ENGINE_RALPH_WEDNESDAY_MORNING
+-	iftrue .CheckSwarm
+-	readvar VAR_WEEKDAY
+-	ifnotequal WEDNESDAY, .CheckSwarm
+	checktime MORN
+	iftrue Ralph_WednesdayMorning
+-.CheckSwarm:
+-	checkflag ENGINE_QWILFISH_SWARM
+-	iftrue .ReportSwarm
+	farsjump RalphNoItemScript
 
 (...)
 
- Ralph_SetUpSwarm:
+-.ReportSwarm:
+-	getlandmarkname STRING_BUFFER_5, LANDMARK_ROUTE_32
+-	farsjump RalphHurryScript
+
+(...)
+
+-       checkflag ENGINE_FLYPOINT_GOLDENROD
+-	iffalse .CheckSwarm
+-	checkflag ENGINE_RALPH_READY_FOR_REMATCH
+-	iftrue .CheckSwarm
+-	checkflag ENGINE_RALPH_WEDNESDAY_MORNING
+-	iftrue .CheckSwarm
+	farscall PhoneScript_Random2
+	ifequal 0, Ralph_FightMe
+-.CheckSwarm:
+-	farscall PhoneScript_Random5
+-	ifequal 0, Ralph_SetUpSwarm
+	farsjump Phone_GenericCall_Male
+
+(...)
+
+-Ralph_SetUpSwarm:
 -	checkflag ENGINE_QWILFISH_SWARM
-+	checkflag ENGINE_SWARM
-	iftrue .Generic
+-	iftrue .Generic
 -	setflag ENGINE_QWILFISH_SWARM
-+	checkflag ENGINE_SWARM
+-	getmonname STRING_BUFFER_4, QWILFISH
+-	getlandmarkname STRING_BUFFER_5, LANDMARK_ROUTE_32
+-	setval FISHSWARM_QWILFISH
+-	special ActivateFishingSwarm
+-	farsjump RalphItemScript
+-
+-.Generic:
+-	farsjump Phone_GenericCall_Male
 ```
 
 Edit [engine/phone/scripts/anthony.asm](../blob/master/engine/phone/scripts/anthony.asm):
 
 ```diff
- .TriesSwarm:
+-       checkflag ENGINE_ANTHONY_FRIDAY_NIGHT
+-	iftrue .NotFriday
+-	readvar VAR_WEEKDAY
+-	ifnotequal FRIDAY, .NotFriday
+	checktime NITE
+	iftrue AnthonyFridayNight
+-
+-.NotFriday:
+-	checkflag ENGINE_DUNSPARCE_SWARM
+-	iftrue .AlreadySwarming
+	farsjump AnthonyHangUpScript
+
+(...)
+
+-.AlreadySwarming:
+-	getlandmarkname STRING_BUFFER_5, LANDMARK_ROUTE_33
+-	farsjump AnthonyHurryScript
+
+(...)
+
+-       checkflag ENGINE_FLYPOINT_GOLDENROD
+-	iffalse .TriesSwarm
+-	checkflag ENGINE_ANTHONY_READY_FOR_REMATCH
+-	iftrue .TriesSwarm
+-	checkflag ENGINE_ANTHONY_FRIDAY_NIGHT
+-	iftrue .TriesSwarm
+	farscall PhoneScript_Random2
+	ifequal 0, AnthonyWantsBattle
+-
+-.TriesSwarm:
 -	farscall PhoneScript_Random5
 -	ifequal 0, AnthonyTriesDunsparceSwarm
+	farsjump Phone_GenericCall_Male
+
+(...)
+
+-AnthonyTriesDunsparceSwarm:
+-	checkflag ENGINE_DUNSPARCE_SWARM
+-	iftrue .Generic
+-	setflag ENGINE_DUNSPARCE_SWARM
+-	getmonname STRING_BUFFER_4, DUNSPARCE
+-	swarm SWARM_DUNSPARCE, DARK_CAVE_VIOLET_ENTRANCE
+-	getlandmarkname STRING_BUFFER_5, LANDMARK_DARK_CAVE
+-	farsjump AnthonySwarmScript
+-
+-.Generic:
 -	farsjump Phone_GenericCall_Male
-+	end
 ```
 
-Edit [engine/phone/scripts/arnie.asm].asm](../blob/master/engine/phone/scripts/arnie.asm):
+Edit [engine/phone/scripts/arnie.asm](../blob/master/engine/phone/scripts/arnie.asm):
 
 ```diff
- .Swarm:
+-       checkflag ENGINE_ARNIE_TUESDAY_MORNING
+-	iftrue .NotTuesday
+-	readvar VAR_WEEKDAY
+-	ifnotequal TUESDAY, .NotTuesday
+	checktime MORN
+	iftrue ArnieTuesdayMorning
+-
+-.NotTuesday:
+-	checkflag ENGINE_YANMA_SWARM
+-	iftrue .AlreadySwarming
+	farsjump ArnieHangUpScript
+
+(...)
+
+-.AlreadySwarming:
+-	getlandmarkname STRING_BUFFER_5, LANDMARK_ROUTE_35
+-	farsjump ArnieHurryScript
+
+(...)
+
+-       checkflag ENGINE_ARNIE_READY_FOR_REMATCH
+-	iftrue .Swarm
+-	checkflag ENGINE_ARNIE_TUESDAY_MORNING
+-	iftrue .Swarm
+	farscall PhoneScript_Random2
+	ifequal 0, ArnieWantsBattle
+-
+-.Swarm:
 -	farscall PhoneScript_Random5
 -	ifequal 0, ArnieYanmaSwarm
 -	farscall PhoneScript_Random3
 -	ifequal 0, ArnieFoundRare
+	farsjump Phone_GenericCall_Male
+
+(...)
+
+-ArnieYanmaSwarm: ; start swarm
+-	checkflag ENGINE_YANMA_SWARM
+-	iftrue ArnieYanmaAlreadySwarming
+-	setflag ENGINE_YANMA_SWARM
+-	getmonname STRING_BUFFER_4, YANMA
+-	swarm SWARM_YANMA, ROUTE_35
+-	getlandmarkname STRING_BUFFER_5, LANDMARK_ROUTE_35
+-	farsjump ArnieSwarmScript
+-
+-ArnieFoundRare:
+-	farsjump Phone_CheckIfUnseenRare_Male
+-
+-ArnieYanmaAlreadySwarming:
 -	farsjump Phone_GenericCall_Male
-+	end
 ```
 
 Since we're no longer using these, we're just removing them.
