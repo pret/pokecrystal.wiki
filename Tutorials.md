@@ -98,7 +98,7 @@ Tutorials may use diff syntax to show edits:
 - [Force Set battle style or forbid item usage in battle](Force-Set-battle-style-or-forbid-item-usage-in-battle)
 - [Make new battle text to distinguish status move misses and fails](Make-new-battle-text-to-distinguish-status-move-misses-and-fails)
 - [Restore and localize the Japanese move grammar table](Restore-and-localize-the-Japanese-move-grammar-table)
-
+- [Kurt Finishes Apricorn Pokeballs Instantly](Kurt-Makes-Pokeballs-Instantly)
 
 ## Removing features
 
