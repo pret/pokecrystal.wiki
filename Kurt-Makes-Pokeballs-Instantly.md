@@ -40,7 +40,6 @@ Instead, Kurt is going to say he'll begin work immediately, the screen will fade
 +	playsound SFX_ENTER_DOOR
 +	waitsfx
 +	pause 35
-+	warpfacing UP, KURTS_HOUSE, 3, 3
 +	sjump Kurt1	
 	end
 
