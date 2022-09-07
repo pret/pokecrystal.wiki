@@ -2,7 +2,7 @@ After clearing the Slowpoke Well and Kurt gives you the sample Lure Ball, he wil
 
 (The code for this feature was adapted from [Polished Crystal by Rangi](https://github.com/Rangi42/polishedcrystal).)
 
-This code should be compatible with any other features. Only slight changes are required for Pokecrystal16. Those needed differences are posted at the end of this page.
+This code should be compatible with any other features.
 
 ## 1. Edit the Map Script in .GotLureBall
 
