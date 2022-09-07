@@ -22,7 +22,7 @@ We're just removing two lines, a check for the event flag that we're waiting for
 
 ## 2. Edit the Map Script in .GaveKurtApricorns
 
-Now we're removing the 'setflag ENGINE_KURT_MAKING_BALLS' and .WaitForApricorn label.
+Now we're removing the ```setflag ENGINE_KURT_MAKING_BALLS``` and ```.WaitForApricorn``` label.
 Instead, Kurt is going to say he'll begin work immediately, the screen will fade to black and reload the player in Kurt's house. Then the script is completely normal, with Kurt delivering the finished Apricorn balls. 
 
 ```diff
