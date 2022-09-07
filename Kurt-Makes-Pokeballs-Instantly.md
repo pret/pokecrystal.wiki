@@ -22,7 +22,7 @@ We're just removing two lines, a check for the event flag that we're waiting for
 
 ## 2. Edit the Map Script in .GaveKurtApricorns
 
-Now we're removing the ```setflag ENGINE_KURT_MAKING_BALLS``` and ```.WaitForApricorn``` label.
+Now we're removing the ```setflag ENGINE_KURT_MAKING_BALLS``` and ```.WaitForApricorn``` label along with the now unneeded "It'll take a day" text.
 Instead, Kurt is going to say he'll begin work immediately, the screen will fade to black and reload the player in Kurt's house. Then the script is completely normal, with Kurt delivering the finished Apricorn balls. 
 
 ```diff
@@ -32,12 +32,12 @@ Instead, Kurt is going to say he'll begin work immediately, the screen will fade
 -.WaitForApricorns:
 +	writetext KurtsHouseKurtGetStartedText
 +	waitbutton
-	writetext KurtsHouseKurtItWillTakeADayText
-	waitbutton
+-	writetext KurtsHouseKurtItWillTakeADayText
+-	waitbutton
 	closetext
 +	special FadeBlackQuickly
 +	special ReloadSpritesNoPalettes
-+	playsound SFX_ENTER_DOOR
++	playsound SFX_WARP_TO
 +	waitsfx
 +	pause 35
 +	sjump Kurt1	
@@ -66,7 +66,21 @@ KurtsHouseKurtGoAroundPlayerThenExitHouseMovement:
 KurtsHouseKurtMakingBallsMustWaitText:
 	text "Hm? Who are you?"
 ```
+And a little farther down in the same file, we can safely remove the text data we don't need anymore.
+```diff
+	line "into a BALL."
+	done
 
+-KurtsHouseKurtItWillTakeADayText:
+-	text "KURT: It'll take a"
+-	line "day to make you a"
+-
+-	para "BALL. Come back"
+-	line "for it later."
+-	done
+-
+KurtsHouseKurtThatsALetdownText:
+```
 That's it!
 Let me know if you have any questions, you can find me in the discord server.
 
