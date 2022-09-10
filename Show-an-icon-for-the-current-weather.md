@@ -63,7 +63,7 @@ Add this function in the same file:
 +	ld hl, vTiles0
 +	call Request2bpp
 +	pop bc
-+	ld hl, wVirtualOAMSprite00
++	ld hl, wShadowOAMSprite00
 +	ld de, .WeatherImageOAMData
 +.loop
 +	ld a, [de]
