@@ -108,6 +108,7 @@ Tutorials may use diff syntax to show edits:
 - [Remove the opening intro](Removing-the-intro)
 - [Remove stat experience](Remove-stat-experience)
 - [Reduce the command queue system to just stone tables](Reduce-the-command-queue-system-to-just-stone-tables)
+- [Remove the gym badges boosts](Remove-the-gym-badges-boosts)
 
 
 ## Features from different generations
