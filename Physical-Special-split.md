@@ -76,10 +76,12 @@ Edit [data/moves/moves.asm](../blob/master/data/moves/moves.asm):
 -	db \5 percent ; accuracy
 -	db \6 ; pp
 -	db \7 percent ; effect chance
+-	assert \6 <= 40, "PP must be 40 or less"
 +	db \4 | \5 ; type
 +	db \6 percent ; accuracy
 +	db \7 ; pp
 +	db \8 percent ; effect chance
++	assert \7 <= 40, "PP must be 40 or less"
  ENDM
 
  Moves:
