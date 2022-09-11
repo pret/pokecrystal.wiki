@@ -82,6 +82,18 @@ InitBattleMon:
 	call ApplyStatusEffectOnPlayerStats
 -	call BadgeStatBoosts
 	ret
+
+        ...
+
+GiveExperiencePoints:
+        ...
+.transformed
+	xor a ; FALSE
+	ld [wApplyStatLevelMultipliersToEnemy], a
+	call ApplyStatLevelMultiplierOnAllStats
+	callfar ApplyStatusEffectOnPlayerStats
+-	callfar BadgeStatBoosts
+	callfar UpdatePlayerHUD
 ```
 
 In the same file, remove the entire BadgeStatBoosts and BadgeBoost functions (the latter is only called within the former).
