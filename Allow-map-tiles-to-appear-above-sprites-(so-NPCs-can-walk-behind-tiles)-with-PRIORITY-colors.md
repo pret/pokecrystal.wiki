@@ -20,20 +20,20 @@ Is it possible to make *any* tile in a tileset appear above sprites? Yes.
 We can extend the tileset palette system to enable tiles above sprites. The key is in [constants/hardware_constants.asm](../blob/master/constants/hardware_constants.asm):
 
 ```asm
-; OAM attribute flags
-OAM_TILE_BANK EQU 3
-OAM_OBP_NUM   EQU 4 ; non CGB Mode Only
-OAM_X_FLIP    EQU 5
-OAM_Y_FLIP    EQU 6
-OAM_PRIORITY  EQU 7 ; 0: OBJ above BG, 1: OBJ behind BG (colors 1-3)
-
-; BG Map attribute flags
-PALETTE_MASK EQU %111
-VRAM_BANK_1  EQU 1 << OAM_TILE_BANK ; $08
-OBP_NUM      EQU 1 << OAM_OBP_NUM   ; $10
-X_FLIP       EQU 1 << OAM_X_FLIP    ; $20
-Y_FLIP       EQU 1 << OAM_Y_FLIP    ; $40
-PRIORITY     EQU 1 << OAM_PRIORITY  ; $80
+ ; OAM attribute flags
+ DEF OAM_TILE_BANK EQU 3
+ DEF OAM_OBP_NUM   EQU 4 ; non CGB Mode Only
+ DEF OAM_X_FLIP    EQU 5
+ DEF OAM_Y_FLIP    EQU 6
+ DEF OAM_PRIORITY  EQU 7 ; 0: OBJ above BG, 1: OBJ behind BG (colors 1-3)
+ 
+ ; BG Map attribute flags
+ DEF PALETTE_MASK EQU %111
+ DEF VRAM_BANK_1  EQU 1 << OAM_TILE_BANK ; $08
+ DEF OBP_NUM      EQU 1 << OAM_OBP_NUM   ; $10
+ DEF X_FLIP       EQU 1 << OAM_X_FLIP    ; $20
+ DEF Y_FLIP       EQU 1 << OAM_Y_FLIP    ; $40
+ DEF PRIORITY     EQU 1 << OAM_PRIORITY  ; $80
 ```
 
 Every tile on the screen has an **attribute** byte. The lowest three bits define the color, which is why there's only room for eight colors (from `PAL_BG_GRAY`, 0, to `PAL_BG_TEXT`, 7). The other bits control other properties. In particular, the high bit controls **tile priority**. So if the [gfx/tilesets/\*\_palette\_map.asm](../blob/master/gfx/tilesets/) files could define tiles' priority as well as color, you could make any tile have priority over sprites.
@@ -46,17 +46,17 @@ Edit [constants/tileset_constants.asm](../blob/master/constants/tileset_constant
 ```diff
  ; bg palette values (see gfx/tilesets/*_palette_map.asm)
  ; TilesetBGPalette indexes (see gfx/tilesets/bg_tiles.pal)
- 	const_def
- 	const PAL_BG_GRAY   ; 0
- 	const PAL_BG_RED    ; 1
- 	const PAL_BG_GREEN  ; 2
- 	const PAL_BG_WATER  ; 3
- 	const PAL_BG_YELLOW ; 4
- 	const PAL_BG_BROWN  ; 5
- 	const PAL_BG_ROOF   ; 6
- 	const PAL_BG_TEXT   ; 7
-
-+const_value set $80
+  	const_def
+  	const PAL_BG_GRAY   ; 0
+  	const PAL_BG_RED    ; 1
+  	const PAL_BG_GREEN  ; 2
+  	const PAL_BG_WATER  ; 3
+  	const PAL_BG_YELLOW ; 4
+  	const PAL_BG_BROWN  ; 5
+  	const PAL_BG_ROOF   ; 6
+  	const PAL_BG_TEXT   ; 7
+ 
++	const_next $80
 +	const PAL_BG_PRIORITY_GRAY   ; 80
 +	const PAL_BG_PRIORITY_RED    ; 81
 +	const PAL_BG_PRIORITY_GREEN  ; 82
@@ -77,17 +77,17 @@ But we can't just start using colors like `PRIORITY_RED` in the tilesets' palett
 Edit [gfx/tileset_palette_maps.asm](../blob/master/gfx/tileset_palette_maps.asm):
 
 ```diff
- tilepal: MACRO
+ MACRO tilepal
  ; used in gfx/tilesets/*_palette_map.asm
  ; vram bank, pals
- x = \1 << OAM_TILE_BANK
--rept (_NARG +- 1) / 2
-+rept _NARG +- 1
--	dn (x | PAL_BG_\3), (x | PAL_BG_\2)
-+	db (x | PAL_BG_\2)
--	shift
- 	shift
- endr
+ 	DEF x = \1 << OAM_TILE_BANK
+-	rept (_NARG - 1) / 2
+-		dn (x | PAL_BG_\3), (x | PAL_BG_\2)
+-		shift 2
++	rept _NARG - 1
++		db (x | PAL_BG_\2)
++		shift
+ 	endr
  ENDM
 ```
 
@@ -101,7 +101,7 @@ Edit all the [gfx/tilesets/\*\_palette\_map.asm](../blob/master/gfx/tilesets/) f
 ```diff
 -rept 16
 +rept 32
- 	db $ff
+  	db $ff
  endr
 ```
 
@@ -137,7 +137,7 @@ Since we don't specify a bank for "Tileset Palettes" in [pokecrystal.link](../bl
 Edit [engine/tilesets/map_palettes.asm](../blob/master/engine/tilesets/map_palettes.asm):
 
 ```diff
- SwapTextboxPalettes::
+ _SwapTextboxPalettes::
  	hlcoord 0, 0
  	decoord 0, 0, wAttrmap
  	ld b, SCREEN_HEIGHT
@@ -150,10 +150,10 @@ Edit [engine/tilesets/map_palettes.asm](../blob/master/engine/tilesets/map_palet
 -	push hl
 -	srl a
 -	jr c, .UpperNybble
--	ld hl, TilesetPalettes
+-	ld hl, wTilesetPalettes
 -	add [hl]
 -	ld l, a
--	ld a, [TilesetPalettes + 1]
+-	ld a, [wTilesetPalettes + 1]
 -	adc 0
 -	ld h, a
 -	ld a, [hl]
@@ -184,7 +184,7 @@ Edit [engine/tilesets/map_palettes.asm](../blob/master/engine/tilesets/map_palet
  	jr nz, .loop
  	ret
 
- ScrollBGMapPalettes::
+ _ScrollBGMapPalettes::
  	ld hl, wBGMapBuffer
  	ld de, wBGMapPalBuffer
 +	; fallthrough
@@ -228,7 +228,7 @@ Edit [engine/tilesets/map_palettes.asm](../blob/master/engine/tilesets/map_palet
  	ret
 ```
 
-Notice how `SwapTextboxPalettes` now reuses the loop it shares with `ScrollBGMapPalettes`, and then the whole decision of which nybble to read is no longer necessary because the whole byte defines one tile's attributes.
+Notice how `SwapTextboxPalettes` now reuses the loop it shares with `_ScrollBGMapPalettes`, and then the whole decision of which nybble to read is no longer necessary because the whole byte defines one tile's attributes.
 
 Anyway—at this point you are done! Now when you edit a palette_map.asm file, you can use the names `PRIORITY_GRAY`, `PRIORITY_BROWN`, etc., and the corresponding tile will appear above any NPC.
 
