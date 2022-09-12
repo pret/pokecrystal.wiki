@@ -129,7 +129,7 @@ Now the tileset palette data will take up twice as much space—one byte per til
  INCLUDE "engine/phone/phonering_copytilemapatonce.asm"
 ```
 
-Since we don't specify a bank for "Tileset Palettes" in [pokecrystal.link](../blob/master/pokecrystal.link), rgblink will place it in any bank that has enough room.
+Since we don't specify a bank for "Tileset Palettes" in [layout.link](../blob/master/layout.link), rgblink will place it in any bank that has enough room.
 
 
 ## 6. Correctly read the extended palette data
