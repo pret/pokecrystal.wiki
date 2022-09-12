@@ -43,7 +43,7 @@ Then, modify [constants/engine_flags.asm](../blob/master/constants/engine_flags.
 +	const ENGINE_FLYPOINT_GLOBALTERMINAL
 ```
 
-Next, modify [data/engine_flags.asm](../blob/master/data/engine_flags.asm):
+Next, modify [data/events/engine_flags.asm](../blob/master/data/events/engine_flags.asm):
 
 ```diff
 EngineFlags:
