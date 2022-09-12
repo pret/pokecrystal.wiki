@@ -2,7 +2,7 @@ After clearing the Slowpoke Well and Kurt gives you the sample Lure Ball, he wil
 
 (The code for this feature was adapted from [Polished Crystal by Rangi](https://github.com/Rangi42/polishedcrystal).)
 
-This code should be compatible with any other features.
+This code should be compatible with any other features. It's meant to pair with my [More Bountiful Fruit Tree Harvests](More-Bountiful-Fruit-Tree-Harvests) tutorial!
 
 ## 1. Edit the Map Script in .GotLureBall
 
