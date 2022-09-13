@@ -2,6 +2,7 @@ Pokémon: Legends Arceus made new changes to the battle system, like the impleme
 
 Just like in Legends Arceus, this tutorial will teach you how to replace Freeze with Frostbite.
 
+
 ## Contents
 1. [Edit the battle text](#1-edit-the-battle-text)
 2. [Frostbite deals damage every turn](#2-frostbite-deals-damage-every-turn)
@@ -125,7 +126,8 @@ Another trait of Frostbite is also halving the inflicted Pokémon's Special Atta
 
 This routine is based on `ApplyBrnEffectOnAttack` (but slightly optimized), with the difference of affecting Special Attack instead of Attack. It checks whether the user is affected by Frostbite and, if so, applies the debuff.
 
-*Note*: For organization reasons I suggest placing it after `ApplyBrnEffectOnAttack`, but you can also place it at the end of the file.
+**Note**: For organization reasons I suggest placing it after `ApplyBrnEffectOnAttack`, but you can also place it at the end of the file.
+
 
 Anyways, it's time to start using our newly made routine! First, we need to use it whenever the status effects are applied on both the player's and opponent's stats, so let's edit `ApplyStatusEffectOnStats` in [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
 
@@ -136,6 +138,7 @@ Anyways, it's time to start using our newly made routine! First, we need to use 
 +	call ApplyFrbEffectOnSpclAttack
 	jp ApplyBrnEffectOnAttack
 ```
+
 
 And let's go to [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm) to use it whenever the player's and opponent's stats are calculated:
 
@@ -155,6 +158,7 @@ And let's go to [engine/battle/effect_commands.asm](../blob/master/engine/battle
 
 	jp BattleCommand_SwitchTurn
 
+
  CalcEnemyStats:
 
 	...
@@ -170,6 +174,7 @@ And let's go to [engine/battle/effect_commands.asm](../blob/master/engine/battle
 
 	jp BattleCommand_SwitchTurn
 ```
+
 
 Finally, we'll have to use the routine when initially applying the Frostbite status on the opponent. Still, in [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm):
 
@@ -192,7 +197,7 @@ Here `ApplyFrbEffectOnSpclAttack` is being used similarly to how `BattleCommand_
 
 ## 4. Don't immobilize a Pokémon suffering from Frostbite
 
-There are various routines responsible for applying the Freeze status, restarting some subtatus when it happens (like flying and digging) and thawing you with a 10% chance every turn.
+There are various routines responsible for applying the Freeze status, restarting some substatus when it happens (like flying and digging) and thawing you with a 10% chance every turn.
 
 First we'll get rid of the one which stops both the inflicted Pokémon from moving. Let's edit [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm):
 
@@ -259,6 +264,7 @@ First we'll get rid of the one which stops both the inflicted Pokémon from movi
 	...
 ```
 
+
 Now the frostbitten Pokémon can move, but some of their substatus will reset when inflicted by it, which makes sense for a frozen Pokémon but not for a frostbitten one. Let's change this behavior:
 
 ```diff
@@ -286,6 +292,7 @@ Now the frostbitten Pokémon can move, but some of their substatus will reset wh
 ```
 
 We also used the chance to replace the old `WasFrozenText` with the new one we edited.
+
 
 Great! Frostbite works! But there are some leftover routines from the old Freeze status that we need to clean up; to be more specific, `HandleDefrost` is a routine that acts between turns to determine whether the frozen Pokémon should defrost itself or not. We don't need it anymore, so we can safely delete it along with the instances where it's called. For this, go to [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
 
@@ -315,6 +322,7 @@ Great! Frostbite works! But there are some leftover routines from the old Freeze
 -	jp StdBattleTextbox
 ```
 
+
 Also, `wPlayerJustGotFrozen` and `wEnemyJustGotFrozen` were labels used to store a value to indicate that the player/enemy was recently frozen and stop `HandleDefrost` from thawing them in the same turn they were statused, but they're not useful anymore, so we can also delete them. Still in [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
 
 ```diff
@@ -334,7 +342,7 @@ Also, `wPlayerJustGotFrozen` and `wEnemyJustGotFrozen` were labels used to store
 	ld [wCurDamage + 1], a
 ```
 
-And now let's delete the labels from [wram.asm](../blob/master/wram.asm) and allocate empty bytes instead (this is to avoid shifting all the other memory addresses and desync data):
+And now let's delete the labels from [ram/wram.asm](../blob/master/ram/wram.asm) and allocate empty bytes instead (this is to avoid shifting all the other memory addresses and desync data):
 
 ```diff
  wAmuletCoin:: db
@@ -367,8 +375,8 @@ A frozen/sleeping wild Pokémon can't run from battle, but it doesn't make sense
 	jr nz, .Stay
 
 	ld a, [wEnemyMonStatus]
--	and 1 << FRZ | SLP
-+	and SLP
+-	and 1 << FRZ | SLP_MASK
++	and SLP_MASK
 	jr nz, .Stay
 ```
 
@@ -388,8 +396,8 @@ In the next case, you cannot flinch a target that's either frozen or sleeping, b
 
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVar
--	and 1 << FRZ | SLP
-+	and SLP
+-	and 1 << FRZ | SLP_MASK
++	and SLP_MASK
 	jr nz, .fail
 
 	call CheckOpponentWentFirst
@@ -406,8 +414,8 @@ In the next case, you cannot flinch a target that's either frozen or sleeping, b
 
 	ld a, BATTLE_VARS_STATUS_OPP
 	call GetBattleVar
--	and 1 << FRZ | SLP
-+	and SLP
+-	and 1 << FRZ | SLP_MASK
++	and SLP_MASK
 	ret nz
 
 	call CheckOpponentWentFirst
@@ -431,9 +439,9 @@ In the next case, you cannot flinch a target that's either frozen or sleeping, b
 	ld hl, MON_STATUS
 	add hl, bc
 	ld a, [hl]
--	and 1 << FRZ | SLP
+-	and 1 << FRZ | SLP_MASK
 -	jr nz, .fainted_frz_slp
-+	and SLP 
++	and SLP _MASK
 +	jr nz, .fainted_slp
 	and a
 	ret
@@ -456,8 +464,8 @@ If the AI has the `CONTEXT_USE_F` item flag, possesses either a Full Heal or Ful
 	...
  .FailToxicCheck:
 	ld a, [wEnemyMonStatus]
--	and 1 << FRZ | SLP
-+	and SLP
+-	and 1 << FRZ | SLP_MASK
++	and SLP_MASK
 	jp z, .DontUse
 	jp .Use
 ```
@@ -481,8 +489,8 @@ And also let's go to [engine/battle/ai/scoring.asm](../blob/master/engine/battle
 
 	...
  .ok
--	and 1 << FRZ | SLP
-+	and SLP
+-	and 1 << FRZ | SLP_MASK
++	and SLP_MASK
 	ret z
 	call AI_50_50
 	ret c
