@@ -256,7 +256,9 @@ Update data/pokemon/base_stats/zubat.asm
 
 (If it gives an error "`python3: command not found`", you need to install Python 3. It's available as the `python3` package in Cygwin.)
 
-That will format all the base data files correctly, but with zero EV yields. You'll have to fill in the correct values yourself.
+That will format all the base data files correctly, but with zero EV yields. To get the proper EV yields painstakingly formatted by [Nayru62](https://github.com/Nayru62?tab=repositories) you can use her version of [base-evs.py](https://raw.githubusercontent.com/Nayru62/Nayru62-Pokecrystal-Tutorials/main/base_evs_full.py)
+
+Otherwise, you'll have to fill in the correct values yourself.
 
 
 ## 3. Gain EVs from winning battles
