@@ -20,7 +20,7 @@ Edit [constants/collision_constants.asm](../blob/master/constants/collision_cons
 
 ```diff
  ; collision data types (see data/tilesets/*_collision.asm)
- ; TileCollisionTable indexes (see data/collision_permissions.asm)
+ ; TileCollisionTable indexes (see data/collision/collision_permissions.asm)
  COLL_FLOOR             EQU $00
  COLL_01                EQU $01 ; garbage
 +COLL_PUDDLE            EQU $02
@@ -30,7 +30,7 @@ Edit [constants/collision_constants.asm](../blob/master/constants/collision_cons
  ...
 ```
 
-And edit [data/collision_permissions.asm](../blob/master/data/collision_permissions.asm):
+And edit [data/collision/collision_permissions.asm](../blob/master/data/collision/collision_permissions.asm):
 
 ```diff
  TileCollisionTable::
