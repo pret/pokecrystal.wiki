@@ -35,19 +35,19 @@ And edit [data/collision/collision_permissions.asm](../blob/master/data/collisio
 ```diff
  TileCollisionTable::
  ; entries correspond to COLL_* constants
- 	NONTALKABLE  LANDTILE ; COLL_FLOOR
- 	NONTALKABLE  LANDTILE ; COLL_01
--	NONTALKABLE  LANDTILE ; 02
-+	NONTALKABLE  LANDTILE ; COLL_PUDDLE
- 	NONTALKABLE  LANDTILE ; COLL_03
- 	NONTALKABLE  LANDTILE ; COLL_04
- 	NONTALKABLE  LANDTILE ; 05
- 	NONTALKABLE  LANDTILE ; 06
- 	NONTALKABLE  WALLTILE ; COLL_WALL
+ 	db  LANDTILE ; COLL_FLOOR
+ 	db  LANDTILE ; COLL_01
+-	db  LANDTILE ; 02
++	db  LANDTILE ; COLL_PUDDLE
+ 	db  LANDTILE ; COLL_03
+ 	db  LANDTILE ; COLL_04
+ 	db  LANDTILE ; 05
+ 	db  LANDTILE ; 06
+ 	db  WALLTILE ; COLL_WALL
  	...
 ```
 
-Puddles don't do anything when "talked" to (unlike Cut trees or whirlpools, for instance), and can be walked on, so they need to be `NONTALKABLE LANDTILE`.
+Puddles don't do anything when "talked" to (unlike Cut trees or whirlpools, for instance), and can be walked on, so they simply need to be `LAND_TILE`. 
 
 
 ## 2. Design a splashing sound effect
