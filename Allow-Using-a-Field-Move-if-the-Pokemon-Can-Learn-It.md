@@ -1,17 +1,17 @@
 ![lanturn_no_waterfall](https://user-images.githubusercontent.com/110363717/189774794-2f15a7e5-150a-44e0-9704-bd35eb3ff2f8.png)
 ![lanturn_used_waterfall](https://user-images.githubusercontent.com/110363717/189774882-ce9c3f5b-17c2-4e3d-a4de-66a50cb6ed5b.png)
 
-Finally got around to writing this after getting the idea two years ago lol, nearly dying from an extremely rare autoimmune disease has a way of messing with your hobbies. So this code is relatively old, and though I've tested it recently, there may be problems I've missed.
+Finally got around to writing this after getting the idea two years ago lol, having health problems has a way of messing with your hobbies. So this code is relatively old, and though I've tested it recently, there may be problems missed.
 
-This tutorial will allow use of HMs and other Overworld Moves (Rock Smash, Headbutt, Sweet Scent, Dig, Teleport) without pokemon in the party needing to have learned the move, as long as they are capable of learning the move. By default, I also have code that checks for Badges required, and the prescense of the HM/TM of the corresponding move in the bag. These code checks are optional, so if you want an open world you can have it. 
+This tutorial will allow use of HMs and other Field Moves / Overworld Moves (Rock Smash, Headbutt, Sweet Scent, Dig, Teleport) without pokemon in the party needing to have learned the move, as long as they are capable of learning the move. By default, I also have code that checks for Badges required, and the presence of the HM/TM of the corresponding move in the bag. These code checks are optional, so if you want an open world you can have it. 
 
-For the TM overworld moves, my assumption is that you've already implemented [Infinitely reusable TMs](Infinitely-reusable-TMs) so that once you aquire the TMs, they are permanent in the bag. If you do not wish to have [Infinitely reusable TMs](Infinitely-reusable-TMs) or to tie the use of the TM Overworld moves to needing to have a copy of the TM in the bag, you can link them to badges if you'd like, or have no other requirements except having a pokemon capable of learning the move.
+For the TM Field moves, my assumption is that you've already implemented [Infinitely reusable TMs](Infinitely-reusable-TMs) so that once you acquire the TMs, they are permanent in the bag. If you do not wish to have [Infinitely reusable TMs](Infinitely-reusable-TMs) or to tie the use of the TM Field moves to needing to have a copy of the TM in the bag, you can link them to badges if you'd like, or have no other requirements except having a Pokemon capable of learning the move.
 
-A major feature of this tutorial is adding location checks when populating the Pokemon Submenu, so that the submenu does not get cluttered with Overworld moves in situations where you can't even use them anyways.
+A major feature of this tutorial is adding location checks when populating the Pokemon Submenu, so that the Submenu does not get cluttered with Field Moves in situations where you can't even use them anyways.
 
 Please Note: There is a graphical glitch if you try to clear a Whirlpool without the required badge, but the glitch seems to be harmless. This does not happen with the Pokecrystal16 code base.
 
-This code should be compatible with most other features. Edits will be needed to work with Pokecrystal16. Will add those to this tutorial when I can. You can also easily adapt this tutorial to be compatible with add new Overworld moves you may add or remove. Similarly, if you change the TMs or Move Tutor Moves of the game, you may not need to make any edits at all. 
+This code should be compatible with most other features. Edits are needed to work with Pokecrystal16 or Polished Crystal. You can also easily adapt this tutorial to be compatible with any [new Field Moves](Add-a-new-field-move-effect) you may add or remove. Similarly, if you change the TMs or Move Tutor Moves of the game, very simple edits are all that should be required.
 
 ## Contents
 
@@ -39,16 +39,14 @@ This code should be compatible with most other features. Edits will be needed to
 Edit [engine\events\overworld.asm](../blob/master/engine/events/overworld.asm):
 
 Starting off, this function mirrors a lot of other functions in the codebase that cycle through each Pokemon in the party. 
-NOTE: It's important to remeber that the Move in question must be loaded into register ```d``` before calling this function!!!!
+NOTE: It's important to remember that the Move in question must be loaded into register ```d``` before calling this function!!!!
 We get the species and skip the mon if the species is 0 (empty party slot/end of party) or if it's an egg. Once we have the species in ```wCurPartySpecies``` via ```ld [wCurPartySpecies], a```  we ```farcall CanLearnTMHMMove``` which is the function that's used when you try to teach a Pokemon a TM or HM, so it's perfect for our uses here. The result is given in register ```c``` which we check. 
 
 If the mon we're currently checking can learn the Move in ```d```, we return with the index of the party mon in ```wCurPartyMon```, zero out register ```a``` and don't bother checking the rest of the party.
 
-If the TM/HM/Move tutor check fails, we then check the Mon's Level-up Moveset. This code is actually adapted from ax6 and Vulcandth's Pokecrystal16, and we also use the same code in the mon submenu!
+If the TM/HM/Move tutor check fails, we then check the Mon's Level-up Moveset. This code is actually adapted from ax6 and Vulcandth's Pokecrystal16, and we also use the same code in the Mon Submenu!
 
-All we do is check to see if the pokemon is capabale of evolving, and if so, skip over the evolution data so we start at the Level up moves. If we find the move, we exit early. If we read a 0 for the Lvl-learned part of the entry, we know we've reached the end of the learnset, and exit because we obviously didn't find the move we're looking for.
-
-If we fail to find a mon in the party that can learn the Move, the Carry Flag is set via ```scf``` before we return.
+All we do is check to see if the pokemon is capable of evolving, and if so, skip over the evolution data so we start at the Level up moves. If we find the move, we exit early. If we read a 0 for the Lvl-learned part of the entry, we know we've reached the end of the learnset, and exit because we obviously didn't find the move we're looking for. If we fail to find a mon in the party that can learn the Move, the Carry Flag is set via ```scf``` before we return.
 
 ```diff
 CheckPartyMove:
@@ -174,7 +172,6 @@ FieldMoveFailed:
 Edit [engine\events\overworld.asm](../blob/master/engine/events/overworld.asm):
 
 Most of the functions we're editing in ```/engine/events/overworld.asm``` will mirror each other. 
-
 Not much is needed to implement our new ```CheckPartyCanLearnMove``` function. 
 
 First, we need to move the ```CheckPartyMove``` function to the end of the sequence, since it simply checks in any mons in the Party have the Move loaded into ```d``` as one of their 4 learned moves. Instead of checking this first thing, we move it to after ```CheckPartyCanLearnMove```. So now the function flows like this whenever the player interacts with a Cut Tree:
@@ -183,6 +180,8 @@ Step 1) Check if we have Hivebadge. If not, don't bother checking anything else,
 Step 2) Check if we have the CUT HM in the bag. If not, don't bother checking anything else, just exit with failure.
 Step 3) Check if a Pokemon in the Party can learn CUT. If yes, we are done and jump to ```.yes``` and the Cut Tree will be cut. If not, we fallthrough to Step 4.
 Step 4) Check if a Pokemon in the Party knows CUT. If not, we fail, and the Cut Tree cannot be Cut. If yes, we fallthrough to ```.yes``` and the Cut Tree will be cut.
+
+In each step, pay attention to the logic checks done at the end of the step. If you ever want to customize the order or type of checks you want for the Field Moves or all the Field Moves, take the time to review the logic flow and make sure it's what you want.
 
 ```diff
 TryCutOW::
@@ -229,7 +228,7 @@ TryCutOW::
 	ret
 ```
 
-Technically, you COULD assume that no Pokemon could have an Overworld move in their moveset without being able to learn it, so Step 4 could be safely deleted if you're sure that it could never happen. I am leaving it in the interest of compatibility and testing reasons. But if you are confident you don't need this check, you could modify this and the rest of the functions to look like: 
+Technically, you COULD assume that no Pokemon could have an Overworld move in their moveset without being able to learn it, so Step 4 could be safely deleted if you're sure that it could never happen. I am leaving it in the interest of compatibility and testing reasons. There's also the case of special/event Pokemon like Surfing/Flying Pikachu. Since Pikachu can't normally learn Surf or Fly, if you remove the ```CheckPartyMove``` step then Pikachu won't be able to use Surf/Fly in the Overworld, for example. But if you are confident you don't need this check, you could modify this and the rest of the functions to look like: 
 
 ```diff
 TryCutOW::
@@ -700,15 +699,10 @@ A small change is that we now check TM/HM/Move tutor moves in a seperate functio
 Individual Steps:
 
 Step 1: Badge Check
-
 Step 2: Location Check
-
 Step 3: Check if Mon knows Move. If yes, skip to adding move to submenu. if no, go to step 4
-
 Step 4: Check for TM/HM in bag
-
 Step 5: Check if Mon can learn move from TM/HM/Move Tutor. If yes, add to submenu. if no, check LVL-UP
-
 Step 6: Check if Mon can learn move from LVL-UP. If this step fails, return without adding move to submenu
 
 
@@ -1002,4 +996,86 @@ Here is an example with Fly:
 
 ## 18. OPTIONAL New Pokecrystal16 Compatibility
 
-Will be here shortly
+First things first, in **BOTH** ```/engine/events/overworld.asm``` and ```/engine/pokemon/mon_submenu.asm``` we are consolidating the three functions that we used to check the Pokemons' Level-Up Learnsets: ```CheckLvlUpMoves```, ```SkipEvolutions```, and ```GetNextEvoAttackByte```. We can do this because I originally derived these three functions from the Functionality added into Pokecrystal16! So we are returning to that nice crisp native environment.
+
+This is the new all-in-one function that BOTH files will be using, be sure to give them different names to avoid a build error!
+
+```diff
++CheckLvlUpMoves:
++	ld d, a
++	ld a, [wTempSpecies]
++	call GetPokemonIndexFromID
++	ld b, h
++	ld c, l
++	ld hl, EvosAttacksPointers
++	ld a, BANK(EvosAttacksPointers)
++	call LoadDoubleIndirectPointer
++	ld [wStatsScreenFlags], a ; bank
++	call FarSkipEvolutions
++.learnset_loop
++	call GetFarByte
++	cp 0
++	jr z, .notfound
++	inc hl
++	call GetFarWord
++	call GetMoveIDFromIndex
++	cp d
++	jr z, .found
++	inc hl
++	inc hl
++	jr .learnset_loop
++
++.found
++	xor a
++	ret ; move is in lvl up learnset
++.notfound
++	scf ; move isnt in lvl up learnset
++	ret
+``` 
+
+The only other changes needed are changing all places we load the Field Move into the ```a``` register before calling one of our functions. We need to instead load the Field Move into ```hl``` then translate the Move Index into the Move ID so our functions can use them. This is how the native Pokecrystal16 functions do it so we do it the same way, and it works perfectly. Here is an example with Dig:
+
+```diff
+CanUseDig:
+	call GetMapEnvironment
+	cp CAVE
+	jr z, .valid_location
+	cp DUNGEON
+	ret nz ; fail, not inside cave or dungeon
+
+.valid_location
+-       ld a, DIG
++	ld hl, DIG
++	call GetMoveIDFromIndex
+	call CheckMonKnowsMove
+	and a
+	jr z, .yes
+
+	ld a, TM_DIG
+	ld [wCurItem], a
+	ld hl, wNumItems
+	call CheckItem
+	ret nc ; .fail ; TM not in bag
+
+-       ld a, DIG
++	ld hl, DIG
++	call GetMoveIDFromIndex
+	call CheckMonCanLearn_TM_HM
+	jr c, .yes
+
+-       ld a, DIG
++	ld hl, DIG
++	call GetMoveIDFromIndex
+	call Submenu_CheckLvlUpMoves
+	ret c ; fail
+.yes
+	ld a, MONMENUITEM_DIG
+	call AddMonMenuItem
+	ret
+```
+
+You will need to do this in ```/engine/events/overworld.asm``` for: ```TryCutOW::```, ```HasRockSmash:```, ```TryHeadbuttOW::```, ```TrySurfOW::```, ```TryWhirlpoolOW::```, and ```TryWaterfallOW::```.
+
+In ```/engine/pokemon/mon_submenu.asm``` we need to edit these functions: ```CanUseFlash:```, ```CanUseFly:```, ```CanUseDig:```, ```Can_Use_Sweet_Scent:```, ```CanUseTeleport:```, ```CanUseSoftboiled:```, and ```CanUseMilkdrink:```.
+
+That's it! Plus any custom Field Move functions you may add.       
