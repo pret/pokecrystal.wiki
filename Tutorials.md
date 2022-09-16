@@ -98,8 +98,8 @@ Tutorials may use diff syntax to show edits:
 - [Force Set battle style or forbid item usage in battle](Force-Set-battle-style-or-forbid-item-usage-in-battle)
 - [Make new battle text to distinguish status move misses and fails](Make-new-battle-text-to-distinguish-status-move-misses-and-fails)
 - [Restore and localize the Japanese move grammar table](Restore-and-localize-the-Japanese-move-grammar-table)
-- [Kurt Finishes Apricorn Pokeballs Instantly](Kurt-Makes-Pokeballs-Instantly)
-- [More Bountiful Fruit Tree Harvests](More-Bountiful-Fruit-Tree-Harvests)
+- [Kurt finishes Apricorn Pokeballs instantly](Kurt-Makes-Pokeballs-Instantly)
+- [Harvest multiple items from fruit trees](More-Bountiful-Fruit-Tree-Harvests)
 
 ## Removing features
 
@@ -159,7 +159,7 @@ Tutorials may use diff syntax to show edits:
 - [Tweak ReadNoiseSample so Generation I music sounds properly](Fix-ReadNoiseSample-'inc-a'-distorting-channel-4-percussion)
 - [Create Battle Palettes for Different Times of Day](Create-Battle-Palettes-for-Different-Times-of-Day)
 - [Improving the Swarm System](Improving-the-Swarm-System)
-- [Allow Using a Field Move if the Pokemon Can Learn It](Allow-Using-a-Field-Move-if-the-Pokemon-Can-Learn-It)
+- [Allow using a field move if the Pokemon can learn it](Allow-Using-a-Field-Move-if-the-Pokemon-Can-Learn-It)
 
 ## Legacy Compatibility
 
