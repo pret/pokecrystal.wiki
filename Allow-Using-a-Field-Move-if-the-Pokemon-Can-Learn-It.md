@@ -1,13 +1,7 @@
-![bayleef_moves](https://user-images.githubusercontent.com/110363717/189774774-7e647b09-120f-4c19-8246-76544354d3e7.png)
-![bayleef_flash_sweetscet](https://user-images.githubusercontent.com/110363717/189774834-888eabfc-7a0e-4de0-af56-1ffec610144d.png)
-
-
 ![lanturn_no_waterfall](https://user-images.githubusercontent.com/110363717/189774794-2f15a7e5-150a-44e0-9704-bd35eb3ff2f8.png)
 ![lanturn_used_waterfall](https://user-images.githubusercontent.com/110363717/189774882-ce9c3f5b-17c2-4e3d-a4de-66a50cb6ed5b.png)
 
-
-
-Finally got around to writing this after getting the idea two years ago lol, nearly dying from an extremely rare autoimmune disease has a way of messing with your hobbies. So this code is relatively old, and though I've tested it recently, there may be problems I've missed. Feel free to DM me in the Pret Discord or just post the issues to the Main Pokecrystal channel! 
+Finally got around to writing this after getting the idea two years ago lol, nearly dying from an extremely rare autoimmune disease has a way of messing with your hobbies. So this code is relatively old, and though I've tested it recently, there may be problems I've missed.
 
 This tutorial will allow use of HMs and other Overworld Moves (Rock Smash, Headbutt, Sweet Scent, Dig, Teleport) without pokemon in the party needing to have learned the move, as long as they are capable of learning the move. By default, I also have code that checks for Badges required, and the prescense of the HM/TM of the corresponding move in the bag. These code checks are optional, so if you want an open world you can have it. 
 
@@ -15,7 +9,7 @@ For the TM overworld moves, my assumption is that you've already implemented [In
 
 A major feature of this tutorial is adding location checks when populating the Pokemon Submenu, so that the submenu does not get cluttered with Overworld moves in situations where you can't even use them anyways.
 
-Please Note: There is a graphical glitch if you try to clear a Whirlpool without the required badge, but the glitch seems to be harmless. Just keep this in mind, and let me know if there are any issues that come up! I'm very active on the Pret Discord.
+Please Note: There is a graphical glitch if you try to clear a Whirlpool without the required badge, but the glitch seems to be harmless. This does not happen with the Pokecrystal16 code base.
 
 This code should be compatible with most other features. Edits will be needed to work with Pokecrystal16. Will add those to this tutorial when I can. You can also easily adapt this tutorial to be compatible with add new Overworld moves you may add or remove. Similarly, if you change the TMs or Move Tutor Moves of the game, you may not need to make any edits at all. 
 
@@ -186,11 +180,8 @@ Not much is needed to implement our new ```CheckPartyCanLearnMove``` function.
 First, we need to move the ```CheckPartyMove``` function to the end of the sequence, since it simply checks in any mons in the Party have the Move loaded into ```d``` as one of their 4 learned moves. Instead of checking this first thing, we move it to after ```CheckPartyCanLearnMove```. So now the function flows like this whenever the player interacts with a Cut Tree:
 
 Step 1) Check if we have Hivebadge. If not, don't bother checking anything else, just exit with failure.
-
 Step 2) Check if we have the CUT HM in the bag. If not, don't bother checking anything else, just exit with failure.
-
 Step 3) Check if a Pokemon in the Party can learn CUT. If yes, we are done and jump to ```.yes``` and the Cut Tree will be cut. If not, we fallthrough to Step 4.
-
 Step 4) Check if a Pokemon in the Party knows CUT. If not, we fail, and the Cut Tree cannot be Cut. If yes, we fallthrough to ```.yes``` and the Cut Tree will be cut.
 
 ```diff
@@ -966,7 +957,10 @@ These two are special. We only check if the pokemon knows the move, they don't r
 
 That's it for most people. IF you want to adapt this for Polished Crystal or Pokecrystal16, keep reading. If not, good luck! This is a long but hopefully straightforward tutorial that should make you comfortable editing to suit your preferences and needs for your rom hack.
 
-If you have problems, please be VERY SPECIFIC with what code base you're using, what your goal is, and what changes you've made so far! It will be much easier to help you that way. Please reach out to me (Nayru62) on the pret Discord in the pokecrystal channel.
+If you have any questions, you can find help in the Pret discord server. If you have problems, please be VERY SPECIFIC with what code base you're using, what your goal is, and what changes you've made so far! It will be much easier to help you that way.
+
+![bayleef_moves](https://user-images.githubusercontent.com/110363717/189774774-7e647b09-120f-4c19-8246-76544354d3e7.png)
+![bayleef_flash_sweetscet](https://user-images.githubusercontent.com/110363717/189774834-888eabfc-7a0e-4de0-af56-1ffec610144d.png)
 
 ## 17. OPTIONAL TM Flag Array or Polished Crystal Compatibility
 
@@ -1009,5 +1003,3 @@ Here is an example with Fly:
 ## 18. OPTIONAL New Pokecrystal16 Compatibility
 
 Will be here shortly
-
-Let me know if you have any questions, you can find me in the Pret discord server.
