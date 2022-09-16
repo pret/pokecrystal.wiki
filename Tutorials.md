@@ -99,7 +99,7 @@ Tutorials may use diff syntax to show edits:
 - [Make new battle text to distinguish status move misses and fails](Make-new-battle-text-to-distinguish-status-move-misses-and-fails)
 - [Restore and localize the Japanese move grammar table](Restore-and-localize-the-Japanese-move-grammar-table)
 - [Kurt finishes Apricorn Pokeballs instantly](Kurt-Makes-Pokeballs-Instantly)
-- [Harvest multiple items from fruit trees](More-Bountiful-Fruit-Tree-Harvests)
+- [Harvest multiple items from fruit trees](Harvest-multiple-items-from-fruit-trees)
 
 ## Removing features
 
