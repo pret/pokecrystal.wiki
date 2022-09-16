@@ -1,5 +1,4 @@
-![lanturn_no_waterfall](https://user-images.githubusercontent.com/110363717/189774794-2f15a7e5-150a-44e0-9704-bd35eb3ff2f8.png)
-![lanturn_used_waterfall](https://user-images.githubusercontent.com/110363717/189774882-ce9c3f5b-17c2-4e3d-a4de-66a50cb6ed5b.png)
+![lanturn_no_waterfall](https://user-images.githubusercontent.com/110363717/189774794-2f15a7e5-150a-44e0-9704-bd35eb3ff2f8.png) ![lanturn_used_waterfall](https://user-images.githubusercontent.com/110363717/189774882-ce9c3f5b-17c2-4e3d-a4de-66a50cb6ed5b.png)
 
 Finally got around to writing this after getting the idea two years ago lol, having health problems has a way of messing with your hobbies. So this code is relatively old, and though I've tested it recently, there may be problems missed.
 
