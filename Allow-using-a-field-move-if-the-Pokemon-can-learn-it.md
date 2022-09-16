@@ -35,7 +35,7 @@ This code should be compatible with most other features. Edits are needed to wor
 
 ## 1. Adding the New CanPartyLearnMove Function we'll be using
 
-Edit [engine\events\overworld.asm](../blob/master/engine/events/overworld.asm):
+Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 
 Starting off, this function mirrors a lot of other functions in the codebase that cycle through each Pokemon in the party. 
 NOTE: It's important to remember that the Move in question must be loaded into register ```d``` before calling this function!!!!
@@ -168,7 +168,7 @@ FieldMoveFailed:
 
 ## 2. TryCutOW
 
-Edit [engine\events\overworld.asm](../blob/master/engine/events/overworld.asm):
+Edit [engin/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 
 Most of the functions we're editing in ```/engine/events/overworld.asm``` will mirror each other. 
 Not much is needed to implement our new ```CheckPartyCanLearnMove``` function. 
@@ -257,7 +257,7 @@ Similarly, if you don't want to make the use of HM Overworld moves dependant on 
 
 ## 3. TrySurfOW
 
-Edit [engine\events\overworld.asm](../blob/master/engine/events/overworld.asm):
+Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 
 Nothing too different from ```TryCutOW```, Surf just has additional checks at the beginning that we don't need to mess with. After those, we still apply the same 4-Step checks.
 
@@ -313,7 +313,7 @@ TrySurfOW::
 ```
 ## 4. TryWaterfallOW
 
-Edit [engine\events\overworld.asm](../blob/master/engine/events/overworld.asm):
+Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 
 Nothing special to note here. Same 4-Steps, moving the ```CheckPartyMove``` code to be the last check instead of the first.
 
@@ -351,7 +351,7 @@ TryWaterfallOW::
 
 ## 5. TryStrengthOW
 
-Edit [engine\events\overworld.asm](../blob/master/engine/events/overworld.asm):
+Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 
 Same thing for Strength, we move ```CheckPartyMove``` code to be Step 4 instead of the first thing checked.
 
@@ -391,7 +391,7 @@ TryStrengthOW:
 
 ## 6. TryWhirlpoolOW
 
-Edit [engine\events\overworld.asm](../blob/master/engine/events/overworld.asm):
+Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 
 Whirlpool has more complicated functions surrounding ```TryWhirlpoolOW``` but according to my testing, they don't actually do much if anything. However, there is a problem SOMEWHERE, considering there's a small graphical bug with my code here. If you examine a Whirlpool without having the badge or the TM (either or both) the text box goes yellow then blue the next time you examine it. As far as I can tell, it doesn't do anything else besides this color thing. But if anyone finds the source of this bug, a solution or work around, please let me know or directly edit this tutorial if you're sure!
 
@@ -442,9 +442,9 @@ TryWhirlpoolOW::
 
 ## 7. TryHeadbuttOW
 
-Edit [engine\events\overworld.asm](../blob/master/engine/events/overworld.asm):
+Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 
-Now we're done with the HMs and onto the TM Overworld moves! Nothing too different, except no more badge checks (unless you want to add a badge check, feel free!) 
+Now we're done with the HMs and onto the TM Field moves! Nothing too different, except no more badge checks (unless you want to add a badge check, feel free!) 
 
 ```diff
 TryHeadbuttOW::
@@ -478,9 +478,9 @@ TryHeadbuttOW::
 
 ## 8. HasRockSmash
 
-Edit [engine\events\overworld.asm](../blob/master/engine/events/overworld.asm):
+Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 
-Pretty Self explanitory at this point, you're an expert!
+Pretty Self explanatory at this point, you're an expert!
 
 ```diff
 HasRockSmash:
@@ -517,7 +517,7 @@ HasRockSmash:
 
 ## 9. Editing the Pokemon Submenu
 
-Edit [engine\pokemon\mon_submenu.asm](../blob/master/engine/pokemon/mon_submenu.asm):
+Edit [engine/pokemon/mon_submenu.asm](../blob/master/engine/pokemon/mon_submenu.asm):
 
 The main differences between the submenu and the interaction moves are that the submenu doesn't check the whole party at once. When we click the party Mon from our list in the party menu, the submenu is populated at that moment, for that single pokemon. We are only checking one mon at a time. Normally, this function, ```GetMonSubmenuItems``` checks the 4 moves of the pokemon. We remove that code and use it later as a seperate function used by these new functions we've called below.
 
@@ -575,7 +575,7 @@ GetMonSubmenuItems:
 
 ## 10. New Submenu Functions
 
-Edit [engine\pokemon\mon_submenu.asm](../blob/master/engine/pokemon/mon_submenu.asm):
+Edit [engine/pokemon/mon_submenu.asm](../blob/master/engine/pokemon/mon_submenu.asm):
 
 I put all these functions at the end of the file.
 
@@ -681,7 +681,7 @@ The code for ```CheckMonKnowsMove``` is pretty much exactly what we removed from
 
 ## 11. Flash
 
-Edit [engine\pokemon\mon_submenu.asm](../blob/master/engine/pokemon/mon_submenu.asm):
+Edit [engine/pokemon/mon_submenu.asm](../blob/master/engine/pokemon/mon_submenu.asm):
 
 Again, I put ALL the following functions at the end of the file for convinience.
 
@@ -754,7 +754,7 @@ Step 6: Check if Mon can learn move from LVL-UP. If this step fails, return with
 
 ## 12. Fly
 
-Edit [engine\pokemon\mon_submenu.asm](../blob/master/engine/pokemon/mon_submenu.asm):
+Edit [engine/pokemon/mon_submenu.asm](../blob/master/engine/pokemon/mon_submenu.asm):
 
 Almost identical to Flash, except the Location check is simply if the Player is outdoors or not.
 
@@ -803,7 +803,7 @@ Almost identical to Flash, except the Location check is simply if the Player is 
 
 ## 13. Sweet Scent
 
-Edit [engine\pokemon\mon_submenu.asm](../blob/master/engine/pokemon/mon_submenu.asm):
+Edit [engine/pokemon/mon_submenu.asm](../blob/master/engine/pokemon/mon_submenu.asm):
 
 No badge check needed, first we check if the location is appropiate. Thankfully we can use already existing functions that determine if Sweet Scent will work or not, and use them here to check the location. Sweet scent will only work in caves if we're not sliding on ice, or in a patch of grass, or in a dungeon with an encounter rate like Ilex Forest.
 
@@ -848,7 +848,7 @@ No badge check needed, first we check if the location is appropiate. Thankfully 
 
 ## 14. Dig
 
-Edit [engine\pokemon\mon_submenu.asm](../blob/master/engine/pokemon/mon_submenu.asm):
+Edit [engine/pokemon/mon_submenu.asm](../blob/master/engine/pokemon/mon_submenu.asm):
 Pretty simple, Dig is a TM so we do check for it in Step 3. First check is the location check, Dig will fail if not in a cave or a dungeon like the Rocket Hideout.
 
 ```diff
@@ -891,7 +891,7 @@ Pretty simple, Dig is a TM so we do check for it in Step 3. First check is the l
 
 ## 15. Teleport
 
-Edit [engine\pokemon\mon_submenu.asm](../blob/master/engine/pokemon/mon_submenu.asm):
+Edit [engine/pokemon/mon_submenu.asm](../blob/master/engine/pokemon/mon_submenu.asm):
 
 Pretty simple. The location check for Teleport is that we're outdoors. Teleport will fail if you try to use it indoors or in a cave. There's no TM or Move Tutor for Teleport so we don't have the ```CheckMonCanLearn_TM_HM``` step. Feel free to add it if you make Teleport into a TM, or add a badge check if you feel it's appropiate.
 
@@ -920,7 +920,7 @@ Pretty simple. The location check for Teleport is that we're outdoors. Teleport 
 
 ## 16. Softboiled and Milk Drink
 
-Edit [engine\pokemon\mon_submenu.asm](../blob/master/engine/pokemon/mon_submenu.asm):
+Edit [engine/pokemon/mon_submenu.asm](../blob/master/engine/pokemon/mon_submenu.asm):
 
 These two are special. We only check if the pokemon knows the move, they don't require badges (unless you want them to) and they don't have TMs or Move Tutor moves. But even if they did, the Pokemon would still need to actually know the move. In order to use these moves on the submenu, PP is consumed. So the Mon needs to actually know the move or else they will fail and not do anything. So we will only show them on the submenu if the Pokemon knows the move.
 
