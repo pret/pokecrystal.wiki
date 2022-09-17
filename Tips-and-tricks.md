@@ -10,6 +10,7 @@ This page is for small hints about how to edit pokecrystal that don't need an en
 - [Enemy trainers have maximum happiness for a powerful Return](#enemy-trainers-have-maximum-happiness-for-a-powerful-return)
 - [Lowercasing Pokémon names cuts off their first letter](#lowercasing-pokémon-names-cuts-off-their-first-letter)
 - [Pan in cutscenes by making the player invisible](#pan-in-cutscenes-by-making-the-player-invisible)
+- [Align sprites to the tile grid](#align-sprites-to-the-tile-grid)
 - [Prevent NPCs' heads from flipping when they walk down](#prevent-NPCs-heads-from-flipping-when-they-walk-down)
 - [Use HG/SS behavior for fainting without saving on the S.S. Aqua](#use-hgss-behavior-for-fainting-without-saving-on-the-s.s.-aqua)
 - [Use more space in the home bank](#use-more-space-in-the-home-bank)
@@ -154,6 +155,37 @@ And to make the player visible again and disappear the placeholder:
 ```
 
 In between those script snippets, you can move the player around to look like the camera is panning around the map.
+
+
+## Align sprites to the tile grid
+
+Sprites such as NPCs, item balls, Berry trees, etc are shifted 4 pixels higher than the background tile grid. To align them exactly on the tile grid, as they were in [the Space World 1997 demo](https://github.com/pret/pokegold-spaceworld), edit [engine/overworld/map_objects.asm](../blob/master/engine/overworld/map_objects.asm):
+
+```diff
+ 	ld hl, OBJECT_SPRITE_X
+ 	add hl, bc
+ 	ld a, [hl]
+ 	ld hl, OBJECT_SPRITE_X_OFFSET
+ 	add hl, bc
+ 	add [hl]
+ 	add 8
+ 	ld e, a
+ 	ld a, [wPlayerBGMapOffsetX]
+ 	add e
+ 	ldh [hCurSpriteXPixel], a
+ 	ld hl, OBJECT_SPRITE_Y
+ 	add hl, bc
+ 	ld a, [hl]
+ 	ld hl, OBJECT_SPRITE_Y_OFFSET
+ 	add hl, bc
+ 	add [hl]
+-	add 12
++	add 16
+ 	ld e, a
+ 	ld a, [wPlayerBGMapOffsetY]
+ 	add e
+ 	ldh [hCurSpriteYPixel], a
+```
 
 
 ## Prevent NPCs' heads from flipping when they walk down
