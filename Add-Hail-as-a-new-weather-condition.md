@@ -221,7 +221,7 @@ Edit [constants/move_effect_constants.asm](../blob/master/constants/move_effect_
 	const EFFECT_FLY
 	const EFFECT_DEFENSE_CURL
 +	const EFFECT_BLIZZARD
- NUM_MOVE_EFECTS EQU const_value
+ DEF NUM_MOVE_EFFECTS EQU const_value
 ```
 
 Edit [data/moves/moves.asm](../blob/master/data/moves/moves.asm):
@@ -229,26 +229,30 @@ Edit [data/moves/moves.asm](../blob/master/data/moves/moves.asm):
 ```diff
  Moves:
  ; entries correspond to constants/move_constants.asm
-	...
+ 	table_width MOVE_LENGTH, Moves
+ 	...
 	move ICE_BEAM,     EFFECT_FREEZE_HIT,         95, ICE,          100, 10,  10
 -	move BLIZZARD,     EFFECT_FREEZE_HIT,        120, ICE,           70,  5,  10
 +	move BLIZZARD,     EFFECT_BLIZZARD,          120, ICE,           70,  5,  10
 	move PSYBEAM,      EFFECT_CONFUSE_HIT,        65, PSYCHIC_TYPE, 100, 20,  10
+ 	...
+ 	assert_table_length NUM_ATTACKS
 ```
 
-For the effect pointer, we will reuse FreezeHit, since for the purposes of what commands the move will call, it is functionally identical to that effect. We don't need to copy it for a new redundant effect.
+For the effect pointer, we will reuse `FreezeHit`, since for the purposes of what commands the move will call, it is functionally identical to that effect. We don't need to copy it for a new redundant effect.
 
 Edit [data/moves/effects_pointers.asm](../blob/master/data/moves/effects_pointers.asm):
 
 ```diff
  MoveEffectsPointers:
  ; entries correspond to EFFECT_* constants
+ 	table_width 2, MoveEffectsPointers
 	...
 	dw BeatUp
 	dw Fly
 	dw DefenseCurl
 +	dw FreezeHit ; for Blizzard, purposefully with different EFFECT_* constant
-	assert_table_length NUM_MOVE_EFECTS
+	assert_table_length NUM_MOVE_EFFECTS
 ```
 
 Now we can check for this move effect when performing the accuracy checks, similar to how Thunder works in rain.
@@ -289,7 +293,8 @@ Edit `BattleCommand_CheckHit` in [engine/battle/effect_commands.asm](../blob/mas
 	...
 ```
 
-`BattleCommand_CheckHit` is the routine which checks/decides whether any move (with some exceptions) will connect or not. There are special cases, such as Thunder in rain or having the "Locked-On" substatus. Here we add a subroutine which checks whether it's Blizzard (or more specifically, a move that has the effect EFFECT_BLIZZARD) and it's hailing, in which case it completely bypasses the accuracy check.
+`BattleCommand_CheckHit` is the routine which checks/decides whether any move (with some exceptions) will connect or not. There are special cases, such as Thunder in rain or having the "Locked-On" substatus. Here we add a subroutine which checks whether it's Blizzard (or more specifically, a move that has the effect `EFFECT_BLIZZARD`) and it's hailing, in which case it completely bypasses the accuracy check.
+
 
 ## 5. Halve Solar Beam's power during Hail
 
@@ -297,21 +302,21 @@ During hail, Solar Beam's power is reduced by 50%, so we need to implement this.
 
 ```diff
  WeatherTypeModifiers:
-	db WEATHER_RAIN, WATER, MORE_EFFECTIVE
-	db WEATHER_RAIN, FIRE,  NOT_VERY_EFFECTIVE
-	db WEATHER_SUN,  FIRE,  MORE_EFFECTIVE
-	db WEATHER_SUN,  WATER, NOT_VERY_EFFECTIVE
-	db -1 ; end
-
+ 	db WEATHER_RAIN, WATER, MORE_EFFECTIVE
+ 	db WEATHER_RAIN, FIRE,  NOT_VERY_EFFECTIVE
+ 	db WEATHER_SUN,  FIRE,  MORE_EFFECTIVE
+ 	db WEATHER_SUN,  WATER, NOT_VERY_EFFECTIVE
+ 	db -1 ; end
+ 
  WeatherMoveModifiers:
-	db WEATHER_RAIN, EFFECT_SOLARBEAM, NOT_VERY_EFFECTIVE
+ 	db WEATHER_RAIN, EFFECT_SOLARBEAM, NOT_VERY_EFFECTIVE
 +	db WEATHER_HAIL, EFFECT_SOLARBEAM, NOT_VERY_EFFECTIVE
-	db -1 ; end
+ 	db -1 ; end
 ```
 
 ## 6. Add move that triggers the weather condition
 
-We have successfully added a weather condition that we can never trigger. Let's fix that by introducing a new move, Hail. You can follow [this tutorial](https://github.com/pret/pokecrystal/wiki/Add-a-new-move) to learn how to add a new move, with the caveat that it should have a new move effect which we will implement, EFFECT_HAIL. Its battle properties are `HAIL, EFFECT_HAIL, 0, ICE, 100, 10, 0`. Let's define what this effect does.
+We have successfully added a weather condition that we can never trigger. Let's fix that by introducing a new move, Hail. You can follow [this tutorial](https://github.com/pret/pokecrystal/wiki/Add-a-new-move) to learn how to add a new move, with the caveat that it should have a new move effect which we will implement, `EFFECT_HAIL`. Its battle properties are `HAIL, EFFECT_HAIL, 0, ICE, 100, 10, 0`. Let's define what this effect does.
 
 Modify [constants/move_effect_constants.asm](../blob/master/constants/move_effect_constants.asm) again:
 
@@ -324,21 +329,22 @@ Modify [constants/move_effect_constants.asm](../blob/master/constants/move_effec
 	const EFFECT_DEFENSE_CURL
 	const EFFECT_BLIZZARD
 +	const EFFECT_HAIL
- NUM_MOVE_EFECTS EQU const_value
+ DEF NUM_MOVE_EFFECTS EQU const_value
 ```
 
 Edit [data/moves/effects_pointers.asm](../blob/master/data/moves/effects_pointers.asm) again:
 
 ```diff
-MoveEffectsPointers:
-; entries correspond to EFFECT_* constants
+ MoveEffectsPointers:
+ ; entries correspond to EFFECT_* constants
+ 	table_width 2, MoveEffectsPointers
 	...
 	dw BeatUp
 	dw Fly
 	dw DefenseCurl
 	dw FreezeHit ; for Blizzard, purposefully with different EFFECT_* constant
 +	dw Hail
-	assert_table_length NUM_MOVE_EFECTS
+ 	assert_table_length NUM_MOVE_EFFECTS
 ```
 
 Edit [data/moves/effects.asm](../blob/master/data/moves/effects.asm):
@@ -379,7 +385,7 @@ Edit [macros/scripts/battle_commands.asm](../blob/master/macros/scripts/battle_c
  	command startloop               ; ae
  	command curl                    ; af
 +	command starthail               ; b0
-NUM_EFFECT_COMMANDS EQU const_value - 1
+ DEF NUM_EFFECT_COMMANDS EQU const_value - 1
 
 	const_def -1, -1
 	command endmove                 ; ff
@@ -391,6 +397,7 @@ Edit [data/battle/effect_command_pointers.asm](../blob/master/data/battle/effect
 ```diff
  BattleCommandPointers:
  ; entries correspond to macros/scripts/battle_commands.asm
+ 	table_width 2, BattleCommandPointers
 	...
 	dw BattleCommand_SuperEffectiveLoopText
 	dw BattleCommand_StartLoop
@@ -438,6 +445,7 @@ Edit [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_com
 ```
 
 This routine simply loads the weather with the hail constant we defined, and sets its remaining turns to 5; in case hail is already set up, it'll fail. The function also prints text depending on what happens. For all practical purposes, our new weather is now implemented.
+
 If you run this at this stage, the new move is functional and the effects work as intended, but we can still do some extra steps in order to polish it. The rest of the sections should be considered optional.
 
 
@@ -534,6 +542,7 @@ Edit [engine/battle/ai/scoring.asm](../blob/master/engine/battle/ai/scoring.asm)
  AI_Smart_Endure:
 	ld a, [wEnemyProtectCount]
 	and a
+	...
 ```
 
 We base this behavior on the Sunny Day/Rain Dance and Sandstorm AI-related routines. The AI will avoid using the move if the player is immune to Hail or has low HP, and will encourage the move if it has any "Good Hail moves", which right now is only composed of the move Blizzard. This list is fully extensible with other moves.
@@ -553,7 +562,7 @@ Edit [constants/battle_anim_constants.asm](../blob/master/constants/battle_anim_
 	const ANIM_OBJ_ENEMYFEET_2ROW
 	const ANIM_OBJ_PLAYERHEAD_2ROW
 +	const ANIM_OBJ_HAIL
- NUM_ANIM_OBJS EQU const_value
+ DEF NUM_ANIM_OBJS EQU const_value
  
  ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)
 	const_def
@@ -562,7 +571,7 @@ Edit [constants/battle_anim_constants.asm](../blob/master/constants/battle_anim_
 	const BATTLEANIMFRAMESET_B7
 	const BATTLEANIMFRAMESET_B8
 +	const BATTLEANIMFRAMESET_HAIL
- NUM_BATTLEANIMFRAMESETS EQU const_value
+ DEF NUM_BATTLEANIMFRAMESETS EQU const_value
  
  ; BattleAnimOAMData indexes (see data/battle_anims/oam.asm)
 	const_def
@@ -571,7 +580,7 @@ Edit [constants/battle_anim_constants.asm](../blob/master/constants/battle_anim_
 	const BATTLEANIMOAMSET_D6
 	const BATTLEANIMOAMSET_D7
 +	const BATTLEANIMOAMSET_HAIL
- NUM_BATTLEANIMOAMSETS EQU const_value
+ DEF NUM_BATTLEANIMOAMSETS EQU const_value
 ```
 
 Edit [data/battle_anims/framesets.asm](../blob/master/data/battle_anims/framesets.asm):
@@ -579,6 +588,7 @@ Edit [data/battle_anims/framesets.asm](../blob/master/data/battle_anims/frameset
 ```diff
  BattleAnimFrameData:
  ; entries correspond to BATTLEANIMFRAMESET_* constants
+ 	table_width 2, BattleAnimFrameData
 	...
 	dw .Frameset_b6 ; BATTLEANIMFRAMESET_B6
 	dw .Frameset_b7 ; BATTLEANIMFRAMESET_B7
@@ -589,12 +599,12 @@ Edit [data/battle_anims/framesets.asm](../blob/master/data/battle_anims/frameset
 	...
 
 .Frameset_b8:
-	frame BATTLEANIMOAMSET_D7,  8
-	endanim
+	oamframe BATTLEANIMOAMSET_D7,  8
+	oamend
 +
 +.Frameset_Hail:
-+	frame BATTLEANIMOAMSET_HAIL, 32
-+	endanim
++	oamframe BATTLEANIMOAMSET_HAIL, 32
++	oamend
 ```
 
 Edit [data/battle_anims/oam.asm](../blob/master/data/battle_anims/oam.asm):
@@ -602,6 +612,7 @@ Edit [data/battle_anims/oam.asm](../blob/master/data/battle_anims/oam.asm):
 ```diff
  BattleAnimOAMData:
  ; entries correspond to BATTLEANIMOAMSET_* constants
+ 	table_width 4, BattleAnimOAMData
 	...
 	battleanimoam $00,  6, .OAMData_d5 ; BATTLEANIMOAMSET_D5
 	battleanimoam $00, 14, .OAMData_d6 ; BATTLEANIMOAMSET_D6
@@ -632,18 +643,22 @@ Edit [data/battle_anims/oam.asm](../blob/master/data/battle_anims/oam.asm):
 +
 ```
 
-These are simply some frame and OAM data that we'll use to get the proper tile from the tileset we'll load along with the new animation. The structure of the OAMData_Hail in particular is the same as Sandstorm's, but with a different tile stored in VRAM. Now we should create an object that will take the form of this little "hail crystal".
+These are simply some frame and OAM data that we'll use to get the proper tile from the tileset we'll load along with the new animation. The structure of the `OAMData_Hail` in particular is the same as Sandstorm's, but with a different tile stored in VRAM. Now we should create an object that will take the form of this little "hail crystal".
 
 Modify [data/battle_anims/objects.asm](../blob/master/data/battle_anims/objects.asm):
 
 ```diff
+ BattleAnimObjects:
+ ; entries correspond to ANIM_OBJ_* constants
+ 	table_width BATTLEANIMOBJ_LENGTH, BattleAnimObjects
+ 	...
  ; ANIM_OBJ_ENEMYFEET_2ROW
 	battleanimobj ABSOLUTE_X, $00, BATTLEANIMFRAMESET_B7, BATTLEANIMFUNC_NULL, PAL_BATTLE_OB_ENEMY, ANIM_GFX_PLAYERHEAD
  ; ANIM_OBJ_PLAYERHEAD_2ROW
 	battleanimobj ABSOLUTE_X, $00, BATTLEANIMFRAMESET_B8, BATTLEANIMFUNC_NULL, PAL_BATTLE_OB_PLAYER, ANIM_GFX_ENEMYFEET
 +; ANIM_OBJ_HAIL
 +	battleanimobj RELATIVE_X | X_FLIP, $00, BATTLEANIMFRAMESET_HAIL, BATTLEANIMFUNC_RAIN_SANDSTORM, PAL_BATTLE_OB_BLUE, ANIM_GFX_ICE
-	assert_table_length NUM_ANIM_OBJS
+ 	assert_table_length NUM_ANIM_OBJS
 ```
 
 Objects are the data structures that serve as the "particles" in the game's animation engine. So having the object created, we need to use them in some form of animation sequence. We're going to create two different animations, which will use the same sequence. Since the animation constant for a move corresponds to it the move's constant already, we only need to define one extra animation constant for the situation where the hail should play between turns (such as the case with Sandstorm).
@@ -657,12 +672,16 @@ Edit [constants/move_constants.asm](../blob/master/constants/move_constants.asm)
 	const ANIM_SHAKE             ; 114
 	const ANIM_HIT_CONFUSION     ; 115
 +	const ANIM_IN_HAIL           ; 116
- NUM_BATTLE_ANIMS EQU const_value - 1
+ DEF NUM_BATTLE_ANIMS EQU const_value - 1
 ```
 
 Modify [data/moves/animations.asm](../blob/master/data/moves/animations.asm):
 
 ```diff
+ BattleAnimations::
+ ; entries correspond to constants/move_constants.asm
+ 	table_width 2, BattleAnimations
+ 	...
 	dw BattleAnim_Whirlpool
 	dw BattleAnim_BeatUp
 +	dw BattleAnim_Hail
