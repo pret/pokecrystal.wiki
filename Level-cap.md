@@ -8,13 +8,13 @@ This tutorial guides you through changing the max level cap. In order to achieve
 3. [Make Pokémon not level up at the Day Care after reaching new level cap](#3-make-pok%C3%A9mon-not-level-up-at-the-day-care-after-reaching-new-level-cap)
 4. [Make Rare Candy ineffective after reaching new level cap](#4-make-rare-candy-ineffective-after-reaching-new-level-cap)
 5. [(Optional) Stop gaining experience at max level](#5-optional-stop-gaining-experience-at-max-level)
-6. [Other notes about the level cap](#6-other-notes-about-the-level-cap)
-
+6. [Adjust the level cap depending on some conditions](#6-adjust-the-level-cap-depending-on-some-conditions)
+7. [Other notes about the level cap](#7-other-notes-about-the-level-cap)
 
 
 ## 1. Add a level cap variable and initialize it
 
-First of all, we need to create the variable to store the new level cap. For that we'll edit [wram.asm](../blob/master/wram.asm) and replace one of the many unused bytes; in this case we can choose one of the unused fight counts for rematchable trainers:
+First of all, we need to create the variable to store the new level cap. For that we'll edit [ram/wram.asm](../blob/master/ram/wram.asm) and replace one of the many unused bytes; in this case we can choose one of the unused fight counts for rematchable trainers:
 
 ```diff
  ; fight counts
@@ -29,23 +29,23 @@ And now let's initialize it. We can give it an initial value whenever we start a
 
 ```diff
  _ResetWRAM:
-	...
-	ld hl, wMomItemTriggerBalance
-	ld [hl], HIGH(MOM_MONEY >> 8)
-	inc hl
-	ld [hl], HIGH(MOM_MONEY) ; mid
-	inc hl
-	ld [hl], LOW(MOM_MONEY)
-
+ 	...
+ 	ld hl, wMomItemTriggerBalance
+ 	ld [hl], HIGH(MOM_MONEY >> 8)
+ 	inc hl
+ 	ld [hl], HIGH(MOM_MONEY) ; mid
+ 	inc hl
+ 	ld [hl], LOW(MOM_MONEY)
+ 
 +	ld a, 50
 +	ld [wLevelCap], a
-
-	call InitializeNPCNames
-
-	farcall InitDecorations
-	...
+ 
+ 	call InitializeNPCNames
+ 
+ 	farcall InitDecorations
+ 	...
 ```
-The level cap has been set, but now we'll have to adjust the game's logic to work around it. 
+The level cap has been set, but now we'll have to adjust the game's logic to work with it. 
 
 
 ## 2. Modify the battle engine's level cap logic
@@ -252,25 +252,19 @@ You'll notice that our max level Pokémon still get accounted for when dividing 
 	ld a, [wBattleParticipantsNotFainted]
 	ld b, a
 	ld c, PARTY_LENGTH
-	ld d, 0
+-	ld d, 0
++	ld de, 0
  .count_loop
 +	push bc
 +	push de
-+	ld a, [wLevelCap]
-+	ld b, a
-+	ld a, [wPartyCount]
-+	cp c
-+	jr c, .no_mon
-+	ld a, c
-+	dec a
++	ld a, e
 +	ld hl, wPartyMon1Level
 +	call GetPartyLocation
 +	ld a, [hl]
-+.no_mon
-+	cp b
++	cp MAX_LEVEL
 +	pop de
 +	pop bc
-+	jr nz, .gains_exp
++	jr c, .gains_exp
 +	srl b
 +	ld a, d
 +	jr .no_exp
@@ -280,13 +274,35 @@ You'll notice that our max level Pokémon still get accounted for when dividing 
 	adc d
 	ld d, a
 +.no_exp
++	inc e
 	dec c
 	jr nz, .count_loop
 ```
 
-## 6. Other notes about the level cap
+## 6. Adjust the level cap depending on some conditions
 
-In our example we adjusted the level cap to be Lv. 50, but we could change it to any level ranging from 1 to 255. However, if you change it to high values such as 255 itself then you'll have to modify other parts in the code. For example, there are instances which take the level cap as an input and the output is expected to be an 8-bit value. This tutorial won't cover those cases, but this warning is placed for those who want to venture into it.
+Now we have a functional level cap! What's left is to learn how to change it according to our needs. You can modify the level cap in any map script by using the `loadmem` command, which takes two parameters: the memory address and the value to load into it.
+
+For example, if you want to increase the level cap from 50 to 60 after beating Falkner, the Gym Leader of Violet City, you can do it this way:
+
+```diff
+ VioletGymFalknerScript:
+ 	...
+ .FightDone:
+	checkevent EVENT_GOT_TM31_MUD_SLAP
+	iftrue .SpeechAfterTM
++	loadmem wLevelCap, 60
+	setevent EVENT_BEAT_BIRD_KEEPER_ROD
+	setevent EVENT_BEAT_BIRD_KEEPER_ABE
+	...
+```
+
+Which events or actions to use to modify the level cap are up to you!
+
+
+## 7. Other notes about the level cap
+
+In our example we adjusted the level cap to be Lv. 50, but we could change it to any value ranging from 1 to 255. However, if you change it to high values such as 255 itself then you'll have to modify other parts in the code. For example, there are instances which take the level cap as an input and the output is expected to be an 8-bit value. This tutorial won't cover those cases, but this warning is placed for those who want to venture into it.
 
 
 
