@@ -33,7 +33,7 @@ Edit [constants/move_constants.asm](../blob/master/constants/move_constants.asm)
  	...
  	const BEAT_UP      ; fb
 +	const NASTY_PLOT   ; fc
- NUM_ATTACKS EQU const_value - 1
+ DEF NUM_ATTACKS EQU const_value - 1
 
  ; Battle animations use the same constants as the moves up to this point
  	const_next $ff
@@ -50,28 +50,33 @@ Edit [data/moves/names.asm](../blob/master/data/moves/names.asm):
 
 ```diff
  MoveNames::
- 	db "POUND@"
+ 	list_start MoveNames
+ 	li "POUND"
  	...
- 	db "BEAT UP@"
-+	db "NASTY PLOT@"
+ 	li "BEAT UP"
++	li "NASTY PLOT"
+ 	assert_list_length NUM_ATTACKS
 ```
 
-A name can be up to 12 characters long, plus a "@" at the end.
+A name can be up to 12 _printed_ characters long (for example, "'d" counts as one character when printed on a textbox).
 
 Now edit [data/moves/descriptions.asm](../blob/master/data/moves/descriptions.asm):
 
 ```diff
  MoveDescriptions::
  ; entries correspond to move ids (see constants/move_constants.asm)
+ 	table_width 2, MoveDescriptions
  	dw PoundDescription
  	...
  	dw BeatUpDescription
--	dw MoveFCDescription
 +	dw NastyPlotDescription
+ 	assert_table_length NUM_ATTACKS
+-	dw MoveFCDescription
  	dw MoveFDDescription
  	dw MoveFEDescription
  	dw MoveFFDescription
  	dw Move00Description
+	assert_table_length $100
 
 -MoveFCDescription:
  MoveFDDescription:
@@ -100,11 +105,13 @@ Edit [data/moves/moves.asm](../blob/master/data/moves/moves.asm):
 
 ```diff
  Moves:
- ; entries correspond to constants/move_constants.asm
+ ; entries correspond to move ids (see constants/move_constants.asm)
+ 	table_width MOVE_LENGTH, Moves
  	move POUND,        EFFECT_NORMAL_HIT,         40, NORMAL,   100, 35,   0
  	...
  	move BEAT_UP,      EFFECT_BEAT_UP,            10, DARK,     100, 10,   0
 +	move NASTY_PLOT,   EFFECT_SP_ATK_UP_2,         0, DARK,     100, 20,   0
+ 	assert_table_length NUM_ATTACKS
 ```
 
 The `move` defines these properties:
@@ -125,15 +132,18 @@ Edit [data/moves/animations.asm](../blob/master/data/moves/animations.asm):
 ```diff
  BattleAnimations::
  ; entries correspond to constants/move_constants.asm
+ 	table_width 2, BattleAnimations
  	dw BattleAnim_0
  	dw BattleAnim_Pound
  	...
  	dw BattleAnim_BeatUp
--	dw BattleAnim_252
 +	dw BattleAnim_NastyPlot
+ 	assert_table_length NUM_ATTACKS + 1
+-	dw BattleAnim_252
  	dw BattleAnim_253
  	dw BattleAnim_254
  	dw BattleAnim_SweetScent2
+ 	assert_table_length $100
  ; $100
  	dw BattleAnim_ThrowPokeBall
  	...
@@ -148,17 +158,17 @@ Edit [data/moves/animations.asm](../blob/master/data/moves/animations.asm):
  ...
 
 +BattleAnim_NastyPlot:
-BattleAnim_PsychUp:
+ BattleAnim_PsychUp:
 	anim_1gfx ANIM_GFX_STATUS
-	anim_call BattleAnim_FollowEnemyFeet_0
-	anim_bgeffect ANIM_BG_1A, $0, $1, $20
+	anim_call BattleAnim_TargetObj_1Row
+	anim_bgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING, $0, BG_EFFECT_USER, $20
 	anim_sound 0, 0, SFX_PSYBEAM
 	anim_obj ANIM_OBJ_PSYCH_UP, 44, 88, $0
 	anim_obj ANIM_OBJ_PSYCH_UP, 44, 88, $10
 	anim_obj ANIM_OBJ_PSYCH_UP, 44, 88, $20
 	anim_obj ANIM_OBJ_PSYCH_UP, 44, 88, $30
 	anim_wait 64
-	anim_incbgeffect ANIM_BG_1A
+	anim_incbgeffect ANIM_BG_CYCLE_MON_LIGHT_DARK_REPEATING
 	anim_call BattleAnim_ShowMon_0
 	anim_wait 16
 	anim_ret
@@ -173,7 +183,7 @@ By now the move fully exists—it might show up with Metronome—but no Pokémon
 
 I added `NASTY_PLOT` to these sets, based on their canon ones in later generations:
 
-- [data/pokemon/evos_attacks.asm](../blob/master/data/pokemon/evos_attacks.asm): Meowth, Persian, Drowzee, Hypno, Mew, Pichu, Aipom, Slowking, Girafarig, Houndour, Houndoom
+- [data/pokemon/evos_attacks.asm](../blob/master/data/pokemon/evos_attacks.asm): Pikachu, Raichu, Ninetales, Meowth, Persian, Drowzee, Hypno, Mew, Pichu, Aipom, Slowking, Girafarig, Houndour, Houndoom
 - [data/pokemon/egg_moves.asm](../blob/master/data/pokemon/egg_moves.asm): Zubat, Drowzee, Mr. Mime, Togepi, Misdreavus, Houndour, Smoochum
 - [data/trainers/parties.asm](../blob/master/data/trainers/parties.asm): Karen's Houndoom
 
