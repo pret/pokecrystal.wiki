@@ -41,7 +41,7 @@ Before creating the necessary routines, let's make some preparation work by crea
 +WasFrostbittenText:
 	text "<TARGET>"
 -	line "was frozen solid!"
-+	line "was frostbitten!"
++	line "got a frostbite!"
 	prompt
 ```
 
