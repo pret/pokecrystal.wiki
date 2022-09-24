@@ -23,7 +23,7 @@ Gen 3 replaced stat experience with EVs, which are different in a number of ways
 
 Stat experience for each stat is a two-byte quantity from 0 to 65,535, with a single Special stat experience shared between Special Attack and Special Defense. EVs for each stat are one byte, from 0 to 255 (actually 252), with independent Special Attack and Special Defense quantities.
 
-Edit [macros/wram.asm](../blob/master/macros/wram.asm):
+Edit [macros/ram.asm](../blob/master/macros/ram.asm):
 
 ```diff
  MACRO box_struct
