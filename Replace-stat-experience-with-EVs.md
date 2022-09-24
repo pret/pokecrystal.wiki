@@ -63,7 +63,7 @@ Edit [macros/ram.asm](../blob/master/macros/ram.asm):
 And edit [constants/pokemon_data_constants.asm](../blob/master/constants/pokemon_data_constants.asm):
 
 ```diff
- ; party_struct members (see macros/wram.asm)
+ ; party_struct members (see macros/ram.asm)
  rsreset
  DEF MON_SPECIES            rb
  DEF MON_ITEM               rb
@@ -192,11 +192,12 @@ Edit [data/pokemon/base_stats.asm](../blob/master/data/pokemon/base_stats.asm):
 +	db (\5 << 6) | (\6 << 4)
 +ENDM
 
- tmhm: MACRO
+ ; used in data/pokemon/base_stats/*.asm
+ MACRO tmhm
  ...
 ```
 
-Finally, edit all 251 [data/pokemon/base_stats/\*.asm](../tree/master/data/pokemon/base_stats/) files. With each one, delete the `unknown 1` and `unknown 2` bytes and add `evs` after base stats. For example, here's [data/pokemon/base_stats/chikorita.asm](../blob/master/data/pokemon/base_stats/chikorita.asm):
+Finally, edit all 251 [data/pokemon/base_stats/*.asm](../tree/master/data/pokemon/base_stats/) files. With each one, delete the `unknown 1` and `unknown 2` bytes and add `evs` after base stats. For example, here's [data/pokemon/base_stats/chikorita.asm](../blob/master/data/pokemon/base_stats/chikorita.asm):
 
 ```diff
  	db CHIKORITA ; 152
@@ -256,7 +257,7 @@ Update data/pokemon/base_stats/zubat.asm
 
 (If it gives an error "`python3: command not found`", you need to install Python 3. It's available as the `python3` package in Cygwin.)
 
-That will format all the base data files correctly, but with zero EV yields. To get the proper EV yields painstakingly formatted by [Nayru62](https://github.com/Nayru62?tab=repositories) you can use her version of [base-evs.py](https://raw.githubusercontent.com/Nayru62/Nayru62-Pokecrystal-Tutorials/main/base_evs_full.py)
+That will format all the base data files correctly, but with zero EV yields. To get the proper EV yields, you can use a [Python script](https://raw.githubusercontent.com/Nayru62/Nayru62-Pokecrystal-Tutorials/main/base_evs_full.py) made by [Nayru62](https://github.com/Nayru62?tab=repositories).
 
 Otherwise, you'll have to fill in the correct values yourself.
 
@@ -696,11 +697,11 @@ Replace every occurrence of `MON_STAT_EXP` with `MON_EVS` in these files:
 - [engine/pokemon/move_mon.asm](../blob/master/engine/pokemon/move_mon.asm) again (five; three in `GeneratePartyMonStats`, one in `SendGetMonIntoFromBox`, one in `ComputeNPCTrademonStats`
 - [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.asm) again (one, in `UpdateStatsAfterItem`)
 - [engine/events/battle_tower/battle_tower.asm](../blob/master/engine/events/battle_tower/battle_tower.asm) (one, in `ValidateBTParty`)
-- [engine/link/link.asm](../blob/master/engine/link/link.asm) (three; one in `Link_PrepPartyData_Gen1`, two in `Function2868a`)
+- [engine/link/link.asm](../blob/master/engine/link/link.asm) (three; one in `Link_PrepPartyData_Gen1`, two in `Link_ConvertPartyStruct1to2`)
 - [engine/pokemon/breeding.asm](../blob/master/engine/pokemon/breeding.asm) (one, in `HatchEggs`)
-- [engine/pokemon/correct_party_errors.asm](../blob/master/engine/pokemon/correct_party_errors.asm) (one, in `Unreferenced_CorrectPartyErrors`)
+- [engine/pokemon/correct_party_errors.asm](../blob/master/engine/pokemon/correct_party_errors.asm) (one, in `CorrectPartyErrors`)
 - [engine/pokemon/tempmon.asm](../blob/master/engine/pokemon/tempmon.asm) (one, in `_TempMonStatsCalculation`)
-- [mobile/mobile_46.asm](../blob/master/mobile/mobile_46.asm) (two; one in `Function11b483`, one in `Function11b6b4`)
+- [mobile/mobile_46.asm](../blob/master/mobile/mobile_46.asm) (one, in `TradeCornerHoldMon_PrepareForUpload`)
 
 Most of the `MON_STAT_EXP` occurrences are part of an argument passed to `CalcMonStats`.
 
