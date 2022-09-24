@@ -38,7 +38,7 @@ Before creating the necessary routines, let's make some preparation work by crea
     ...
  
 -WasFrozenText:
-+WasFrostbittenText:
++GotAFrostbiteText:
 	text "<TARGET>"
 -	line "was frozen solid!"
 +	line "got a frostbite!"
@@ -273,7 +273,7 @@ Now the frostbitten Pokémon can move, but some of their substatus will reset wh
  	...
 
 -	ld hl, WasFrozenText
-+	ld hl, WasFrostbittenText
++	ld hl, GotAFrostbiteText
 	call StdBattleTextbox
 
 	farcall UseHeldStatusHealingItem
