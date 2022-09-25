@@ -8,8 +8,6 @@ For the TM Field moves, my assumption is that you've already implemented [Infini
 
 A major feature of this tutorial is adding location checks when populating the Pokemon Submenu, so that the Submenu does not get cluttered with Field Moves in situations where you can't even use them anyways.
 
-Please Note: There is a graphical glitch if you try to clear a Whirlpool without the required badge, but the glitch seems to be harmless. This does not happen with the Pokecrystal16 code base.
-
 This code should be compatible with most other features. Edits are needed to work with Pokecrystal16 or Polished Crystal. You can also easily adapt this tutorial to be compatible with any [new Field Moves](Add-a-new-field-move-effect) you may add or remove. Similarly, if you change the TMs or Move Tutor Moves of the game, very simple edits are all that should be required.
 
 ## Contents
@@ -123,7 +121,7 @@ CheckPartyMove:
 +	ld a, b
 +	call GetFarByte
 +	inc hl
-+	cp 0
++	and a
 +	jr z, .find_move ; no evolutions
 +	dec hl ; does have evolution(s)
 +	call OW_SkipEvolutions
@@ -402,8 +400,13 @@ TryWhirlpoolOW::
 -	jr c, .failed
 +; Step 1
 	ld de, ENGINE_GLACIERBADGE
-	call CheckEngineFlag
-	jr c, .failed
+-	call CheckEngineFlag
+-	jr c, .failed
++	ld b, CHECK_FLAG
++	farcall EngineFlagAction
++	ld a, c
++	and a
++	jr z, .failed  ; .fail, dont have needed badge
 +
 +; Step 2
 +	ld a, HM_WHIRLPOOL
