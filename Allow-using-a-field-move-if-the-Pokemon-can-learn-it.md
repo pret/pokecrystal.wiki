@@ -641,7 +641,7 @@ The code for ```CheckMonKnowsMove``` is pretty much exactly what we removed from
 +	ld a, b
 +	call GetFarByte
 +	inc hl
-+	cp 0
++	and a
 +	jr z, .find_move
 +	dec hl
 +	call MonSubMenu_SkipEvolutions
@@ -1016,7 +1016,7 @@ This is the new all-in-one function that BOTH files will be using, be sure to gi
 +	call FarSkipEvolutions
 +.learnset_loop
 +	call GetFarByte
-+	cp 0
++  	and a
 +	jr z, .notfound
 +	inc hl
 +	call GetFarWord
