@@ -1,12 +1,12 @@
 This page contains a list of user created branches:
 
-- [Patch Branches](#patch-branches)
+- [Feature Branches](#feature-branches)
 - [Base Branches](#base-branches)
 - [Fix Branches](#fix-branches)
 
-## Patch Branches
+## Feature Branches
 
-Patch branches are typically used to generate a `.patch` file that may be applied to other rom hacks. Often patch branches are too complicated for a Tutorial, but simple enough to be applied using `git apply <generated.patch>`. It is recommended you read the documentation for the patch branch for install directions or important notes.
+Feature branches are typically used to generate a `.patch` file that may be applied to other rom hacks. Often patch branches are too complicated for a Tutorial, but simple enough to be applied using `git apply <generated.patch>`. It is recommended you read the documentation for the patch branch for install directions or important notes.
 
 - [GS-Intro-Movie.md](https://github.com/thegsproj/pokegscrystal/blob/GS-Intro-Movie/docs/gs_intro_movie.md) - Brings the Intro Movie from `pokegold` to `pokecrystal`, by (Vulcandth)
 
