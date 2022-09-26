@@ -15,6 +15,7 @@ Tutorials may use diff syntax to show edits:
 - [Upgrades to existing features](#upgrades-to-existing-features)
 - [Removing features](#removing-features)
 - [Features from different generations](#features-from-different-generations)
+- [Custom features](#custom-features)
 - [Legacy Compatibility](#legacy-compatibility)
 - [Assembly programming](#assembly-programming)
 - [To do](#to-do)
@@ -160,6 +161,9 @@ Tutorials may use diff syntax to show edits:
 - [Create Battle Palettes for Different Times of Day](Create-Battle-Palettes-for-Different-Times-of-Day)
 - [Improving the Swarm System](Improving-the-Swarm-System)
 - [Allow using a field move if the Pokemon can learn it](Allow-Using-a-Field-Move-if-the-Pokemon-Can-Learn-It)
+
+Some features might have a [Feature branch](https://github.com/pret/pokecrystal/wiki/Branches#feature-branches) instead.
+
 
 ## Legacy Compatibility
 
