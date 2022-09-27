@@ -26,6 +26,7 @@ Tutorials may use diff syntax to show edits:
 - [Tips and tricks](Tips-and-tricks)
 - [Useful unused data and routines](Useful-unused-data-and-routines)
 - [Discovering GameShark cheat codes](Discovering-GameShark-cheat-codes)
+- [Simplify the Clock Reset Procedure](simplify-the-clock-reset-procedure)
 
 
 ## How to add a new…
