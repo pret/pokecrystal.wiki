@@ -514,8 +514,8 @@ Now what's left is some text related to items/moves and other things to reflect 
  IceHealDesc:
 -	db   "Defrosts frozen"
 -	next "#MON.@
-+	db   "Defrosts frostbit-"
-+	next "ten #MON.@"
++	db   "Heals a frostbit-"
++	next "ten #mon.@"
 
  ...
 
