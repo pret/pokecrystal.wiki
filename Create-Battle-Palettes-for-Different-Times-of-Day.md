@@ -244,3 +244,42 @@ Edit [engine/battle/start_battle.asm](../blob/master/engine/battle/start_battle.
 And that's it!
 
 ![](https://cdn.discordapp.com/attachments/646082363666726912/1011861944367583252/bgb00092.PNG)![](https://cdn.discordapp.com/attachments/646082363666726912/1011861944724111412/bgb00095.PNG)
+
+Now you have a night palette but it only applies to the upper battle section of the screen, the lower text boxes still appear with a normal palette. If you would rather the entire battle screen have the new night palette this can be easily achieved with the following changes.
+
+Alter the file - [gfx/cgb_layouts.asm](../blob/master/gfx/cgb_layouts.asm)
+
+```diff
+_CGB_FinishBattleScreenLayout:
+       ....
+       call FillBoxCGB
+       hlcoord 0, 12, wAttrmap
+       ld bc, 6 * SCREEN_WIDTH
+-      ld a, PAL_BATTLE_BG_TEXT
++      ld a, PAL_BATTLE_BG_PLAYER
+```
+
+And also the file - [home/text.asm](../blob/master/home/text.asm)
+
+```diff
+TextboxPalette::
+; Fill text box width c height b at hl with pal 7
+	ld de, wAttrmap - wTilemap
+	add hl, de
+	inc b
+	inc b
+	inc c
+	inc c
++       ld a, [wBattleMode]
++	and a
++	jr nz, .battle
++	ld a, PAL_BG_TEXT
++	jr .col
++.battle
++    ld a, PAL_BATTLE_BG_PLAYER
+.col
+	push bc
+	push hl
+```
+
+There! now the entire battle area will have the new palette applied with no impact to overworld palettes.
