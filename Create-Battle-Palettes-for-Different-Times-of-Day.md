@@ -9,6 +9,7 @@ In gen II, the color palette of the overworld changes depending on the time of d
 4. [Edit LoadPalette_White_Col1_Col2_Black](#4-edit-loadpalette_white_col1_col2_black)
 5. [Mask Out R, G, and B and Edit Colors](#5-mask-out-r-g-and-b-and-edit-colors)
 6. [Bonus: Add Additional Checks for Indoors and Caves](#6-bonus-add-additional-checks-for-indoors-and-caves)
+7. [Apply Palette to entire Battle Screen](#7-apply-palette-to-entire-battle-screen)
 
 ## 1. Create a New wram Label
 
@@ -244,6 +245,8 @@ Edit [engine/battle/start_battle.asm](../blob/master/engine/battle/start_battle.
 And that's it!
 
 ![](https://cdn.discordapp.com/attachments/646082363666726912/1011861944367583252/bgb00092.PNG)![](https://cdn.discordapp.com/attachments/646082363666726912/1011861944724111412/bgb00095.PNG)
+
+## 7. Apply Palette to entire Battle Screen
 
 Now you have a night palette but it only applies to the upper battle section of the screen, the lower text boxes still appear with a normal palette. If you would rather the entire battle screen have the new night palette this can be easily achieved with the following changes.
 
