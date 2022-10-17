@@ -285,4 +285,4 @@ TextboxPalette::
 	push hl
 ```
 
-There! now the entire battle area will have the new palette applied with no impact to overworld palettes.
+There! Now the entire battle area will have the new palette applied with no impact to overworld palettes.
