@@ -1,6 +1,7 @@
 - [Home](Home)
 - [Code cleanup](Code-cleanup)
 - [Tutorials](Tutorials)
+- [Branches](Branches)
 - [Hard-coded logic](Hard-coded-logic)
 - [Game Freak devs](Game-Freak-devs)
 - [Links](Links)
