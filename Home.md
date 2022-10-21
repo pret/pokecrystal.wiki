@@ -8,4 +8,5 @@ Welcome to the pokecrystal wiki!
 - **[Branches](Branches):** This contains a list of branches that can either be used to patch your custom game or used as a base to build on top of.
 - **[Hard-coded logic](Hard-coded-logic):** Things you'll want to know for making a game that aren't abstracted out into data tables.
 - **[Game Freak devs](Game-Freak-devs):** Trivia about the GSC development process.
-- **[Links](Links):** For information not on this wiki.
+- **[Assembly programming](Assembly-programming):** Resources for learning assembly.
+- **[Links](Links):** For game-related information not on this wiki.
