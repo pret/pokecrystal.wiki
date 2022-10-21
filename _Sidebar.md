@@ -4,4 +4,5 @@
 - [Branches](Branches)
 - [Hard-coded logic](Hard-coded-logic)
 - [Game Freak devs](Game-Freak-devs)
+- [Assembly programming](Assembly-programming)
 - [Links](Links)
