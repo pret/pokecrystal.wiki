@@ -186,27 +186,24 @@ TryCutOW::
 -	call CheckPartyMove
 -	jr c, .cant_cut
 -
-+ ; Step 1
++; Step 1
 	ld de, ENGINE_HIVEBADGE
 	call CheckEngineFlag
 	jr c, .cant_cut
-+ ; end of Step 1
 +
-+ ; Step 2
++; Step 2
 +	ld a, HM_CUT
 +	ld [wCurItem], a
 +	ld hl, wNumItems
 +	call CheckItem
 +	jr z, .cant_cut
-+ ; end of Step 2
 +
-+ ; Step 3
++; Step 3
 +	ld d, CUT
 +	call CheckPartyCanLearnMove
 +	jr z, .yes
-+ end of Step 3
 +
-
++; Step 4
 +	ld d, CUT
 +	call CheckPartyMove
 +	jr c, .cant_cut
@@ -235,12 +232,10 @@ TryCutOW::
 	call CheckPartyCanLearnMove
 -	jr z, .yes
 -
-- ; Step 4
+-; Step 4
 -	ld d, CUT
 -	call CheckPartyMove
 	jr c, .cant_cut
-+ ; end of Step 3
-- ; end of Step 4
 -.yes
 	ld a, BANK(AskCutScript)
 	ld hl, AskCutScript
@@ -282,25 +277,25 @@ TrySurfOW::
 	call CheckDirection
 	jr c, .quit
 
-+ ; Step 1
++; Step 1
 	ld de, ENGINE_FOGBADGE
 	call CheckEngineFlag
 	jr c, .quit
 
-+ ; Step 2
++; Step 2
 +	ld a, HM_SURF
 +	ld [wCurItem], a
 +	ld hl, wNumItems
 +	call CheckItem
 +	jr z, .quit
 +
-+ ; Step 3
++; Step 3
 +	ld d, SURF
 +	call CheckPartyCanLearnMove
 +	and a
 +	jr z, .yes
 +
-+ ; Step 4
++; Step 4
 	ld d, SURF
 	call CheckPartyMove
 	jr c, .quit
@@ -320,25 +315,25 @@ TryWaterfallOW::
 -	ld d, WATERFALL
 -	call CheckPartyMove
 -	jr c, .failed
-+ ; Step 1
++; Step 1
 	ld de, ENGINE_RISINGBADGE
 	call CheckEngineFlag
 	jr c, .failed
 +
-+ ; Step 2
++; Step 2
 +	ld a, HM_WATERFALL
 +	ld [wCurItem], a
 +	ld hl, wNumItems
 +	call CheckItem
 +	jr z, .failed
 +
-+ ; Step 3
++; Step 3
 +	ld d, WATERFALL
 +	call CheckPartyCanLearnMove
 +	and a
 +	jr z, .yes
 +
-+ ; Step 4
++; Step 4
 +	ld d, WATERFALL
 +	call CheckPartyMove
 +	jr c, .failed
@@ -503,7 +498,7 @@ HasRockSmash:
 +	call CheckPartyCanLearnMove
 +	jr z, .yes
 +
-+ Step 3
++; Step 3
 +	ld d, ROCK_SMASH
 +	call CheckPartyMove
 +	jr nc, .yes
