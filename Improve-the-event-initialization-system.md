@@ -37,7 +37,7 @@ Create **data/events/init_events.asm**:
 +	db \1 - SPRITE_VARS, \2
 +ENDM
 +	initvarsprite SPRITE_WEIRD_TREE, SPRITE_SUDOWOODO
-+	initvarsprite SPRITE_OLIVINE_RIVAL, SPRITE_SILVER
++	initvarsprite SPRITE_OLIVINE_RIVAL, SPRITE_RIVAL
 +	initvarsprite SPRITE_AZALEA_ROCKET, SPRITE_ROCKET
 +	initvarsprite SPRITE_FUCHSIA_GYM_1, SPRITE_JANINE
 +	initvarsprite SPRITE_FUCHSIA_GYM_2, SPRITE_JANINE
