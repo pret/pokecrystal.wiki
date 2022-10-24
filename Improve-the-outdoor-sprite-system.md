@@ -234,7 +234,7 @@ Edit [data/maps/outdoor_sprites.asm](../blob/master/data/maps/outdoor_sprites.as
 +; Route26, Route27, Route29, NewBarkTown
 +CherrygroveGroupSprites:
 +; Route30, Route31, CherrygroveCity
-+	db SPRITE_SILVER
++	db SPRITE_RIVAL
 +	db SPRITE_TEACHER
 +	db SPRITE_FISHER
 +	db SPRITE_COOLTRAINER_M
@@ -274,7 +274,7 @@ Edit [data/maps/outdoor_sprites.asm](../blob/master/data/maps/outdoor_sprites.as
 +	db SPRITE_YOUNGSTER
 +	db SPRITE_POKEFAN_M
 +	db SPRITE_TEACHER
-+	db SPRITE_AZALEA_ROCKET ; variable sprite: becomes SPRITE_ROCKET and SPRITE_SILVER
++	db SPRITE_AZALEA_ROCKET ; variable sprite: becomes SPRITE_ROCKET and SPRITE_RIVAL
 +	db SPRITE_LASS
 +	; 6 of max 9 walking sprites
 +	db SPRITE_FRUIT_TREE
@@ -302,7 +302,7 @@ Edit [data/maps/outdoor_sprites.asm](../blob/master/data/maps/outdoor_sprites.as
 +; Route38, Route39, OlivineCity
 +CianwoodGroupSprites:
 +; Route40, Route41, CianwoodCity, BattleTowerOutside
-+	db SPRITE_OLIVINE_RIVAL ; variable sprite: becomes SPRITE_SILVER and SPRITE_SWIMMER_GUY
++	db SPRITE_OLIVINE_RIVAL ; variable sprite: becomes SPRITE_RIVAL and SPRITE_SWIMMER_GUY
 +	db SPRITE_POKEFAN_M
 +	db SPRITE_LASS
 +	db SPRITE_BUENA
@@ -413,7 +413,7 @@ Now it works! These new sets are easier to define and debug than before. For exa
  ; Route38, Route39, OlivineCity
  CianwoodGroupSprites:
  ; Route40, Route41, CianwoodCity, BattleTowerOutside
-	db SPRITE_OLIVINE_RIVAL; variable sprite: becomes SPRITE_SILVER and SPRITE_SWIMMER_GUY
+	db SPRITE_OLIVINE_RIVAL; variable sprite: becomes SPRITE_RIVAL and SPRITE_SWIMMER_GUY
 	db SPRITE_POKEFAN_M
 	db SPRITE_LASS
 	db SPRITE_BUENA
@@ -466,8 +466,8 @@ For example, when you replace `SPRITE_STANDING_YOUNGSTER` with `SPRITE_YOUNGSTER
 Three sprites are actually variable sprites:
 
 - `SPRITE_WEIRD_TREE` is used by `VioletGroupSprites` and `EcruteakGroupSprites`. It starts out looking like `SPRITE_SUDOWOODO`, and becomes `SPRITE_TWIN` after you battle Sudowoodo. This works because the only Twins in those map groups are encountered after Sudowoodo disappears.
-- `SPRITE_AZALEA_ROCKET` is used by `AzaleaGroupSprites`. It starts out looking like `SPRITE_ROCKET`, and becomes `SPRITE_SILVER` after you save the Slowpoke. This works because the rival encounter occurs after all the Rockets disappear.
-- `SPRITE_OLIVINE_RIVAL` is used by `OlivineGroupSprites` and `CianwoodGroupSprites`. It starts out looking like `SPRITE_SILVER`, and becomes `SPRITE_SWIMMER_GUY` after you run into your rival. This works because the only male Swimmers in those map groups are encountered after your rival disappears.
+- `SPRITE_AZALEA_ROCKET` is used by `AzaleaGroupSprites`. It starts out looking like `SPRITE_ROCKET`, and becomes `SPRITE_RIVAL` after you save the Slowpoke. This works because the rival encounter occurs after all the Rockets disappear.
+- `SPRITE_OLIVINE_RIVAL` is used by `OlivineGroupSprites` and `CianwoodGroupSprites`. It starts out looking like `SPRITE_RIVAL`, and becomes `SPRITE_SWIMMER_GUY` after you run into your rival. This works because the only male Swimmers in those map groups are encountered after your rival disappears.
 
 At first glance, it makes sense why these variable sprites exist. They're a neat way to have ten or more walking sprites: if you know that only nine will be needed at a time, then a variable sprite can look like one now and another later.
 
