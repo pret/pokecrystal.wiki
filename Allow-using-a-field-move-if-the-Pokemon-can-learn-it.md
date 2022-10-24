@@ -166,7 +166,7 @@ FieldMoveFailed:
 
 ## 2. TryCutOW
 
-Edit [engin/events/overworld.asm](../blob/master/engine/events/overworld.asm):
+Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 
 Most of the functions we're editing in ```/engine/events/overworld.asm``` will mirror each other. 
 Not much is needed to implement our new ```CheckPartyCanLearnMove``` function. 
