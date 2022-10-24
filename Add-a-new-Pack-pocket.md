@@ -778,6 +778,8 @@ This is a table of pointers to the individual highlighted pocket pictures in pac
 
 These are tilemaps for the pocket name labels in pack_menu.png. Each one is three rows of five tiles each, with tile indexes starting at 0. Take a look at pack_menu.png and notice how the hexadecimal indexes here correspond to tiles that form sensible pictures.
 
+_**NOTE: In newer versions of pokecrystal, this is controlled via gfx/pack/pack_menu.tilemap. You will need to edit it with a hex editor, expand its size, and add the hex values for BERRY_POCKET.**_
+
 ```diff
  BallsPocketMenuHeader:
  	db MENU_BACKUP_TILES ; flags
