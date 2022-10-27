@@ -155,7 +155,7 @@ Tutorials may use diff syntax to show edits:
 
 - [Items that act like HM field moves](Adding-items-that-act-like-HMs)
 - [Level cap](Level-cap)
-- [Badge Dependent Level-Caps] (TO DO)
+- [Badge Dependent Level-Caps] (multiple level caps) (TO DO)
 - [Customizable Pokédex Color](Customizable-Pokédex-Color)
 - [Wall-to-wall carpeting in your room](Wall-to-wall-carpeting-in-your-room)
 - [Disable jumping over ledges onto obstacle tiles or NPCs](Disable-jumping-over-ledges-onto-obstacle-tiles-or-NPCs)
