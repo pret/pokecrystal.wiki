@@ -94,7 +94,7 @@ Tutorials may use diff syntax to show edits:
 - [Option to show shiny colors in Pokédex](Option-to-show-shiny-colors-in-Pokédex)
 - [Restore the GS Ball Celebi Event](Restore-the-GS-Ball-Celebi-Event)
 - [Improve the trainer rematch system](Improve-the-trainer-rematch-system)
-- [Add Rematches with Gym Leaders + Elite 4 After Scripted Events] (TO DO)
+- [Add Rematches with Gym Leaders + Elite 4 After Beating Red] (TO DO)
 - [Make wild encounters vary](Make-wild-Pokémon-encounter-levels-vary)
 - [Make the Lottery Corner generate a lucky number daily instead of weekly](Make-the-Lottery-Corner-generate-a-lucky-number-daily-instead-of-weekly)
 - [Modify existing gender formula](Modify-existing-gender-formula)
