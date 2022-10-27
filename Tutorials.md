@@ -94,7 +94,6 @@ Tutorials may use diff syntax to show edits:
 - [Option to show shiny colors in Pokédex](Option-to-show-shiny-colors-in-Pokédex)
 - [Restore the GS Ball Celebi Event](Restore-the-GS-Ball-Celebi-Event)
 - [Improve the trainer rematch system](Improve-the-trainer-rematch-system)
-- [Add Rematches with Gym Leaders + Elite 4 After Beating Red] (TO DO)
 - [Make wild encounters vary](Make-wild-Pokémon-encounter-levels-vary)
 - [Make the Lottery Corner generate a lucky number daily instead of weekly](Make-the-Lottery-Corner-generate-a-lucky-number-daily-instead-of-weekly)
 - [Modify existing gender formula](Modify-existing-gender-formula)
@@ -155,7 +154,6 @@ Tutorials may use diff syntax to show edits:
 
 - [Items that act like HM field moves](Adding-items-that-act-like-HMs)
 - [Level cap](Level-cap)
-- [Badge Dependent Level-Caps] (multiple level caps) (TO DO)
 - [Customizable Pokédex Color](Customizable-Pokédex-Color)
 - [Wall-to-wall carpeting in your room](Wall-to-wall-carpeting-in-your-room)
 - [Disable jumping over ledges onto obstacle tiles or NPCs](Disable-jumping-over-ledges-onto-obstacle-tiles-or-NPCs)
@@ -217,4 +215,5 @@ Feel free to contribute one of these!
     - Show more than two Pokédex pages
 - Tutorials
     - Example map scripts (for common cases like an NPC that gives you an item)
-
+    - How to Add Multiple Rematch Parties for Gym Leaders + Elite 4 After Beating Red
+    - Badge-Dependent Level-Caps (multiple level caps)
