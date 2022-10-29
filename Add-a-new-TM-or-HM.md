@@ -137,7 +137,7 @@ So far we've created items for TM51 and HM08 and assigned their moves, but the i
 - [lugia.asm](../blob/master/data/pokemon/base_stats/lugia.asm): `..., NIGHTMARE, FLY, ...` → `..., NIGHTMARE, AEROBLAST, FLY, ...`
 - [mew.asm](../blob/master/data/pokemon/base_stats/mew.asm): `..., NIGHTMARE, CUT, ..., WATERFALL, FLAMETHROWER, ...` → `..., NIGHTMARE, AEROBLAST, CUT, ..., WATERFALL, SOFTBOILED, FLAMETHROWER, ...`
 
-The learnable moves have to be in the same order as the `add_tm` and `add_hm` lines, since that's what they're referencing: the `tmhm` macro turns `NIGHTMARE` into `NIGHTMARE_TMNUM`, `SOFTBOILED` into `SOFTBOILED_TMNUM`, etc, and then processes them to efficiently store learnsets. (We'll get to the details of how it works next.)
+The new moves are listed here in the middle of their lists to match the formatting of the base game, but due to the way that the `tmhm` macro works, the order in which moves are declared in the Pokémon's files doesn't actually matter as long as they're all valid TM/HM moves! You can just add your new move(s) to the end of the list if you like.
 
 
 ## 5. Make the HM move unforgettable
