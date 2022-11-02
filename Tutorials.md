@@ -148,6 +148,7 @@ Tutorials may use diff syntax to show edits:
 - [SWSH Friendship Endure](SWSH-Friendship-Endure)
 - [Replace the Freeze status with Frostbite](Replace-the-Freeze-status-with-Frostbite)
 - [Regional forms](Regional-forms)
+- [Splash a Pokédex Entry from an Overworld Event (Generation I)](Splash-a-Pokédex-Entry-from-an-Overworld-Event-(Generation-I))
 
 
 ## Custom features
