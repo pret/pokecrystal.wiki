@@ -5,7 +5,7 @@ This tutorial will cover the implementation of a new special event function to s
 1. [Create a Constant for the New Special Event Function](#1-create-a-constant-for-the-new-special-event-function)
 2. [Implement the New Special Event Function](#2-implement-the-new-special-event-function)
 3. [Update NewPokedexEntry to Handle Entries for Uncaught Pokémon](#3-update-newpokedexentry-to-handle-entries-for-uncaught-pokémon)
-4. [Call the New Function in an Overworld Event]
+4. [Call the New Function in an Overworld Event](#4-call-the-new-function-in-an-overworld-event)
 
 
 ## 1. Create a Constant for the New Special Event Function
