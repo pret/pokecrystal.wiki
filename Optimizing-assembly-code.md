@@ -2151,3 +2151,24 @@ Instead, as long as you don't need to add 255 times when a is 0, then do this:
 	ld bc, BAR
 	call AddNTimes
 ```
+
+### Replace some bits of `a`
+
+Don't do this:
+
+```asm
+    and $F0
+    ld b, a
+    ld a, e
+    and $0F
+    or b
+```
+
+Instead, do this:
+
+```asm
+    xor e
+    and a, $F0
+    xor e
+```
+
