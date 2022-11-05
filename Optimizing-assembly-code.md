@@ -901,7 +901,7 @@ Instead, do this:
 	xor b
 ```
 
-(For example, if `MASK` were `$f0`, this would merge the high [nybble](https://en.wikipedia.org/wiki/Nibble) of `a` with the low nybble of `b`.)
+(For example, if `MASK` were `$f0`, then `~MASK` would be `$0f`, and this would merge the high [nybble](https://en.wikipedia.org/wiki/Nibble) of `a` with the low nybble of `b`.)
 
 Or if you can spare `hl`, then don't do this:
 
