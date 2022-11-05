@@ -22,7 +22,7 @@ WikiTI's advice fully applies here:
   - [Increment or decrement `a`](#increment-or-decrement-a)
   - [Invert the bits of `a`](#invert-the-bits-of-a)
   - [Rotate the bits of `a`](#rotate-the-bits-of-a)
-  - [Reverse the bits of `a`](#reverse-the-bits-of-a)
+  - [Load from HRAM to `a` or from `a` to HRAM](#load-from-hram-to-a-or-from-a-to-hram)
   - [Set `a` to some constant minus `a`](#set-a-to-some-constant-minus-a)
   - [Set `a` to one constant or another depending on the carry flag](#set-a-to-one-constant-or-another-depending-on-the-carry-flag)
   - [Increment or decrement `a` when the carry flag is set](#increment-or-decrement-a-when-the-carry-flag-is-set)
@@ -32,7 +32,8 @@ WikiTI's advice fully applies here:
   - [Divide `a` by 16 (shift `a` right 4 bits)](#divide-a-by-16-shift-a-right-4-bits)
   - [Set `a` to some value plus or minus carry](#set-a-to-some-value-plus-or-minus-carry)
   - [Add or subtract the carry flag from a register besides `a`](#add-or-subtract-the-carry-flag-from-a-register-besides-a)
-  - [Load from HRAM to `a` or from `a` to HRAM](#load-from-hram-to-a-or-from-a-to-hram)
+  - [Reverse the bits of `a`](#reverse-the-bits-of-a)
+  - [Merge some bits of a register with `a`](#merge-some-bits-of-a-register-with-a)
 - [16-bit registers](#16-bit-registers)
   - [Multiply `hl` by 2](#multiply-hl-by-2)
   - [Add `a` to a 16-bit register](#add-a-to-a-16-bit-register)
@@ -185,107 +186,29 @@ Instead, do this:
 The exception is if you need to set the zero flag when the operation results in 0 for `a`; the two-byte operations can set `z`, the one-byte operations cannot.
 
 
-### Reverse the bits of `a`
-
-(This optimization is based on [Retro Programming](http://www.retroprogramming.com/2014/01/fast-z80-bit-reversal.html)).
-
-(The example uses `b` and `c`, but any of `d`, `e`, `h`, or `l` would also work.)
+### Load from HRAM to `a` or from `a` to HRAM
 
 Don't do this:
 
 ```asm
-	; 26 bytes, 26 cycles
-rept 8
-	rra  ; nor rla
-	rl b ; nor rr b
-endr
-	ld a, b
+	ld a, [hFoobar] ; 3 bytes, 4 cycles
 ```
 
-And don't do this:
-
 ```asm
-	; 17 bytes, 17 cycles
-	ld b, a
-	rlca
-	rlca
-	xor b
-	and $aa
-	xor b
-	ld b, a
-	rlca
-	rlca
-	rlca
-	rrc b
-	xor b
-	and $66
-	xor b
+	ld [hFoobar], a ; 3 bytes, 4 cycles
 ```
 
 Instead, do this:
 
 ```asm
-	; 15 bytes, 15 cycles
-	ld b, a
-	rlca
-	rlca
-	xor b
-	and $aa
-	xor b
-	ld b, a
-	swap b
-	xor b
-	and $33
-	xor b
-	rrca
-```
-
-Or if you really want to optimize for size over speed, then don't do this:
-
-```asm
-	; 10 bytes, 59 cycles
-	ld bc, 8  ; lb bc, 0, 8
-.loop
-	rra  ; nor rla
-	rl b ; nor rr b
-	dec c
-	jr nz, .loop
-	ld a, b
-```
-
-Instead, do this:
-
-```asm
-	; 8 bytes, 50 cycles
-	ld b, 1
-.loop
-	rra
-	rl b
-	jr nc, .loop
-	ld a, b
-```
-
-Or if you really want to optimize for speed over size, then do this:
-
-```asm
-	; 6 bytes, 12 cycles
-	; (4 bytes, 5 cycles if you don't need the push hl/pop hl)
-	push hl
-	ld h, HIGH(ReversedBitTable)
-	ld l, a
-	ld a, [hl]
-	pop hl
+	ldh a, [hFoobar] ; 2 bytes, 3 cycles
 ```
 
 ```asm
-	; 256 bytes; placed in ROM0 or the same ROMX section as the bit reversal
-SECTION "ReversedBitTable", ROM0, ALIGN[8]
-ReversedBitTable::
-for x, 256
-	; http://graphics.stanford.edu/~seander/bithacks.html#ReverseByteWith32Bits
-	db LOW(((((x * $802) & $22110) | ((x * $8020) & $88440)) * $10101) >> 16)
-endr
+	ldh [hFoobar], a ; 2 bytes, 3 cycles
 ```
+
+("What's [foobar](https://en.wikipedia.org/wiki/Foobar)?")
 
 
 ### Set `a` to some constant minus `a`
@@ -306,8 +229,6 @@ Instead, do this:
 	cpl
 	add FOOBAR + 1
 ```
-
-("What's [foobar](https://en.wikipedia.org/wiki/Foobar)?")
 
 
 ### Set `a` to one constant or another depending on the carry flag
@@ -800,7 +721,7 @@ Instead, do this:
 
 ### Add or subtract the carry flag from a register besides `a`
 
-(The example uses `b`, but any of `c`, `d`, `e`, `h`, or `l` would also work.)
+(The example uses `b`, but any of `c`, `d`, `e`, `h`, `l`, or `[hl]` would also work.)
 
 Don't do this:
 
@@ -851,26 +772,156 @@ Instead, do this:
 ```
 
 
-### Load from HRAM to `a` or from `a` to HRAM
+### Reverse the bits of `a`
+
+(This optimization is based on [Retro Programming](http://www.retroprogramming.com/2014/01/fast-z80-bit-reversal.html)).
+
+(The example uses `b`, but any of `c`, `d`, `e`, `h`, `l`, or `[hl]` would also work.)
 
 Don't do this:
 
 ```asm
-	ld a, [hFoobar] ; 3 bytes, 4 cycles
+	; 26 bytes, 26 cycles
+rept 8
+	rra  ; nor rla
+	rl b ; nor rr b
+endr
+	ld a, b
 ```
 
+And don't do this:
+
 ```asm
-	ld [hFoobar], a ; 3 bytes, 4 cycles
+	; 17 bytes, 17 cycles
+	ld b, a
+	rlca
+	rlca
+	xor b
+	and $aa
+	xor b
+	ld b, a
+	rlca
+	rlca
+	rlca
+	rrc b
+	xor b
+	and $66
+	xor b
 ```
 
 Instead, do this:
 
 ```asm
-	ldh a, [hFoobar] ; 2 bytes, 3 cycles
+	; 15 bytes, 15 cycles
+	ld b, a
+	rlca
+	rlca
+	xor b
+	and $aa
+	xor b
+	ld b, a
+	swap b
+	xor b
+	and $33
+	xor b
+	rrca
+```
+
+Or if you really want to optimize for size over speed, then don't do this:
+
+```asm
+	; 10 bytes, 59 cycles
+	ld bc, 8  ; lb bc, 0, 8
+.loop
+	rra  ; nor rla
+	rl b ; nor rr b
+	dec c
+	jr nz, .loop
+	ld a, b
+```
+
+Instead, do this:
+
+```asm
+	; 8 bytes, 50 cycles
+	ld b, 1
+.loop
+	rra
+	rl b
+	jr nc, .loop
+	ld a, b
+```
+
+Or if you really want to optimize for speed over size, then do this:
+
+```asm
+	; 6 bytes, 12 cycles
+	; (4 bytes, 5 cycles if you don't need the push hl/pop hl)
+	push hl
+	ld h, HIGH(ReversedBitTable)
+	ld l, a
+	ld a, [hl]
+	pop hl
 ```
 
 ```asm
-	ldh [hFoobar], a ; 2 bytes, 3 cycles
+	; 256 bytes; placed in ROM0 or the same ROMX section as the bit reversal
+SECTION "ReversedBitTable", ROM0, ALIGN[8]
+ReversedBitTable::
+for x, 256
+	; http://graphics.stanford.edu/~seander/bithacks.html#ReverseByteWith32Bits
+	db LOW(((((x * $802) & $22110) | ((x * $8020) & $88440)) * $10101) >> 16)
+endr
+```
+
+
+### Merge some bits of a register with `a`
+
+(This optimization is based on [Bit Twiddling Hacks](https://graphics.stanford.edu/~seander/bithacks.html#MaskedMerge)).
+
+(The example uses `b`, but any of `c`, `d`, `e`, `h`, `l`, or `[hl]` would also work.)
+
+Don't do this:
+
+```asm
+	; 7 bytes, 7 cycles; sets a = (a & MASK) | (b & ~MASK)
+	and MASK
+	ld c, a
+	ld a, b
+	and ~MASK ; or $ff ^ MASK, or $ff - MASK
+	or c
+```
+
+Instead, do this:
+
+```asm
+	; 4 bytes, 4 cycles; no third register
+	xor b
+	and MASK
+	xor b
+```
+
+(For example, if `MASK` were `$f0`, this would merge the high [nybble](https://en.wikipedia.org/wiki/Nibble) of `a` with the low nybble of `b`.)
+
+Or if you can spare `hl`, then don't do this:
+
+```asm
+	; 9 bytes, 10 cycles; sets a = (a & MASK) | ([wFoobar] & ~MASK)
+	and MASK
+	ld b, a
+	ld a, [wFoobar]
+	and ~MASK
+	or b
+```
+
+Instead, do this:
+
+```asm
+	; 7 bytes, 9 cycles; uses hl
+	ld hl, wFoobar
+	xor [hl]
+	and MASK
+	xor [hl]
 ```
 
 
@@ -1269,9 +1320,9 @@ Don't do this:
 
 ```asm
 	; 8 bytes, 10 cycles
-	ld a, [Address]  ; LSB first
+	ld a, [wFoobar] ; LSB first
 	ld l, a
-	ld a, [Address+1]
+	ld a, [wFoobar+1]
 	ld h, a
 ```
 
@@ -1279,7 +1330,7 @@ Instead, do this:
 
 ```asm
 	; 6 bytes, 8 cycles
-	ld hl, Address
+	ld hl, wFoobar
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -1289,9 +1340,9 @@ And don't do this:
 
 ```asm
 	; 8 bytes, 10 cycles
-	ld a, [Address]  ; MSB first
+	ld a, [wFoobar] ; MSB first
 	ld h, a
-	ld a, [Address+1]
+	ld a, [wFoobar+1]
 	ld l, a
 ```
 
@@ -1299,7 +1350,7 @@ Instead, do this:
 
 ```asm
 	; 6 bytes, 8 cycles
-	ld hl, Address
+	ld hl, wFoobar
 	ld a, [hli]
 	ld l, [hl]
 	ld h, a
@@ -1312,9 +1363,9 @@ Don't do this:
 
 ```asm
 	; 9 bytes, 12 cycles
-	ld a, [Address]
+	ld a, [wFoobar]
 	ld l, a
-	ld a, [Address+1]
+	ld a, [wFoobar+1]
 	ld h, a
 	ld sp, hl
 ```
@@ -1323,9 +1374,9 @@ And don't do this:
 
 ```asm
 	; 7 bytes, 10 cycles
-	ldh a, [hAddress]
+	ldh a, [hFoobar]
 	ld l, a
-	ldh a, [hAddress+1]
+	ldh a, [hFoobar+1]
 	ld h, a
 	ld sp, hl
 ```
@@ -1334,7 +1385,7 @@ And don't do this:
 
 ```asm
 	; 7 bytes, 10 cycles
-	ld hl, Address
+	ld hl, wFoobar
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -1347,7 +1398,7 @@ Instead, do this:
 
 ```asm
 	; 5 bytes, 8 cycles
-	ld sp, Address
+	ld sp, wFoobar
 	pop hl
 	ld sp, hl
 ```
@@ -1733,7 +1784,7 @@ If you don't need to set the carry flag, and don't need the masked value of `a`,
 
 ```asm
 	; 3 bytes, 3 cycles; sets zero flag if a was equal to MASK
-	or ~MASK
+	or ~MASK ; or $ff ^ MASK, or $ff - MASK
 	inc a
 ```
 
@@ -2151,24 +2202,3 @@ Instead, as long as you don't need to add 255 times when a is 0, then do this:
 	ld bc, BAR
 	call AddNTimes
 ```
-
-### Replace some bits of `a`
-
-Don't do this:
-
-```asm
-    and $F0
-    ld b, a
-    ld a, e
-    and $0F
-    or b
-```
-
-Instead, do this:
-
-```asm
-    xor e
-    and a, $F0
-    xor e
-```
-
