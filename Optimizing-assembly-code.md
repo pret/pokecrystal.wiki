@@ -908,10 +908,10 @@ Or if you can spare `hl`, then don't do this:
 ```asm
 	; 9 bytes, 10 cycles; sets a = (a & MASK) | ([wFoobar] & ~MASK)
 	and MASK
-	ld b, a
+	ld c, a
 	ld a, [wFoobar]
 	and ~MASK
-	or b
+	or c
 ```
 
 Instead, do this:
