@@ -37,7 +37,7 @@ WikiTI's advice fully applies here:
 - [16-bit registers](#16-bit-registers)
   - [Multiply `hl` by 2](#multiply-hl-by-2)
   - [Add `a` to a 16-bit register](#add-a-to-a-16-bit-register)
-  - [Subtract an 8-bit constant from a 16-bit register](#subtract-an-8-bit-constant-from-a-16-bit-register)
+  - [Subtract a constant from a 16-bit register](#subtract-a-constant-from-a-16-bit-register)
   - [Set a 16-bit register to `a` plus a constant](#set-a-16-bit-register-to-a-plus-a-constant)
   - [Set a 16-bit register to `a` multiplied by 16](#set-a-16-bit-register-to-a-multiplied-by-16)
   - [Increment or decrement a 16-bit register](#increment-or-decrement-a-16-bit-register)
@@ -1003,28 +1003,28 @@ Or if you can spare another 16-bit register and want to optimize for size over s
 ```
 
 
-### Subtract an 8-bit constant from a 16-bit register
+### Subtract a constant from a 16-bit register
 
 (The example uses `hl`, but `bc` or `de` would also work.)
 
-Don't do this:
+Do this:
 
 ```asm
 	; 8 bytes, 8 cycles
 	ld a, l
-	sub FOOBAR
+	sub LOW(FooBar)
 	ld l, a
 	ld a, h
-	sbc 0
+	sbc HIGH(FooBar)
 	ld h, a
 ```
 
-Instead, do this:
+Or if the constant is 8-bit (i.e. `HIGH(FooBar) == 0`), then do this:
 
 ```asm
-	; 7 bytes, 7 or 8 cycles
+	; 7 bytes, 7 cycles
 	ld a, l
-	sub FOOBAR
+	sub FooBar
 	ld l, a
 	jr nc, .no_carry
 	dec h
@@ -1037,7 +1037,7 @@ Or if you can spare another 16-bit register, do this:
 
 ```asm
 	; 4 bytes, 5 cycles
-	ld de, -FOOBAR
+	ld de, -FooBar
 	add hl, de
 ```
 
