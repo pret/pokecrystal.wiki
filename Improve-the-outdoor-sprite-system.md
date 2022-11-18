@@ -393,9 +393,9 @@ Edit [data/maps/outdoor_sprites.asm](../blob/master/data/maps/outdoor_sprites.as
 +	db SPRITE_SUPER_NERD
 +	db SPRITE_COOLTRAINER_F
 +	db SPRITE_YOUNGSTER
-+	; 5 of max 9 walking sprites
-+	db SPRITE_HO_OH
 +	db SPRITE_FAIRY
++	; 6 of max 9 walking sprites
++	db SPRITE_HO_OH
 +	db SPRITE_ROCK
 +	db 0 ; end
 +
