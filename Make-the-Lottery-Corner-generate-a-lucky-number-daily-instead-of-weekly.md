@@ -107,7 +107,7 @@ The only thing left is to edit some NPCs' dialogues to indicate the Lucky Number
 	...
 ```
 
-And also [maps/RadioTower1F.asm](../blob/master/maps/RadioTower1F.asm):
+Then [maps/RadioTower1F.asm](../blob/master/maps/RadioTower1F.asm):
 
 ```diff
  RadioTower1FLuckyNumberManThisWeeksIdIsText:
@@ -128,4 +128,18 @@ And also [maps/RadioTower1F.asm](../blob/master/maps/RadioTower1F.asm):
 	done
 ```
 
-And that's it! Now the Lucky Number Show will generate a lucky number daily and we can get it by either talking to the recepcionist or listening to the show, so go try your luck and get a prize! (And if you don't get it, don't worry, you can now try the next day). ;-)
+And finally [maps/FastShipCabins_SW_SSW_NW.asm](../blob/master/maps/FastShipCabins_SW_SSW_NW.asm):
+
+```diff
+ GuitaristClydeAfterBattleText:
+	text "Speaking of the"
+	line "RADIO STATION,"
+
+-	para "what's this week's"
+-	line "lucky number?"
++	para "what's today's lucky"
++	line "number?"
+	done
+```
+
+And that's it! Now the Lucky Number Show will generate a lucky number daily and we can get it by either talking to the receptionist or listening to the show, so go try your luck and get a prize! (And if you don't get it, don't worry, you can now try the next day). ;-)
