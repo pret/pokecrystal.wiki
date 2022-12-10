@@ -102,7 +102,7 @@ CheckPartyMove:
 +	xor a
 +	ret
 +.no
-+	scf
++	ld a, 1
 +	ret
 +
 +OW_CheckLvlUpMoves:
@@ -201,6 +201,7 @@ TryCutOW::
 +; Step 3
 +	ld d, CUT
 +	call CheckPartyCanLearnMove
++       and a
 +	jr z, .yes
 +
 +; Step 4
@@ -230,6 +231,7 @@ TryCutOW::
 ; Step 3
 	ld d, CUT
 	call CheckPartyCanLearnMove
+        and a
 -	jr z, .yes
 -
 -; Step 4
@@ -290,7 +292,7 @@ TrySurfOW::
 +	jr z, .quit
 +
 +; Step 3
-+	ld d, SURF
++  	ld d, SURF
 +	call CheckPartyCanLearnMove
 +	and a
 +	jr z, .yes
@@ -413,6 +415,7 @@ TryWhirlpoolOW::
 +; Step 3
 +	ld d, WHIRLPOOL
 +	call CheckPartyCanLearnMove
++       and a
 +	jr z, .yes
 +
 +; Step 4
@@ -456,6 +459,7 @@ TryHeadbuttOW::
 +; Step 2
 +	ld d, HEADBUTT
 +	call CheckPartyCanLearnMove
++       and a
 +	jr z, .can_use ; cannot learn headbutt
 +
 +; Step 3
@@ -496,6 +500,7 @@ HasRockSmash:
 +; Step 2
 +	ld d, ROCK_SMASH
 +	call CheckPartyCanLearnMove
++       and a
 +	jr z, .yes
 +
 +; Step 3
