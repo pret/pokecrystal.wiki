@@ -17,9 +17,9 @@ All of those are relatively simple to do.
 4. [Don't let the player buy TMs they already have](#4-dont-let-the-player-buy-tms-they-already-have)
 5. [Do the same thing for Game Corner prize TMs](#5-do-the-same-thing-for-game-corner-prize-tms)
 6. [Don't have redundant ways of acquiring the same TM](#6-dont-have-redundant-ways-of-acquiring-the-same-tm)
-7. [Prevent depositing TM/HMs into the PC](#9-prevent-depositing-tmhms-into-the-pc)
-8. [Don't let Time Capsule traded Pokémon hold TMs](#7-dont-let-time-capsule-traded-pokémon-hold-tms)
-9. [Remove text references to TMs being single-use](#8-remove-text-references-to-tms-being-single-use)
+7. [Prevent depositing TM/HMs into the PC](#7-prevent-depositing-tmhms-into-the-pc)
+8. [Don't let Time Capsule traded Pokémon hold TMs](#8-dont-let-time-capsule-traded-pokémon-hold-tms)
+9. [Remove text references to TMs being single-use](#9-remove-text-references-to-tms-being-single-use)
 
 
 
