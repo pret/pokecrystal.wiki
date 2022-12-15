@@ -1,7 +1,7 @@
 Starting in Gen 5, TMs became infinitely reusable, just like HMs. Let's review what would have to change to implement this in Gen 2:
 
 - Don't consume TMs when they're used (obviously)
-- Don't allow TMs to be held or tossed (just like HMs)
+- Don't allow TMs to be held or tossed (just like HMs) or be deposited
 - Don't show quantities next to TMs (just like HMs)
 - Don't let the player buy TMs they already have
 - Don't have redundant ways of acquiring the same TM
