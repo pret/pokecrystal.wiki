@@ -17,8 +17,10 @@ All of those are relatively simple to do.
 4. [Don't let the player buy TMs they already have](#4-dont-let-the-player-buy-tms-they-already-have)
 5. [Do the same thing for Game Corner prize TMs](#5-do-the-same-thing-for-game-corner-prize-tms)
 6. [Don't have redundant ways of acquiring the same TM](#6-dont-have-redundant-ways-of-acquiring-the-same-tm)
-7. [Don't let Time Capsule traded Pokémon hold TMs](#7-dont-let-time-capsule-traded-pokémon-hold-tms)
-8. [Remove text references to TMs being single-use](#8-remove-text-references-to-tms-being-single-use)
+7. [Prevent depositing TM/HMs into the PC](#9-prevent-depositing-tmhms-into-the-pc)
+8. [Don't let Time Capsule traded Pokémon hold TMs](#7-dont-let-time-capsule-traded-pokémon-hold-tms)
+9. [Remove text references to TMs being single-use](#8-remove-text-references-to-tms-being-single-use)
+
 
 
 ## 1. Don't consume TMs when they're used
@@ -523,7 +525,58 @@ We simplified the Goldenrod Mart data, and revised the Celadon Mart's inventory:
 Speaking of trading from Gen 1…
 
 
-## 7. Don't let Time Capsule traded Pokémon hold TMs
+## 7. Prevent depositing TM/HMs into the PC
+
+In the previous part, we have replaced some script checks like `checkevent` with `checkitem`.
+But we need to keep in mind that the player can still deposit TMs into the PC, which would make `checkitem` fail!
+
+Even without those checks, if the player accidentally gets the same TM twice or more, it won't show in the pack (as we've previously hidden the display of the quantity) but trying to deposit a TM would deposit only 1 of those, making the TM appear as a duplicate between the pack and the PC.
+
+An easy to prevent those errors from happening is to prevent the player from depositing TMs (and HMs) in the PC.
+
+Edit [engine/events/pokecenter_pc.asm](../blob/master/engine/events/pokecenter_pc.asm)
+```diff
+.TryDepositItem:
++	farcall CheckItemPocket
++	ld a, [wItemAttributeValue]
++	cp TM_HM
++	jr z, .CantDeposit
++
+	ld a, [wSpriteUpdatesEnabled]
+	push af
+	ld a, FALSE
+	ld [wSpriteUpdatesEnabled], a
+	farcall CheckItemMenu
+	ld a, [wItemAttributeValue]
+	ld hl, .dw
+	rst JumpTable
+	pop af
+	ld [wSpriteUpdatesEnabled], a
+	ret
+
++.CantDeposit
++	ld hl, .CantDepositText
++	call MenuTextboxBackup ; push text to queue
++	ret
++
++.CantDepositText
++	text_far _CantDepositText
++	text_end
+```
+
+And add the refusal text at the bottom of [data/text/common_2.asm](../blob/master/data/text/common_2.asm)
+```diff
++_CantDepositText::
++	text "Can't deposit"
++	line "this item."
++	prompt
++
+```
+Preventing the player from depositing items won't be an issue as long as the pack's pocket is big enough to store all of the concerned items.
+
+
+
+## 8. Don't let Time Capsule traded Pokémon hold TMs
 
 This is a minor issue that you might not even care about, but it's worth knowing about and simple to fix.
 
@@ -557,7 +610,7 @@ Edit [data/items/catch_rate_items.asm](../blob/master/data/items/catch_rate_item
  	db 0 ; end
 ```
 
-## 8. Remove text references to TMs being single-use
+## 9. Remove text references to TMs being single-use
 
 Edit [maps/VioletGym.asm](../blob/master/maps/VioletGym.asm):
 
@@ -605,7 +658,6 @@ And edit [maps/CeladonDeptStore3F.asm](../blob/master/maps/CeladonDeptStore3F.as
 +	line "it's reusable!"
  	done
 ```
-
 That's everything!
 
 ![Screenshot](screenshots/infinite-tms.png)
