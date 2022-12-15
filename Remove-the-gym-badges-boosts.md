@@ -13,11 +13,12 @@ This tutorial explains how to remove the gym badge boosts from the game.
 ## 1. Remove mentions about badge boosts
 
 You should edit or remove mentions about badges boost at your convenience.
-There are 4 gym leaders talking about the badges boost: 
+There are 5 gym leaders talking about the badges boost: 
 * Falkner ([maps/VioletGym.asm](../blob/master/maps/VioletGym.asm), in `FalknerZephyrBadgeText:`),
 * Whitney ([maps/GoldenrodGym.asm](../blob/master/maps/GoldenrodGym.asm), in `WhitneyPlainBadgeText:`),
 * Jasmine ([maps/OlivineGym.asm](../blob/master/maps/OlivineGym.asm), in `Jasmine_BadgeSpeech:`),
 * Pryce ([maps/MahoganyGym.asm](../blob/master/maps/MahoganyGym.asm), in `PryceText_GlacierBadgeSpeech:`).
+* Lt.Surge ([maps/VermilionGym.asm](../blob/master/maps/VermilionGym.asm), in `LtSurgeThunderBadgeText:`).
 
 We will remove Whitney's dialog about badge boost as an example.
 
@@ -39,12 +40,14 @@ Edit [maps/GoldenrodGym.asm](../blob/master/maps/GoldenrodGym.asm):
 	line "this too!"
 	done
 ```
+Then there are other mentions like:
+* Supernerd Tom ([maps/Route8.asm](../blob/master/maps/Route8.asm), in `SupernerdTomAfterBattleText:`).
 
 If you are working with pokegold, there is also one trainer talking about badge boosts on Route 14.
 This text had been changed in Pokémon Crystal, so no need to worry about it.
 * Pokéfan Trevor ([maps/Route14.asm](../blob/master/maps/Route14.asm), in `PokefanmTrevorAfterBattleText:`).
 
-_Credits to @SatoMew for helping with finding the in-game mentions._
+_Credits to @SatoMew for finding the in-game mention of Pokéfan Trevor._
 
 ## 2. Remove the stat boost effect
 
