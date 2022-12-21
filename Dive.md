@@ -401,3 +401,8 @@ Refer to [this tutorial](Add-a-new-map-object-movement-behavior).
 - data/maps/scripts.asm
 - data/maps/roofs.asm
 - data/maps/outdoor_sprites.asm
+
+## 22. Add a song to use while diving
+
+[RSE Dive by TriteHexagon](https://pastebin.com/6V4drXw9)
+TODO: Actually inserting and assigning the song
