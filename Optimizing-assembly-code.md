@@ -852,19 +852,19 @@ Instead, do this:
 	ld a, b
 ```
 
-Or if you really, _really_ want to optimize for size over speed, and you are free to use `hl`, do this:
+Or if you can spare `hl`, then do this:
 
 ```asm
 	; 7 bytes, 50 cycles
-	ld h,a
-	ld a,$80
+	ld h, a
+	ld a, $80
 .loop
-	add hl,hl ; Save 1 byte over the previous example by using a 1 byte instruction instead of rl which has a prefix.
+	add hl, hl
 	rra
-	jr nc,.loop
+	jr nc, .loop
 ```
 
-Or if you really want to optimize for speed over size, then do this:
+Or if you really want to optimize for speed over total size, then do this:
 
 ```asm
 	; 6 bytes, 12 cycles
