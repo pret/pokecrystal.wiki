@@ -40,6 +40,7 @@ WikiTI's advice fully applies here:
   - [Subtract a constant from a 16-bit register](#subtract-a-constant-from-a-16-bit-register)
   - [Set a 16-bit register to `a` plus a constant](#set-a-16-bit-register-to-a-plus-a-constant)
   - [Set a 16-bit register to `a` multiplied by 16](#set-a-16-bit-register-to-a-multiplied-by-16)
+  - [Sign-extend `a` into a 16-bit register](#sign-extend-a-into-a-16-bit-register)
   - [Increment or decrement a 16-bit register](#increment-or-decrement-a-16-bit-register)
   - [Add or subtract the carry flag from a 16-bit register](#add-or-subtract-the-carry-flag-from-a-16-bit-register)
   - [Load from an address to `hl`](#load-from-an-address-to-hl)
@@ -100,10 +101,10 @@ Don't use the optimized versions if you need to preserve flags. As such, `ld a, 
 
 ```asm
 	ld a, [wIsTrainerBattle]
-	and a   ; sets zero flag if [wIsTrainerBattle] == 0
-	ld a, 0 ; sets a to 0 without affecting zero flag
+	and a   ; sets flag Z to 1 if [wIsTrainerBattle] == 0 or else to 0
+	ld a, 0 ; sets a to 0 without affecting flags
 	jr nz, .is_trainer_battle
-	; is not trainer battle
+	... ; is not trainer battle
 ```
 
 
@@ -1210,6 +1211,101 @@ Or if the value of `a` can be changed and you want to optimize for speed over si
 ```
 
 
+### Sign-extend `a` into a 16-bit register
+
+(This optimization is based on [Plutiedev](https://plutiedev.com/z80-extend-8bit-to-16bit) and [GBDev Wiki's ASM Snippets](https://gbdev.gg8.se/wiki/articles/ASM_Snippets#Sign_extension).)
+
+(The example uses `hl`, but `bc` or `de` would also work.)
+
+Don't do this:
+
+```asm
+	; 10 bytes, 9 or 10 cycles
+	ld l, a
+	cp $80    ; nor bit 7, a
+	ld a, $00
+	jr c, .ok ; nor jr z, .ok
+	ld a, $ff
+.ok
+	ld h, a
+```
+
+And don't do these:
+
+```asm
+	; 9 bytes, 8 or 9 cycles
+	ld l, a
+	cp $80    ; nor bit 7, a
+	ld a, $00
+	jr c, .ok ; nor jr z, .ok
+	dec a
+.ok
+	ld h, a
+```
+
+```asm
+	; 9 bytes, 8 or 9 cycles
+	ld l, a
+	cp $80     ; nor bit 7, a
+	ld a, $ff
+	jr nc, .ok ; nor jr nz, .ok
+	inc a
+.ok
+	ld h, a
+```
+
+And don't do these:
+
+```asm
+	; 9 bytes, 8 or 9 cycles
+	ld l, a
+	rlca ; nor add a
+	ld a, $00
+	jr nc, .ok
+	ld a, $ff
+.ok
+	ld h, a
+```
+
+```asm
+	; 9 bytes, 8 or 9 cycles
+	ld l, a
+	rlca ; nor add a
+	ld a, $ff
+	jr c, .ok
+	ld a, $00
+.ok
+	ld h, a
+```
+
+(Those would be applying the "[Test whether `a` is negative (compare `a` to $80)](#test-whether-a-is-negative-compare-a-to-80)" optimization to the first way.)
+
+And don't do this:
+
+```asm
+	; 6 bytes, 6 cycles
+	ld l, a
+	cp $80
+	ccf
+	sbc a
+	ld h, a
+```
+
+(That would be applying the "[Set `a` to one constant or another depending on the carry flag](#set-a-to-one-constant-or-another-depending-on-the-carry-flag)" optimization to the first way.)
+
+Instead, do this:
+
+```asm
+	; 4 bytes, 4 cycles
+	ld l, a
+	rlca ; or add a
+	sbc a
+	ld h, a
+```
+
+(That applies both optimizations to the first way.)
+
+
 ### Increment or decrement a 16-bit register
 
 When possible, avoid doing this:
@@ -1823,7 +1919,7 @@ Instead, do this:
 
 ```asm
 	; 3 bytes, 3 or 4 cycles; modifies a
-	rlca
+	rlca ; or add a
 	jr c, .negative
 ```
 
