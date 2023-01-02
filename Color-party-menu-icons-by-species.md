@@ -95,6 +95,9 @@ Create **data/pokemon/menu_icon_pals.asm**:
 +	icon_pals RED,    RED    ; 254
 ```
 
+You may have noticed that this file is missing most of the Pokémon entries.
+You can either choose you own palettes, or use an existing file that has the complete list of palettes like this one: https://github.com/Rangi42/polishedcrystal/blob/master/data/pokemon/menu_icon_pals.asm
+
 Then edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm):
 
 ```diff
