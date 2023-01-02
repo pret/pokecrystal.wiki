@@ -9,7 +9,8 @@
 4. [Make party icons' sprite animation data use dynamic palettes](#4-make-party-icons-sprite-animation-data-use-dynamic-palettes)
 5. [Load the correct icon palettes for species and shininess](#5-load-the-correct-icon-palettes-for-species-and-shininess)
 6. [Make the overworld Fly animation use the right palette](#6-make-the-overworld-fly-animation-use-the-right-palette)
-7. [Fix a bank overflow error](#7-fix-a-bank-overflow-error)
+7. [Day care Pokémons use their custom palette](#7-day-care-pokémons-use-their-custom-palette)
+8. [Fix a bank overflow error](#8-fix-a-bank-overflow-error)
 
 
 ## 1. Define the eight icon palettes
@@ -401,7 +402,7 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
 +	pop hl
 +	ret
 +
-+GetMenuMonIconPalette:
++GetMenuMonIconPalette::
 +	ld c, l
 +	ld b, h
 +	farcall CheckShininess
@@ -420,6 +421,7 @@ Edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm) again:
 +	swap a
 +.shiny
 +	and $f
++	ld e, a
 +	ret
 ```
 
@@ -579,6 +581,8 @@ We will make the palette change happen at the same time as the Pokémon sprite i
  	call GetIcon_a
  
 +	; Edit the OBJ 0 palette so that the flying Pokémon has the right colors.
++	ld a, [wTempIconSpecies]
++	ld [wCurPartySpecies], a
 +	ld a, MON_DVS
 +	call GetPartyParamLocation
 +	call GetMenuMonIconPalette
@@ -621,7 +625,100 @@ Now we need to reset the OBJ 0 palette to its red color after the player landed.
 
 Please note that this method is not compatible with ["Make overworld sprites darker at night"](Tips-and-tricks\#make-overworld-sprites-darker-at-night).
 
-## 7. Fix a bank overflow error
+## 7. Day care Pokémons use their custom palette
+
+The Day Care is on Route 34. On this Route, we can make use of 2 OBJ palettes that are unused in vanilla: PAL_OBJ_PINK and PAL_OBJ_ROCK.
+
+We will make each Pokémon at the day care use one of those palettes.
+
+Edit [maps/Route34.asm](../blob/master/maps/Route34.asm)
+```diff
+-	object_event 14, 18, SPRITE_DAY_CARE_MON_1, SPRITEMOVEDATA_POKEMON, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DayCareMon1Script, EVENT_DAY_CARE_MON_1
+-	object_event 17, 19, SPRITE_DAY_CARE_MON_2, SPRITEMOVEDATA_POKEMON, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DayCareMon2Script, EVENT_DAY_CARE_MON_2
++	object_event 14, 18, SPRITE_DAY_CARE_MON_1, SPRITEMOVEDATA_POKEMON, 2, 2, -1, -1, PAL_NPC_PINK, OBJECTTYPE_SCRIPT, 0, DayCareMon1Script, EVENT_DAY_CARE_MON_1
++	object_event 17, 19, SPRITE_DAY_CARE_MON_2, SPRITEMOVEDATA_POKEMON, 2, 2, -1, -1, PAL_NPC_ROCK, OBJECTTYPE_SCRIPT, 0, DayCareMon2Script, EVENT_DAY_CARE_MON_2
+```
+
+Now we need to change the colors of those palettes whenever we enter Route 34.
+
+Add the following code at the end of `LoadMapPals` in [engine/gfx/color.asm](../blob/master/engine/gfx/color.asm)
+
+```diff
+.morn_day
+	ld de, wBGPals1 palette PAL_BG_ROOF color 1
+	ld bc, 4
+	ld a, BANK(wBGPals1)
+	call FarCopyWRAM
++	
++	; Day Care outdoor palettes
++	ld a, [wMapGroup]
++	cp GROUP_ROUTE_34
++	ret nz
++
++	ld a, [wMapNumber]
++	cp MAP_ROUTE_34
++	ret nz
++
++	ld a, BANK(wBreedMon1Species)
++	ld hl, wBreedMon1Species
++	call GetFarWRAMByte
++	and a
++	jr z, .day_care_mon_2
++	ld [wCurPartySpecies], a
++
++	ld hl, wBreedMon1DVs ; HL now points to the params of the wBreedMon1, which is needed by GetMenuMonIconPalette to determine if it's shiny.
++	ld de, GetMenuMonIconPalette
++	ld a, BANK(GetMenuMonIconPalette)	
++	call FarCall_de
++	ld a, e
++	add a
++	add a
++	add a
++	ld e, a
++	ld d, 0
++	ld hl, PartyMenuOBPals
++	add hl, de
++
++	inc hl
++	inc hl
++
++	ld de, wOBPals1 palette PAL_OW_PINK + 2
++	ld bc, 1 palettes - 2
++	ld a, BANK(wOBPals1)
++	call FarCopyWRAM
++
++.day_care_mon_2
++	ld a, BANK(wBreedMon2Species)
++	ld hl, wBreedMon2Species
++	call GetFarWRAMByte
++	and a
++	ret z
++	ld [wCurPartySpecies], a
++
++	ld hl, wBreedMon2DVs ; HL now points to the params of the wBreedMon2, which is needed by GetMenuMonIconPalette to determine if it's shiny.
++	ld de, GetMenuMonIconPalette
++	ld a, BANK(GetMenuMonIconPalette)	
++	call FarCall_de
++	ld a, e
++	add a
++	add a
++	add a
++	ld e, a
++	ld d, 0
++	ld hl, PartyMenuOBPals
++	add hl, de
++
++	inc hl
++	inc hl
++
++	ld de, wOBPals1 palette PAL_OW_ROCK + 2
++	ld bc, 1 palettes - 2
++	ld a, BANK(wOBPals1)
++	call FarCopyWRAM
+	ret
+```
+
+## 8. Fix a bank overflow error
 
 We're done implementing the new palettes, but probably we'll have this error when building the ROM:
 
