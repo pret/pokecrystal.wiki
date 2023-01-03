@@ -15,6 +15,7 @@
 
 ## 1. Define the eight icon palettes
 
+
 First we'll define the constants we need for our eight palettes. Let's edit [constants/icon_constants.asm](../blob/master/constants/icon_constants.asm), adding them at the end of the file:
 
 ```diff
@@ -747,7 +748,8 @@ Edit [gfx/icons.asm](../blob/master/gfx/icons.asm):
 
 *Now* it builds correctly!
 
-![party-menu-icon-colors](https://user-images.githubusercontent.com/3067727/174610601-b987cf4f-fa6b-4ba2-bbf1-dd7c16fc47c7.png)
+![party-menu-icon-colors](https://user-images.githubusercontent.com/3067727/210330418-b51cfa2d-678b-48b8-a671-dcee63c05714.png)
+
 
 
 This is totally compatible with [the tutorial to add a unique icon for each Pokémon](Add-a-new-party-menu-icon); in that tutorial, we just split [gfx/icons.asm](../blob/master/gfx/icons.asm) into more than one section, and change how the graphics' bank is determined.
