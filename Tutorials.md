@@ -130,6 +130,7 @@ Tutorials may use diff syntax to show edits:
 - [Automatically reuse Repel](Automatically-reuse-Repel)
 - [Evolution moves](Evolution-moves)
 - [Running Shoes](Running-Shoes)
+- [Running with animations](Running-with-animations)
 - [Rock Climb](Rock-Climb)
 - [Dive](Dive)
 - [Sideways stairs with diagonal movement](Sideways-stairs-with-diagonal-movement)
