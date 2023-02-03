@@ -1,4 +1,11 @@
-This is a more involved alternative to the [Running shoes](https://github.com/pret/pokecrystal/wiki/Running-Shoes) tutorial with added player animations! Note that you'll need to create sprites for this to be meaningfully different than the other option. I'll provide some guidance as to how to do that at the end.
+This is a more involved alternative to the [Running shoes](https://github.com/pret/pokecrystal/wiki/Running-Shoes) tutorial with added player animations!
+
+It'll looks something like this:
+
+![Gold running around](https://i.imgur.com/dpJVppe.gif)
+
+
+Note that you'll need to create sprites for this to be meaningfully different than the other option. I'll provide some guidance as to how to do that at the end.
 
 I recommend reading this until the end before starting to decide if this is worth your effort. :)
 
