@@ -229,7 +229,7 @@ Create [engine/battle/swarm_shiny.asm](../blob/master/engine/battle/swarm_shiny.
 +	ld c, a
 +	call GetWorldMapLocation
 +       cp LANDMARK_ROUTE_35
-+       jz z, .yanma
++       jr z, .yanma
 +       cp LANDMARK_DARK_CAVE
 +	jr z, .dunsparce
 +       cp LANDMARK_ROUTE_32
