@@ -306,16 +306,16 @@ Also, notice that cave_attributes.bin is being used for the `cave` *and* `dark_c
 Edit [data/tilesets.asm](../blob/master/data/tilesets.asm):
 
 ```diff
-tileset: MACRO
+ MACRO tileset
 -	dba \1GFX, \1Meta, \1Coll
 +	dba \1GFX, \1Meta, \1Coll, \1Attr
 	dw \1Anim
 -	dw NULL
 -	dw \1PalMap
-ENDM
+ ENDM
 ```
 
-Edit [wram.asm](../blob/master/wram.asm):
+Edit [ram/wram.asm](../blob/master/ram/wram.asm):
 
 ```diff
  wTileset::
@@ -338,8 +338,8 @@ And edit [constants/tileset_constants.asm](../blob/master/constants/tileset_cons
 
 ```diff
  ; wTileset struct size
--TILESET_LENGTH EQU 15
-+TILESET_LENGTH EQU 14
+-DEF TILESET_LENGTH EQU 15
++DEF TILESET_LENGTH EQU 14
 ```
 
 Now each tileset will be associated with the correct attribute data.
@@ -379,7 +379,7 @@ Finally, we need to edit [home/map.asm](../blob/master/home/map.asm); but it's p
 
 ## 6. Declare space in WRAM for on-screen tile attributes
 
-Edit [wram.asm](../blob/master/wram.asm) again:
+Edit [ram/wram.asm](../blob/master/ram/wram.asm) again:
 
 ```diff
  ; This union spans 480 bytes.
@@ -421,14 +421,15 @@ Edit [wram.asm](../blob/master/wram.asm) again:
 And edit [layout.link](../blob/master/layout.link):
 
 ```diff
-+WRAMX 4
+ WRAMX 2
+	"Pic Animations"
 +	"Surrounding Data"
- WRAMX 5
- 	"GBC Video"
+ WRAMX 3
+	"Battle Tower RAM"
  	...
 ```
 
-As we'll see next, `wSurroundingTiles` stores the tile IDs of all the blocks surrounding the player on-screen. (It gets updated when the player moves, of course.) The screen is 20x18 tiles, so 6x5 blocks are needed to cover it; each block has 4x4 tiles, so that's 480 bytes of tile data. Now that each of those tiles can have its own attributes, we need to introduce `wSurroundingAttributes` to play a similar role for attribute data. However, there's not enough free space in WRAM0 for both `wSurroundingTiles` and `wSurroundingAttributes`, so we have to put `wSurroundingAttributes` in a different bank, and for convenience we move `wSurroundingTiles` to the same bank. WRAMX 4 happens to be unused, so that's where they go.
+As we'll see next, `wSurroundingTiles` stores the tile IDs of all the blocks surrounding the player on-screen. (It gets updated when the player moves, of course.) The screen is 20x18 tiles, so 6x5 blocks are needed to cover it; each block has 4x4 tiles, so that's 480 bytes of tile data. Now that each of those tiles can have its own attributes, we need to introduce `wSurroundingAttributes` to play a similar role for attribute data. However, there's not enough free space in WRAM0 for both `wSurroundingTiles` and `wSurroundingAttributes`, so we have to put `wSurroundingAttributes` in a different bank, and for convenience we move `wSurroundingTiles` to the same bank. WRAMX 2 has enough space, so that's where they go.
 
 (We also introduce `wTilesetDataAddress`, which will store either `wTilesetBlocksAddress` when writing to `wSurroundingTiles`, or `wTilesetAttributesAddress` when writing to `wSurroundingAttributes`.)
 
@@ -438,7 +439,7 @@ As we'll see next, `wSurroundingTiles` stores the tile IDs of all the blocks sur
 Now we can edit [home/map.asm](../blob/master/home/map.asm). Let's go over it piece by piece.
 
 ```diff
-OverworldTextModeSwitch::
+ OverworldTextModeSwitch::
 -	call LoadMapPart
 -	call SwapTextboxPalettes
 -	ret
@@ -520,12 +521,10 @@ Anyway, `LoadMapPart` calls `LoadMetatiles` to load certain data from the \*_met
  	ld e, l
  	ld d, h
  	; Set hl to the address of the current metatile data ([wTilesetBlocksAddress] + (a) tiles).
--	; This is buggy; it wraps around past 128 blocks.
--	; To fix, uncomment the line below.
--	add a ; Comment or delete this line to fix the above bug.
+-; BUG: LoadMetatiles wraps around past 128 blocks (see docs/bugs_and_glitches.md)
+-	add a
  	ld l, a
  	ld h, 0
--	; add hl, hl
 +	add hl, hl
  	add hl, hl
  	add hl, hl
@@ -659,14 +658,14 @@ One more thing: edit [engine/overworld/load_map_part.asm](../blob/master/engine/
 +	ld hl, wSurroundingAttributes
 +	decoord 0, 0, wAttrmap
 +.copy
- 	ld a, [wMetatileStandingY]
+ 	ld a, [wPlayerMetatileY]
  	and a
  	jr z, .top_row
  	ld bc, SURROUNDING_WIDTH * 2
  	add hl, bc
 
  .top_row
- 	ld a, [wMetatileStandingX]
+ 	ld a, [wPlayerMetatileX]
  	and a
  	jr z, .left_column
  	inc hl
