@@ -5,6 +5,7 @@ This page contains links to user-created content that could be useful for people
 
 - [Polished Map](https://github.com/Rangi42/polished-map) - Map, tileset, and event editor for Windows or Linux.
 - [Tilemap Studio](https://github.com/Rangi42/tilemap-studio) - Tilemap editor for Windows or Linux.
+- [Crystal Tracker](https://github.com/dannye/crystal-tracker) - ASM song editor. Windows, Linux, or Mac.
 - [GB Note](https://hax.iimarckus.org/topic/7113/) - ASM and MIDI music editor. Windows only.
 - [IttoAsm](https://github.com/Pigu-A/IttoAsm) - Converts Impulse Tracker modules (*.it) into ASM (one file with all four channels).
 - [Midi2ASM](https://hax.iimarckus.org/topic/7671/) - Converts MIDI to ASM (one file with all four channels). Requires [mid2txt](http://flashmusicgames.com/midi/mid2txt.php) pre-processing.
