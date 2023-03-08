@@ -105,6 +105,7 @@ But that would be quite difficult. It's easier to write a song in the standard M
 
 Here are some materials to get started:
 
+- **[Crystal Tracker](https://github.com/dannye/crystal-tracker):** A dedicated pokecrystal-based song editor that reads and writes ASM files.
 - **[Anvil Studio](https://www.anvilstudio.com/):** A free digital audio workstation program for Windows. Includes lots of features for composing your own music.
 - **[MidiEditor](https://www.midieditor.org/):** A free program to edit, record, and play MIDI files. More limited than Anvil Studio, but easier to learn if you just want to edit an existing MIDI file.
 - **[VGMusic.com](https://www.vgmusic.com/):** A source for many MIDIs sequenced or demixed from video games, including most of the Pokémon series.
