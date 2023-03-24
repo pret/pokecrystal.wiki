@@ -33,6 +33,7 @@ WikiTI's advice fully applies here:
   - [Set `a` to some value plus or minus carry](#set-a-to-some-value-plus-or-minus-carry)
   - [Add or subtract the carry flag from a register besides `a`](#add-or-subtract-the-carry-flag-from-a-register-besides-a)
   - [Reverse the bits of `a`](#reverse-the-bits-of-a)
+  - [Count the set bits of a register besides `a`](#count-the-set-bits-of-a-register-besides-a)
   - [Merge some bits of a register with `a`](#merge-some-bits-of-a-register-with-a)
 - [16-bit registers](#16-bit-registers)
   - [Multiply `hl` by 2](#multiply-hl-by-2)
@@ -885,6 +886,63 @@ for x, 256
 	; http://graphics.stanford.edu/~seander/bithacks.html#ReverseByteWith32Bits
 	db LOW(((((x * $802) & $22110) | ((x * $8020) & $88440)) * $10101) >> 16)
 endr
+```
+
+
+### Count the set bits of a register besides `a`
+
+(This optimization is based on [WikiTI](https://wikiti.brandonw.net/index.php?title=Z80_Routines:Optimized:PopCountA)).
+
+(The examples count the set bits of `c` and also use `b`, but any registers besides `a` would also work.)
+
+Don't do this:
+
+```asm
+	; 26 bytes, 26 cycles
+	xor a
+	ld b, a
+rept 8
+	rrc c
+	adc b
+endr
+```
+
+Instead, do this:
+
+```asm
+	; 20 bytes, 20 cycles
+	ld a, c
+	and $aa
+	cpl
+	rrca
+	adc c
+	ld b, a
+	and $33
+	ld c, a
+	xor b
+	rrca
+	rrca
+	add c
+	ld c, a
+	swap a
+	add c
+	and $0f
+```
+
+Or if you want to optimize for size over speed, then do this:
+
+```asm
+	; 12 bytes, ? cycles; counts bits in c, uses b
+	ld a, c
+	ld bc, $800  ; lb bc, 8, 0
+.loop
+	add a
+	jr nc, .next
+	inc c
+.next
+	dec b
+	jr nz, .loop
+	ld a, c
 ```
 
 
