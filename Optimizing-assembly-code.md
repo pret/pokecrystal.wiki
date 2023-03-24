@@ -929,10 +929,10 @@ Instead, do this:
 	and $0f
 ```
 
-Or if you want to optimize for size over speed, then do this:
+Or if you want to optimize for size over speed, then don't do this:
 
 ```asm
-	; 12 bytes, ? cycles; counts bits in c, uses b
+	; 12 bytes, 68 cycles; counts bits in c, uses b
 	ld a, c
 	ld bc, $800  ; lb bc, 8, 0
 .loop
@@ -941,6 +941,22 @@ Or if you want to optimize for size over speed, then do this:
 	inc c
 .next
 	dec b
+	jr nz, .loop
+	ld a, c
+```
+
+But do this:
+
+```asm
+	; 11 bytes, 67 cycles; counts bits in c
+	ld a, c
+	ld c, 0
+.loop
+	add a
+	jr nc, .next
+	inc c
+.next
+	and a
 	jr nz, .loop
 	ld a, c
 ```
