@@ -223,9 +223,9 @@ Create [engine/battle/swarm_shiny.asm](../blob/master/engine/battle/swarm_shiny.
 
 ```diff
 +GenerateSwarmShiny:
-+	ld a, [wMapGroup]
++	ld a, [wSwarmMapGroup]
 +	ld b, a
-+	ld a, [wMapNumber]
++	ld a, [wSwarmMapNumber]
 +	ld c, a
 +	call GetWorldMapLocation
 +       cp LANDMARK_ROUTE_35
