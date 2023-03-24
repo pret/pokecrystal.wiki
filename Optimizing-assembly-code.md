@@ -948,7 +948,7 @@ Or if you want to optimize for size over speed, then don't do this:
 But do this:
 
 ```asm
-	; 11 bytes, 67 cycles; counts bits in c
+	; 11 bytes, up to 67 cycles; counts bits in c
 	ld a, c
 	ld c, 0
 .loop
