@@ -4,6 +4,7 @@
    - [RGBLINK features][rgblink-features]: How to use the linker, including the [pokecrystal.link](../blob/master/pokecrystal.link) linkerscript.
 - [ASMSchool][asmschool]: A gameboy assembly tutorial.
 - [GB ASM Tutorial][gb-asm-tutorial]: A newer but still in-progress asm tutorial.
+- [Optimizing assembly code](Optimizing-assembly-code): A collection of small ways to make assembly code smaller or faster.
 - [Pan Docs][pan-docs]: Everything You Always Wanted To Know About GAMEBOY (but were afraid to ask).
 - [GameBoy Programming Manual][gb-manual]: The official GameBoy programming and hardware manual by Nintendo.
 - [Game Boy Opcode Table][optable]: A table of all opcodes supported by the GB CPU, including durations and effects on flags.
