@@ -265,7 +265,7 @@ First of all, the function in [engine/menus/save.asm](../blob/master/engine/menu
 And secondly, the actual function in Bill's PC's code, in [engine/pokemon/bills_pc.asm](../blob/master/engine/pokemon/bills_pc.asm):
 
 ```diff
- MovePKMNWitoutMail_InsertMon:
+ MovePKMNWithoutMail_InsertMon:
  	; ...
  	ld de, .Saving_LeaveOn
  	call PlaceString
