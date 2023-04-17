@@ -188,7 +188,7 @@ _EnemyUsedOnText::
 +	scroll "on @"
 	text_ram wEnemyMonNick
 	text "!"
-- prompt
+-	prompt
 +	autodone
 
 ```
