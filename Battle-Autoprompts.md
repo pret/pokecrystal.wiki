@@ -177,7 +177,7 @@ _EnemyWithdrewText::
 	text_ram wEnemyMonNickname
 	text "!"
 -	prompt
-+ autodone
++ 	autodone
 
 _EnemyUsedOnText::
 	text "<ENEMY>"
