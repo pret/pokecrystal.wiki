@@ -184,7 +184,7 @@ _EnemyUsedOnText::
 	line "used @"
 	text_ram wMonOrItemNameBuffer
 	text_start
-- cont "on @"
+- 	cont "on @"
 +	scroll "on @"
 	text_ram wEnemyMonNick
 	text "!"
