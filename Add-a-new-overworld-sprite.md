@@ -32,6 +32,7 @@ Edit [constants/sprite_constants.asm](../blob/master/constants/sprite_constants.
  	...
  	const SPRITE_STANDING_YOUNGSTER ; 66
 +	const SPRITE_GIOVANNI
+ DEF NUM_OVERWORLD_SPRITES EQU const_value - 1
 
  ; SpriteMons indexes (see data/sprites/sprite_mons.asm)
  	const_def $80
@@ -40,6 +41,7 @@ Edit [constants/sprite_constants.asm](../blob/master/constants/sprite_constants.
  	...
  	const SPRITE_HO_OH ; a2
 +	const SPRITE_EGG
+ DEF NUM_POKEMON_SPRITES EQU const_value - SPRITE_POKEMON
 
  ; special GetMonSprite values (see engine/overworld/overworld.asm)
  	const_def $e0
@@ -48,7 +50,7 @@ Edit [constants/sprite_constants.asm](../blob/master/constants/sprite_constants.
 
  ; wVariableSprites indexes (see wram.asm)
  	const_def $f0
- SPRITE_VARS EQU const_value
+ DEF SPRITE_VARS EQU const_value
  	const SPRITE_CONSOLE ; f0
  	...
  	const SPRITE_JANINE_IMPERSONATOR ; fc
@@ -86,10 +88,12 @@ Finally, edit [data/sprites/sprites.asm](../blob/master/data/sprites/sprites.asm
 ```diff
  OverworldSprites:
  ; entries correspond to SPRITE_* constants
+ 	table_width NUM_SPRITEDATA_FIELDS, OverworldSprites
  	overworld_sprite ChrisSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED
  	...
  	overworld_sprite StandingYoungsterSpriteGFX, 12, STANDING_SPRITE, PAL_OW_BLUE
 +	overworld_sprite GiovanniSpriteGFX, 12, WALKING_SPRITE, PAL_OW_BROWN
+ 	assert_table_length NUM_OVERWORLD_SPRITES
 ```
 
 The `overworld_sprite` macro takes four arguments:
@@ -109,10 +113,12 @@ Edit [data/sprites/sprite_mons.asm](../blob/master/data/sprites/sprite_mons.asm)
 ```diff
  SpriteMons:
  ; entries correspond to SPRITE_* constants past SPRITE_POKEMON
+ 	table_width 1, SpriteMons
  	db UNOWN
  	...
  	db HO_OH
 +	db EGG
+ 	assert_table_length NUM_POKEMON_SPRITES
 ```
 
 This means that `SPRITE_EGG` will use the same menu icon as `EGG`, just like `SPRITE_UNOWN` uses the icon for `UNOWN`, etc.
@@ -121,12 +127,14 @@ There's one problem: `EGG` doesn't actually *have* a defined menu icon, since th
 
 ```diff
  MonMenuIcons:
+ 	table_width 1, MonMenuIcons
  	db ICON_BULBASAUR   ; BULBASAUR
  	...
  	db ICON_HUMANSHAPE  ; CELEBI
 +	db ICON_MONSTER     ; MON_FC
 +	db ICON_EGG         ; EGG
 +	db ICON_MONSTER     ; MON_FE
+ 	assert_table_length NUM_POKEMON
 ```
 
 Now `EGG` (and the two unused Pokémon slots) has its menu icon defined in the usual way, so `SPRITE_EGG` will appear correctly.
@@ -147,7 +155,7 @@ Edit [engine/events/std_scripts.asm](../blob/master/engine/events/std_scripts.as
 
 `InitializeEventsScript` is called once at the very start of the game. It sets a lot of events, since they're all unset by default, and initializes how variable sprites will look.
 
-The variable sprites' appearances are stored in `wVariableSprites` in [wram.asm](../blob/master/wram.asm). We don't need to edit that, since it's automatically sized to fit all the variable sprites.
+The variable sprites' appearances are stored in `wVariableSprites` in [ram/wram.asm](../blob/master/ram/wram.asm). We don't need to edit that, since it's automatically sized to fit all the variable sprites.
 
 Note that if you change the `const_def` before `SPRITE_VARS` to fit more (or fewer) variable sprites, the size of `wVariableSprites` will change, and it might get too big to fit in its bank. Then you'll have to find unused space in wram.asm to delete (like the `ds 40` a few lines above `wVariableSprites`).
 
