@@ -54,7 +54,7 @@ This tutorial will improve the outdoor sprite sets by making them variable-lengt
 Edit [constants/map_data_constants.asm](../blob/master/constants/map_data_constants.asm):
 
 ```diff
--MAX_OUTDOOR_SPRITES EQU 23 ; see engine/overworld/overworld.asm
+-DEF MAX_OUTDOOR_SPRITES EQU 23 ; see engine/overworld/overworld.asm
 ```
 
 We won't need `MAX_OUTDOOR_SPRITES` any more.
