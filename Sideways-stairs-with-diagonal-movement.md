@@ -19,11 +19,23 @@ Edit [constants/collision_constants.asm](../blob/master/constants/collision_cons
 ```diff
  ; collision data types (see data/tilesets/*_collision.asm)
  ; TileCollisionTable indexes (see data/collision_permissions.asm)
- COLL_FLOOR             EQU $00
+ DEF COLL_FLOOR             EQU $00
  ...
-+COLL_DIAGONAL_STAIRS_RIGHT EQU $d0
-+COLL_DIAGONAL_STAIRS_LEFT  EQU $d1
- COLL_FF                EQU $ff ; garbage
++DEF COLL_STAIRS_RIGHT_DOWN EQU $d0
++DEF COLL_STAIRS_LEFT_DOWN  EQU $d1
++DEF COLL_STAIRS_RIGHT_UP EQU $d2
++DEF COLL_STAIRS_LEFT_UP  EQU $d3
++DEF COLL_STAIRS_RIGHT_UP_FLAT EQU $d4
++DEF COLL_STAIRS_LEFT_UP_FLAT  EQU $d5
++DEF COLL_STAIRS_RIGHT_UP_MID EQU $d6
++DEF COLL_STAIRS_LEFT_UP_MID  EQU $d7
++DEF COLL_STAIRS_RIGHT_UP_BOTTOM EQU $d8
++DEF COLL_STAIRS_LEFT_UP_BOTTOM  EQU $d9
++DEF COLL_STAIRS_RIGHT_UP_TOP EQU $da
++DEF COLL_STAIRS_LEFT_UP_TOP  EQU $db
++DEF COLL_STAIRS_RIGHT_UP_HALF EQU $dc
++DEF COLL_STAIRS_LEFT_UP_HALF EQU $dd
+ DEF COLL_FF                EQU $ff ; garbage
 
 ; collision data type nybbles
  LO_NYBBLE_GRASS      EQU $07
@@ -35,19 +47,43 @@ Diagonal stairs need two collision constants, one for right and one for left, as
 
 Notice the use of `HI_NYBBLE_DIAGONAL_STAIRS`. Sideways stairs are implemented much like jump ledges, and are triggered in a similar way; jump ledges all have a `HI_NYBBLE_LEDGES` grouping them together, so we're doing the same for sideways stairs.
 
-Edit [data/collision_permissions.asm](../blob/master/data/collision_permissions.asm):
+Edit [data/collision/collision_permissions.asm](../blob/master/data/collision/collision_permissions.asm):
 
 ```diff
  TileCollisionTable::
  ; entries correspond to COLL_* constants
  	...
--	NONTALKABLE  LANDTILE ; d0
--	NONTALKABLE  LANDTILE ; d1
-+	NONTALKABLE  LANDTILE ; COLL_DIAGONAL_STAIRS_RIGHT
-+	NONTALKABLE  LANDTILE ; COLL_DIAGONAL_STAIRS_LEFT
+-	db LAND_TILE         ; d0
+-	db LAND_TILE         ; d1
+-	db LAND_TILE         ; d2
+-	db LAND_TILE         ; d3
+-	db LAND_TILE         ; d4
+-	db LAND_TILE         ; d5
+-	db LAND_TILE         ; d6
+-	db LAND_TILE         ; d7
+-	db LAND_TILE         ; d8
+-	db LAND_TILE         ; d9
+-	db LAND_TILE         ; da
+-	db LAND_TILE         ; db
+-	db LAND_TILE         ; dc
+-	db LAND_TILE         ; dd
+
++	db LAND_TILE         ; COLL_STAIRS_RIGHT_DOWN
++	db LAND_TILE         ; COLL_STAIRS_LEFT_DOWN
++	db LAND_TILE         ; COLL_STAIRS_RIGHT_UP
++	db LAND_TILE         ; COLL_STAIRS_LEFT_UP
++	db LAND_TILE         ; COLL_STAIRS_RIGHT_UP_FLAT
++	db LAND_TILE         ; COLL_STAIRS_LEFT_UP_FLAT
++	db LAND_TILE         ; COLL_STAIRS_RIGHT_UP_MID
++	db LAND_TILE         ; COLL_STAIRS_LEFT_UP_MID
++	db WALL_TILE         ; COLL_STAIRS_RIGHT_UP_BOTTOM
++	db WALL_TILE         ; COLL_STAIRS_LEFT_UP_BOTTOM
++	db WALL_TILE         ; COLL_STAIRS_RIGHT_UP_TOP
++	db WALL_TILE         ; COLL_STAIRS_LEFT_UP_TOP
++	db WALL_TILE         ; COLL_STAIRS_RIGHT_UP_HALF
++	db WALL_TILE         ; COLL_STAIRS_LEFT_UP_HALF
  	...
 ```
-
 
 ## 2. Add a step type for sideways stairs
 
@@ -78,100 +114,272 @@ Edit [engine/overworld/map_objects.asm](../blob/master/engine/overworld/map_obje
 ```
 
 ```diff
-+NPCDiagonalStairs:
-+	; TODO
-+	ret
-+
-+PlayerDiagonalStairs:
-+	call Field1cAnonymousJumptable
-+; anonymous dw
-+	dw .InitHorizontal1
-+	dw .StepHorizontal
-+	dw .InitHorizontal2
-+	dw .StepHorizontal
-+	dw .InitVertical
-+	dw .StepVertical
-+
-+.InitHorizontal2:
-+	call GetNextTile
-+.InitHorizontal1:
-+	ld hl, wPlayerStepFlags
-+	set 7, [hl]
-+	call IncrementObjectStructField1c
-+.StepHorizontal:
-+	call UpdateDiagonalStairsPosition
-+	call UpdatePlayerStep
-+	ld hl, OBJECT_STEP_DURATION
-+	add hl, bc
-+	dec [hl]
-+	ret nz
-+	call CopyNextCoordsTileToStandingCoordsTile
-+	ld hl, OBJECT_FLAGS2
-+	add hl, bc
-+	res 3, [hl]
-+	ld hl, wPlayerStepFlags
-+	set 6, [hl]
-+	set 4, [hl]
-+	jp IncrementObjectStructField1c
-+
-+.InitVertical:
-+ 	ld hl, OBJECT_ACTION
-+	add hl, bc
-+	ld [hl], OBJECT_ACTION_STAND
-+
-+; If you start on the bottom half of a block, you go up;
-+; if you start on the top half, you go down.
-+	ld a, [wMetatileStandingY]
-+	and a
-+	ld a, DOWN
-+	jr z, .got_dir
-+	ld a, UP
-+.got_dir
-+	ld hl, OBJECT_DIRECTION_WALKING
-+	add hl, bc
-+	ld [hl], a
-+
-+	call GetNextTile
-+	ld hl, wPlayerStepFlags
-+	set 7, [hl]
-+	call IncrementObjectStructField1c
-+.StepVertical:
-+	call UpdateDiagonalStairsPosition
-+	call UpdatePlayerStep
-+	ld hl, OBJECT_STEP_DURATION
-+	add hl, bc
-+	dec [hl]
-+	ret nz
-+	ld hl, wPlayerStepFlags
-+	set 6, [hl]
-+	call CopyNextCoordsTileToStandingCoordsTile
-+	ld hl, OBJECT_STEP_TYPE
-+	add hl, bc
-+	ld [hl], STEP_TYPE_SLEEP
-+	ret
-+
-+UpdateDiagonalStairsPosition:
-+	ld a, [wMetatileStandingY]
-+	and a
-+	ld e, 1
-+	jr z, .goingdown
-+	ld e, -1
-+.goingdown
-+	ld hl, OBJECT_SPRITE_Y_OFFSET
-+	add hl, bc
-+	ld a, [hl]
-+	add e
-+	ld [hl], a
-+	ret
+NPCDiagonalStairs:
+	call Object28AnonymousJumptable
+; anonymous dw
+	dw .InitHorizontal
+	dw .StepHorizontal
+	dw .MaybeVertical
+	dw .finish
+
+
+.InitHorizontal:
+	call IncrementObjectStructField28
+.StepHorizontal:
+	ld hl, OBJECT_STEP_DURATION
+	add hl, bc
+	ld a, [hl]
+	cp 9
+	ld a, [wFollowerStairsType]
+	jr nc, .firsthalf
+.secondhalf:
+	and %10
+	call nz, .FollowerUpdatePosition
+	jr .donehalfcheck
+.firsthalf:
+	and %100
+	call nz, .FollowerUpdatePosition
+.donehalfcheck:
+
+	call AddStepVector
+	ld hl, OBJECT_STEP_DURATION
+	add hl, bc
+	dec [hl]
+	ret nz
+	call CopyNextCoordsTileToStandingCoordsTile
+	ld hl, OBJECT_FLAGS2
+	add hl, bc
+	res 3, [hl]
+	jp IncrementObjectStructField28
+
+.FollowerUpdatePosition:
+	ld a, [wFollowerGoingUpStairs]
+	dec a
+	jp UpdateDiagonalStairsPosition
+
+.MaybeVertical:
+	ld a, [wFollowerStairsType]
+	and %1
+	jr nz, .StepVertical
+	call IncrementObjectStructField28
+	jr .finish
+
+.StepVertical:
+	ld a, [wFollowerGoingUpStairs]
+	dec a
+	ld hl, OBJECT_WALKING
+	add hl, bc
+	ld [hl], a
+
+	call GetNextTile
+	call CopyNextCoordsTileToStandingCoordsTile
+	call IncrementObjectStructField28
+.finish:
+	xor a
+	ld [wFollowerGoingUpStairs], a
+	ld hl, OBJECT_STEP_DURATION
+	add hl, bc
+	ld [hl], a
+
+	ld hl, OBJECT_STANDING_TILE
+	add hl, bc
+	ld a, [hl]
+	cp COLL_STAIRS_RIGHT_UP_MID
+	jr nc, .no
+	xor a
+	ld [wFollowerStairsType], a
+.no
+	ld hl, OBJECT_STEP_TYPE
+	add hl, bc
+	ld [hl], STEP_TYPE_SLEEP
+	ret
+
+PlayerDiagonalStairs:
+	call Object28AnonymousJumptable
+; anonymous dw
+	dw .PreLoadMapParts0
+	dw .PreLoadMapParts1
+	dw .PreLoadMapParts2
+	dw .PreLoadMapParts3
+	dw .PreLoadMapParts4
+	dw .PreLoadMapParts5
+	dw .InitHorizontal
+	dw .StepHorizontal
+	dw .MaybeVertical
+	dw .finish
+
+.PreLoadMapParts0:
+	push bc
+	ld a, [wPlayerGoingUpStairs]
+	dec a
+	farcall UpdateOverworldMap.SkipDirection
+	pop bc
+	jp IncrementObjectStructField28
+
+.PreLoadMapParts1:
+	push bc
+	ld a, [wPlayerGoingUpStairs]
+	dec a
+	farcall UpdateOverworldMap.SkipDirection
+	pop bc
+	jp IncrementObjectStructField28
+
+.PreLoadMapParts2:
+	push bc
+	ld a, [wPlayerGoingLeftRightStairs]
+	cp FACE_RIGHT
+	ld a, RIGHT
+	jr z, .done2
+	dec a ; LEFT
+.done2
+	farcall UpdateOverworldMap.SkipDirection
+	pop bc
+	jp IncrementObjectStructField28
+
+.PreLoadMapParts3:
+	push bc
+	ld a, [wPlayerGoingUpStairs]
+	and UP | DOWN
+	farcall UpdateOverworldMap.SkipDirection
+	pop bc
+	jp IncrementObjectStructField28
+
+.PreLoadMapParts4:
+	push bc
+	ld a, [wPlayerGoingUpStairs]
+	and UP | DOWN
+	farcall UpdateOverworldMap.SkipDirection
+	pop bc
+	jp IncrementObjectStructField28
+
+.PreLoadMapParts5:
+	push bc
+	ld a, [wPlayerGoingLeftRightStairs]
+	cp FACE_RIGHT
+	ld a, LEFT
+	jr z, .done5
+	inc a ; RIGHT
+.done5
+	farcall UpdateOverworldMap.SkipDirection
+	pop bc
+	jp IncrementObjectStructField28
+
+.InitHorizontal:
+	ld hl, wPlayerStepFlags
+	set 7, [hl]
+	call IncrementObjectStructField28
+.StepHorizontal:
+	ld hl, OBJECT_STEP_DURATION
+	add hl, bc
+	ld a, [hl]
+	cp 9
+	ld a, [wPlayerStairsType]
+	jr nc, .firsthalf
+.secondhalf:
+	and %10
+	call nz, .PlayerUpdatePosition
+	jr .donehalfcheck
+.firsthalf:
+	and %100
+	call nz, .PlayerUpdatePosition
+.donehalfcheck:
+	call UpdatePlayerStep
+	ld hl, OBJECT_STEP_DURATION
+	add hl, bc
+	dec [hl]
+	ret nz
+	call CopyNextCoordsTileToStandingCoordsTile
+	ld hl, OBJECT_FLAGS2
+	add hl, bc
+	res 3, [hl]
+	ld hl, wPlayerStepFlags
+	set 6, [hl]
+	set 4, [hl]
+	jp IncrementObjectStructField28
+
+.PlayerUpdatePosition:
+	call UpdatePlayerStepVertical
+	ld a, [wPlayerGoingUpStairs]
+	dec a
+	jp UpdateDiagonalStairsPosition
+
+.MaybeVertical:
+	ld a, -1
+	ld [wPlayerStepDirection], a
+
+	ld a, [wPlayerStairsType]
+	and %1
+	jr nz, .StepVertical
+	call IncrementObjectStructField28
+	jr .finish
+
+.StepVertical:
+	ld hl, wPlayerStepFlags
+	set 7, [hl]
+	set 5, [hl]
+	set 4, [hl]
+	ld a, [wPlayerGoingUpStairs]
+	dec a
+	ld hl, OBJECT_WALKING
+	add hl, bc
+	ld [hl], a
+	ld [wPlayerStepDirection], a
+
+	call GetNextTile
+	call CopyNextCoordsTileToStandingCoordsTile
+	call IncrementObjectStructField28
+.finish:
+	farcall UpdatePlayerCoords
+	ld hl, wPlayerStepFlags
+	set 6, [hl]
+	xor a
+	ld [wPlayerGoingUpStairs], a
+	ld hl, OBJECT_STANDING_TILE
+	add hl, bc
+	ld a, [hl]
+	cp COLL_STAIRS_RIGHT_UP_MID
+	jr nc, .no
+	xor a
+	ld [wPlayerStairsType], a
+.no
+	ld hl, OBJECT_STEP_TYPE
+	add hl, bc
+	ld [hl], STEP_TYPE_SLEEP
+	ret
+
+UpdateDiagonalStairsPosition:
+	and a
+	ld e, 1
+	jr z, .goingdown
+	ld e, -1
+.goingdown
+
+	ld hl, OBJECT_SPRITE_Y
+	add hl, bc
+	ld a, [hl]
+	add e
+	ld [hl], a
+	ret
+
+UpdatePlayerStepVertical:
+	ld a, [wPlayerGoingUpStairs]
+	dec a
+	ld e, 1
+	jr z, .goingdown
+	ld e, -1
+.goingdown
+	ld a, [hSCY]
+	add e
+	ld [hSCY], a
+	ld a, [wPlayerBGMapOffsetY]
+	sub e
+	ld [wPlayerBGMapOffsetY], a
+	ld hl, wPlayerStepFlags
+	set 5, [hl]
+	ret
 ```
 
-This is where the step actually happens. The object never actually moves diagonally, but instead moves horizontally in the direction they entered from, and then vertically once.
-
-While moving horizontally, the Y offset of the sprite is moved up or down depending on if the object is in the top half or bottom half of the mettatile/block where they triggered the step. This gives the illusion of moving diagonally.
-
-While moving vertically, the object is then met back up with its sprite, removing the offset smoothly by doing the opposite to the offset as the object is now moving vertically towards it. During this time the object technically should not be moving while technically it is, so we set its action to standing so it does not play the step animation while waiting for itself to catch up, or in the player's case, for the camera to catch up.
-
-The movement of going horizontal twice and vertical once might be noticeable by the player due to the camera movement not being "diagonal" like the sprite's. Theoretically the camera in pokecrystal can move diagonally, and I had worked to try and make it do so, but this causes de-sync with the screen and the player object so that it is no longer centered, and will load tiles and blocks incorrectly on the edge of the screen that would normally be outside the visible area.
+This is where the step actually happens. First it makes the game load the tiles to the left and up, and then moves the player object and camera diagonal visually, whereas as far as the game is concerned they're still on the tile grid, even if visually they may appear to be between two tiles.
 
 
 ## 3. Add movement commands for diagonal steps
@@ -371,36 +579,73 @@ Then edit [engine/overworld/player_movement.asm](../blob/master/engine/overworld
  	db FACE_UP | FACE_RIGHT   ; COLL_HOP_UP_RIGHT
  	db FACE_UP | FACE_LEFT    ; COLL_HOP_UP_LEFT
 +
-+.TryDiagonalStairs:
-+	ld a, [wPlayerStandingTile]
-+	ld e, a
-+	and $f0
-+	cp HI_NYBBLE_DIAGONAL_STAIRS
-+	jr nz, .DontDiagonalStairs
-+
-+	ld a, e
-+	and 7
-+	ld e, a
-+	ld d, 0
-+	ld hl, .FacingStairsTable
-+	add hl, de
-+	ld a, [wFacingDirection]
-+	and [hl]
-+	jr z, .DontDiagonalStairs
-+
-+	ld a, STEP_DIAGONAL_STAIRS
-+	call .DoStep
-+	ld a, 7
-+	scf
-+	ret
-+
-+.FacingStairsTable:
-+	db FACE_RIGHT
-+	db FACE_LEFT
-+
-+.DontDiagonalStairs:
-+	xor a
-+	ret
+.TryDiagonalStairs:
+	ld a, [wPlayerGoingUpStairs]
+	and a
+	jr nz, .DontJumpOrDiagonalStairs
+
+	ld a, OBJECT_STANDING_TILE
+	predef GetCenteredObjectStructParam
+	ld e, a
+	and $f0
+	cp HI_NYBBLE_DIAGONAL_STAIRS
+	jr nz, .DontJumpOrDiagonalStairs
+
+	ld a, e
+	and $0f
+	ld e, a
+	ld d, 0
+	ld hl, .FacingStairsTable
+	add hl, de
+	add hl, de
+	add hl, de
+	ld a, [wFacingDirection]
+	and [hl]
+	jr z, .DontJumpOrDiagonalStairs
+	inc hl
+	cp FACE_LEFT
+	ld a, [hli]
+	ld b, [hl]
+	jr z, .dont_swap
+	swap a
+	swap b
+.dont_swap
+	and $f
+	ld [wPlayerGoingUpStairs], a
+	ld a, b
+	and $f
+	ld [wPlayerStairsType], a
+
+	ld a, [wFacingDirection]
+	ld [wPlayerGoingLeftRightStairs], a
+
+	ld a, STEP_DIAGONAL_STAIRS
+	call .DoStep
+	ld a, 7
+	scf
+	ret
+
+stairtable: macro
+	db \1
+	dn \2, \3
+	dn \4, \5
+endm
+
+.FacingStairsTable:
+	stairtable FACE_RIGHT, 				DOWN+1, DOWN+1,  %11,  %11 ;COLL_STAIRS_RIGHT_DOWN
+	stairtable FACE_LEFT, 				DOWN+1, DOWN+1,  %11,  %11 ;COLL_STAIRS_LEFT_DOWN
+	stairtable FACE_RIGHT, 				UP+1, 	UP+1,  	 %10,  %10 ;COLL_STAIRS_RIGHT_UP
+	stairtable FACE_LEFT, 				UP+1, 	UP+1, 	 %10,  %10 ;COLL_STAIRS_LEFT_UP
+	stairtable FACE_RIGHT | FACE_LEFT,	UP+1, 	DOWN+1,	 %10,  %10 ;COLL_STAIRS_RIGHT_UP_FLAT
+	stairtable FACE_RIGHT | FACE_LEFT,	DOWN+1, UP+1,  	 %10,  %10 ;COLL_STAIRS_LEFT_UP_FLAT
+	stairtable FACE_RIGHT | FACE_LEFT,	UP+1, 	DOWN+1,	%111, %111 ;COLL_STAIRS_RIGHT_UP_MID
+	stairtable FACE_RIGHT | FACE_LEFT,	DOWN+1, UP+1, 	%111, %111 ;COLL_STAIRS_LEFT_UP_MID
+	stairtable FACE_RIGHT | FACE_LEFT,	UP+1, 	DOWN+1,	%111, %100 ;COLL_STAIRS_RIGHT_UP_BOTTOM
+	stairtable FACE_RIGHT | FACE_LEFT,	DOWN+1, UP+1, 	%100, %111 ;COLL_STAIRS_LEFT_UP_BOTTOM
+	stairtable FACE_RIGHT | FACE_LEFT,	UP+1, 	DOWN+1, %101, %111 ;COLL_STAIRS_RIGHT_UP_TOP
+	stairtable FACE_RIGHT | FACE_LEFT,	DOWN+1, UP+1, 	%111, %101 ;COLL_STAIRS_LEFT_UP_TOP
+	stairtable FACE_RIGHT | FACE_LEFT,	UP+1, 	DOWN+1, %101, %100 ;COLL_STAIRS_RIGHT_UP_HALF
+	stairtable FACE_RIGHT | FACE_LEFT,	DOWN+1, UP+1, 	%100, %101 ;COLL_STAIRS_LEFT_UP_HALF
 ```
 
 ```diff
