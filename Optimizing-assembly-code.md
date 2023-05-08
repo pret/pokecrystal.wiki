@@ -1823,7 +1823,7 @@ This only applies if `Somewhere` is within ±128 bytes of the jump.
 You can define a `jmp` macro to use instead of `jp`, which will warn you when it can be `jr` instead:
 
 ```
-jmp: MACRO
+MACRO jmp
 	if _NARG == 1
 		jp \1
 	else
