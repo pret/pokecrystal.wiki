@@ -31,11 +31,11 @@ Edit [constants/trainer_constants.asm](../blob/master/constants/trainer_constant
  ; - BTTrainerClassSprites (see data/trainers/sprites.asm)
  ; - BTTrainerClassGenders (see data/trainers/genders.asm)
  ; trainer constants are Trainers indexes, for the sub-tables of TrainerGroups (see data/trainers/parties.asm)
- CHRIS EQU __trainer_class__
+ DEF CHRIS EQU __trainer_class__
  	trainerclass TRAINER_NONE ; 0
  	...
 
- KRIS EQU __trainer_class__
+ DEF KRIS EQU __trainer_class__
  	trainerclass FALKNER ; 1
  	const FALKNER1
 
@@ -47,7 +47,7 @@ Edit [constants/trainer_constants.asm](../blob/master/constants/trainer_constant
 +	trainerclass PARASOL_LADY
 +	const SUE
 
- NUM_TRAINER_CLASSES EQU __trainer_class__ - 1
+ DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1
 ```
 
 The `trainerclass` macro defines the next trainer class constant, and prepares to define a sequence of constants for individual trainers. Here we've defined `SUE` as the only Parasol Lady.
