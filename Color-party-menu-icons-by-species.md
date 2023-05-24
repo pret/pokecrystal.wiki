@@ -628,6 +628,8 @@ Please note that this method is not compatible with ["Make overworld sprites dar
 
 ## 7. Day care Pokémons use their custom palette
 
+_Warning: Before proceeding, double check that you added_ `ld e, a` _at the end of_ `GetMenuMonIconPalette` _from Chapter 5 of this tutorial._
+
 The Day Care is on Route 34. On this Route, we can make use of 2 OBJ palettes that are unused in vanilla: PAL_OBJ_PINK and PAL_OBJ_ROCK.
 
 We will make each Pokémon at the day care use one of those palettes.
