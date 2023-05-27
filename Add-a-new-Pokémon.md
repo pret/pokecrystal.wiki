@@ -47,12 +47,12 @@ Edit [constants/pokemon_constants.asm](../blob/master/constants/pokemon_constant
  	const BULBASAUR  ; 01
  	...
  	const MEW        ; 97
- JOHTO_POKEMON EQU const_value
+ DEF JOHTO_POKEMON EQU const_value
  	const CHIKORITA  ; 98
  	...
  	const CELEBI     ; fb
 +	const MUNCHLAX   ; fc
- NUM_POKEMON EQU const_value -1
+ DEF NUM_POKEMON EQU const_value -1
 -	const_skip       ; fc
  	const EGG        ; fd
 ```
