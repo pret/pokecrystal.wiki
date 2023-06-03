@@ -515,7 +515,7 @@ Now what's left is some text related to items/moves and other things to reflect 
 -	db   "Defrosts frozen"
 -	next "#MON.@
 +	db   "Heals a frostbit-"
-+	next "ten #mon.@"
++	next "ten #MON.@"
 
  ...
 
