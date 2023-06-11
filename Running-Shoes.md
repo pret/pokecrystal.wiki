@@ -5,14 +5,13 @@ The simplest possible way to implement Running Shoes is to double the player's w
 Special thanks to [Victoria Lacroix](https://github.com/VictoriaLacroix/pokecrystal/commit/ed7f525d642cb02e84e856f2e506d2a6425d95db) for figuring out how to add this new movement type and [Tom Wang](https://github.com/froyomuffin) for figuring out how to add new animations while running.
 
 ## Contents
-1. [Adding a check for running][sec-1]
+1. [Adding the Running Shoes][sec-1]
 2. [Loading the sprites into ROM][sec-2]
 3. [Contextualizing the assets and adding player run state][sec-3]
 4. [Creating logic for run and walk state transitions with sprite transitions][sec-4]
 5. [Triggering and un-triggering player state transitions][sec-5]
 
-## 1. Adding a check for running
-
+## 1. Adding the Running Shoes
 ```diff
  DoPlayerMovement::
 
@@ -64,6 +63,8 @@ If you want Running Shoes to have a speed in-between walking and biking... that'
 ## 2. Loading the sprites into ROM
 
 #### First, it's important to have the pictures which will be used as the running animation. The tutorial will name the files as "chris_run" and "kris_run", but they can be named as you see fit. You can also use the sprites below, as long as you credit [Tom Wang](https://github.com/froyomuffin) for Chris' sprite and [Seasick](https://github.com/SeasickShore) for Kris' sprite.
+
+![chris_run](https://i.imgur.com/KOrdpPH.png) ![kris_run](https://i.imgur.com/cwHnCZZ.png)
 
 #### Let's create a new section where we'll load the assets we just created:
 
@@ -280,3 +281,9 @@ make
 ```
 
 If everything went well, the player will now jump onto a bike whenever B is held down while they're moving in the overworld.
+
+[sec-1]: #1-ddding-the-running-shoes
+[sec-2]: #2-loading-the-sprites-into-ROM
+[sec-3]: #3-contextualizing-the-assets-and-adding-player-run-state
+[sec-4]: #4-creating-logic-for-run-and-walk-state-transitions-with-sprite-transitions
+[sec-5]: #5-triggering-and-un-triggering-player-state-transitions
