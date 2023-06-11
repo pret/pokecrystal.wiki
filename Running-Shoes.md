@@ -1,5 +1,7 @@
 The simplest possible way to implement Running Shoes is to double the player's walking speed, just like the Bicycle, if you're holding the B button. Don't bother to disable running indoors like Gen 3, or have a permanent toggle like Gen 4.
 
+![Gold running around](https://i.imgur.com/dpJVppe.gif)
+
 Special thanks to [Victoria Lacroix](https://github.com/VictoriaLacroix/pokecrystal/commit/ed7f525d642cb02e84e856f2e506d2a6425d95db) for figuring out how to add this new movement type and [Tom Wang](https://github.com/froyomuffin) for figuring out how to add new animations while running.
 
 ## Contents
