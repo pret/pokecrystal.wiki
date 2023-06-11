@@ -2,6 +2,7 @@ The simplest possible way to implement Running Shoes is to double the player's w
 
 Special thanks to [Victoria Lacroix](https://github.com/VictoriaLacroix/pokecrystal/commit/ed7f525d642cb02e84e856f2e506d2a6425d95db) for figuring out how to add this new movement type and [Tom Wang](https://github.com/froyomuffin) for figuring out how to add new animations while running.
 
+## Contents
 1. [Adding a check for running][sec-1]
 2. [Loading the sprites into ROM][sec-2]
 3. [Contextualizing the assets and adding player run state][sec-3]
