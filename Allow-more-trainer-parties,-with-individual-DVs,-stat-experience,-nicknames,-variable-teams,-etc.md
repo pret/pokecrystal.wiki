@@ -44,15 +44,15 @@ Edit [constants/trainer_data_constants.asm](../blob/master/constants/trainer_dat
 +	const TRAINERTYPE_ITEM_F  ; 1
 +
 +; Trainer party types (see data/trainers/parties.asm)
-+TRAINERTYPE_NORMAL     EQU 0
-+TRAINERTYPE_MOVES      EQU 1 << TRAINERTYPE_MOVES_F
-+TRAINERTYPE_ITEM       EQU 1 << TRAINERTYPE_ITEM_F
-+TRAINERTYPE_ITEM_MOVES EQU TRAINERTYPE_MOVES | TRAINERTYPE_ITEM
++DEF TRAINERTYPE_NORMAL     EQU 0
++DEF TRAINERTYPE_MOVES      EQU 1 << TRAINERTYPE_MOVES_F
++DEF TRAINERTYPE_ITEM       EQU 1 << TRAINERTYPE_ITEM_F
++DEF TRAINERTYPE_ITEM_MOVES EQU TRAINERTYPE_MOVES | TRAINERTYPE_ITEM
 ```
 
 Ironically, the numeric values of the `TRAINERTYPE_*` constants haven't even changed. They still go from 0 to 3.
 
-Edit [wram.asm](../blob/master/wram.asm):
+Edit [ram/wram.asm](../blob/master/ram/wram.asm):
 
 ```diff
  ...
@@ -330,11 +330,11 @@ Edit [constants/trainer_data_constants.asm](../blob/master/constants/trainer_dat
 +	const TRAINERTYPE_NICKNAME_F ; 2
 
  ; Trainer party types (see data/trainers/parties.asm)
- TRAINERTYPE_NORMAL     EQU 0
- TRAINERTYPE_MOVES      EQU 1 << TRAINERTYPE_MOVES_F
- TRAINERTYPE_ITEM       EQU 1 << TRAINERTYPE_ITEM_F
- TRAINERTYPE_ITEM_MOVES EQU TRAINERTYPE_MOVES | TRAINERTYPE_ITEM
-+TRAINERTYPE_NICKNAME   EQU 1 << TRAINERTYPE_NICKNAME_F
+ DEF TRAINERTYPE_NORMAL     EQU 0
+ DEF TRAINERTYPE_MOVES      EQU 1 << TRAINERTYPE_MOVES_F
+ DEF TRAINERTYPE_ITEM       EQU 1 << TRAINERTYPE_ITEM_F
+ DEF TRAINERTYPE_ITEM_MOVES EQU TRAINERTYPE_MOVES | TRAINERTYPE_ITEM
++DEF TRAINERTYPE_NICKNAME   EQU 1 << TRAINERTYPE_NICKNAME_F
 ```
 
 I'm not bothering to define new `TRAINERTYPE_*` constants for every combination of {moves, item, nickname}. You can just combine flag values, like `TRAINERTYPE_NICKNAME | TRAINERTYPE_ITEM` for a trainer with Pokémon that have nicknames and held items.
@@ -354,15 +354,8 @@ Edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_tr
 +	bit TRAINERTYPE_NICKNAME_F, a
 +	jr z, .no_nickname
 +
-+	ld a, [hli]
-+	cp "@"
-+	jr z, .no_nickname
-+
 +	push de
-+
 +	ld de, wStringBuffer2
-+	ld [de], a
-+	inc de
 +.copy_nickname
 +	ld a, [hli]
 +	ld [de], a
@@ -382,7 +375,6 @@ Edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_tr
 +	ld bc, MON_NAME_LENGTH
 +	call CopyBytes
 +	pop hl
-+
 +	pop de
 +.no_nickname
 
@@ -417,7 +409,9 @@ LoadEnemyMon:
 +	ld hl, wOTPartyMonNicknames
 +	ld bc, MON_NAME_LENGTH
 +	call AddNTimes
-+	jr .got_nickname
++	ld a, [hl]
++	cp "@"
++	jr nz, .got_nickname
 +.no_nickname
 +	call GetPokemonName
  	ld hl, wStringBuffer1
@@ -481,14 +475,14 @@ Edit [constants/trainer_data_constants.asm](../blob/master/constants/trainer_dat
 +	const TRAINERTYPE_DVS_F ; 3
 
  ; Trainer party types (see data/trainers/parties.asm)
- TRAINERTYPE_NORMAL     EQU 0
- TRAINERTYPE_MOVES      EQU 1 << TRAINERTYPE_MOVES_F
- TRAINERTYPE_ITEM       EQU 1 << TRAINERTYPE_ITEM_F
- TRAINERTYPE_ITEM_MOVES EQU TRAINERTYPE_MOVES | TRAINERTYPE_ITEM
- TRAINERTYPE_NICKNAME   EQU 1 << TRAINERTYPE_NICKNAME_F
-+TRAINERTYPE_DVS        EQU 1 << TRAINERTYPE_DVS_F
+ DEF TRAINERTYPE_NORMAL     EQU 0
+ DEF TRAINERTYPE_MOVES      EQU 1 << TRAINERTYPE_MOVES_F
+ DEF TRAINERTYPE_ITEM       EQU 1 << TRAINERTYPE_ITEM_F
+ DEF TRAINERTYPE_ITEM_MOVES EQU TRAINERTYPE_MOVES | TRAINERTYPE_ITEM
+ DEF TRAINERTYPE_NICKNAME   EQU 1 << TRAINERTYPE_NICKNAME_F
++DEF TRAINERTYPE_DVS        EQU 1 << TRAINERTYPE_DVS_F
 +
-+PERFECT_DV EQU $11 ; treated as $FF in enemy party data
++DEF PERFECT_DV EQU $11 ; treated as $FF in enemy party data
 ```
 
 Again, I'm not bothering to define new `TRAINERTYPE_*` constants for every combination of {moves, item, nickname, DVs}. You can just combine individual flag values.
@@ -672,16 +666,16 @@ Edit [constants/trainer_data_constants.asm](../blob/master/constants/trainer_dat
 +	const TRAINERTYPE_STAT_EXP_F ; 4
 
  ; Trainer party types (see data/trainers/parties.asm)
- TRAINERTYPE_NORMAL     EQU 0
- TRAINERTYPE_MOVES      EQU 1 << TRAINERTYPE_MOVES_F
- TRAINERTYPE_ITEM       EQU 1 << TRAINERTYPE_ITEM_F
- TRAINERTYPE_ITEM_MOVES EQU TRAINERTYPE_MOVES | TRAINERTYPE_ITEM
- TRAINERTYPE_NICKNAME   EQU 1 << TRAINERTYPE_NICKNAME_F
- TRAINERTYPE_DVS        EQU 1 << TRAINERTYPE_DVS_F
-+TRAINERTYPE_STAT_EXP   EQU 1 << TRAINERTYPE_STAT_EXP_F
+ DEF TRAINERTYPE_NORMAL     EQU 0
+ DEF TRAINERTYPE_MOVES      EQU 1 << TRAINERTYPE_MOVES_F
+ DEF TRAINERTYPE_ITEM       EQU 1 << TRAINERTYPE_ITEM_F
+ DEF TRAINERTYPE_ITEM_MOVES EQU TRAINERTYPE_MOVES | TRAINERTYPE_ITEM
+ DEF TRAINERTYPE_NICKNAME   EQU 1 << TRAINERTYPE_NICKNAME_F
+ DEF TRAINERTYPE_DVS        EQU 1 << TRAINERTYPE_DVS_F
++DEF TRAINERTYPE_STAT_EXP   EQU 1 << TRAINERTYPE_STAT_EXP_F
 
- PERFECT_DV EQU $11 ; treated as $FF in enemy party data
-+PERFECT_STAT_EXP EQU $1337 ; treated as $FFFF in enemy party data
+ DEF PERFECT_DV EQU $11 ; treated as $FF in enemy party data
++DEF PERFECT_STAT_EXP EQU $1337 ; treated as $FFFF in enemy party data
 ```
 
 Edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_trainer_party.asm) again:
@@ -853,7 +847,7 @@ Again, since −1 ($FF) is the end-of-party marker, you can't use stat experienc
 
 If you're adding more trainers, *and* more data for those trainers, you'll probably run out of room in the ROM bank. The solution is to split trainer party data across multiple banks.
 
-Edit [wram.asm](../blob/master/wram.asm) again:
+Edit [ram/wram.asm](../blob/master/ram/wram.asm) again:
 
 ```diff
  wOtherTrainerType:: db
@@ -1355,17 +1349,17 @@ In this step we'll add a special flag to define variable parties for the same tr
 +	const TRAINERTYPE_VARIABLE_F ; 5
 
  ; Trainer party types (see data/trainers/parties.asm)
- TRAINERTYPE_NORMAL     EQU 0
- TRAINERTYPE_MOVES      EQU 1 << TRAINERTYPE_MOVES_F
- TRAINERTYPE_ITEM       EQU 1 << TRAINERTYPE_ITEM_F
- TRAINERTYPE_ITEM_MOVES EQU TRAINERTYPE_MOVES | TRAINERTYPE_ITEM
- TRAINERTYPE_NICKNAME   EQU 1 << TRAINERTYPE_NICKNAME_F
- TRAINERTYPE_DVS        EQU 1 << TRAINERTYPE_DVS_F
- TRAINERTYPE_STAT_EXP   EQU 1 << TRAINERTYPE_STAT_EXP_F
-+TRAINERTYPE_VARIABLE   EQU 1 << TRAINERTYPE_VARIABLE_F
+ DEF TRAINERTYPE_NORMAL     EQU 0
+ DEF TRAINERTYPE_MOVES      EQU 1 << TRAINERTYPE_MOVES_F
+ DEF TRAINERTYPE_ITEM       EQU 1 << TRAINERTYPE_ITEM_F
+ DEF TRAINERTYPE_ITEM_MOVES EQU TRAINERTYPE_MOVES | TRAINERTYPE_ITEM
+ DEF TRAINERTYPE_NICKNAME   EQU 1 << TRAINERTYPE_NICKNAME_F
+ DEF TRAINERTYPE_DVS        EQU 1 << TRAINERTYPE_DVS_F
+ DEF TRAINERTYPE_STAT_EXP   EQU 1 << TRAINERTYPE_STAT_EXP_F
++DEF TRAINERTYPE_VARIABLE   EQU 1 << TRAINERTYPE_VARIABLE_F
 
- PERFECT_DV EQU $11 ; treated as $FF in enemy party data
- PERFECT_STAT_EXP EQU $1337 ; treated as $FFFF in enemy party data
+ DEF PERFECT_DV EQU $11 ; treated as $FF in enemy party data
+ DEF PERFECT_STAT_EXP EQU $1337 ; treated as $FFFF in enemy party data
 ```
 
 And edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_trainer_party.asm) again:
@@ -1467,19 +1461,19 @@ Normally all enemy Pokémon have base happiness (70), including trainers, so in 
 +	const TRAINERTYPE_HAPPINESS_F ; 6
 
  ; Trainer party types (see data/trainers/parties.asm)
- TRAINERTYPE_NORMAL     EQU 0
- TRAINERTYPE_MOVES      EQU 1 << TRAINERTYPE_MOVES_F
- TRAINERTYPE_ITEM       EQU 1 << TRAINERTYPE_ITEM_F
- TRAINERTYPE_ITEM_MOVES EQU TRAINERTYPE_MOVES | TRAINERTYPE_ITEM
- TRAINERTYPE_NICKNAME   EQU 1 << TRAINERTYPE_NICKNAME_F
- TRAINERTYPE_DVS        EQU 1 << TRAINERTYPE_DVS_F
- TRAINERTYPE_STAT_EXP   EQU 1 << TRAINERTYPE_STAT_EXP_F
- TRAINERTYPE_VARIABLE   EQU 1 << TRAINERTYPE_VARIABLE_F
-+TRAINERTYPE_HAPPINESS  EQU 1 << TRAINERTYPE_HAPPINESS_F
+ DEF TRAINERTYPE_NORMAL     EQU 0
+ DEF TRAINERTYPE_MOVES      EQU 1 << TRAINERTYPE_MOVES_F
+ DEF TRAINERTYPE_ITEM       EQU 1 << TRAINERTYPE_ITEM_F
+ DEF TRAINERTYPE_ITEM_MOVES EQU TRAINERTYPE_MOVES | TRAINERTYPE_ITEM
+ DEF TRAINERTYPE_NICKNAME   EQU 1 << TRAINERTYPE_NICKNAME_F
+ DEF TRAINERTYPE_DVS        EQU 1 << TRAINERTYPE_DVS_F
+ DEF TRAINERTYPE_STAT_EXP   EQU 1 << TRAINERTYPE_STAT_EXP_F
+ DEF TRAINERTYPE_VARIABLE   EQU 1 << TRAINERTYPE_VARIABLE_F
++DEF TRAINERTYPE_HAPPINESS  EQU 1 << TRAINERTYPE_HAPPINESS_F
 
- PERFECT_DV EQU $11 ; treated as $FF in enemy party data
- PERFECT_STAT_EXP EQU $1337 ; treated as $FFFF in enemy party data
-+MAX_HAPPINESS EQU $42 ; treated as $FF in enemy party data
+ DEF PERFECT_DV EQU $11 ; treated as $FF in enemy party data
+ DEF PERFECT_STAT_EXP EQU $1337 ; treated as $FFFF in enemy party data
++DEF MAX_HAPPINESS EQU $42 ; treated as $FF in enemy party data
 ```
 
 Now let's edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_trainer_party.asm):
