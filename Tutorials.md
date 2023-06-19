@@ -102,7 +102,7 @@ Tutorials may use diff syntax to show edits:
 - [Restore and localize the Japanese move grammar table](Restore-and-localize-the-Japanese-move-grammar-table)
 - [Kurt finishes Apricorn Pokeballs instantly](Kurt-Makes-Pokeballs-Instantly)
 - [Harvest multiple items from fruit trees](Harvest-multiple-items-from-fruit-trees)
-
+- [Make the field move Headbutt work with Kanto trees](Make-the-field-move-Headbutt-work-with-Kanto-trees)
 ## Removing features
 
 - [Remove Pokémon sprite animations](Remove-Pokémon-sprite-animations)
