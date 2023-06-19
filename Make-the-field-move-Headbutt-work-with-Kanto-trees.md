@@ -7,7 +7,7 @@ In this tutorial, you will learn how to make it work with all Kanto trees.
 
 1. [Make Headbutt trigger on Kanto trees](#1-make-headbutt-trigger-on-Kanto-trees)
 2. [Design a custom shake animation](#2-design-a-custom-shake-animation)
-3. [Populate the trees with Pokémon species](#3-populate-the-trees-with-pokemon-species)
+3. [Populate the trees with Pokémon species](#3-populate-the-trees-with-pokémon-species)
 
 
 ## 1. Make Headbutt trigger on Kanto trees
