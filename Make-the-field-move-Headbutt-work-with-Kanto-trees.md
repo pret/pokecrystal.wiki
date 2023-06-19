@@ -176,7 +176,7 @@ The rest of the code is very similar to the previous bit we wrote.
 Now that the animation is working fine, let's add some Pokémon into those trees.
 
 
-## 3. Populate the tree species
+## 3. Populate the trees with Pokémon species
 
 Each map can have its own treemon set.
 A treemon set determines the list of the Pokémon that can be encountered with Headbutt.
