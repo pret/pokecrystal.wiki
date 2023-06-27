@@ -666,8 +666,8 @@ Instead, do this:
 ```asm
 	; 3 bytes, 3 cycles
 	ld b, a
-	sbc c
-	add b
+	sbc b
+	add c
 ```
 
 Also, don't do this:
@@ -714,8 +714,8 @@ Instead, do this:
 ```asm
 	; 4 bytes, 4 cycles
 	ld b, a
-	sbc N
-	add b
+	sbc b
+	add N
 ```
 
 (If the original value of `a` was not backed up in `b`, this optimization would not apply.)
