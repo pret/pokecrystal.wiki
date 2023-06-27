@@ -226,7 +226,7 @@ GetMovePriority:
 
 ## Flame Wheel and Sacred Fire always defrost the user
 
-These 2 moves allow the user to attack and defrost if they were frozen. While both their effects do indeed call Defrost as seen in [data/moves/effects.asm #1482](https://github.com/pret/pokecrystal/blob/master/data/moves/effects.asm#L1482) and [data/moves/effects.asm #1693](https://github.com/pret/pokecrystal/blob/master/data/moves/effects.asm#L1693), there is actually hard-coded logic dictating which moves can defrost the user. This logic resides in BattleCommand_CheckTurn, in [engine/battle/effect_commands.asm](https://github.com/pret/pokecrystal/blob/master/engine/battle/effect_commands.asm#L191C1-L208C12):
+These 2 moves allow the user to attack and defrost if they were frozen. While both their effects do indeed call Defrost as seen in [data/moves/effects.asm #1482](https://github.com/pret/pokecrystal/blob/master/data/moves/effects.asm#L1482) and [data/moves/effects.asm #1693](https://github.com/pret/pokecrystal/blob/master/data/moves/effects.asm#L1693), there is actually hard-coded logic dictating which moves can defrost the user. This logic resides in two places: BattleCommand_CheckTurn and CheckEnemyTurn; in [engine/battle/effect_commands.asm (BattleCommand_CheckTurn)](https://github.com/pret/pokecrystal/blob/master/engine/battle/effect_commands.asm#L191C1-L208C12) and [engine/battle/effect_commands.asm (CheckEnemyTurn)](https://github.com/pret/pokecrystal/blob/master/engine/battle/effect_commands.asm#L418C9-L418C9):
 
 ```asm
 .not_asleep
