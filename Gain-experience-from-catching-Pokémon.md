@@ -49,6 +49,8 @@ Edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.as
  	...
  	ld hl, Text_GotchaMonWasCaught
  	call PrintText
+
+ 	call ClearSprites
  
 +	ld a, [wTempSpecies]
 +	ld l, a
@@ -62,8 +64,7 @@ Edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.as
 +	ld [wTempSpecies], a
 +	ld a, h
 +	ld [wCurPartyLevel], a
- 
- 	call ClearSprites
+ 	...
 ```
 
 Here we placed the code right after the game determines that the wild Pokémon has been caught, and is about to switch to the Pokédex/naming screen. Turns out just doing the `farcall` isn't enough. Indeed, if your Pokémon happens to level up, `wCurPartyLevel` gets overwritten. Even worse, `wCurPartySpecies` also gets overwritten which would cause you to capture the wrong species at a wrong level! To get the intended result, we need to store the values the game needs to add the proper Pokémon to your collection, and then retrieve them after the experience routine is over with. 
