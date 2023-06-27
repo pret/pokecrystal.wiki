@@ -13,7 +13,7 @@ Much of the game logic can be changed via the files in [data/](../blob/master/da
 - [`RIVAL1`'s first Pokémon has no held item](#rival1s-first-pokémon-has-no-held-item)
 - [`RIVAL1` and `RIVAL2` don't print their trainer class in battle](#rival1-and-rival2-dont-print-their-trainer-class-in-battle)
 - [Vital Throw always goes last](#vital-throw-always-goes-last)
-
+- [Flame Wheel and Sacred Fire always defrost the user](#flame_wheel_and_sacred_fire_always_defrost_the_user)
 
 ## Tilesets that have per-mapgroup roofs
 
@@ -222,4 +222,29 @@ GetMovePriority:
 	cp VITAL_THROW
 	ld a, 0
 	ret z
+```
+
+## Flame Wheel and Sacred Fire always defrost the user
+
+These 2 moves allow the user to attack and defrost if they were frozen. While both their effects do indeed call Defrost as seen in [data/moves/effects.asm #1482](https://github.com/pret/pokecrystal/blob/master/data/moves/effects.asm#L1482) and [data/moves/effects.asm #1693](https://github.com/pret/pokecrystal/blob/master/data/moves/effects.asm#L1693), there is actually hard-coded logic dictating which moves can defrost the user. This logic resides in BattleCommand_CheckTurn, in [engine/battle/effect_commands.asm](https://github.com/pret/pokecrystal/blob/master/engine/battle/effect_commands.asm#L191C1-L208C12):
+
+```asm
+.not_asleep
+
+	ld hl, wBattleMonStatus
+	bit FRZ, [hl]
+	jr z, .not_frozen
+
+	; Flame Wheel and Sacred Fire thaw the user.
+	ld a, [wCurPlayerMove]
+	cp FLAME_WHEEL
+	jr z, .not_frozen
+	cp SACRED_FIRE
+	jr z, .not_frozen
+
+	ld hl, FrozenSolidText
+	call StdBattleTextbox
+
+	call CantMove
+	jp EndTurn
 ```
