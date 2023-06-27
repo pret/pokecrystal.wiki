@@ -13,7 +13,7 @@ Much of the game logic can be changed via the files in [data/](../blob/master/da
 - [`RIVAL1`'s first Pokémon has no held item](#rival1s-first-pokémon-has-no-held-item)
 - [`RIVAL1` and `RIVAL2` don't print their trainer class in battle](#rival1-and-rival2-dont-print-their-trainer-class-in-battle)
 - [Vital Throw always goes last](#vital-throw-always-goes-last)
-- [Flame Wheel and Sacred Fire always defrost the user](#flame_wheel_and_sacred_fire_always_defrost_the_user)
+- [Flame Wheel and Sacred Fire always defrost the user](#flame-wheel-and-sacred-fire-always-defrost-the-user)
 
 ## Tilesets that have per-mapgroup roofs
 
