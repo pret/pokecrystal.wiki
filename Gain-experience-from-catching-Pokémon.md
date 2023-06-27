@@ -44,6 +44,11 @@ We have a new function but we need to call it at the appropriate place. This is 
 Edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.asm):
 
 ```diff
+ PokeBallEffect:
+ 	ld a, [wBattleMode]
+ 	dec a
+ 	jp nz, UseBallInTrainerBattle
+ 	...
  .Transformed:
  	ld a, [wEnemyMonSpecies]
  	...
@@ -64,6 +69,10 @@ Edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.as
 +	ld [wTempSpecies], a
 +	ld a, h
 +	ld [wCurPartyLevel], a
+ 
+ 	ld a, [wTempSpecies]
+ 	dec a
+ 	call CheckCaughtMon
  	...
 ```
 
