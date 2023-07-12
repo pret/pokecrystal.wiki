@@ -465,8 +465,8 @@ CheckObjectCoveredByTextbox:
 Edit [constants/text_constants.asm](../blob/master/constants/text_constants.asm):
 
 ```diff
--FIRST_REGULAR_TEXT_CHAR EQU $60
-+FIRST_REGULAR_TEXT_CHAR EQU $7f
+-DEF FIRST_REGULAR_TEXT_CHAR EQU $60
++DEF FIRST_REGULAR_TEXT_CHAR EQU $7f
 ```
 
 Now tiles $60–$7E and $E0–$FE can safely have NPCs on top of them, but tiles $7F and $FF cannot. Tile $7F is the space character, so that's appropriate, but you'll have to remember not to place any sprites on tile $FF either.
@@ -580,11 +580,11 @@ Edit [mobile/mobile_41.asm](../blob/master/mobile/mobile_41.asm) again:
 Edit [engine/menus/naming_screen.asm](../blob/master/engine/menus/naming_screen.asm):
 
 ```diff
--NAMINGSCREEN_BORDER     EQU "■" ; $60
-+NAMINGSCREEN_BORDER     EQU "■" ; $d7
- NAMINGSCREEN_MIDDLELINE EQU "→" ; $eb
--NAMINGSCREEN_UNDERLINE  EQU "<DOT>" ; $f2
-+NAMINGSCREEN_UNDERLINE  EQU "☎" ; $d9
+-DEF NAMINGSCREEN_BORDER     EQU "■" ; $60
++DEF NAMINGSCREEN_BORDER     EQU "■" ; $d7
+ DEF NAMINGSCREEN_MIDDLELINE EQU "→" ; $eb
+-DEF NAMINGSCREEN_UNDERLINE  EQU "<DOT>" ; $f2
++DEF NAMINGSCREEN_UNDERLINE  EQU "☎" ; $d9
 
  LoadNamingScreenGFX:
  	...
@@ -602,14 +602,14 @@ Edit [engine/menus/naming_screen.asm](../blob/master/engine/menus/naming_screen.
 Edit [engine/events/map_name_sign.asm](../blob/master/engine/events/map_name_sign.asm) again:
 
 ```diff
--MAP_NAME_SIGN_START EQU $60
-+MAP_NAME_SIGN_START EQU $c0
+-DEF MAP_NAME_SIGN_START EQU $60
++DEF MAP_NAME_SIGN_START EQU $c0
 ```
 
 Edit [engine/events/halloffame.asm](../blob/master/engine/events/halloffame.asm):
 
 ```diff
--HALLOFFAME_COLON EQU $63
+-DEF HALLOFFAME_COLON EQU $63
 
  ...
 
