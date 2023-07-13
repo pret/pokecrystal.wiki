@@ -52,23 +52,23 @@ By carefully changing how the animation graphics are loaded and played, we can u
 
 ## 2. Allocate space in SRAM for animation graphics
 
-Edit [wram.asm](../blob/master/wram.asm):
+Edit [ram/ram.asm](../blob/master/ram/.asm):
 
 ```diff
  SECTION "Scratch RAM", WRAMX
  
- UNION ; d000
+ UNION
  wScratchTilemap:: ds BG_MAP_WIDTH * BG_MAP_HEIGHT
  wScratchAttrmap:: ds BG_MAP_WIDTH * BG_MAP_HEIGHT
  
- NEXTU ; d000
+ NEXTU
 -wDecompressScratch:: ds $80 tiles
 -wDecompressEnemyFrontpic:: ds $80 tiles
 +wDecompressScratch:: ds $100 tiles
- ENDU ; e000
+ ENDU
 ```
 
-Edit [sram.asm](../blob/master/sram.asm):
+Edit [ram/sram.asm](../blob/master/ram/sram.asm):
 
 ```diff
  SECTION "Scratch", SRAM
