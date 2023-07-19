@@ -5,7 +5,7 @@
 4. [Adding the script](#4-adding-the-script)
 
 ## 1. Introduction
-In generation I, there used to be a scientist in the Cinnabar Lab Fossil Room that gave you an Omanyte, a Kabuto or an Aerodactyl after being given a Helix Fossil, a Dome Fossil or an Old Amber, respectively. This tutorial aims to emulate that behaviour by providing a script which makes an NPC take away one fossil and give the player the corresponding fossil Pokémon. Unlike Generation I, however, there is no delay and the player immediately receives the Pokémon.
+In generation I, there used to be a scientist in the Cinnabar Lab Fossil Room that gave you an Omanyte, a Kabuto or an Aerodactyl after being given a Helix Fossil, a Dome Fossil or an Old Amber, respectively. This tutorial aims to emulate that behaviour by providing a script which makes an NPC take away one fossil and give the player the corresponding fossil Pokémon. There are also comments in the code to change that instead of the player having to leave the room there is no delay and the player immediately receives the Pokémon.
 
 ## 2. Adding the items
 Firstly, you need to add the three fossils to the game as items following [this tutorial](https://github.com/pret/pokecrystal/wiki/Add-a-new-item). Please make sure to fully follow that tutorial to ensure all essential item data is present in the game.
@@ -49,7 +49,7 @@ The script also adds a menu in the dialogue where you can choose which fossil to
 	const MOVETUTOR_THUNDERBOLT  ; 2
 	const MOVETUTOR_ICE_BEAM     ; 3
 +
-+; MoveTutor setval arguments
++; FossilScientist setval arguments
 +	const_def 1
 +	const REVIVE_OLD_AMBER    ; 1
 +	const REVIVE_DOME_FOSSIL  ; 2
@@ -58,10 +58,12 @@ The script also adds a menu in the dialogue where you can choose which fossil to
 
 ## 4. Adding the script
 
-The dialogue of the script is taken from pokered's [/text/CinnabarLabFossilRoom.asm](https://github.com/pret/pokered/blob/master/text/CinnabarLabFossilRoom.asm) and only slightly altered. To make an NPC take a fossil and give you the corresponding Pokémon, add the following script to an NPC of your choice in any [*.asm] file in [/maps](https://github.com/pret/pokecrystal/tree/master/maps):
+The dialogue of the script is taken from pokered's [/text/CinnabarLabFossilRoom.asm](https://github.com/pret/pokered/blob/master/text/CinnabarLabFossilRoom.asm) and only slightly altered. To make an NPC take a fossil and give you the corresponding Pokémon, add the following script to an NPC in any [*.asm] file in [/maps](https://github.com/pret/pokecrystal/tree/master/maps):
 
 ```diff
 +FossilScientist:
++	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1 ; remove the next two lines to immediately receive the fossil
++	iftrue .GaveScientistFossil
 +	checkevent EVENT_GAVE_SCIENTIST_OLD_AMBER
 +	iftrue .GiveAerodactyl
 +	checkevent EVENT_GAVE_SCIENTIST_DOME_FOSSIL
@@ -87,6 +89,7 @@ The dialogue of the script is taken from pokered's [/text/CinnabarLabFossilRoom.
 +	writetext FossilScientistAmberText
 +	waitbutton
 +	closetext
++	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1 ; remove this to immediately receive the fossil
 +	setevent EVENT_GAVE_SCIENTIST_OLD_AMBER
 +	takeitem OLD_AMBER
 +	opentext
@@ -102,6 +105,7 @@ The dialogue of the script is taken from pokered's [/text/CinnabarLabFossilRoom.
 +	writetext FossilScientistDomeText
 +	waitbutton
 +	closetext
++	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1 ; remove this to immediately receive the fossil
 +	setevent EVENT_GAVE_SCIENTIST_DOME_FOSSIL
 +	takeitem DOME_FOSSIL
 +	opentext
@@ -117,6 +121,7 @@ The dialogue of the script is taken from pokered's [/text/CinnabarLabFossilRoom.
 +	writetext FossilScientistHelixText
 +	waitbutton
 +	closetext
++	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1 ; remove this to immediately receive the fossil
 +	setevent EVENT_GAVE_SCIENTIST_HELIX_FOSSIL
 +	takeitem HELIX_FOSSIL
 +	opentext
@@ -136,12 +141,12 @@ The dialogue of the script is taken from pokered's [/text/CinnabarLabFossilRoom.
 +	writetext FossilScientistTimeText
 +	waitbutton
 +	closetext
-+	special FadeBlackQuickly
-+	special ReloadSpritesNoPalettes
-+	playsound SFX_WARP_TO
-+	waitsfx
-+	pause 35
-+	sjump FossilScientist
++	; special FadeBlackQuickly ; uncomment the next five lines to immediately receive the fossil
++	; special ReloadSpritesNoPalettes
++	; playsound SFX_WARP_TO
++	; waitsfx
++	; pause 35
++	end ; replace this with "sjump FossilScientist" to immediately receive the fossil
 +.GiveAerodactyl:
 +	faceplayer
 +	readvar VAR_PARTYCOUNT
