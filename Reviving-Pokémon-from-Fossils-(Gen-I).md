@@ -62,6 +62,8 @@ The dialogue of the script is taken from pokered's [/text/CinnabarLabFossilRoom.
 
 ```diff
 +FossilScientist:
++	faceplayer
++	opentext
 +	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1 ; remove the next two lines to immediately receive the fossil
 +	iftrue .GaveScientistFossil
 +	checkevent EVENT_GAVE_SCIENTIST_OLD_AMBER
@@ -69,9 +71,7 @@ The dialogue of the script is taken from pokered's [/text/CinnabarLabFossilRoom.
 +	checkevent EVENT_GAVE_SCIENTIST_DOME_FOSSIL
 +	iftrue .GiveKabuto
 +	checkevent EVENT_GAVE_SCIENTIST_HELIX_FOSSIL
-+	iftrue .GiveLordHelix
-+	faceplayer
-+	opentext
++	iftrue .GiveOmanyte
 +	writetext FossilScientistIntroText
 +	waitbutton
 +	loadmenu .MoveMenuHeader
@@ -81,63 +81,54 @@ The dialogue of the script is taken from pokered's [/text/CinnabarLabFossilRoom.
 +	ifequal REVIVE_DOME_FOSSIL, .DomeFossil
 +	ifequal REVIVE_HELIX_FOSSIL, .HelixFossil
 +	sjump .No
++
 +.OldAmber
 +	checkitem OLD_AMBER
 +	iffalse .No
-+	setval REVIVE_OLD_AMBER
-+	opentext
-+	writetext FossilScientistAmberText
-+	waitbutton
-+	closetext
++	getmonname STRING_BUFFER_3, AERODACTYL
++	writetext FossilScientistMonText
++	promptbutton
 +	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1 ; remove this to immediately receive the fossil
 +	setevent EVENT_GAVE_SCIENTIST_OLD_AMBER
 +	takeitem OLD_AMBER
-+	opentext
 +	writetext FossilScientistGiveText
 +	waitbutton
-+	closetext
 +	sjump .GaveScientistFossil
++
 +.DomeFossil:
 +	checkitem DOME_FOSSIL
 +	iffalse .No
-+	setval REVIVE_DOME_FOSSIL
-+	opentext
-+	writetext FossilScientistDomeText
-+	waitbutton
-+	closetext
++	getmonname STRING_BUFFER_3, KABUTO
++	writetext FossilScientistMonText
++	promptbutton
 +	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1 ; remove this to immediately receive the fossil
 +	setevent EVENT_GAVE_SCIENTIST_DOME_FOSSIL
 +	takeitem DOME_FOSSIL
 +	opentext
 +	writetext FossilScientistGiveText
 +	waitbutton
-+	closetext
 +	sjump .GaveScientistFossil
++
 +.HelixFossil:
 +	checkitem HELIX_FOSSIL
 +	iffalse .No
-+	setval REVIVE_HELIX_FOSSIL
-+	opentext
-+	writetext FossilScientistHelixText
-+	waitbutton
-+	closetext
++	getmonname STRING_BUFFER_3, OMANYTE
++	writetext FossilScientistMonText
++	promptbutton
 +	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1 ; remove this to immediately receive the fossil
 +	setevent EVENT_GAVE_SCIENTIST_HELIX_FOSSIL
 +	takeitem HELIX_FOSSIL
-+	opentext
 +	writetext FossilScientistGiveText
 +	waitbutton
-+	closetext
 +	sjump .GaveScientistFossil
++
 +.No
-+	opentext
 +	writetext FossilScientistNoText
 +	waitbutton
 +	closetext
 +	end
++
 +.GaveScientistFossil:
-+	faceplayer
-+	opentext
 +	writetext FossilScientistTimeText
 +	waitbutton
 +	closetext
@@ -147,60 +138,66 @@ The dialogue of the script is taken from pokered's [/text/CinnabarLabFossilRoom.
 +	; waitsfx
 +	; pause 35
 +	end ; replace this with "sjump FossilScientist" to immediately receive the fossil
++
 +.GiveAerodactyl:
-+	faceplayer
 +	readvar VAR_PARTYCOUNT
 +	ifequal PARTY_LENGTH, .NoRoom
 +	clearevent EVENT_GAVE_SCIENTIST_OLD_AMBER
-+	opentext
 +	writetext FossilScientistDoneText
++	promptbutton
++	getmonname STRING_BUFFER_3, AERODACTYL
++	writetext FossilScientistReceiveText
 +	playsound SFX_CAUGHT_MON
 +	waitsfx
-+	givepoke AERODACTYL, 30
-+	writetext FossilScientistAerodactylText
 +	waitbutton
++	givepoke AERODACTYL, 30
 +	closetext
 +	end
++
 +.GiveKabuto:
-+	faceplayer
 +	readvar VAR_PARTYCOUNT
 +	ifequal PARTY_LENGTH, .NoRoom
 +	clearevent EVENT_GAVE_SCIENTIST_DOME_FOSSIL
-+	opentext
 +	writetext FossilScientistDoneText
++	promptbutton
++	getmonname STRING_BUFFER_3, KABUTO
++	writetext FossilScientistReceiveText
 +	playsound SFX_CAUGHT_MON
 +	waitsfx
-+	givepoke KABUTO, 30
-+	writetext FossilScientistKabutoText
 +	waitbutton
++	writetext FossilScientistKabutoText
++	givepoke KABUTO, 30
 +	closetext
 +	end
-+.GiveLordHelix:
-+	faceplayer
++
++.GiveOmanyte:
 +	readvar VAR_PARTYCOUNT
 +	ifequal PARTY_LENGTH, .NoRoom
 +	clearevent EVENT_GAVE_SCIENTIST_HELIX_FOSSIL
-+	opentext
 +	writetext FossilScientistDoneText
++	promptbutton
++	getmonname STRING_BUFFER_3, OMANYTE
++	writetext FossilScientistReceiveText
 +	playsound SFX_CAUGHT_MON
 +	waitsfx
-+	givepoke OMANYTE, 30
-+	writetext FossilScientistOmanyteText
 +	waitbutton
++	writetext FossilScientistOmanyteText
++	givepoke OMANYTE, 30
 +	closetext
 +	end
++
 +.NoRoom:
-+	faceplayer
-+	opentext
 +	writetext FossilScientistPartyFullText
 +	waitbutton
 +	closetext
 +	end
++
 +.MoveMenuHeader:
 +	db MENU_BACKUP_TILES ; flags
 +	menu_coords 0, 2, 15, TEXTBOX_Y - 1
 +	dw .MenuData
 +	db 1 ; default option
++
 +.MenuData:
 +	db STATICMENU_CURSOR ; flags
 +	db 4 ; items
@@ -250,44 +247,18 @@ The dialogue of the script is taken from pokered's [/text/CinnabarLabFossilRoom.
 +	line "back to life!"
 +	done
 +
-+FossilScientistAmberText:
++FossilScientistMonText:
 +	text "Oh! That is"
 +	line "a fossil!"
 +
 +	para "It is fossil of"
-+	line "AERODACTYL, a"
-+	line "#MON that is"
-+	cont "already extinct!"
++	line "@"
++	text_ram wStringBuffer3
++	text ", a"#
+
 +
-+	para "My Resurrection"
-+	line "Machine will make"
-+	cont "that #MON live"
-+	cont "again!"
-+	done
-+
-+FossilScientistHelixText:
-+	text "Oh! That is"
-+	line "a fossil!"
-+
-+	para "It is fossil of"
-+	line "OMANYTE, a"
-+	line "#MON that is"
-+	cont "already extinct!"
-+
-+	para "My Resurrection"
-+	line "Machine will make"
-+	cont "that #MON live"
-+	cont "again!"
-+	done
-+
-+FossilScientistDomeText:
-+	text "Oh! That is"
-+	line "a fossil!"
-+
-+	para "It is fossil of"
-+	line "KABUTO, a"
-+	line "#MON that is"
-+	cont "already extinct!"
++	para "#MON that is"
++	line "already extinct!"
 +
 +	para "My Resurrection"
 +	line "Machine will make"
@@ -303,19 +274,11 @@ The dialogue of the script is taken from pokered's [/text/CinnabarLabFossilRoom.
 +	line "over the fossil."
 +	done
 +
-+FossilScientistAerodactylText:
++FossilScientistReceiveText:
 +	text "<PLAYER> received"
-+	line "AERODACTYL!"
-+	done
-+
-+FossilScientistOmanyteText:
-+	text "<PLAYER> received"
-+	line "OMANYTE!"
-+	done
-+
-+FossilScientistKabutoText:
-+	text "<PLAYER> received"
-+	line "KABUTO!"
++	line "@"
++	text_ram wStringBuffer3
++	text "!"
 +	done
 ```
 
