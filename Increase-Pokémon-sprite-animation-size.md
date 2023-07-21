@@ -52,7 +52,7 @@ By carefully changing how the animation graphics are loaded and played, we can u
 
 ## 2. Allocate space in SRAM for animation graphics
 
-Edit [ram/ram.asm](../blob/master/ram/.asm):
+Edit [ram/wram.asm](../blob/master/ram/wram.asm):
 
 ```diff
  SECTION "Scratch RAM", WRAMX
