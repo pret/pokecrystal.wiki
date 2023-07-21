@@ -65,6 +65,10 @@ Edit [ram/wram.asm](../blob/master/ram/wram.asm):
 -wDecompressScratch:: ds $80 tiles
 -wDecompressEnemyFrontpic:: ds $80 tiles
 +wDecompressScratch:: ds $100 tiles
+ 
+ NEXTU
+ ; unidentified uses
+ w6_d000:: ds $1000
  ENDU
 ```
 
