@@ -22,6 +22,7 @@ Base branches are typically not very portable and are designed for user's to use
 - [pokecrystal-mobile-restoration](https://github.com/gb-mobile/pokecrystal-mobile-en/) - Aims to restore the mobile functionality as was in Japanese Crystal.
 - [newbox](https://github.com/vulcandth/pokecrystal/tree/newbox) - Brings a complete overhaul of Bill's PC to vanilla pokecrystal.
 - [GS-Intro-Movie](https://github.com/thegsproj/pokegscrystal/blob/GS-Intro-Movie/docs/gs_intro_movie.md) - Ports the intro movie from pokegold.
+- [pokecrystal16](https://github.com/vulcandth/pokecrystal16) - 16-bit index expansion for Crystal. Currently, this allows for 16-bit indexes for Pokémon and Moves. Currently recommend using the `expand-move-ID` branch which contains both Pokémon and Move index expansions.
 
 ## Fix Branches
 
