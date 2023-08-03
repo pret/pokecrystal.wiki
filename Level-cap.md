@@ -260,8 +260,10 @@ You'll notice that our max level Pokémon still get accounted for when dividing 
 +	ld a, e
 +	ld hl, wPartyMon1Level
 +	call GetPartyLocation
++	ld a, [wLevelCap]
++	ld b, a
 +	ld a, [hl]
-+	cp MAX_LEVEL
++	cp b
 +	pop de
 +	pop bc
 +	jr c, .gains_exp
