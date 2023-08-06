@@ -1,6 +1,6 @@
 This tutorial is for how to add a new spawn point for Fly, Teleport, whiting out, etc. We will continue off of the Global Terminal map we created in the [map and landmark tutorial](https://github.com/pret/pokecrystal/wiki/Add-a-new-map-and-landmark).
 
-First, define a new constant in [constants/map_data_constants.asm](../blob/master/constants/map_data_constants.asm):
+First, define two new constants in [constants/map_data_constants.asm](../blob/master/constants/map_data_constants.asm):
 
 ```diff
 ; johto
@@ -8,6 +8,15 @@ First, define a new constant in [constants/map_data_constants.asm](../blob/maste
 	...
 	const SPAWN_GOLDENROD
 +	const SPAWN_GLOBALTERMINAL
+
+	...
+
+; johto
+DEF JOHTO_FLYPOINT EQU const_value
+	const FLY_NEW_BARK
+	...
+	const FLY_GOLDENROD
++	const FLY_GLOBALTERMINAL
 ```
 
 Then, edit [data/maps/spawn_points.asm](../blob/master/data/maps/spawn_points.asm):
