@@ -9,6 +9,7 @@ Special thanks to [Victoria Lacroix](https://github.com/VictoriaLacroix/pokecrys
 1. [Implement new overworld sprites](#1-implement-new-overworld-sprites)
 2. [Adding a new player state](#2-adding-a-new-player-state)
 3. [Create new logic for walking and running state transitions](#3-create-new-logic-for-walking-and-running-state-transitions)
+4. [Reset player's state during events](#4-reset-players-state-during-events)
 
 
 ## 1. Implement new overworld sprites
@@ -186,5 +187,38 @@ Finally, we can trigger all of this whenever the player takes a step:
 ```
 
 We use the existing `.BikeCheck` so that we only consider transiting when we're not on a bike. Not doing so leads to the player getting off the bike immediately after getting on.
+
+
+## 4. Reset player's state during events
+
+There's still a small detail. If the player happens to run towards an event tile and trigger it, the state won't reset back to `PLAYER_NORMAL` and we'll be stuck in an awkward running frame. In order to address this, we need to add the logic in [engine/overworld/events.asm](../blob/master/engine/overworld/events.asm):
+
+```diff
+ PlayerEvents:
+ 	...
+ 	ld [wScriptRunning], a
+ 	call DoPlayerEvent
+ 	ld a, [wScriptRunning]
+ 	cp PLAYEREVENT_CONNECTION
+ 	jr z, .ok2
+ 	cp PLAYEREVENT_JOYCHANGEFACING
+ 	jr z, .ok2
+ 
+ 	xor a
+ 	ld [wLandmarkSignTimer], a
+ 
++	; Have player stand (resets running sprite to standing if event starts while running)
++	ld a, [wPlayerState]
++	cp PLAYER_RUN
++	jr nz, .ok2
++	ld a, PLAYER_NORMAL
++	ld [wPlayerState], a
++	farcall UpdatePlayerSprite
+ .ok2
+ 	scf
+ 	ret
+```
+
+
 
 That's it! If you want Running Shoes to have a speed in-between walking and biking... that's more complicated. I'll update this tutorial if I ever figure out how to do that.
