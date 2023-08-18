@@ -420,7 +420,8 @@ wBattleTowerBattleEnded::
 UNION
 ; intro data
 wIntroSceneFrameCounter:: db
-wIntroSceneTimer:: db```
+wIntroSceneTimer:: db
+```
 
 This will result in wPackJumptableIndex and wStatsScreenFlags no longer sharing the same address, meaning the pack won't interfere with your palette.
 
@@ -439,6 +440,7 @@ BattleCommand_StartSun:
 +	farcall _CGB_BattleColors
 	call AnimateCurrentMove
 	ld hl, SunGotBrightText
-	jp StdBattleTextbox```
+	jp StdBattleTextbox
+```
 
 Adding it to Sandstorm, Rain Dance and Hail, makes sure that the battle palette is rechecked upon the activation of a new weather condition. If it is night time and the weather is no longer under the effects of Sunny Day, the palette will return to it's night time state.
