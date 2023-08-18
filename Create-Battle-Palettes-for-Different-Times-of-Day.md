@@ -397,7 +397,8 @@ LoadPalette_White_Col1_Col2_Black:
 
 	pop af
 	ldh [rSVBK], a
-	ret'''
+	ret
+```
 
 Now, we need to go edit wram.asm [master/ram/wram.asm](../blob/master/ram/wram.asm):
 Due to wStatsScreenFlags and wPackJumptableIndex sharing a UNION, and thus sharing the same initial address, entering and exiting the pack in battle can now interfere with your night palette. The fix is simple.
