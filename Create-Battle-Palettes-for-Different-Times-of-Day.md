@@ -10,6 +10,7 @@ In gen II, the color palette of the overworld changes depending on the time of d
 5. [Mask Out R, G, and B and Edit Colors](#5-mask-out-r-g-and-b-and-edit-colors)
 6. [Bonus: Add Additional Checks for Indoors and Caves](#6-bonus-add-additional-checks-for-indoors-and-caves)
 7. [Apply Palette to entire Battle Screen](#7-apply-palette-to-entire-battle-screen)
+8. [Bonus: Add Additional Checks for the Stats Screen and Sunny Day](#8-bonus-add-additional-checks-for-stats-screen-and-sunny-day)
 
 ## 1. Create a New wram Label
 
@@ -228,18 +229,48 @@ Each color is stored in two pairs, gggrrrrr and 0bbbbbGG. Since we want to modif
 
 
 ## 6. Bonus: Add Additional Checks for Indoors and Caves
-
+Here we'll add individual checks for indoors and cave environments, and load in the same Day/Night palettes determined by [wBattleTimeOfDay] with 0 = Day and 1 = Night. This just adds an easier structure if you were to later add new unique battle palettes for caves and indoors.
 Edit [engine/battle/start_battle.asm](../blob/master/engine/battle/start_battle.asm) again:
 
 ```diff
  FindFirstAliveMonAndStartBattle:
 +      call GetMapEnvironment
 +      cp CAVE
-+      jr z, .nightpal
-+      cp INDOOR
-+      jr z, .daypal
++      jr z, .cavepal
 +
-       ld a, [wTimeOfDay]
++      cp INDOOR
++      jr z, .indoorpal
++
++       ld a, [wTimeOfDay]
++      cp NITE_F
++      jr nz, .daypal  	
++	
++      ld a, [wTimeOfDay]
++      cp NITE_F
++       jr z, .nightpal 
++
++.daypal
++      ld a, 0
++	ld [wBattleTimeOfDay], a
++      jr .timeofdaypalset
+	   
++.indoorpal
++      ld a, 0
++	ld [wBattleTimeOfDay], a
++      jr .timeofdaypalset 
+
++.nightpal
++       ld a, 1
++	ld [wBattleTimeOfDay], a
++	jr .timeofdaypalset 
+	
++.cavepal
++      ld a, 1
++      ld [wBattleTimeOfDay], a	
+
+.timeofdaypalset 
+ xor a
+ ldh [hMapAnims], a
 ```
 
 And that's it!
@@ -286,3 +317,127 @@ TextboxPalette::
 ```
 
 There! Now the entire battle area will have the new palette applied with no impact to overworld palettes.
+
+## 8. Bonus: Add Additional Checks for the Stats Screen and Sunny Day.
+This step will fix the palette errors that occur on the Stats Screen when accessed through battle, meaning that the battle palette will only affect the battle arena itself. 
+NOTE: It's recommended to do Step 7. as a prelude to this step.
+
+Again, we'll edit LoadPalette_White_Col1_Col2_Black in [engine/gfx/color.asm](../blob/master/engine/gfx/color.asm):
+
+```diff
+LoadPalette_White_Col1_Col2_Black:
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wBGPals1)
+	ldh [rSVBK], a
+	
++; Check whether Stat Pages are active, set them to day palette.	
++    ld a, [wStatsScreenFlags]
++    cp 0
++    jr z, .day
++    cp 1
++    jr z, .day
++    cp 2
++    jr z, .day
+; (NOTE: Uncomment the two lines below if you added a fourth stats page)
++;    cp 3
++;    jr z, .day
+
++; Check whether the weather is Sunny (re: Sunny Day), set to day palette.	
++	ld a, [wBattleWeather]
++	cp WEATHER_SUN
++	jr z, .day
++	ld a, [wBattleTimeOfDay]
++       and a
++	jr z, .day
++; If weather is not Sunny, jump to Night Colors.
++	ld a, [wBattleWeather]
++	cp WEATHER_SUN
++	jr nz, .night1
++
++.night1
++; Call Night background colors
+        ld a, LOW(PALRGB_NIGHT)
+	ld [de], a
+	inc de
+	ld a, HIGH(PALRGB_NIGHT)
+	ld [de], a
+	inc de
++
++; Call Night sprite colors
+    call NightColors
+	ld c, 2 * PAL_COLOR_SIZE
+
+	jr .black
+
+.day
++; Call Day background colors
+	ld a, LOW(PALRGB_WHITE)
+	ld [de], a
+	inc de
+	ld a, HIGH(PALRGB_WHITE)
+	ld [de], a
+	inc de
++; Call Day sprite colors    
+	ld c, 2 * PAL_COLOR_SIZE
+  
+.loop
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec c
+	jr nz, .loop
+
+.black
+	xor a
+	ld [de], a
+	inc de
+	ld [de], a
+	inc de
+
+	pop af
+	ldh [rSVBK], a
+	ret'''
+
+Now, we need to go edit wram.asm [master/ram/wram.asm](../blob/master/ram/wram.asm):
+Due to wStatsScreenFlags and wPackJumptableIndex sharing a UNION, and thus sharing the same initial address, entering and exiting the pack in battle can now interfere with your night palette. The fix is simple.
+Locate ```; pack
+wPackJumptableIndex:: db
+wCurPocket:: db
+wPackUsedItem:: db``` and move it to just above it's UNION label. 
+
+```diff
+wJumptableIndex::
+wBattleTowerBattleEnded::
+	db
+
++; pack
++wPackJumptableIndex:: db
++wCurPocket:: db
++wPackUsedItem:: db
++
+UNION
+; intro data
+wIntroSceneFrameCounter:: db
+wIntroSceneTimer:: db```
+
+This will result in wPackJumptableIndex and wStatsScreenFlags no longer sharing the same address, meaning the pack won't interfere with your palette.
+
+Now, we make the necessary changes to the move Sunny Day and the other weather moves, to trigger the active change in palette. In [master/engine/battle/move_effects/](../blob/master/engine/battle/move_effects/), find the files for Sunny Day, Sandstorm, Rain Dance, and if you've added the Hail weather condition, then that too.
+
+The fix is simple. In each file, just insert one line of `farcall _CGB_BattleColors` before the animation call. The battle palette has already been chosen, due to the value of [wBattleWeather] being "WEATHER_SUN", calling back to the code we added in color.asm, this simply tells the battle screen to refresh those colours. It will coincide with the move animation, giving a nice brightening effect.
+
+```diff
+BattleCommand_StartSun:
+;	call ClearBGPalettes
+;	call ClearTilemap
+	ld a, WEATHER_SUN
+	ld [wBattleWeather], a
+	ld a, 5
+	ld [wWeatherCount], a
++	farcall _CGB_BattleColors
+	call AnimateCurrentMove
+	ld hl, SunGotBrightText
+	jp StdBattleTextbox```
+
+Adding it to Sandstorm, Rain Dance and Hail, makes sure that the battle palette is rechecked upon the activation of a new weather condition. If it is night time and the weather is no longer under the effects of Sunny Day, the palette will return to it's night time state.
