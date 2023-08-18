@@ -443,8 +443,8 @@ BattleCommand_StartSun:
 	jp StdBattleTextbox
 ```
 
-Adding it to Sandstorm, Rain Dance and Hail, makes sure that the battle palette is rechecked upon the activation of a new weather condition. If it is night time and the weather is no longer under the effects of Sunny Day, the palette will return to it's night time state.
+Adding it to Sandstorm, Rain Dance and Hail, makes sure that the battle palette is rechecked upon the activation of a new weather condition. If it is night time and the weather changes from Sunny Day to any of the others, the palette will return to it's night time state.
 
-Now, what about when your weather condition wears off naturally after so many turns? If we go to engine/battle/core.asm, and locate `HandleBetweenTurnEffects`, you can add another `farcall _CGB_BattleColors` just after `call HandleWeather`.
+Now, what about when your weather condition wears off naturally after so many turns? If we go to [master/engine/battle/core.asm](../blob/master/engine/battle/core.asm), and locate `HandleBetweenTurnEffects`, you can add another `farcall _CGB_BattleColors` just after `call HandleWeather`.
 
 Until I figure out how to successfully get it to trigger upon the weather ending (in this case, the sun fading), this is an in-between fix that is probably a worthy addition anyway. This last part isn't perfect and will require either you or the opponent to make a move before the palette updates, but it's an extra "A press" at best.
