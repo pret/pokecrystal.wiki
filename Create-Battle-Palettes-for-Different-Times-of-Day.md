@@ -445,6 +445,58 @@ BattleCommand_StartSun:
 
 Adding it to Sandstorm, Rain Dance and Hail, makes sure that the battle palette is rechecked upon the activation of a new weather condition. If it is night time and the weather changes from Sunny Day to any of the others, the palette will return to it's night time state.
 
-Now, what about when your weather condition wears off naturally after so many turns? If we go to [master/engine/battle/core.asm](../blob/master/engine/battle/core.asm), and locate `HandleBetweenTurnEffects`, you can add another `farcall _CGB_BattleColors` just after `call HandleWeather`.
+Now, what about when your weather condition wears off naturally after so many turns?
+ 
+If we go to [master/engine/battle/core.asm](../blob/master/engine/battle/core.asm), and locate `HandleBetweenTurnEffects`, you can add another `farcall _CGB_BattleColors` just after `call HandleWeather`. Initially this was my solution to trigger the correct palette between turns, as the palette wasn't updating as soon as the weather faded. The solution has been figured out in the code snippet after this one, but I'm still retaining the single line addition here, since it adds a further palette check and doesn't necessarily hurt anything.
 
-Until I figure out how to successfully get it to trigger upon the weather ending (in this case, the sun fading), this is an in-between fix that is probably a worthy addition anyway. This last part isn't perfect and will require either you or the opponent to make a move before the palette updates, but it's an extra "A press" at best.
+```diff
+HandleBetweenTurnEffects:
+	ldh a, [hSerialConnectionStatus]
+	cp USING_EXTERNAL_CLOCK
+	jr z, .CheckEnemyFirst
+	call CheckFaint_PlayerThenEnemy
+	ret c
+	call HandleFutureSight
+	call CheckFaint_PlayerThenEnemy
+	ret c
+	call HandleWeather
++	farcall _CGB_BattleColors
+	call CheckFaint_PlayerThenEnemy
+	ret c
+	call HandleWrap
+	call CheckFaint_PlayerThenEnemy
+	ret c
+	call HandlePerishSong
+	call CheckFaint_PlayerThenEnemy
+	ret c
+	jr .NoMoreFaintingConditions```
+
+Now, it turns out that `farcall _CGB_BattleColors` doesn't actually request the attrmap/palettes update, only prepares it. That's why the palette wouldn't update when the weather faded. You have to actually make sure to signal the update by setting `hCGBPalUpdate` to 1.
+
+So, we stay in [master/engine/battle/core.asm](../blob/master/engine/battle/core.asm), and go to `HandleWeather`.
+
+
+```diff
+HandleWeather:
+		ld a, [wBattleWeather]
+		cp WEATHER_NONE
+		ret z
+		
+		ld hl, wWeatherCount
+		dec [hl]
+		jr nz, .continues
+		jr z, .ended
+		 
+	.ended
+		ld hl, .WeatherEndedMessages
+		call .PrintWeatherMessage
+		
++		farcall _CGB_BattleColors
++		ld a, 1
++		ld [hCGBPalUpdate], a
+		
+	xor a
+	ld [wBattleWeather], a	
+	ret```
+
+Done! Now the palettes correctly change when using weather effects, when changing weather effects, or when weather effects end. 
