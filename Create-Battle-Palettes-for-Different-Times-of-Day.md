@@ -472,7 +472,7 @@ HandleBetweenTurnEffects:
 	jr .NoMoreFaintingConditions
 ```
 
-Now, it turns out that `farcall _CGB_BattleColors` doesn't actually request the attrmap/palettes update, only prepares it. That's why the palette wouldn't update when the weather faded. You have to actually make sure to signal the update by setting `hCGBPalUpdate` to 1.
+Now, it turns out that `farcall _CGB_BattleColors` doesn't actually request the attrmap/palettes update, only prepares it. That's why the palette wouldn't update when the weather faded. You have to actually make sure to signal the update by setting `hCGBPalUpdate` to 1. Perhaps this signal could be added to earlier steps to streamline them, but this code works currently.
 
 So, we stay in [master/engine/battle/core.asm](../blob/master/engine/battle/core.asm), and go to `HandleWeather`.
 
