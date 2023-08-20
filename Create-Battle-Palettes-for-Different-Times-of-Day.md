@@ -469,7 +469,8 @@ HandleBetweenTurnEffects:
 	call HandlePerishSong
 	call CheckFaint_PlayerThenEnemy
 	ret c
-	jr .NoMoreFaintingConditions```
+	jr .NoMoreFaintingConditions
+```
 
 Now, it turns out that `farcall _CGB_BattleColors` doesn't actually request the attrmap/palettes update, only prepares it. That's why the palette wouldn't update when the weather faded. You have to actually make sure to signal the update by setting `hCGBPalUpdate` to 1.
 
@@ -497,6 +498,7 @@ HandleWeather:
 		
 	xor a
 	ld [wBattleWeather], a	
-	ret```
+	ret
+```
 
 Done! Now the palettes correctly change when using weather effects, when changing weather effects, or when weather effects end. 
