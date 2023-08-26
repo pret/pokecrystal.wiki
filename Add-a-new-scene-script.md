@@ -5,8 +5,7 @@ This tutorial is for adding a scene event to a map. We'll be Using Azalea Gym as
 
 1. [Define SceneID in WRAM](#1-define-sceneid-in-wram)
 2. [Define scene_var](#2-define-scene_var)
-3. [Define the Scene](#3-define-the-scene)
-4. [Add the Scene to Azalea Gym](#4-add-the-scene-to-azalea-gym)
+3. [Add the Scene to Azalea Gym](#3-add-the-scene-to-azalea-gym)
 
 
 ## 1. Define SceneID in WRAM
@@ -26,7 +25,9 @@ wMobileBattleRoomSceneID::                        db ; d9c0
 +       ds 48
 
 ```
-If you add more Scene Ids in the future you'll have to decrement the number after `ds` accordingly
+If you add more Scene Ids in the future you'll have to decrement the number after `ds` accordingly. This allows the game to keep track of which scene the map has.
+
+The ds is the unused space in this section. Each scene id takes one.
 
 
 ## 2. Define scene_var
@@ -43,28 +44,10 @@ scene_var: MACRO
 
 ```
 
-
-## 3. Define the scene
-
-Edit [constants/scene_constants.asm](../blob/master/constants/scene_constants.asm):
-
-```diff
-; See data/maps/scenes.asm for which maps have scene variables.
-; Each scene_script and coord_event is associated with a current scene ID.
-...
-; wFastShip1FSceneID
-	const_def 1
-	const SCENE_FASTSHIP1F_ENTER_SHIP   ; 1
-	const SCENE_FASTSHIP1F_MEET_GRANDPA ; 2
-
-+; wAzaleaGymSceneID
-+	const_def 
-+	const SCENE_AZALEAGYM_NOTHING
-+	const SCENE_AZALEAGYM_SCENE
-```
+This associates the scene ID with the map. You first list the map constant then the scene ID.
 
 
-## 4. Add the Scene to Azalea Gym
+## 3. Add the Scene to Azalea Gym
 
 Edit [maps/AzaleaGym.asm](../blob/master/maps/AzaleaGym.asm):
 
@@ -74,16 +57,17 @@ Edit [maps/AzaleaGym.asm](../blob/master/maps/AzaleaGym.asm):
 ...
 AzaleaGym_MapScripts:
 	def_scene_scripts
-+	scene_script .DummyScene0 ; SCENE_AZALEAGYM_NOTHING
-+	scene_script .DummyScene1 ; SCENE_AZALEAGYM_SCENE
++	scene_script AzaleaGymSlowpokeScene, SCENE_AZALEAGYM_SLOWPOKE
++	scene_script AzaleaGymNoop1, SCENE_AZALEAGYM_NOOP
 
 	def_callbacks
 
-+.DummyScene0
-+.DummyScene1
++AzaleaGymSlowpokeScene:
++       end
++AzaleaGymNoop1:
 +       end
 ```
 
-(Before August 2020, maps did not have `def_*` macros, so they had to manually declare their quantities of `scene_script`s, `callback`s, etc. So instead of `def_scene_scripts` they used to have `db 0 ; scene scripts`, which you would change here to `db 2`.)
+You define the scenes at the top of a map by specifying the script and then the ID you want to assign to that scene. The first scene in the list is the default one. Anything in the script will activate by default on the map load. Most commonly you will use scenes for coord_events instead. Look at various maps within pokecrystal that have scenes already in order to see some examples of how they can be used.
 
 That's it! Now you can use these scenes for a Coord event.
