@@ -7,7 +7,7 @@ This tutorial is for adding an NPC that gives you an item.
 
 ## 1. Adding the required sprite to the overworld
 
-For this tutorial we will add an NPC that grants you an item, if you have the required number of Pokemon caught, replicating Oak's Aide from Gen 1.
+For this tutorial we will add an NPC that grants you an item, if you have the required number of Pokémon caught, replicating Oak's Aide from Gen 1.
 
 We will do this at the gate between Ecruteak City and Route 42, however any area will also follow the same steps.
 
@@ -48,14 +48,14 @@ Next, we need to provide contents for the `Route42EcruteakAideDexCheckScript` Sc
 
 +AideTextFailure:
 +	text "You do not have"
-+	line "enough Pokemon."
++	line "enough #MON."
 
 +	para "No berry for you"
 +	done
 
 +AideTextSuccess:
 +	text "You do have"
-+	line "enough Pokemon."
++	line "enough #MON."
 
 +	para "berry for you"
 +	done
@@ -64,7 +64,7 @@ Next, we need to provide contents for the `Route42EcruteakAideDexCheckScript` Sc
 ![](screenshots/berry.png)
 
 
-Great! We now have an NPC that will give you a PRZCUREBERRY if you have more that 20 Pokemon in your Pokedex, and will give you nothing if not. However, speaking to them again will give you another berry, and another for each time you speak to them. To combat this, we need to provide an *EVENT_FLAG*.
+Great! We now have an NPC that will give you a PRZCUREBERRY if you have more that 20 Pokémon in your Pokédex, and will give you nothing if not. However, speaking to them again will give you another berry, and another for each time you speak to them. To combat this, we need to provide an *EVENT_FLAG*.
 
 # 3. Setting an Event Flag to prevent farming
 
@@ -110,14 +110,14 @@ Route42EcruteakAideDexCheckScript:
 
 AideTextFailure:
 	text "You do not have"
-	line "enough Pokemon."
+	line "enough #MON."
 
 	para "No berry for you."
 	done
 
 AideTextSuccess:
 	text "You do have"
-	line "enough Pokemon."
+	line "enough #MON."
 
 	para "berry for you."
 	done
@@ -135,6 +135,6 @@ AideTextSuccess:
 
 ![](screenshots/headback.png)
 
-Now we are set! The NPC will check if the event flag has been set or not. If it has not been set it will check the Pokedex, and if you have enough to satisfy the condition (in this case 20 Pokemon) you will be given the itemfinder. The NPC will then change their message when you speak with them, and depart the gatehouse when the area is reloaded.
+Now we are set! The NPC will check if the event flag has been set or not. If it has not been set it will check the Pokedex, and if you have enough to satisfy the condition (in this case 20 Pokémon) you will be given the itemfinder. The NPC will then change their message when you speak with them, and depart the gatehouse when the area is reloaded.
 
 There is more to do, we will need to remove the ITEMFINDER condition from the house in Ecruteak to ensure we don't end up with two in the inventory, and update the text that Elm's Aide says about the berry, but we will leave those for extra credit.
