@@ -68,33 +68,24 @@ Great! We now have an NPC that will give you a PRZCUREBERRY if you have more tha
 
 # 3. Setting an Event Flag to prevent farming
 
-This step is optional, however we will be using an entry from `constants/event_flags.asm`. We will switch the NPC to giving us an ITEMFINDER instead, and reuse the ITEMFINDER Event Flag.
+This step is optional, however we will be a new entry to `constants/event_flags.asm`. 
 
-We need to go back to the Aide NPC, and add this event to their sprite. Edit: `maps\Route42EcruteakGate.asm`
+```diff
+...
+; New to Crystal
++const EVENT_ECRUTEAK_GATE_AIDE
+...
+```
+
+We then need to go back to the Aide NPC, and add this event to their sprite. Edit: `maps\Route42EcruteakGate.asm`
 
 ```diff
 
 ... 
-.Aide20Caught
-	writetext AideTextSuccess
--       giveitem PRZCUREBERRY
-+       giveitem ITEMFINDER
-	closetext
-	end
-
-...
-
--object_event  2,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route42EcruteakAideDexCheckScript, -1 
-+object_event  2,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route42EcruteakAideDexCheckScript, EVENT_GOT_ITEMFINDER
-```
-
-This will make the NPC disappear after we reload the area, however if we speak to them again we will get two ITEMFINDERs in our inventory. So we need to add the event flag to the check **before** we are given the item. Edit `maps/Route42EcruteakGate.asm` again:
-
-```diff
 Route42EcruteakAideDexCheckScript:
 	faceplayer
 	opentext
-+	checkevent EVENT_GOT_ITEMFINDER
++	checkevent EVENT_ECRUTEAK_GATE_AIDE
 +	iftrue .no
 	readvar VAR_DEXCAUGHT
 	ifgreater 3, .Aide20Caught
@@ -108,7 +99,21 @@ Route42EcruteakAideDexCheckScript:
 +	waitbutton
 +	closetext
 +	end
-...
+
++.Aide20Caught
++	writetext AideTextSuccess
++	giveitem PRZCUREBERRY
++	setevent EVENT_ECRUTEAK_GATE_AIDE
++	waitbutton
++	closetext
++	end
+
+AideTextFailure:
+	text "You do not have"
+	line "enough Pokemon."
+
+	para "No berry for you."
+	done
 
 AideTextSuccess:
 	text "You do have"
@@ -117,10 +122,15 @@ AideTextSuccess:
 	para "berry for you."
 	done
 
-+AideItemfinderGotText:
++AideGotText:
 +	text "I will head back"
 +	line "to the lab soon."
 +	done
+
+...
+
+-object_event  2,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route42EcruteakAideDexCheckScript, -1 
++object_event  2,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route42EcruteakAideDexCheckScript, EVENT_ECRUTEAK_GATE_AIDE
 ```
 
 ![](screenshots/headback.png)
