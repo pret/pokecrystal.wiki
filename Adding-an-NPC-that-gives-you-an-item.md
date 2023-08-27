@@ -95,7 +95,7 @@ Route42EcruteakAideDexCheckScript:
 	end
 
 +.no:
-+	writetext AideItemfinderGotText
++	writetext AideGotText
 +	waitbutton
 +	closetext
 +	end
