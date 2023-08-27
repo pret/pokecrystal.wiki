@@ -88,7 +88,7 @@ Route42EcruteakAideDexCheckScript:
 +	checkevent EVENT_ECRUTEAK_GATE_AIDE
 +	iftrue .no
 	readvar VAR_DEXCAUGHT
-	ifgreater 3, .Aide20Caught
+	ifgreater 20, .Aide20Caught
 	writetext AideTextFailure
 	waitbutton
 	closetext
