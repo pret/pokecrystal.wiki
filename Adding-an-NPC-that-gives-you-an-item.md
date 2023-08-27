@@ -15,7 +15,7 @@ First edit maps/Route42EcruteakGate.asm:
 ```diff
  object_const_def
  const ROUTE42ECRUTEAKGATE_OFFICER
-+const ROUTE42GATE_ELMS_AIDE
++const ROUTE42ECRUTEAKGATE_ELMS_AIDE
 ...
  def_object_events
  object_event  5,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route42EcruteakGateOfficerScript, -1
@@ -34,13 +34,13 @@ Next, we need to provide contents for the `Route42EcruteakAideDexCheckScript` Sc
 +	faceplayer
 +	opentext
 +	readvar VAR_DEXCAUGHT
-+	ifgreater 20, .AIDE20CAUGHT
++	ifgreater 20, .Aide20Caught
 +	writetext AideTextFailure
 +	waitbutton
 +	closetext
 +	end
 
-+.AIDE20CAUGHT
++.Aide20Caught
 +	writetext AideTextSuccess
 +	giveitem PRZCUREBERRY
 +	closetext
