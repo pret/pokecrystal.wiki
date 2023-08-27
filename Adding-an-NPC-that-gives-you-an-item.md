@@ -22,7 +22,7 @@ First edit maps/Route42EcruteakGate.asm:
 +object_event  2,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route42EcruteakAideDexCheckScript, -1
 ```
 
-![ScientistScreenshot](screenshots/scientist.png)
+![scientist](https://github.com/pret/pokecrystal/assets/78283874/4fd926cd-6afc-4a96-a53b-4d5948699c39)
 
 This will initialize the scientist sprite used from Elm's Lab into the GateHouse. 
 
@@ -60,9 +60,9 @@ Next, we need to provide contents for the `Route42EcruteakAideDexCheckScript` Sc
 +	para "berry for you"
 +	done
 ```
-![](screenshots/noberry.png)
-![](screenshots/berry.png)
 
+![berry](https://github.com/pret/pokecrystal/assets/78283874/b6730564-1449-4391-a6be-fffae22982d7)
+![noberry](https://github.com/pret/pokecrystal/assets/78283874/bd54b287-0edb-4ec2-8239-088a0b261869)
 
 Great! We now have an NPC that will give you a PRZCUREBERRY if you have more that 20 Pokémon in your Pokédex, and will give you nothing if not. However, speaking to them again will give you another berry, and another for each time you speak to them. To combat this, we need to provide an *EVENT_FLAG*.
 
@@ -77,7 +77,7 @@ This step is optional, however we will be a new entry to `constants/event_flags.
 ...
 ```
 
-We then need to go back to the Aide NPC, and add this event to their sprite. Edit: `maps\Route42EcruteakGate.asm`
+We then need to go back to the Aide NPC, and add this event to their sprite. Edit: `maps/Route42EcruteakGate.asm`
 
 ```diff
 
@@ -133,7 +133,7 @@ AideTextSuccess:
 +object_event  2,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route42EcruteakAideDexCheckScript, EVENT_ECRUTEAK_GATE_AIDE
 ```
 
-![](screenshots/headback.png)
+![headback](https://github.com/pret/pokecrystal/assets/78283874/29cbde36-483b-4623-8757-ef62bc869b35)
 
 Now we are set! The NPC will check if the event flag has been set or not. If it has not been set it will check the Pokedex, and if you have enough to satisfy the condition (in this case 20 Pokémon) you will be given the itemfinder. The NPC will then change their message when you speak with them, and depart the gatehouse when the area is reloaded.
 
