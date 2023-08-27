@@ -11,7 +11,27 @@ For this tutorial we will add an NPC that grants you an item, if you have the re
 
 We will do this at the gate between Ecruteak City and Route 42, however any area will also follow the same steps.
 
-First edit maps/Route42EcruteakGate.asm:
+First, we need to add the Scientist Sprite to the GateHouse. The Gatehouse is located in the `MahoganyGroupSprites` group in `data/maps/outdoor_sprites.asm`:
+
+```diff
+MahoganyGroupSprites:
+; Route42, Route44, MahoganyTown
+	db SPRITE_GRAMPS
+	db SPRITE_YOUNGSTER
+	db SPRITE_LASS
+	db SPRITE_SUPER_NERD
+	db SPRITE_COOLTRAINER_M
+	db SPRITE_POKEFAN_M
+	db SPRITE_COOLTRAINER_F
+	db SPRITE_FISHER
++	db SPRITE_SCIENTIST
+	; 8 of max 9 walking sprites
+	db SPRITE_FRUIT_TREE
+	db SPRITE_POKE_BALL
+	db SPRITE_SUICUNE
+	db 0 ; end
+
+Next edit maps/Route42EcruteakGate.asm:
 ```diff
  object_const_def
  const ROUTE42ECRUTEAKGATE_OFFICER
