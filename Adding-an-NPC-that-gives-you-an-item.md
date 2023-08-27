@@ -7,7 +7,7 @@ This tutorial is for adding an NPC that gives you an item.
 
 ## 1. Adding the required sprite to the overworld
 
-For this tutorial we will add an NPC that grants you an item, if you have the required number of Pokemon caught, replcating Oak's Aide from Gen 1.
+For this tutorial we will add an NPC that grants you an item, if you have the required number of Pokemon caught, replicating Oak's Aide from Gen 1.
 
 We will do this at the gate between Ecruteak City and Route 42, however any area will also follow the same steps.
 
