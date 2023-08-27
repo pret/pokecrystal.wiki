@@ -30,8 +30,10 @@ MahoganyGroupSprites:
 	db SPRITE_POKE_BALL
 	db SPRITE_SUICUNE
 	db 0 ; end
+```
 
 Next edit maps/Route42EcruteakGate.asm:
+
 ```diff
  object_const_def
  const ROUTE42ECRUTEAKGATE_OFFICER
