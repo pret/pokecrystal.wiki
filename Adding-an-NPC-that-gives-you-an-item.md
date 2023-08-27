@@ -11,28 +11,7 @@ For this tutorial we will add an NPC that grants you an item, if you have the re
 
 We will do this at the gate between Ecruteak City and Route 42, however any area will also follow the same steps.
 
-First, we need to add the Scientist Sprite to the GateHouse. The Gatehouse is located in the `MahoganyGroupSprites` group in `data/maps/outdoor_sprites.asm`:
-
-```diff
-MahoganyGroupSprites:
-; Route42, Route44, MahoganyTown
-	db SPRITE_GRAMPS
-	db SPRITE_YOUNGSTER
-	db SPRITE_LASS
-	db SPRITE_SUPER_NERD
-	db SPRITE_COOLTRAINER_M
-	db SPRITE_POKEFAN_M
-	db SPRITE_COOLTRAINER_F
-	db SPRITE_FISHER
-+	db SPRITE_SCIENTIST
-	; 8 of max 9 walking sprites
-	db SPRITE_FRUIT_TREE
-	db SPRITE_POKE_BALL
-	db SPRITE_SUICUNE
-	db 0 ; end
-```
-
-Next edit maps/Route42EcruteakGate.asm:
+Start by editing `maps/Route42EcruteakGate.asm`:
 
 ```diff
  object_const_def
@@ -49,7 +28,7 @@ Next edit maps/Route42EcruteakGate.asm:
 This will initialize the scientist sprite used from Elm's Lab into the GateHouse. 
 
 ## 2. Creating the script for the NPC
-Next, we need to provide contents for the `Route42EcruteakAideDexCheckScript` Script that we specified for the NPC to use. We will use `VAR_DEXCAUGHT` to query the current Pokedex caught value, and if above 20 provide the specified item.
+Next, we need to provide contents for the `Route42EcruteakAideDexCheckScript` Script that we specified for the NPC to use. We will use `VAR_DEXCAUGHT` to query the current Pokédex caught value, and if above 20 provide the specified item.
 
 ```diff
 +Route42EcruteakAideDexCheckScript:
@@ -69,17 +48,17 @@ Next, we need to provide contents for the `Route42EcruteakAideDexCheckScript` Sc
 +	end
 
 +AideTextFailure:
-+	text "You do not have"
++	text "Hmm… You don't have"
 +	line "enough #MON."
 
-+	para "No berry for you"
++	para "No BERRY for you."
 +	done
 
 +AideTextSuccess:
-+	text "You do have"
++	text "Oh! You do have"
 +	line "enough #MON."
 
-+	para "berry for you"
++	para "Here's a BERRY!"
 +	done
 ```
 
@@ -108,7 +87,7 @@ Route42EcruteakAideDexCheckScript:
 	faceplayer
 	opentext
 +	checkevent EVENT_ECRUTEAK_GATE_AIDE
-+	iftrue .no
++	iftrue .AlreadyGotItem
 	readvar VAR_DEXCAUGHT
 	ifgreater 20, .Aide20Caught
 	writetext AideTextFailure
@@ -116,7 +95,7 @@ Route42EcruteakAideDexCheckScript:
 	closetext
 	end
 
-+.no:
++.AlreadyGotItem:
 +	writetext AideGotText
 +	waitbutton
 +	closetext
@@ -125,28 +104,43 @@ Route42EcruteakAideDexCheckScript:
 +.Aide20Caught
 +	writetext AideTextSuccess
 +	giveitem PRZCUREBERRY
++	iffalse .NoRoom
 +	setevent EVENT_ECRUTEAK_GATE_AIDE
 +	waitbutton
 +	closetext
 +	end
 
++.NoRoom:
++	writetext AideNoRoom
++	waitbutton
++	closetext
++	end
+
 AideTextFailure:
-	text "You do not have"
+	text "Hmm… You don't have"
 	line "enough #MON."
 
-	para "No berry for you."
+	para "No BERRY for you."
 	done
 
 AideTextSuccess:
-	text "You do have"
+	text "Oh! You do have"
 	line "enough #MON."
 
-	para "berry for you."
+	para "Here's a BERRY!"
 	done
+
++AideNoRoom:
++	text "Your PACK is full"
++	line "it looks like."
++	done
 
 +AideGotText:
 +	text "I will head back"
 +	line "to the lab soon."
++
++	para "Good luck on your"
++	line "journey"
 +	done
 
 ...
@@ -157,6 +151,4 @@ AideTextSuccess:
 
 ![headback](https://github.com/pret/pokecrystal/assets/78283874/29cbde36-483b-4623-8757-ef62bc869b35)
 
-Now we are set! The NPC will check if the event flag has been set or not. If it has not been set it will check the Pokedex, and if you have enough to satisfy the condition (in this case 20 Pokémon) you will be given the itemfinder. The NPC will then change their message when you speak with them, and depart the gatehouse when the area is reloaded.
-
-There is more to do, we will need to remove the ITEMFINDER condition from the house in Ecruteak to ensure we don't end up with two in the inventory, and update the text that Elm's Aide says about the berry, but we will leave those for extra credit.
+Now we are set! The NPC will check if the event flag has been set or not. If it has not been set it will check the Pokédex, and if you have enough to satisfy the condition (in this case 20 Pokémon) you will be given the item. The NPC will then change their message when you speak with them, and depart the gatehouse when the area is reloaded.
