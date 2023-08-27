@@ -73,6 +73,17 @@ This step is optional, however we will be using an entry from `constants/event_f
 We need to go back to the Aide NPC, and add this event to their sprite. Edit: `maps\Route42EcruteakGate.asm`
 
 ```diff
+
+... 
+.Aide20Caught
+	writetext AideTextSuccess
+-       giveitem PRZCUREBERRY
++       giveitem ITEMFINDER
+	closetext
+	end
+
+...
+
 -object_event  2,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route42EcruteakAideDexCheckScript, -1 
 +object_event  2,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route42EcruteakAideDexCheckScript, EVENT_GOT_ITEMFINDER
 ```
