@@ -64,7 +64,7 @@ Next, we need to provide contents for the `Route42EcruteakAideDexCheckScript` Sc
 ![](screenshots/berry.png)
 
 
-Great! We now have an NPC that will give you a PRZCUREBERRY if you have more that 20 Pokemon in your Pokedex, and will give you nothing if not. However, speaking to them again will give you another berry, and another for each time you speak to them. To combat this, we need to provide an `EVENT_FLAG`.
+Great! We now have an NPC that will give you a PRZCUREBERRY if you have more that 20 Pokemon in your Pokedex, and will give you nothing if not. However, speaking to them again will give you another berry, and another for each time you speak to them. To combat this, we need to provide an *EVENT_FLAG*.
 
 # 3. Setting an Event Flag to prevent farming
 
