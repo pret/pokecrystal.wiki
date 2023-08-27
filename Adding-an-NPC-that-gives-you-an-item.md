@@ -7,9 +7,9 @@ This tutorial is for adding an NPC that gives you an item.
 
 ## 1. Adding the required sprite to the overworld
 
-For this tutorial we will add an NPC that grants you an item, if you have the required number of Pokémon caught, replicating Oak's Aide from Gen 1.
+In this tutorial, we will add an NPC that gives you an item if you have met a given requirement. Here, we will settle on a the number of Pokémon caught by the player, replicating Oak's Aide from Generation 1.
 
-We will do this at the gate between Ecruteak City and Route 42, however any area will also follow the same steps.
+We will do this at the gate between Ecruteak City and Route 42, though any area will also follow the same steps.
 
 Start by editing `maps/Route42EcruteakGate.asm`:
 
@@ -28,7 +28,7 @@ Start by editing `maps/Route42EcruteakGate.asm`:
 This will initialize the scientist sprite used from Elm's Lab into the GateHouse. 
 
 ## 2. Creating the script for the NPC
-Next, we need to provide contents for the `Route42EcruteakAideDexCheckScript` Script that we specified for the NPC to use. We will use `VAR_DEXCAUGHT` to query the current Pokédex caught value, and if above 20 provide the specified item.
+Next, we need to provide contents for `Route42EcruteakAideDexCheckScript`, which is the script this NPC is assigned. We will use `VAR_DEXCAUGHT` to query the current Pokédex caught value, and if above 20 gift the player the specified item.
 
 ```diff
 +Route42EcruteakAideDexCheckScript:
@@ -69,7 +69,7 @@ Great! We now have an NPC that will give you a PRZCUREBERRY if you have more tha
 
 # 3. Setting an Event Flag to prevent farming
 
-This step is optional, however we will be a new entry to `constants/event_flags.asm`. 
+For this next step, add a new entry to `constants/event_flags.asm`. 
 
 ```diff
 ...
@@ -78,7 +78,11 @@ This step is optional, however we will be a new entry to `constants/event_flags.
 ...
 ```
 
-We then need to go back to the Aide NPC, and add this event to their sprite. Edit: `maps/Route42EcruteakGate.asm`
+We then need to go back to the Aide NPC, and add this event to their script. We also want this NPC to not appear anymore once they have gifted the player an item, which can be achived by replacing the `-1` at the end of their `object_event` data. Once the event has been set, the sprite will be set to not appear.
+
+We will also take the time to add a check to see if the player's pack is full or not. This is handled by `.NoRoom`, which you can edit to either consist of a single `end`, printing a default message, or customize to use unique dialogue (which we will do here).
+
+Edit: `maps/Route42EcruteakGate.asm`.
 
 ```diff
 
@@ -151,4 +155,4 @@ AideTextSuccess:
 
 ![headback](https://github.com/pret/pokecrystal/assets/78283874/29cbde36-483b-4623-8757-ef62bc869b35)
 
-Now we are set! The NPC will check if the event flag has been set or not. If it has not been set it will check the Pokédex, and if you have enough to satisfy the condition (in this case 20 Pokémon) you will be given the item. The NPC will then change their message when you speak with them, and depart the gatehouse when the area is reloaded.
+Now we are set! The NPC will check if the event flag has been set or not. If not, it will check your Pokédex, and if you have enough to satisfy the condition (in this case 20 Pokémon) you will be given the item. The NPC will then change their message when you speak with them, and disappear from the gatehouse once the area is reloaded.
