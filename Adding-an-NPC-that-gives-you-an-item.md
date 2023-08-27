@@ -116,4 +116,4 @@ AideTextSuccess:
 
 Now we are set! The NPC will check if the event flag has been set or not. If it has not been set it will check the Pokedex, and if you have enough to satisfy the condition (in this case 20 Pokemon) you will be given the itemfinder. The NPC will then change their message when you speak with them, and depart the gatehouse when the area is reloaded.
 
-There is more to do, we will need to remove the ITEMFINDER condition from the house in Ecruteak to ensure we don't end up with two in the inventory, but we will leave that for extra credit.
+There is more to do, we will need to remove the ITEMFINDER condition from the house in Ecruteak to ensure we don't end up with two in the inventory, and update the text that Elm's Aide says about the berry, but we will leave those for extra credit.
