@@ -35,7 +35,6 @@ Next, we need to provide contents for the `Route42EcruteakAideDexCheckScript` Sc
 +	opentext
 +	readvar VAR_DEXCAUGHT
 +	ifgreater 20, .AIDE20CAUGHT
-+	opentext
 +	writetext AideTextFailure
 +	waitbutton
 +	closetext
