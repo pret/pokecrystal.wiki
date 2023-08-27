@@ -3,13 +3,13 @@ This tutorial is for adding an NPC that gives you an item.
 ## Contents
 1. [Adding the required sprite to the overworld](#1-adding-the-required-sprites-to-the-overworld)
 2. [Creating the script for the NPC](#2-Creating-the-script-for-the-NPC)
-3. [Event Flag to prevent farming]()
+3. [Event Flag to prevent farming](#3-setting-an-Event-flag-to-prevent-farming)
 
 ## 1. Adding the required sprite to the overworld
 
 For this tutorial we will add an NPC that grants you an item, if you have the required number of Pokemon caught, replcating Oak's Aide from Gen 1.
 
-We will do this at the Gatee between Ecruteak City and Route 42, however any area will also follow the same steps.
+We will do this at the gate between Ecruteak City and Route 42, however any area will also follow the same steps.
 
 First edit maps/Route42EcruteakGate.asm:
 ```diff
