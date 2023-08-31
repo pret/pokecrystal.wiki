@@ -319,7 +319,7 @@ TextboxPalette::
 There! Now the entire battle area will have the new palette applied with no impact to overworld palettes.
 
 ## 8. Bonus: Add Additional Checks for the Stats Screen and Sunny Day.
-This step will fix the palette errors that occur on the Stats Screen when accessed through battle, meaning that the battle palette will only affect the battle arena itself. 
+This step will fix the palette errors that occur on the Stats Screen when accessed through battle, in particular shifting between pages and Pokemon with the D-Pad, meaning that the battle palette will only affect the battle arena itself. 
 NOTE: It's recommended to do Step 7. as a prelude to this step.
 
 Again, we'll edit LoadPalette_White_Col1_Col2_Black in [engine/gfx/color.asm](../blob/master/engine/gfx/color.asm):
@@ -331,17 +331,24 @@ LoadPalette_White_Col1_Col2_Black:
 	ld a, BANK(wBGPals1)
 	ldh [rSVBK], a
 	
-+; Check whether Stat Pages are active, set them to day palette.	
-+    ld a, [wStatsScreenFlags]
++; Check whether Stat Pages are active, set them to day palette.
+
+; First, check whether in a battle, then jump to the Stats Page checks.
++    ld a, [wBattleMode]
 +    cp 0
-+    jr z, .day
++    jr nz, .StatsFlags
+
++; NOTE: The Stats Pages use flag values 1, 2, and 3. In the case that you added a fourth stats page, it uses value 0. But if we check for page 0, a state that usually would be a zero value free to be overwritten elsewhere, an error occurs in which the incorrect battle palette (wBattleTimeOfDay) gets called in battle due to it being set to the day palette. Avoid checking for 0 (cp 0) here.
+
+
++.StatsFlags 
++    ld a, [wStatsScreenFlags]
 +    cp 1
 +    jr z, .day
 +    cp 2
 +    jr z, .day
-; (NOTE: Uncomment the two lines below if you added a fourth stats page)
-+;    cp 3
-+;    jr z, .day
++    cp 3
++    jr z, .day
 
 +; Check whether the weather is Sunny (re: Sunny Day), set to day palette.	
 +	ld a, [wBattleWeather]
@@ -405,7 +412,7 @@ Due to wStatsScreenFlags and wPackJumptableIndex sharing a UNION, and thus shari
 Locate ```; pack
 wPackJumptableIndex:: db
 wCurPocket:: db
-wPackUsedItem:: db``` and move it to just above it's UNION label. 
+wPackUsedItem:: db``` and move it to just above it's UNION label.
 
 ```diff
 wJumptableIndex::
@@ -421,14 +428,70 @@ UNION
 ; intro data
 wIntroSceneFrameCounter:: db
 wIntroSceneTimer:: db
+...
 ```
 
-This will result in wPackJumptableIndex and wStatsScreenFlags no longer sharing the same address, meaning the pack won't interfere with your palette.
+This will result in wPackJumptableIndex and wStatsScreenFlags no longer sharing the same address, meaning the pack state won't interfere with your stat page palettes.
+
+
+
+Now, when you return to the Battle Screen from the Stats Screen, we need to load the correct palette back into memory. We don't need to do complicated environment checks upon returning, since the battle palette has a lot of variables between the Map Environment, the Time Of Day and the Weather State.
+
+Instead, we need to edit wram.asm again... [master/ram/wram.asm](../blob/master/ram/wram.asm):
+
+Underneath `wBattleTimeOfDay` we create another label called `wBattleTimeOfDayBackup`.
+
+```diff
+wMapTimeOfDay:: db
+wBattleTimeOfDay:: db
++wBattleTimeOfDayBackup:: db
+-       ds 2
++	ds 1 ; (that is, subtract 1 from whatever value you had here, this presumes it was 2)
+```
+Then we need to hop on over to [master/engine/pokemon/stats_screen.asm](../blob/master/engine/pokemon/stats_screen.asm):
+
+We find `BattleStatsScreenInit:`
+
+```diff
+BattleStatsScreenInit:
++; Load current Battle Palette into 'a', then load 'a' into [wBattleTimeOfDayBackup]. This ensures you have the correct palette to return to.
++    ld a, [wBattleTimeOfDay]
++	ld [wBattleTimeOfDayBackup], a
++
++ ; Now we load 0, the day palette into [wBattleTimeOfDay], ensuring that the stats screen keeps it's white background palette.
++	ld a, 0
++	ld [wBattleTimeOfDay], a
++
+	ld a, [wLinkMode]
+	cp LINK_MOBILE
+	jr nz, StatsScreenInit
+
+	ld a, [wBattleMode]
+	and a
+	jr z, StatsScreenInit
+	jr _MobileStatsScreenInit
+```
+
+Then in the same file, we find `StatsScreen_Exit:
+
+```diff
+ StatsScreen_Exit:
+     ld hl, wJumptableIndex
+     set 7, [hl]
++    jp StatsScreen_Exit2
+	ret
++
++; This loads the backed up palette back into [wBattleTimeOfDay] in time for the Stats Screen to exit and the Battle Screen to refresh.
++ StatsScreen_Exit2:
++  ld a, [wBattleTimeOfDayBackup]
++  ld [wBattleTimeOfDay], a
+
+```
+
 
 Now, we make the necessary changes to the move Sunny Day and the other weather moves, to trigger the active change in palette. In [master/engine/battle/move_effects/](../blob/master/engine/battle/move_effects/), find the files for Sunny Day, Sandstorm, Rain Dance, and if you've added the Hail weather condition, then that too.
 
-The fix is simple. In each file, just insert one line of `farcall _CGB_BattleColors` before the animation call. The battle palette has already been chosen, due to the value of [wBattleWeather] being "WEATHER_SUN", calling back to the code we added in color.asm, this simply tells the battle screen to refresh those colours. It will coincide with the move animation, giving a nice brightening effect.
-
+The fix is simple. In each file, just insert one line of `farcall _CGB_BattleColors` before the animation call. The correct battle palette has already been chosen, due to the value of [wBattleWeather] being "WEATHER_SUN", calling back to the code we added in color.asm, this simply tells the battle screen to prepare those colours to be refreshed, which occurs during the animation sequence, for a reason we'll see in a moment.
 ```diff
 BattleCommand_StartSun:
 ;	call ClearBGPalettes
@@ -447,7 +510,7 @@ Adding it to Sandstorm, Rain Dance and Hail, makes sure that the battle palette 
 
 Now, what about when your weather condition wears off naturally after so many turns?
  
-If we go to [master/engine/battle/core.asm](../blob/master/engine/battle/core.asm), and locate `HandleBetweenTurnEffects`, you can add another `farcall _CGB_BattleColors` just after `call HandleWeather`. Initially this was my solution to trigger the correct palette between turns, as the palette wasn't updating as soon as the weather faded. The solution has been figured out in the code snippet after this one, but I'm still retaining the single line addition here, since it adds a further palette check and doesn't necessarily hurt anything.
+If we go to [master/engine/battle/core.asm](../blob/master/engine/battle/core.asm), and locate `HandleBetweenTurnEffects`, you can add another `farcall _CGB_BattleColors` just after `call HandleWeather`.
 
 ```diff
 HandleBetweenTurnEffects:
@@ -501,4 +564,12 @@ HandleWeather:
 	ret
 ```
 
-Done! Now the palettes correctly change when using weather effects, when changing weather effects, or when weather effects end. 
+Done! Now the palettes correctly change in the myriad of instances when:
+When cycling through the Pack.
+When cycling through the Stats Screen states.
+When exiting Stats Screen and returning to battle.
+In an environmental change (CAVE, DUNGEON, ROUTE, etc.).
+Time Of Day effects.
+Using weather effects. 
+When changing weather effects.
+When weather effects end naturally.
