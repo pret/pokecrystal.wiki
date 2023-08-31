@@ -333,14 +333,13 @@ LoadPalette_White_Col1_Col2_Black:
 	
 +; Check whether Stat Pages are active, set them to day palette.
 
-; First, check whether in a battle, then jump to the Stats Page checks.
++; First, check whether in a battle, then jump to the Stats Page checks.
 +    ld a, [wBattleMode]
 +    cp 0
 +    jr nz, .StatsFlags
-
++
 +; NOTE: The Stats Pages use flag values 1, 2, and 3. In the case that you added a fourth stats page, it uses value 0. But if we check for page 0, a state that usually would be a zero value free to be overwritten elsewhere, an error occurs in which the incorrect battle palette (wBattleTimeOfDay) gets called in battle due to it being set to the day palette. Avoid checking for 0 (cp 0) here.
-
-
++
 +.StatsFlags 
 +    ld a, [wStatsScreenFlags]
 +    cp 1
