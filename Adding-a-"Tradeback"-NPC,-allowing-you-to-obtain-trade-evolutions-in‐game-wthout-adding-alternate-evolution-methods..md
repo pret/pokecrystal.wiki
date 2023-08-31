@@ -1,4 +1,4 @@
-This tutorial was saved from the old Skeetendo forums. Credit goes to "NoWestForTheRicked" for this simple and effective implementation of a Tradeback guy!
+This tutorial was saved from the old Skeetendo forums. Credit goes to "NoWestForTheRicked" for this simple and effective implementation of a Tradeback guy! His code has just been formatted slightly for clarity.
 
 Open up [master/main.asm](../blob/master/main.asm), and find this SECTION `"bank3F", ROMX, INCLUDE the file we're about to make, and save the changes.
 
