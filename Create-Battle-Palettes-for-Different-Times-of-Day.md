@@ -564,12 +564,20 @@ HandleWeather:
 	ret
 ```
 
-## Done! Now the palettes correctly change in the myriad of instances when:
+Done! Now the palettes correctly change in the myriad of instances when:
+
 When cycling through the Pack.
+
 When cycling through the Stats Screen states.
+
 When exiting Stats Screen and returning to battle.
+
 In an environmental change (CAVE, DUNGEON, ROUTE, etc.).
+
 Time Of Day effects.
+
 Using weather effects. 
+
 When changing weather effects.
+
 When weather effects end naturally.
