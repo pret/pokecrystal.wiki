@@ -472,7 +472,7 @@ BattleStatsScreenInit:
 	jr _MobileStatsScreenInit
 ```
 
-Then in the same file, we find `StatsScreen_Exit:
+Then in the same file, we find `StatsScreen_Exit:`
 
 ```diff
  StatsScreen_Exit:
