@@ -228,39 +228,58 @@ Edit [engine/gfx/color.asm](../blob/master/engine/gfx/color.asm) again to create
 Each color is stored in two pairs, gggrrrrr and 0bbbbbGG. Since we want to modify the 3 RGB values individually, we need to mask out each color and store them in e, d, and c before we can adjust them. Then we must reassemble them before we finish.
 
 
-## 6. Bonus: Add Additional Checks for Indoors and Caves
+## 6. Bonus: Add Additional Checks for Indoors, Dungeons and Caves
 Here we'll add individual checks for indoors and cave environments, and load in the same Day/Night palettes determined by [wBattleTimeOfDay] with 0 = Day and 1 = Night. This just adds an easier structure if you were to later add new unique battle palettes for caves and indoors.
 Edit [engine/battle/start_battle.asm](../blob/master/engine/battle/start_battle.asm) again:
 
 ```diff
  FindFirstAliveMonAndStartBattle:
 +      call GetMapEnvironment
++      cp DUNGEON
++      jr z, .dungeonpal
++
++      call GetMapEnvironment
 +      cp CAVE
 +      jr z, .cavepal
 +
++      call GetMapEnvironment
 +      cp INDOOR
 +      jr z, .indoorpal
 +
 +       ld a, [wTimeOfDay]
-+      cp NITE_F
-+      jr nz, .daypal  	
++      cp MORN_F
++      jr z, .mornpal 
++ 	
++       ld a, [wTimeOfDay]
++      cp DAY_F
++      jr z, .daypal  	
 +	
 +      ld a, [wTimeOfDay]
 +      cp NITE_F
 +       jr z, .nightpal 
 +
++.mornpal
++      ld a, 0
++	ld [wBattleTimeOfDay], a
++      jr .timeofdaypalset
++
 +.daypal
 +      ld a, 0
 +	ld [wBattleTimeOfDay], a
 +      jr .timeofdaypalset
+
++.nightpal
++       ld a, 1
++	ld [wBattleTimeOfDay], a
++	jr .timeofdaypalset 
 	   
-+.indoorpal
++.dungeonpal
 +      ld a, 0
 +	ld [wBattleTimeOfDay], a
 +      jr .timeofdaypalset 
 
-+.nightpal
-+       ld a, 1
++.indoorpal
++       ld a, 0
 +	ld [wBattleTimeOfDay], a
 +	jr .timeofdaypalset 
 	
