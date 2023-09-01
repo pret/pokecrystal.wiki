@@ -1,6 +1,4 @@
-This tutorial was saved from the old Skeetendo forums. Credit goes to "NoWestForTheRicked" for this simple and effective implementation of a Tradeback guy! His code has just been formatted slightly for clarity.
-
-Open up [master/main.asm](../blob/master/main.asm), and find this SECTION `"bank3F", ROMX, INCLUDE the file we're about to make, and save the changes.
+First, open up [master/main.asm](../blob/master/main.asm), and find this SECTION `"bank3F", ROMX, INCLUDE the file we're about to make, and save the changes.
 
 ```diff
 SECTION "bank3F", ROMX
@@ -88,14 +86,12 @@ The last thing we have to do is make the NPC. Go nuts with the customization her
 +	object_event  4,  1, SPRITE_RED, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Trader, -1
 ```
 
-Quoting the original author of this code "NoWestForTheRicked":
-"Ok, now for the pièce de résistance, the actual code that does all the heavy lifting here. Sorry to disappoint but I'm not going to explain it here the way I've explained everything else, I've commented the code pretty well I'd like to think. Well enough at least to get a general idea of what's going on."
-
-Copy and paste the following into a new .asm file and save it as "trader.asm" then put that file in [master/engine/events](../blob/master/engine/events)
+Now, for all the heavy lifting. Copy and paste the following into a new .asm file, save it as "trader.asm" then put that file in [master/engine/events](../blob/master/engine/events)
 
 ```
-;Fun fact, the 'trade' part of a trade isn't checked to evolve a pokemon, It seems that just the trade animation and the link state are enough
-;No pokemon is ever removed from or added to your party using this code because of that fact
+; Fun fact, the 'trade' part of a trade isn't checked to evolve a Pokemon, It seems that just the trade animation and the link state are enough
+; No Pokemon is ever removed from or added to your party using this code because of that fact
+
 Trader::
 ld hl, TraderText
 call PrintText
@@ -162,6 +158,18 @@ ld [wOTTrademonID], a
 ld a, [hl]
 ld [wPlayerTrademonID + 1], a
 ld [wOTTrademonID + 1], a
+
+
+; Correctly display Pokemon Shiny Status on the trade screen.
+ld hl, wPartyMon1DVs
+ld a, [wCurPartyMon]
+call GetPartyLocation
+ld a, [hli]
+ld [wPlayerTrademonDVs], a
+ld [wOTTrademonDVs], a
+ld a, [hl]
+ld [wPlayerTrademonDVs + 1], a
+ld [wOTTrademonDVs + 1], a 
 
 ;Establish mon's OT's name
 ld a, [wCurPartyMon]
