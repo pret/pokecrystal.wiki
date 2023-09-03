@@ -302,3 +302,5 @@ Finally, edit [home/stone_queue.asm](../blob/master/home/stone_queue.asm):
 Since `HandleStoneTable` now stores the `wStoneTableAddress` value in `bc`, here we need to use that value instead of getting the relevant part of some command queue data.
 
 With these changes, the Blackthorn Gym and Ice Path puzzles with Strength boulders will work just like before, but the code and data are more efficient.
+
+Doing all this frees a mere 357 bytes or 0.018% of the 2 Mb ROM. But every little helps!
