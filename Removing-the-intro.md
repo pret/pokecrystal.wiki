@@ -7,11 +7,10 @@ IntroScenes:
 	dw IntroScene1
 	dw IntroScene2
 	...
-	dw IntroScene27
 	dw IntroScene28
 ```
 
-This is the section in which Crystal loads sections of the intro (i.e. Unown appearing, Suicune running). It should be fairly obvious what to do here: just remove lines IntroScene1 through IntroScene27.
+This is the section in which Crystal loads sections of the intro (i.e. Unown appearing, Suicune running). You can remove lines IntroScene1 through IntroScene27.
 
 It should now look like this:
 
@@ -22,4 +21,6 @@ IntroScenes:
 
 Compile and load the ROM. It should now do exactly as described above, with no errors. 
 
-Optionally, if you want to reduce space, you can also remove these intro scenes entirely, and it will still work. Not far from this you'll see "IntroScene1:". All the code for the intro scenes are right next to each other, so you can simply highlight from here all the way down to before `IntroScene28:` is mentioned delete everything selected. Make sure, however, you don't remove the `NextIntroScene` code. This is still required to switch from the Game Freak logo to the title screen.
+Optionally, if you want to reduce space, you can now deleted the code for all functions in the file except CrystalIntro, IntroSceneJumper, IntroScenes and IntroScene28. Everything else can be deleted.
+
+Doing this saves about 12.5 Kb of space, which represents 0.625% of the entire 2Mb ROM.
