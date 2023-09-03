@@ -558,6 +558,9 @@ mv $temp_file $1
 
 (Be sure to use [Unix line endings](https://blog.codinghorror.com/the-great-newline-schism/), not DOS/Windows, just like all the other text files in pokecrystal!)
 
+You will need to run:
+chmod 777 trim_animation.sh
+
 Then edit the [Makefile](../blob/master/Makefile):
 
 ```diff
