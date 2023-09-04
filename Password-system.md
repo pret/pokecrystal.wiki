@@ -185,7 +185,7 @@ With the password enabled, shiny Pokémon will be a heck of a lot more common!
 
 ## 3. Alternate starter choices
 
-Fool's Gold uses three passwords to change the starter Pokémon to different sets. For this example, we'll do the Gen I starters: Bulbasaur, Chikorita, and Totodile.
+Fool's Gold uses three passwords to change the starter Pokémon to different sets. For this example, we'll do the Gen I starters: Bulbasaur, Chikorita, and Squirtle.
 
 To accomplish this, the required password (we'll use "KANTO" as the password here) has to activate a corresponding event flag.
 
