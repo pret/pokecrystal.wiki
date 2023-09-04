@@ -166,6 +166,7 @@ Tutorials may use diff syntax to show edits:
 - [Improving the Swarm System](Improving-the-Swarm-System)
 - [Allow using a field move if the Pokemon can learn it](Allow-Using-a-Field-Move-if-the-Pokemon-Can-Learn-It)
 - [Togglable Infinite Repel](Togglable-Infinite-Repel)
+- [Password system](Password-system)
 
 Some features might have a [Feature branch](https://github.com/pret/pokecrystal/wiki/Branches#feature-branches) instead.
 
