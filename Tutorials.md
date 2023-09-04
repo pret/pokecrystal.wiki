@@ -60,6 +60,7 @@ Tutorials may use diff syntax to show edits:
 - [Scene script](Add-a-new-scene-script)
 - [Move Tutor and new tutor moves](Move-Tutor-and-Tutor-Moves)
 - [Phone contact](Add-a-new-phone-contact)
+- [NPC that gives you an item](Adding-an-NPC-that-gives-you-an-item)
 
 
 ## How to edit the…
