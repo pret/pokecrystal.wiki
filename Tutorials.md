@@ -220,6 +220,6 @@ Feel free to contribute one of these!
     - Move standing+walking sprites to VRAM0, standing-only sprites to VRAM1; allocate 1:E0-FF for the map name sign; allocate 1:80-DF for more map tiles; add Polished Map support
     - Show more than two Pokédex pages
 - Tutorials
-    - Example map scripts (for common cases like an NPC that gives you an item)
+    - Example map scripts 
     - How to Add Multiple Rematch Parties for Gym Leaders + Elite 4 After Beating Red
     - Badge-Dependent Level-Caps (multiple level caps)
