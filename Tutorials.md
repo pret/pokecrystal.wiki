@@ -134,7 +134,6 @@ Tutorials may use diff syntax to show edits:
 - [Running Shoes](Running-Shoes)
 - [Rock Climb](Rock-Climb)
 - [Dive](Dive)
-- [Sideways stairs with diagonal movement](Sideways-stairs-with-diagonal-movement)
 - [Automatic battle weather on certain maps](Automatic-battle-weather-on-certain-maps)
 - [Make Sandstorm raise the Special Defense of Rock type Pokémon by 50%](Make-Sandstorm-raise-the-Special-Defense-of-Rock-type-Pok%C3%A9mon-by-50%25)
 - [Show an icon for the current weather](Show-an-icon-for-the-current-weather)
