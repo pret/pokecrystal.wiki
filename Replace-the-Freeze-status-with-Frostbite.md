@@ -528,14 +528,24 @@ Now what's left is some text related to items/moves and other things to reflect 
 Then in [data/moves/descriptions.asm](../blob/master/data/moves/descriptions.asm):
 
 ```diff
+ IcePunchDescription:
+ 	db   "An icy punch. May"
+-	next "cause freezing.@"
++	next "cause frostbite.@"
+
  IceBeamDescription:
-	db   "An attack that may"
+ 	db   "An attack that may"
 - 	next "freeze the foe.@"
 +	next "cause frostbite.@"
 
  BlizzardDescription:
-	db   "An attack that may"
+ 	db   "An attack that may"
 -	next "freeze the foe.@"
++	next "cause frostbite.@"
+
+ PowderSnowDescription:
+ 	db   "An attack that may"
+-	next "cause freezing.@"
 +	next "cause frostbite.@"
 ```
 
