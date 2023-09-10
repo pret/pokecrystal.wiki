@@ -163,7 +163,7 @@ Tutorials may use diff syntax to show edits:
 - [Disable jumping over ledges onto obstacle tiles or NPCs](Disable-jumping-over-ledges-onto-obstacle-tiles-or-NPCs)
 - [Add more music that changes at night](Add-more-music-that-changes-at-night)
 - [Tweak ReadNoiseSample so Generation I music sounds properly](Fix-ReadNoiseSample-'inc-a'-distorting-channel-4-percussion)
-- [Create Battle Palettes for Different Times of Day](Create-Battle-Palettes-for-Different-Times-of-Day)
+- [Create Battle Palettes for Different Times of Day and Environments](Create-Battle-Palettes-for-Different-Times-of-Day-and-Environments)
 - [Improving the Swarm System](Improving-the-Swarm-System)
 - [Allow using a field move if the Pokemon can learn it](Allow-Using-a-Field-Move-if-the-Pokemon-Can-Learn-It)
 - [Togglable Infinite Repel](Togglable-Infinite-Repel)
