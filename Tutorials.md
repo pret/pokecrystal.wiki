@@ -156,7 +156,7 @@ Tutorials may use diff syntax to show edits:
 
 ## Custom features
 
-- [Adding a "Tradeback" NPC](adding-a-tradeback-npc)
+- [Adding a "Tradeback" NPC](adding-a-"tradeback"-npc)
 - [Items that act like HM field moves](Adding-items-that-act-like-HMs)
 - [Level cap](Level-cap)
 - [Customizable Pokédex Color](Customizable-Pokédex-Color)
