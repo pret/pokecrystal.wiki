@@ -98,10 +98,10 @@ Create a new file called **gfx/timeofday_images.asm**:
 +TimeOfDayImages::
 +
 +DayTimeImage:
-+INCBIN "gfx/battle/weather/day_icon.2bpp"
++INCBIN "gfx/battle/timeofday/day_icon.2bpp"
 +
 +NightTimeImage:
-+INCBIN "gfx/battle/weather/night_icon.2bpp"
++INCBIN "gfx/battle/timeofday/night_icon.2bpp"
 ```
 
 And add this section to [main.asm](../blob/master/main.asm):
