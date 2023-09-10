@@ -137,6 +137,7 @@ Tutorials may use diff syntax to show edits:
 - [Automatic battle weather on certain maps](Automatic-battle-weather-on-certain-maps)
 - [Make Sandstorm raise the Special Defense of Rock type Pokémon by 50%](Make-Sandstorm-raise-the-Special-Defense-of-Rock-type-Pok%C3%A9mon-by-50%25)
 - [Show an icon for the current weather](Show-an-icon-for-the-current-weather)
+- [Show an icon for the current Time of Day ](Show-an-icon-for-the-current-time-of-day)
 - [Puddles that splash when you walk](Puddles-that-splash-when-you-walk)
 - [Use G/S SGB palettes for maps](Use-GS-SGB-palettes-for-maps)
 - [Use unique colors for each thrown Poké Ball](Use-unique-colors-for-each-thrown-Poké-Ball)
