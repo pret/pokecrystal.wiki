@@ -45,7 +45,7 @@ Edit [engine/gfx/cgb_layouts.asm](../blob/master/engine/gfx/cgb_layouts.asm):
  _CGB_MapPals:
 -	call LoadMapPals
 +; Get SGB palette
-+	call LoadSGBLayout.GetMapPalsIndex
++	call SGBLayoutJumptable.GetMapPalsIndex
 +	call GetPredefPal
 +	ld de, wBGPals1
 +; Copy 7 BG palettes
@@ -64,7 +64,7 @@ Edit [engine/gfx/cgb_layouts.asm](../blob/master/engine/gfx/cgb_layouts.asm):
 +	call .LoadHLBGPaletteIntoDE
 +	call .LoadHLBGPaletteIntoDE
  	ld a, SCGB_MAPPALS
- 	ld [wSGBPredef], a
+ 	ld [wDefaultSGBLayout], a
  	ret
 +
 +.LoadHLBGPaletteIntoDE:
@@ -121,7 +121,7 @@ Edit [engine/gfx/cgb_layouts.asm](../blob/master/engine/gfx/cgb_layouts.asm):
 
 The `LoadMapPals` routine in [engine/gfx/color.asm](../blob/master/engine/gfx/color.asm) was responsible for loading the palettes from [gfx/tilesets/bg_tiles.pal](../blob/master/gfx/tilesets/bg_tiles.pal) and [gfx/overworld/npc_sprites.pal](../blob/master/gfx/overworld/npc_sprites.pal) based on the environment and time of day. (Crystal also made it call `LoadSpecialMapPalette` in [engine/tilesets/tileset_palettes.asm](../blob/master/engine/tilesets/tileset_palettes.asm) to load new unique palettes like [gfx/tilesets/ice_path.pal](../blob/master/gfx/tilesets/ice_path.pal).)
 
-Anyway, we've replaced all of that with a call to `LoadSGBLayout.GetMapPalsIndex` in [engine/gfx/sgb_layouts.asm](../blob/master/engine/gfx/sgb_layouts.asm), which gets a single palette from [gfx/sgb/predef.pal](../blob/master/gfx/sgb/predef.pal) based on the environment and time of day. The rest of the code is applying the colors for that one palette to all sixteen CGB palettes, giving different shade assignments to background tiles and to objects.
+Anyway, we've replaced all of that with a call to `SGBLayoutJumptable.GetMapPalsIndex` in [engine/gfx/sgb_layouts.asm](../blob/master/engine/gfx/sgb_layouts.asm), which gets a single palette from [gfx/sgb/predef.pal](../blob/master/gfx/sgb/predef.pal) based on the environment and time of day. The rest of the code is applying the colors for that one palette to all sixteen CGB palettes, giving different shade assignments to background tiles and to objects.
 
 
 ## 3. Make water, flower, and cave entrance tiles look like SGB
@@ -130,35 +130,36 @@ Edit [engine/tilesets/tileset_anims.asm](../blob/master/engine/tilesets/tileset_
 
 ```diff
  AnimateFlowerTile:
- ; No parameters.
+ ; Save the stack pointer in bc for WriteTile to restore
 
  ; Save sp in bc (see WriteTile).
  	ld hl, sp+0
  	ld b, h
  	ld c, l
 
- ; Alternate tile graphic every other frame
+ ; A cycle of 2 frames, updating every other tick
  	ld a, [wTileAnimationTimer]
  	and %10
--
--; CGB has different color mappings for flowers.
+
+-; CGB has different tile graphics for flowers
 -	ld e, a
 -	ldh a, [hCGB]
 -	and 1
 -	add e
 -
+ ; hl = .FlowerTileFrames + a * 16
  	swap a
  	ld e, a
  	ld d, 0
  	ld hl, FlowerTileFrames
  	add hl, de
+ 
+ ; Write the tile graphic from hl (now sp) to tile $03 (now hl)
  	ld sp, hl
-
  	ld hl, vTiles2 tile $03
-
  	jp WriteTile
-
- FlowerTileFrames:
+ 
+ .FlowerTileFrames:
  	INCBIN "gfx/tilesets/flower/dmg_1.2bpp"
  	INCBIN "gfx/tilesets/flower/cgb_1.2bpp"
  	INCBIN "gfx/tilesets/flower/dmg_2.2bpp"
@@ -171,25 +172,24 @@ As you can see in the screenshots in [step 1](#1-comparison-of-dmg-sgb-and-cgb-c
  AnimateWaterPalette:
  ; Transition between color values 0-2 for color 0 in palette 3.
 
- ; No palette changes on DMG.
+ ; Don't update the palette on DMG
 -	ldh a, [hCGB]
 -	and a
 -	ret z
 -
--; We don't want to mess with non-standard palettes.
--	ldh a, [rBGP] ; BGP
+-; Don't update a non-standard palette order
+-	ldh a, [rBGP]
 -	cp %11100100
 -	ret nz
 -
--; Only update on even frames.
+-; Only update on even ticks
 -	ld a, [wTileAnimationTimer]
 -	ld l, a
 -	and 1 ; odd
 -	ret nz
 -
--; Ready for BGPD input...
--
--	ld a, (1 << rBGPI_AUTO_INCREMENT) palette PAL_BG_WATER
+-; Ready for BGPD input
+-	ld a, (1 << rBGPI_AUTO_INCREMENT) palette PAL_BG_WATER color 0
 -	ldh [rBGPI], a
 -
 -	ldh a, [rSVBK]
@@ -197,14 +197,16 @@ As you can see in the screenshots in [step 1](#1-comparison-of-dmg-sgb-and-cgb-c
 -	ld a, BANK(wBGPals1)
 -	ldh [rSVBK], a
 -
--; Update color 0 in order 0 1 2 1
+-; A cycle of 4 colors (0 1 2 1), updating every other tick
 -	ld a, l
--	and %110 ; frames 0 2 4 6
+-	and %110
 -	jr z, .color0
--	cp %100 ; frame 4
+-	cp %100
 -	jr z, .color2
 -
--.color1
+-; Copy one color from hl to rBGPI via rBGPD
+-
+-; color1
 -	ld hl, wBGPals1 palette PAL_BG_WATER color 1
 -	ld a, [hli]
 -	ldh [rBGPD], a
@@ -237,33 +239,42 @@ CGB animated the "white" shade of `PAL_BG_WATER`, cycling it between the white, 
 
 ```diff
  FlickeringCaveEntrancePalette:
- ; No palette changes on DMG.
+ ; Don't update the palette on DMG
 -	ldh a, [hCGB]
 -	and a
 -	ret z
--; We don't want to mess with non-standard palettes.
+-
+-; Don't update a non-standard palette order
 -	ldh a, [rBGP]
 -	cp %11100100
 -	ret nz
+-
 -; We only want to be here if we're in a dark cave.
 -	ld a, [wTimeOfDayPalset]
--	cp %11111111 ; 3,3,3,3
+-	cp DARKNESS_PALSET
 -	ret nz
 -
 -	ldh a, [rSVBK]
 -	push af
 -	ld a, BANK(wBGPals1)
 -	ldh [rSVBK], a
--; Ready for BGPD input...
--	ld a, (1 << rBGPI_AUTO_INCREMENT) palette PAL_BG_YELLOW
+-
+-; Ready for BGPD input
+-	ld a, (1 << rBGPI_AUTO_INCREMENT) palette PAL_BG_YELLOW color 0
 -	ldh [rBGPI], a
+-
+-; A cycle of 2 colors (0 2), updating every other vblank
 -	ldh a, [hVBlankCounter]
 -	and %10
--	jr nz, .bit1set
--	ld hl, wBGPals1 palette PAL_BG_YELLOW
+-	jr nz, .color1
+-
+-; Copy one color from hl to rBGPI via rBGPD
+-
+-; color0
+-	ld hl, wBGPals1 palette PAL_BG_YELLOW color 0
 -	jr .okay
 -
--.bit1set
+-.color1
 -	ld hl, wBGPals1 palette PAL_BG_YELLOW color 1
 -
 -.okay
