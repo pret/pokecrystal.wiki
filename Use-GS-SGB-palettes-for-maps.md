@@ -151,7 +151,7 @@ Edit [engine/tilesets/tileset_anims.asm](../blob/master/engine/tilesets/tileset_
  	swap a
  	ld e, a
  	ld d, 0
- 	ld hl, FlowerTileFrames
+ 	ld hl, .FlowerTileFrames
  	add hl, de
  
  ; Write the tile graphic from hl (now sp) to tile $03 (now hl)
