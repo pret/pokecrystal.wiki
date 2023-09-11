@@ -61,8 +61,8 @@ Edit [engine/battle/start_battle.asm](https://github.com/pret/pokecrystal/blob/m
 
 ```diff
 FindFirstAliveMonAndStartBattle:
-+; First we do environment checks. Adapt this however you want. Since both Forests and Caves use the "CAVE" environment, we'll do a check for the
-+; forest environment first. In this case, it's using Ilex Forest.
++; First we do environment checks. Adapt this however you want. Since both Forests and Caves use the "CAVE" environment,
++; we'll do a check for the forest environment first. In this case, it's using Ilex Forest.
 +
 +	ld a, [wMapGroup]
 +	ld b, a	
