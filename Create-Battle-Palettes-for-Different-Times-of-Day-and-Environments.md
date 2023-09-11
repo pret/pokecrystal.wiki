@@ -1,6 +1,6 @@
 In Generation II, the color palette of the overworld changes depending on the time of day, but this is not reflected in Battles. Here, we will learn how to make a Battle Palette for Night Battles, as well as provide the foundation for further Battle Palettes for environments such as Caves and Forests. Furthermore, this will allow the move Sunny Day to alter the current battle Palette to the Day Palette.
 
-1. [Create a new wRAM Label](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#1-create-a-new-wram-label)
+1. [Create some new wRAM Labels](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#1-create-some-new-wram-labels)
 
 2. [Load the Time or Environment Value into wBattleTimeOfDay](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#2-load-the-time-or-environment-value-into-wbattletimeofday)
 
@@ -22,7 +22,7 @@ In Generation II, the color palette of the overworld changes depending on the ti
 
 
 
-## 1. Create a new wRAM Label
+## 1. Create some new wRAM Labels
 
 Edit [ram/wram.asm](https://github.com/pret/pokecrystal/blob/master/ram/wram.asm):
 
@@ -61,8 +61,9 @@ Edit [engine/battle/start_battle.asm](https://github.com/pret/pokecrystal/blob/m
 
 ```diff
 FindFirstAliveMonAndStartBattle:
-+; First we do environment checks. Adapt this however you want. Since both Forests and Caves use the "CAVE" environment, we'll do a check for the forest
-+; environment first. In this case, it's using Ilex Forest.
++; First we do environment checks. Adapt this however you want. Since both Forests and Caves use the "CAVE" environment, we'll do a check for the
++; forest environment first. In this case, it's using Ilex Forest.
++
 +	ld a, [wMapGroup]
 +	ld b, a	
 +	ld a, [wMapNumber]
