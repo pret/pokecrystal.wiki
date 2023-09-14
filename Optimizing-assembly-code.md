@@ -396,7 +396,7 @@ And if certain conditions apply, then do something more efficient:
 
 ```asm
 	; 3 bytes, 3 cycles
-	sbc a      ; if carry, then $ff aka -1, else 0; doesn't change the carry flag
+	sbc a      ; if carry, then $ff aka -1, else 0; doesn't change carry
 	sbc -NCVAL ; -1 becomes NCVAL - 2 aka CVAL, 0 becomes NCVAL
 ```
 
@@ -456,7 +456,7 @@ And if certain conditions apply, then do something more efficient:
 ```asm
 	; 4 bytes, 4 cycles
 	ccf       ; invert carry flag
-	sbc a     ; if carry, then 0, else $ff aka -1; doesn't change the carry flag
+	sbc a     ; if carry, then 0, else $ff aka -1; doesn't change carry
 	sbc -CVAL ; -1 becomes CVAL - 2 aka NCVAL, 0 becomes CVAL
 ```
 
