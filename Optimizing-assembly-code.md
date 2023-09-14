@@ -300,14 +300,14 @@ And if certain conditions apply, then do something more efficient:
 <table>
 
 <tr>
-<th><div style="width: 11em">If this case...</div></th>
+<th>If this case...</th>
 <th>...then do this:</th>
 </tr>
 
 <tr></tr>
 <tr><td>
 
-`CVAL` == $FF (aka −1) <br>and<br> `NCVAL` == 0
+<code>CVAL</code>&nbsp;==&nbsp;$FF&nbsp;(aka&nbsp;−1) <br>and<br> <code>NCVAL</code>&nbsp;==&nbsp;0
 
 </td><td>
 
@@ -320,7 +320,7 @@ And if certain conditions apply, then do something more efficient:
 <tr></tr>
 <tr><td>
 
-`CVAL` == 0 <br>and<br> `NCVAL` == $FF (aka −1)
+<code>CVAL</code>&nbsp;==&nbsp;0 <br>and<br> <code>NCVAL</code>&nbsp;==&nbsp;$FF&nbsp;(aka&nbsp;−1)
 
 </td><td>
 
@@ -334,7 +334,7 @@ And if certain conditions apply, then do something more efficient:
 <tr></tr>
 <tr><td>
 
-`CVAL` == 0 <br>and<br> `NCVAL` == 1
+<code>CVAL</code>&nbsp;==&nbsp;0 <br>and<br> <code>NCVAL</code>&nbsp;==&nbsp;1
 
 </td><td>
 
@@ -348,7 +348,7 @@ And if certain conditions apply, then do something more efficient:
 <tr></tr>
 <tr><td>
 
-`CVAL` == $FF (aka −1)
+<code>CVAL</code>&nbsp;==&nbsp;$FF&nbsp;(aka&nbsp;−1)
 
 </td><td>
 
@@ -362,7 +362,7 @@ And if certain conditions apply, then do something more efficient:
 <tr></tr>
 <tr><td>
 
-`NCVAL` == 0
+<code>NCVAL</code>&nbsp;==&nbsp;0
 
 </td><td>
 
@@ -376,7 +376,7 @@ And if certain conditions apply, then do something more efficient:
 <tr></tr>
 <tr><td>
 
-`CVAL` == `NCVAL - 1`, <br>aka<br> `CVAL + 1` == `NCVAL`
+<code>CVAL</code>&nbsp;==&nbsp;<code>NCVAL&nbsp;-&nbsp;1</code>, <br>aka<br> <code>CVAL&nbsp;+&nbsp;1</code>&nbsp;==&nbsp;<code>NCVAL</code>
 
 </td><td>
 
@@ -390,7 +390,7 @@ And if certain conditions apply, then do something more efficient:
 <tr></tr>
 <tr><td>
 
-`CVAL` == `NCVAL - 2`, <br>aka<br> `CVAL + 2` == `NCVAL`
+<code>CVAL</code>&nbsp;==&nbsp;<code>NCVAL&nbsp;-&nbsp;2</code>, <br>aka<br> <code>CVAL&nbsp;+&nbsp;2</code>&nbsp;==&nbsp;<code>NCVAL</code>
 
 </td><td>
 
@@ -404,7 +404,7 @@ And if certain conditions apply, then do something more efficient:
 <tr></tr>
 <tr><td>
 
-`CVAL` == 0
+<code>CVAL</code>&nbsp;==&nbsp;0
 
 </td><td>
 
@@ -419,7 +419,7 @@ And if certain conditions apply, then do something more efficient:
 <tr></tr>
 <tr><td>
 
-`NCVAL` == $FF (aka −1)
+<code>NCVAL</code>&nbsp;==&nbsp;$FF&nbsp;(aka&nbsp;−1)
 
 </td><td>
 
@@ -434,7 +434,7 @@ And if certain conditions apply, then do something more efficient:
 <tr></tr>
 <tr><td>
 
-`CVAL` == `NCVAL + 1`, <br>aka<br> `CVAL - 1` == `NCVAL`
+<code>CVAL</code>&nbsp;==&nbsp;<code>NCVAL&nbsp;+&nbsp;1</code>, <br>aka<br> <code>CVAL&nbsp;-&nbsp;1</code>&nbsp;==&nbsp;<code>NCVAL</code>
 
 </td><td>
 
@@ -449,7 +449,7 @@ And if certain conditions apply, then do something more efficient:
 <tr></tr>
 <tr><td>
 
-`CVAL` == `NCVAL + 2`, <br>aka<br> `CVAL - 2` == `NCVAL`
+<code>CVAL</code>&nbsp;==&nbsp;<code>NCVAL&nbsp;+&nbsp;2</code>, <br>aka<br> <code>CVAL&nbsp;-&nbsp;2</code>&nbsp;==&nbsp;<code>NCVAL</code>
 
 </td><td>
 
