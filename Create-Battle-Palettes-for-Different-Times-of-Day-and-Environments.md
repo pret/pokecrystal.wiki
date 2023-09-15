@@ -1,24 +1,24 @@
 In Generation II, the color palette of the overworld changes depending on the time of day, but this is not reflected in Battles. Here, we will learn how to make a Battle Palette for Night Battles, as well as provide the foundation for further Battle Palettes for environments such as Caves and Forests. Furthermore, this will allow the move Sunny Day to alter the current battle Palette to the Day Palette.
 
-1. [Create some new wRAM Labels](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#1-create-some-new-wram-labels)
+1. [Create some new wRAM Labels](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day-and-Environments#1-create-some-new-wram-labels)
 
-2. [Load the Time or Environment Value into wBattleTimeOfDay](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#2-load-the-time-or-environment-value-into-wbattletimeofday)
+2. [Load the Time or Environment Value into wBattleTimeOfDay](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day-and-Environments#2-load-the-time-or-environment-value-into-wbattletimeofday)
 
-3. [Back up the Time and Weather values when activating the Stats Screen and display the correct palette.](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#3-back-up-the-time-and-weather-values-when-activating-the-stats-screen-and-display-the-correct-palette)
+3. [Back up the Time and Weather values when activating the Stats Screen and display the correct palette.](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day-and-Environments#3-back-up-the-time-and-weather-values-when-activating-the-stats-screen-and-display-the-correct-palette)
 
-4. [Add a check to to reload the appropriate battle palette when weather fades](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#4-add-a-check-to-reload-the-appropriate-battle-palette-when-weather-fades)
+4. [Add a check to to reload the appropriate battle palette when weather fades](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day-and-Environments#4-add-a-check-to-reload-the-appropriate-battle-palette-when-weather-fades)
 
-5. [Create PALRGB constants](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#5-create-palrgb-constants)
+5. [Create PALRGB constants](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day-and-Environments#5-create-palrgb-constants)
 
-6. [Edit LoadPalette_White_Col1_Col2_Black](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#6-edit-loadpalette_white_col1_col2_black)
+6. [Edit LoadPalette_White_Col1_Col2_Black](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day-and-Environments#6-edit-loadpalette_white_col1_col2_black)
 
-7. [Mask Out R, G, and B and Edit Colors](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#7-mask-out-r-g-and-b-and-edit-colors)
+7. [Mask Out R, G, and B and Edit Colors](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day-and-Environments#7-mask-out-r-g-and-b-and-edit-colors)
 
-8. [Apply Palette to entire Battle Screen](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#8-apply-palette-to-entire-battle-screen)
+8. [Apply Palette to entire Battle Screen](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day-and-Environments#8-apply-palette-to-entire-battle-screen)
 
-9. [Alter the Weather Move code to farcall _CGB_BattleColors](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#9-alter-the-weather-move-code-to-farcall-_cgb_battlecolors)
+9. [Alter the Weather Move code to farcall _CGB_BattleColors](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day-and-Environments#9-alter-the-weather-move-code-to-farcall-_cgb_battlecolors)
 
-10. [Apply Palette Fix for Trainer Card screen and Pokemon PC](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#10-apply-palette-fix-for-trainer-card-screen-and-pokemon-pc)
+10. [Apply Palette Fix for Trainer Card screen and Pokemon PC](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day-and-Environments#10-apply-palette-fix-for-trainer-card-screen-and-pokemon-pc)
 
 
 
