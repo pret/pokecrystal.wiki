@@ -18,6 +18,7 @@ In Generation II, the color palette of the overworld changes depending on the ti
 
 9. [Alter the Weather Move code to farcall _CGB_BattleColors](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#9-alter-the-weather-move-code-to-farcall-_cgb_battlecolors)
 
+10. [Apply Palette Fix for Trainer Card screen and Pokemon PC](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#10-apply-palette-fix-for-trainer-card-screen-and-pokemon-pc)
 
 
 
