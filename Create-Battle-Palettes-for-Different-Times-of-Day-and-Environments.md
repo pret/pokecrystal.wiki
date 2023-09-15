@@ -4,7 +4,7 @@ In Generation II, the color palette of the overworld changes depending on the ti
 
 2. [Load the Time or Environment Value into wBattleTimeOfDay](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#2-load-the-time-or-environment-value-into-wbattletimeofday)
 
-3. [Back up the Time and Weather values when activating the Stats Screen.](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#3-back-up-the-time-and-weather-values-when-activating-the-stats-screen)
+3. [Back up the Time and Weather values when activating the Stats Screen and display the correct palette.](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#3-back-up-the-time-and-weather-values-when-activating-the-stats-screen-and-display-the-correct-palette)
 
 4. [Add a check to to reload the appropriate battle palette when weather fades](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day#4-add-a-check-to-reload-the-appropriate-battle-palette-when-weather-fades)
 
@@ -147,7 +147,7 @@ Then edit [engine/battle/core.asm](https://github.com/pret/pokecrystal/blob/mast
 Here, we are setting up for the Time of Day to be read at the start of battle, and loaded into our label. Day = 0, and Night = 1 in this example, with 2 and 3 being used for Cave and Forest palettes, and 0 being re-used for indoor maps. We also want to make sure the label is cleared at the end of the battle, as well as the Stats Screen Flags.
 
 
-## 3. Back up the Time and Weather values when activating the Stats Screen.
+## 3. Back up the Time and Weather values when activating the Stats Screen and display the correct palette.
 
 Go to [engine/pokemon/stats_screen.asm](https://github.com/pret/pokecrystal/blob/master/engine/pokemon/stats_screen.asm) and edit BattleStatsScreenInit and StatsScreenInit:
 
@@ -167,8 +167,7 @@ BattleStatsScreenInit:
 +	
 +	ld a, 0
 +	ld [wBattleWeather], a
-+	
-+	
++		
 	ld a, [wLinkMode]
 	cp LINK_MOBILE
 	jr nz, StatsScreenInit
@@ -179,8 +178,11 @@ BattleStatsScreenInit:
 	jr _MobileStatsScreenInit
 
 StatsScreenInit:
-    ld a, 0
-	ld [wBattleTimeOfDay], a
++        xor a
++        ld [wBattleTimeOfDay], a
++        ld [wBattleWeather], a 
++        ld a, 0
++  	 ld [wBattleTimeOfDay], a
 +	farcall _CGB_BattleColors
 	ld hl, StatsScreenMain
 	jr StatsScreenInit_gotaddress
@@ -778,7 +780,6 @@ TextboxPalette::
 	push hl
 ```
 
-There! Now the entire battle area will have the new palette applied with no impact to overworld palettes or stats screen palettes.
 
 ## 9. Alter the Weather Move code to farcall _CGB_BattleColors
 Go to [engine/battle/move_effects](https://github.com/pret/pokecrystal/blob/master/engine/battle/move_effects) and find 'sunny_day.asm', 'sandstorm.asm', and 'rain_dance.asm' (as well as the files for any custom weather effects you've added), and simply add `farcall _CGB_BattleColors` just before `call AnimateCurrentMove` as seen below in the example for Sunny Day:
@@ -801,7 +802,35 @@ Thus, if you use the move Sunny Day in a cave, a forest, or at night-time, the p
 Likewise, when Sunny Day fades, or a different weather move is used that cancels out Sunny Day, the battle palette will return to whatever palette is appropriate for the environment, be that day, night, cave or forest.
 
 
+## 10. Apply Palette Fix for Trainer Card screen and Pokemon PC:
 
+This is similar to what we did in Step 3. When accessing the Pokémon PC to deposit/withdraw Pokemon, and the Trainer Card page, we clear the current wBattleWeather and wBattleTimeOfDay. This ensures that it doesn't ever accidentally load an incorrect battle palette in place of the standard white one. This doesn't really have any negative effects, since wBattleWeather and wBattleTimeOfDay should be 0 anyway when outside of battle. The reason it may not be, is due to shared values in wRAM somewhere being impacted by an unrelated value, but this will fix that.
 
+First, open [engine/gfx/cgb_layouts.asm](https://github.com/pret/pokecrystal/blob/master/engine/gfx/cgb_layouts.asm). Find `_CGB_TrainerCard:` and make the following changes:
 
+```diff
+_CGB_TrainerCard:
++       xor a
++	ld [wBattleWeather], a
++	ld [wBattleTimeOfDay], a
+	ld de, wBGPals1
+	xor a ; CHRIS
+	call GetTrainerPalettePointer
+	call LoadPalette_White_Col1_Col2_Black
+	ld a, FALKNER ; KRIS
+	call GetTrainerPalettePointer
+        ...
+```
 
+In the same file, find `_CGB_BillsPC` and go down to `.GetMonPalette`. Make the following changes.
+
+```diff
+.GetMonPalette:
+	ld bc, wTempMonDVs
+	call GetPlayerOrMonPalettePointer
++	ld a, 0
++	ld [wBattleTimeOfDay], a
+	call LoadPalette_White_Col1_Col2_Black
+```
+
+There! Now you should have a functional and modular battle palette system which doesn't impact displaying correct palettes elsewhere.
