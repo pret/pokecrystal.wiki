@@ -829,8 +829,9 @@ In the same file, find `_CGB_BillsPC` and go down to `.GetMonPalette`. Make the 
 .GetMonPalette:
 	ld bc, wTempMonDVs
 	call GetPlayerOrMonPalettePointer
-+	ld a, 0
++	xor a
 +	ld [wBattleTimeOfDay], a
++       ld [wBattleWeather], a
 	call LoadPalette_White_Col1_Col2_Black
 ```
 
