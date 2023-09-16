@@ -18,7 +18,7 @@ In Generation II, the color palette of the overworld changes depending on the ti
 
 9. [Alter the Weather Move code to farcall _CGB_BattleColors](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day-and-Environments#9-alter-the-weather-move-code-to-farcall-_cgb_battlecolors)
 
-10. [Apply Palette Fix for Trainer Card screen and Pokemon PC](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day-and-Environments#10-apply-palette-fix-for-trainer-card-screen-and-pokemon-pc)
+10. [Apply Palette Fix for Trainer Card screen, Pokemon PC, and Pokedex](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day-and-Environments#10-apply-palette-fix-for-trainer-card-screen-pokemon-pc-and-pokedex)
 
 
 
@@ -803,7 +803,7 @@ Thus, if you use the move Sunny Day in a cave, a forest, or at night-time, the p
 Likewise, when Sunny Day fades, or a different weather move is used that cancels out Sunny Day, the battle palette will return to whatever palette is appropriate for the environment, be that day, night, cave or forest.
 
 
-## 10. Apply Palette Fix for Trainer Card screen and Pokemon PC:
+## 10. Apply Palette Fix for Trainer Card screen, Pokemon PC, and Pokedex:
 
 This is similar to what we did in Step 3. When accessing the Pokémon PC to deposit/withdraw Pokemon, and the Trainer Card page, we clear the current wBattleWeather and wBattleTimeOfDay. This ensures that it doesn't ever accidentally load an incorrect battle palette in place of the standard white one. This doesn't really have any negative effects, since wBattleWeather and wBattleTimeOfDay should be 0 anyway when outside of battle. The reason it may not be, is due to shared values in wRAM somewhere being impacted by an unrelated value, but this will fix that.
 
@@ -830,9 +830,23 @@ In the same file, find `_CGB_BillsPC` and go down to `.GetMonPalette`. Make the 
 	ld bc, wTempMonDVs
 	call GetPlayerOrMonPalettePointer
 +	xor a
-+	ld [wBattleTimeOfDay], a
 +       ld [wBattleWeather], a
++	ld [wBattleTimeOfDay], a
 	call LoadPalette_White_Col1_Col2_Black
 ```
 
+Now open [engine/pokedex/new_pokedex_entry.asm](https://github.com/pret/pokecrystal/blob/master/engine/pokedex/new_pokedex_entry.asm) and just add the same thing to the start of the file:
+
+```diff
+NewPokedexEntry:
++	xor a
++	ld [wBattleWeather], a
++	ld [wBattleTimeOfDay], a
+	ldh a, [hMapAnims]
+	push af
+	xor a
+	ldh [hMapAnims], a
+	call LowVolume
+        ...
+```
 There! Now you should have a functional and modular battle palette system which doesn't impact displaying correct palettes elsewhere.
