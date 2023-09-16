@@ -142,6 +142,7 @@ Then edit [engine/battle/core.asm](https://github.com/pret/pokecrystal/blob/mast
 	xor a
 +       ld [wStatsScreenFlags], a
 +	ld [wBattleTimeOfDay], a
++	ld [wBattleWeather], a
 	ld [wLowHealthAlarm], a
 ```
 
