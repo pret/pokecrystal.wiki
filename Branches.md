@@ -20,7 +20,7 @@ Base branches are typically not very portable and are designed for user's to use
 - [pokecrystal-60fps-example](https://github.com/hyperdriveguy/pokecrystal-60fps-example) - 60 FPS and running shoes on vanilla pokecrystal.
 - [pokecrystal-Improved Sprites](https://github.com/SoupPotato/pokecrystal_SpriteBase) - New animated sprites (by SoupPotato) and extended sprite table for further customization. Intended to be used as a base.
 - [pokecrystal-mobile-restoration](https://github.com/gb-mobile/pokecrystal-mobile-en/) - Aims to restore the mobile functionality as was in Japanese Crystal.
-- [newbox](https://github.com/vulcandth/pokecrystal/tree/newbox) - Brings a complete overhaul of Bill's PC to vanilla pokecrystal.
+- [newbox](https://github.com/fellowship-of-the-roms/pokecrystal/tree/newbox) - Brings a complete overhaul of Bill's PC to vanilla pokecrystal.
 - [GS-Intro-Movie](https://github.com/thegsproj/pokegscrystal/blob/GS-Intro-Movie/docs/gs_intro_movie.md) - Ports the intro movie from pokegold.
 - [pokecrystal16](https://github.com/vulcandth/pokecrystal16) - 16-bit index expansion for Crystal. Currently, this allows for 16-bit indexes for Pokémon and Moves. Currently recommend using the `expand-move-ID` branch which contains both Pokémon and Move index expansions.
 
