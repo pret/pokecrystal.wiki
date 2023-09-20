@@ -156,4 +156,8 @@ BattleCommand_FreezeTarget:
 	...
 ```
 
+(Note that, because Tri Attack ends up calling these same burn and freeze commands, we've now also prevented it from burning Fire-types or freezing Ice-types, which was also possible in Gen 2. That's two fixes for the price of one.)
+
 With these small changes, we've both solved our issue and simplified the code. What's more, this method can easily be used to add new status immunities. We can make Electric-types immune to Paralysis a la Gen 6+, or we could make Fire-types immune to Freezing, Water-types immune to Burns... We can even make types immune to things like critical hits or flinches, which are handled in the same file. Just remember that if you're working with the Psychic type, the constant is `PSYCHIC_TYPE` rather than just `PSYCHIC`.
+
+If you want to create an effect like that of the ability Corrosion, which allows certain Pokemon to poison even Steel types, then you could pointedly *not* apply this tutorial's fix and cleverly work around the original restrictions, but that's another topic entirely.
