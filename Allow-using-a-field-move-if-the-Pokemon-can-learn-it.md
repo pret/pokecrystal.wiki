@@ -1,10 +1,10 @@
 ![lanturn_no_waterfall](https://user-images.githubusercontent.com/110363717/189774794-2f15a7e5-150a-44e0-9704-bd35eb3ff2f8.png) ![lanturn_used_waterfall](https://user-images.githubusercontent.com/110363717/189774882-ce9c3f5b-17c2-4e3d-a4de-66a50cb6ed5b.png)
 
-Finally got around to writing this after getting the idea two years ago lol, having health problems has a way of messing with your hobbies. So this code is relatively old, and though I've tested it recently, there may be problems missed.
+This tutorial will allow use of HMs and other Field Moves / Overworld Moves (Rock Smash, Headbutt, Sweet Scent, Dig, Teleport) without Pokemon in the party needing to have learned the move, as long as they are capable of learning the move. 
 
-This tutorial will allow use of HMs and other Field Moves / Overworld Moves (Rock Smash, Headbutt, Sweet Scent, Dig, Teleport) without pokemon in the party needing to have learned the move, as long as they are capable of learning the move. By default, I also have code that checks for Badges required, and the presence of the HM/TM of the corresponding move in the bag. These code checks are optional, so if you want an open world you can have it. 
+By default, I also have code that checks for Badges required, and the presence of the HM/TM of the corresponding move in the bag. These checks are **optional**, so if you want an open world you can have it. 
 
-For the TM Field moves, my assumption is that you've already implemented [Infinitely reusable TMs](Infinitely-reusable-TMs) so that once you acquire the TMs, they are permanent in the bag. If you do not wish to have [Infinitely reusable TMs](Infinitely-reusable-TMs) or to tie the use of the TM Field moves to needing to have a copy of the TM in the bag, you can link them to badges if you'd like, or have no other requirements except having a Pokemon capable of learning the move.
+For the TM Field moves, the assumption is that you've already implemented [Infinitely reusable TMs](Infinitely-reusable-TMs) so that once you acquire the TMs, they are permanent in the bag. If you do not wish to have [Infinitely reusable TMs](Infinitely-reusable-TMs) or to tie the use of the TM Field moves to needing to have a copy of the TM in the bag, you can link them to badges if you'd like, or have no other requirements except having a Pokemon capable of learning the move.
 
 A major feature of this tutorial is adding location checks when populating the Pokemon Submenu, so that the Submenu does not get cluttered with Field Moves in situations where you can't even use them anyways.
 
