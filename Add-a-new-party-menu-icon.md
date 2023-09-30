@@ -22,6 +22,7 @@ Edit [constants/icon_constants.asm](../blob/master/constants/icon_constants.asm)
  	...
  	const ICON_BIGMON
 +	const ICON_CELEBI
+ DEF NUM_ICONS EQU const_value - 1
 ```
 
 
@@ -43,19 +44,20 @@ Edit [data/icon_pointers.asm](../blob/master/data/icon_pointers.asm):
 ```diff
  IconPointers:
  ; entries correspond to ICON_* constants
-	table_width 2, IconPointers
+ 	table_width 2, IconPointers
  	dw NullIcon
  	dw PoliwagIcon
  	...
  	dw BigmonIcon
 +	dw CelebiIcon
-	assert_table_length NUM_ICONS + 1
+ 	assert_table_length NUM_ICONS + 1
 ```
 
 And edit [gfx/icons.asm](../blob/master/gfx/icons.asm):
 
 ```diff
- Icons:
+ Icons: ; used only for BANK(Icons)
+ 
  NullIcon:
  PoliwagIcon:      INCBIN "gfx/icons/poliwag.2bpp"
  ...
@@ -70,11 +72,11 @@ Edit [data/pokemon/menu_icons.asm](../blob/master/data/pokemon/menu_icons.asm):
 
 ```diff
  MonMenuIcons:
-	table_width 1, MonMenuIcons
+ 	table_width 1, MonMenuIcons
  	...
 -	db ICON_HUMANSHAPE  ; CELEBI
 +	db ICON_CELEBI      ; CELEBI
-	assert_table_length NUM_POKEMON
+ 	assert_table_length NUM_POKEMON
 ```
 
 That's all!
@@ -104,7 +106,8 @@ How many icons *can* fit in a bank? Well, a bank is $4000 = 16,384 bytes. An ico
 Edit [gfx/icons.asm](../blob/master/gfx/icons.asm):
 
 ```diff
--Icons:
+-Icons: ; used only for BANK(Icons)
+-
 -NullIcon:
 -BulbasaurIcon:  INCBIN "gfx/icons/bulbasaur.2bpp"
 -...
