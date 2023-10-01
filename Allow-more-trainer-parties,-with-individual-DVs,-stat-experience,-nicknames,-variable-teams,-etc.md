@@ -14,7 +14,7 @@ This tutorial will fix all of those problems.
 5. [Allow trainer data to be stored in multiple banks](#5-allow-trainer-data-to-be-stored-in-multiple-banks)
 6. [Add a trainer type flag for variable parties](#6-add-a-trainer-type-flag-for-variable-parties)
 7. [Add a trainer type flag for happiness](#7-add-a-trainer-type-flag-for-happiness)
-
+8. [Add a trainer type flag for randomized parties](#8-add-a-trainer-type-flag-for-randomized-parties)
 
 ## 1. Refactor trainer types to use bit flags
 
@@ -1565,3 +1565,294 @@ We're technically done here, but it's also good to edit [data/trainers/parties.a
 Some important notes:
 - We created `MAX_HAPPINESS` since we can't directly use $ff (end-of-party marker). It's highly doubtful you're gonna use $42, but you can change it to $00 and use `and a` instead of `cp MAX_HAPPINESS` to slightly optimize your code.
 - If you're gonna give Return to a Pokémon, setting its happiness to 0–2 will give the move 0 power, dealing no damage. The same goes for Frustration with 253–255 happiness, so if you want to change this behavior you should [apply this bugfix](../blob/master/docs/bugs_and_glitches.md#return-and-frustration-deal-no-damage-when-the-users-happiness-is-low-or-high-respectively).
+
+## 8. Add a trainer type flag for randomized parties
+
+In this step we'll add a special flag to define trainers with random Pokémon from a given list, similar to Battle Tower trainers.
+
+The team is chosen at the start of the fight, so if the player challenges the same trainer multiple times, the team will change each time.
+
+Edit [constants/trainer_data_constants.asm](../blob/master/constants/trainer_data_constants.asm):
+
+```diff
+  ; TrainerTypes bits (see engine/battle/read_trainer_party.asm)
+ 	const_def
+ 	const TRAINERTYPE_MOVES_F ; 0
+ 	const TRAINERTYPE_ITEM_F ; 1
+ 	const TRAINERTYPE_NICKNAME_F ; 2
+ 	const TRAINERTYPE_DVS_F ; 3
+	const TRAINERTYPE_STAT_EXP_F ; 4
+	const TRAINERTYPE_VARIABLE_F ; 5
+	const TRAINERTYPE_HAPPINESS_F ; 6
++	const TRAINERTYPE_RANDOM_F ; 7
+
+ ; Trainer party types (see data/trainers/parties.asm)
+ DEF TRAINERTYPE_NORMAL     EQU 0
+ DEF TRAINERTYPE_MOVES      EQU 1 << TRAINERTYPE_MOVES_F
+ DEF TRAINERTYPE_ITEM       EQU 1 << TRAINERTYPE_ITEM_F
+ DEF TRAINERTYPE_ITEM_MOVES EQU TRAINERTYPE_MOVES | TRAINERTYPE_ITEM
+ DEF TRAINERTYPE_NICKNAME   EQU 1 << TRAINERTYPE_NICKNAME_F
+ DEF TRAINERTYPE_DVS        EQU 1 << TRAINERTYPE_DVS_F
+ DEF TRAINERTYPE_STAT_EXP   EQU 1 << TRAINERTYPE_STAT_EXP_F
+ DEF TRAINERTYPE_VARIABLE   EQU 1 << TRAINERTYPE_VARIABLE_F
+ DEF TRAINERTYPE_HAPPINESS  EQU 1 << TRAINERTYPE_HAPPINESS_F
++DEF TRAINERTYPE_RANDOM     EQU 1 << TRAINERTYPE_RANDOM_F
+
+ DEF PERFECT_DV EQU $11 ; treated as $FF in enemy party data
+ DEF PERFECT_STAT_EXP EQU $1337 ; treated as $FFFF in enemy party data
+ DEF MAX_HAPPINESS EQU $42 ; treated as $FF in enemy party data
+```
+
+We need to temporarily store some data in ram for this to work correctly.
+
+- 1 byte for the number of Pokémon in the trainer's team.
+- 1 byte for the total number of possible Pokémon we can get.
+- 6 bytes to store the index of currently chosen Pokémon, to avoid repeats.
+
+Edit [ram/wram.asm](../blob/master/ram/wram.asm):
+
+```diff
+
+ wOtherTrainerType:: db
+ wTrainerGroupBank:: db
++wRandomTrainerNumPokemon:: db
++wRandomTrainerTotalPokemon:: db
++wRandomTrainerRandomNumbers:: ds 6
+-	ds 2
+
+ wd430:: ; mobile
+ wBattleAction:: db
+
+ wLinkBattleSentAction:: db
+ wMapStatus:: db
+ wMapEventStatus:: db
+
+ wScriptFlags::
+ ; bit 3: run deferred script
+ 	db
+-	ds 1
+ wScriptFlags2::
+ ; bit 0: count steps
+ ; bit 1: coord events
+ ; bit 2: warps and connections
+ ; bit 4: wild encounters
+ ; bit 5: unknown
+ 	db
+ 
+ wScriptMode:: db
+ wScriptRunning:: db
+ wScriptBank:: db
+ wScriptPos:: dw
+
+ wScriptStackSize:: db
+ wScriptStack:: ds 3 * 5
+-	ds 1
+ wScriptDelay:: db
+ 
+ wDeferredScriptBank::
+ wScriptTextBank::
+ 	db 
+ wDeferredScriptAddr::
+ wScriptTextAddr::
+ 	dw
+-	ds 1
+ wWildEncounterCooldown:: db
+ 
+ wXYComparePointer:: dw
+-	ds 4
++	ds 1
+```
+
+Edit [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_trainer_party.asm):
+
+```diff
+ ReadTrainerPartyPieces:
+     ...
+ .not_variable
+ 
++; Random?
++	bit TRAINERTYPE_RANDOM_F, a
++	jr z, .not_random
++	call GetNextTrainerDataByte
++	ld [wRandomTrainerNumPokemon], a
++	call GetNextTrainerDataByte
++	ld b, a ; list number, skip this many $ff after bank switch
++	ld a, BANK(RandomPartyLists)
++	ld [wTrainerGroupBank], a
++	ld hl, RandomPartyLists
++.random_skiploop
++	ld a, b
++	and a
++	jr z, .skipdone
++.random_innerskiploop
++	call GetNextTrainerDataByte
++	cp -1
++	jr nz, .random_innerskiploop
++	dec b
++	jr .random_skiploop
++.skipdone
++	call GetNextTrainerDataByte
++	ld [wRandomTrainerTotalPokemon], a
++	push hl
++.start_random
++	ld hl, wRandomTrainerRandomNumbers
++	ld a, [wRandomTrainerTotalPokemon]
++	call RandomRange
++	ld b, a
++	ld a, [wOTPartyCount]
++	ld c, a
++	inc c
++.repeats_loop
++	dec c
++	jr z, .no_repeats
++	ld a, [hli]
++	cp b
++	jr z, .start_random
++	jr .repeats_loop
++.no_repeats
++	ld [hl], b
++	pop hl
++	push hl
++	; skip b $fe delimiters
++.random_skiploop2
++	ld a, b
++	and a
++	jr z, .skipdone2
++.random_innerskiploop2
++	call GetNextTrainerDataByte
++	cp $fe
++	jr nz, .random_innerskiploop2
++	dec b
++	jr .random_skiploop2
++.skipdone2
++.not_random
+.loop
+; end?
+    ...
+.no_stat_recalc
++	ld a, [wOtherTrainerType]
++	bit TRAINERTYPE_RANDOM_F, a
++	jr nz, .random_loop
+	jp .loop
+
++.random_loop
++	ld a, [wRandomTrainerNumPokemon]
++	dec a
++	ld [wRandomTrainerNumPokemon], a
++	jp nz, .start_random
++	pop hl
++	ret
+...
+```
+
+Since the format for this kind of trainer is completely different from the previous ones, `RandomPhoneMon` will simply pick the first Pokémon from the list every time.
+
+Edit [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmons.asm):
+
+```diff
+ RandomPhoneMon:
+    ...
+ ; b = trainer type
+        ld b, a
++; TRAINERTYPE_RANDOM is a completely different format
++       bit TRAINERTYPE_RANDOM_F, b
++       jr z, .continue_checks
++       inc hl
++       ld a, [wTrainerGroupBank]
++       call GetFarByte
++       ld b, a
++       ld a, BANK(RandomPartyLists)
++       ld [wTrainerGroupBank], a
++       ld hl, RandomPartyLists
++.skip_randoms
++       inc hl
++       ld a, b
++       and a
++       jr z, .got_mon
++.skip_randoms_inner
++       ld a, [wTrainerGroupBank]
++       call GetFarByte
++       inc hl
++       cp -1
++       jr nz, .skip_randoms_inner
++       dec b
++       jr .skip_randoms
++.continue_checks
+ ; TRAINERTYPE_NICKNAME has uneven length, so always use the first mon
+     bit TRAINERTYPE_NICKNAME_F, b
+     ...
+```
+Finally, edit [data/trainers/parties.asm](../blob/master/data/trainers/parties.asm):
+
+```diff
+ ; Trainer data structure:
+ ; - db "NAME@", TRAINERTYPE_* constants |ed together
+ ; - 1 to 6 Pokémon:
+ ;    * in all cases:              db level, species
+ ;    * with TRAINERTYPE_NICKNAME: db "NICKNAME@"
+ ;    * with TRAINERTYPE_DVS:      db atk|def dv, spd|spc dv
+ ;    * with TRAINERTYPE_STAT_EXP: dw hp, atk, def, spd, spc
+ ;    * with TRAINERTYPE_HAPPINESS db happiness
+ ;    * with TRAINERTYPE_ITEM:     db item
+ ;    * with TRAINERTYPE_MOVES:    db move 1, move 2, move 3, move 4
+ ;    (TRAINERTYPE_ITEM_MOVES is just TRAINERTYPE_ITEM | TRAINERTYPE_MOVES)
+ ; - db -1 ; end
++; Random Trainers:
++; - db "NAME@", TRAINERTYPE_RANDOM | other TRAINERTYPE_* constants, number of party pokémon, list constant (defined in constants/trainer_constants.asm)
++; - db -1 ; end
++; Lists of random Pokémon:
++; - db length of list
++; - Pokémon, separated by db $fe
++; - db -1 ; end
+
+    ...
+    
+ MysticalmanGroup:
+ 	; MYSTICALMAN (1)
+ 	db "EUSINE@", TRAINERTYPE_MOVES
+ 	db 23, DROWZEE,    DREAM_EATER, HYPNOSIS, DISABLE, CONFUSION
+ 	db 23, HAUNTER,    LICK, HYPNOSIS, MEAN_LOOK, CURSE
+ 	db 25, ELECTRODE,  SCREECH, SONICBOOM, THUNDER, ROLLOUT
+ 	db -1 ; end
+
++SECTION "Random Party Lists", ROMX
+
++RandomPartyLists::
+```
+
+Lists of random Pokémon are defined in their own section, under `RandomPartyLists` and constants are used to define which list a trainer uses. This way, different trainers can use the same list and have different numbers of Pokémon in the party.
+
+We can define constants for the lists at the bottom of [constants/trainer_constants.asm](../blob/master/constants/trainer_constants.asm) like this:
+
+```asm
+ const_def
+ const RANDOMLIST_0
+ const RANDOMLIST_1
+ ; and so on
+ ...
+```
+
+Here is an example of a trainer with 3 random starters in their team:
+
+```asm
+    db "?@", TRAINERTYPE_RANDOM, 3, RANDOMLIST_0
+    db -1 ; end
+    
+    ...
+    
+ RandomPartyLists::
+    ; RANDOMLIST_0
+    db 6
+    db BULBASAUR,  10, $fe
+    db CHARMANDER, 10, $fe
+    db SQUIRTLE,   10, $fe
+    db CHIKORITA,  10, $fe
+    db CYNDAQUIL,  10, $fe
+    db TOTODILE,   10, $fe
+    db -1 ; end
+```
+
+Some notes:
+- Defining a party size greater than the length of the list of random Pokémon will make the code in `ReadTrainerPartyPieces` loop infinitely, trying to generate a new random number when all options have already been rolled.
+
+- Since we use both `-1`(`$ff`) and `$fe`, as separators, these values cannot be used in Pokémon data. This includes the `"8"` and `"9"` characters in nicknames.
