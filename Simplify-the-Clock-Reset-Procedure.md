@@ -38,10 +38,10 @@ In this section we will accomplish the following:
 Edit [engine/menus/intro_menu.asm](../blob/master/engine/menus/intro_menu.asm):
 
 ```diff
--	; To bring up the clock reset dialog:
+-; To bring up the clock reset dialog:
 -
--	; Hold Down + B + Select to initiate the sequence.
-+	; To bring up the clock reset dialog, press Down + B + Select.
+-; Hold Down + B + Select to initiate the sequence.
++; To bring up the clock reset dialog, press Down + B + Select.
 	ldh a, [hClockResetTrigger]
 	cp $34
 -	jr z, .check_clock_reset
@@ -56,8 +56,8 @@ Edit [engine/menus/intro_menu.asm](../blob/master/engine/menus/intro_menu.asm):
 	ldh [hClockResetTrigger], a
 	jr .check_start
 -
--	; Keep Select pressed, and hold Left + Up.
--	; Then let go of Select.
+-; Keep Select pressed, and hold Left + Up.
+-; Then let go of Select.
 -.check_clock_reset
 -	bit SELECT_F, [hl]
 -	jr nz, .check_start
@@ -413,10 +413,8 @@ In this section we will accomplish the following:
 Edit [engine/menus/intro_menu.asm](../blob/master/engine/menus/intro_menu.asm):
 
 ```diff
-; To bring up the clock reset dialog:
-
--; Clock can be reset by pressing Down + B + Select.
-+; Clock can be reset by pressing Down + B.
+-; To bring up the clock reset dialog, press Down + B + Select.
++; To bring up the clock reset dialog, press Down + B.
 	ldh a, [hClockResetTrigger]
 	cp $34
 	jr z, .reset_clock
