@@ -116,7 +116,9 @@ This defines the normal and shiny color for each Pokémon. Note that `EGG` (inde
 
 The sprite animation engine has certain data for Pokémon icons, Pokémon holding items, and Pokémon holding Mail. This data is accessed at certain points in the code, like the party menu and the Fly map, and is hard-coded to use `PAL_OW_RED`. To change the color based on species, we need to achieve two sub-goals: get the right color corresponding to the current Pokémon species and apply that color to the sprite animation; and don't then force the animation to be red. Let's take those in reverse order; it's easier.
 
-Edit [engine/gfx/sprites.asm](../blob/master/engine/gfx/sprites.asm):
+Edit [engine/sprite_anims/core.asm](../blob/master/engine/sprite_anims/core.asm):
+
+Note: For older versions of the pokecrystal disassembly, you'll have to modify [engine/gfx/sprites.asm](../blob/master/engine/gfx/sprites.asm) instead (file name and location was changed as of Sep 18, 2023).
 
 ```diff
  UpdateAnimFrame:
