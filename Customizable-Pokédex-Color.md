@@ -572,9 +572,24 @@ Searching the file for the default Pokédex color (`PREDEFPAL_POKEDEX`) will sho
 
  PokedexQuestionMarkPalette:
  INCLUDE "gfx/pokedex/question_mark.pal"
+
+...
+
+_CGB_PokedexUnownMode:
+	ld de, wBGPals1
+-	ld a, PREDEFPAL_POKEDEX
++	call CheckPokedexColor
+
+...
+
+_CGB_PokedexSearchOption:
+	ld de, wBGPals1
+-	ld a, PREDEFPAL_POKEDEX
++	call CheckPokedexColor
+...
 ```
 
-We replaced the inital load of `PREDEFPAL_POKEDEX` with `CheckPokedexColor` that finds the correct color and sets it. Do this for the other two mentioned locations and your done. 
+We replaced the inital load of `PREDEFPAL_POKEDEX` with `CheckPokedexColor` that finds the correct color and sets it. Do this for the other two mentioned locations and you're done. 
 
 ## 5. Closing
 
