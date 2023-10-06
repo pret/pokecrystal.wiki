@@ -14,6 +14,7 @@ This page is for pointing out unused data or routines that were left over in the
 - [Held item effects to raise stats mid-battle](#held-item-effects-to-raise-stats-mid-battle)
 - [Experience growth rates](#experience-growth-rates)
 - [NPCs that trade for a male Pokémon](#npcs-that-trade-for-a-male-pokémon)
+- [Move effect to defrost opponent and raise Attack](#move-effect-to-defrost-opponent-and-raise-attack)
 - [`unused_johto` tileset for beta towns and cities](#unused_johto-tileset-for-beta-towns-and-cities)
 
 
@@ -111,6 +112,15 @@ From [constants/npc_trade_constants.asm](../blob/master/constants/npc_trade_cons
 - `TRADE_GENDER_MALE`: A counterpart to `TRADE_GENDER_FEMALE`.
 
 Use it in [data/events/npc_trades.asm](../blob/master/data/events/npc_trades.asm).
+
+
+## Move effect to defrost opponent and raise Attack
+
+From [constants/move_effect_constants.asm](../blob/master/constants/move_effect_constants.asm):
+
+- `EFFECT_DEFROST_OPPONENT`: Thaws a frozen opponent and raises the user's Attack one stage.
+
+Use it in [data/moves/moves.asm](../blob/master/data/moves/moves.asm).
 
 
 ## `unused_johto` tileset for beta towns and cities
