@@ -152,6 +152,7 @@ Tutorials may use diff syntax to show edits:
 - [Regional forms](Regional-forms)
 - [Splash a Pokédex Entry from an Overworld Event (Generation I)](Splash-a-Pokédex-Entry-from-an-Overworld-Event-(Generation-I))
 - [Reviving Pokémon from Fossils (Gen I)](Reviving-Pokémon-from-Fossils-(Gen-I))
+- [Inverse Battles](Inverse-Battles)
 
 
 ## Custom features
