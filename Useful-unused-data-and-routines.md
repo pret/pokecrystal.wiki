@@ -11,6 +11,7 @@ This page is for pointing out unused data or routines that were left over in the
 - [Map environment for outdoor dungeons](#map-environment-for-outdoor-dungeons)
 - [Tile collision behavior (including water currents)](#tile-collision-behavior-including-water-currents)
 - [Held item effects to prevent status conditions](#held-item-effects-to-prevent-status-conditions)
+- [Held item effects to raise stats mid-battle](#held-item-effects-to-raise-stats-mid-battle)
 - [Experience growth rates](#experience-growth-rates)
 - [NPCs that trade for a male Pokémon](#npcs-that-trade-for-a-male-pokémon)
 - [`unused_johto` tileset for beta towns and cities](#unused_johto-tileset-for-beta-towns-and-cities)
@@ -80,6 +81,15 @@ Use them in [data/tilesets/\*_collision.asm](../tree/master/data/tilesets/).
 From [constants/item_data_constants.asm](../blob/master/constants/item_data_constants.asm):
 
 - `HELD_PREVENT_*`: For held items that prevent status conditions: `POISON`, `BURN`, `FREEZE`, `SLEEP`, `PARALYZE`, or `CONFUSE`.
+
+Use it in [data/items/attributes.asm](../blob/master/data/items/attributes.asm).
+
+
+## Held item effects to raise stats mid-battle
+
+From [data/battle/held_consumables.asm](../blob/master/constants/item_data_constants.asm):
+
+- `HELD_*_UP`: When held, will automatically raise the stat and consume the item: `ATTACK`, `DEFENSE`, `SPEED`, `SP_ATTACK`, `SP_DEFENSE`, `ACCURACY`, or `EVASION`
 
 Use it in [data/items/attributes.asm](../blob/master/data/items/attributes.asm).
 
