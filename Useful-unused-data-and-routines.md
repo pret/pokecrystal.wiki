@@ -15,6 +15,7 @@ This page is for pointing out unused data or routines that were left over in the
 - [Experience growth rates](#experience-growth-rates)
 - [NPCs that trade for a male Pokémon](#npcs-that-trade-for-a-male-pokémon)
 - [Move effect to defrost opponent and raise Attack](#move-effect-to-defrost-opponent-and-raise-attack)
+- [Scope Lens item](#scope-lens-item)
 - [`unused_johto` tileset for beta towns and cities](#unused_johto-tileset-for-beta-towns-and-cities)
 
 
@@ -121,6 +122,15 @@ From [constants/move_effect_constants.asm](../blob/master/constants/move_effect_
 - `EFFECT_DEFROST_OPPONENT`: Thaws a frozen opponent and raises the user's Attack one stage.
 
 Use it in [data/moves/moves.asm](../blob/master/data/moves/moves.asm).
+
+
+## Scope Lens item
+
+From [constants/item_constants.asm](../blob/master/constants/item_constants.asm):
+
+- `SCOPE_LENS`: Increases holder's critical hit ratio.
+
+While not technically unused, this item is only available through Mystery Gift with an extremely low chance. Make it more easily obtainable if you're so inclined.
 
 
 ## `unused_johto` tileset for beta towns and cities
