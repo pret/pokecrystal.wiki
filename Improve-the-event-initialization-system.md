@@ -32,7 +32,7 @@ Create **data/events/init_events.asm**:
 +	dw -1 ; end
 +
 +InitialVariableSprites:
-+initvarsprite: MACRO
++MACRO initvarsprite
 +; variable sprite, appearance sprite
 +	db \1 - SPRITE_VARS, \2
 +ENDM
@@ -80,8 +80,8 @@ Create **engine/events/init_events.asm**:
 +	call EventFlagAction
 +	pop hl
 +	jr .events_loop
-+.events_done
 +
++.events_done
 +; initialize engine flags
 +	ld hl, InitialEngineFlags
 +.flags_loop
@@ -97,8 +97,8 @@ Create **engine/events/init_events.asm**:
 +	farcall EngineFlagAction
 +	pop hl
 +	jr .flags_loop
-+.flags_done
 +
++.flags_done
 +; initialize variable sprites
 +	ld hl, InitialVariableSprites
 +.sprites_loop
