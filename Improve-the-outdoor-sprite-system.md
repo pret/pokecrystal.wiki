@@ -19,7 +19,7 @@ The outdoor sprite sets are defined in [data/maps/outdoor_sprites.asm](../blob/m
 	db SPRITE_OLIVINE_RIVAL
 	db SPRITE_POKEFAN_M
 	db SPRITE_LASS
-	db SPRITE_BUENA
+	db SPRITE_BEAUTY
 	db SPRITE_SWIMMER_GIRL
 	db SPRITE_SAILOR
 	db SPRITE_POKEFAN_F
@@ -305,7 +305,7 @@ Edit [data/maps/outdoor_sprites.asm](../blob/master/data/maps/outdoor_sprites.as
 +	db SPRITE_OLIVINE_RIVAL ; variable sprite: becomes SPRITE_RIVAL and SPRITE_SWIMMER_GUY
 +	db SPRITE_POKEFAN_M
 +	db SPRITE_LASS
-+	db SPRITE_BUENA
++	db SPRITE_BEAUTY
 +	db SPRITE_SWIMMER_GIRL
 +	db SPRITE_SAILOR
 +	db SPRITE_POKEFAN_F
@@ -416,7 +416,7 @@ Now it works! These new sets are easier to define and debug than before. For exa
 	db SPRITE_OLIVINE_RIVAL; variable sprite: becomes SPRITE_RIVAL and SPRITE_SWIMMER_GUY
 	db SPRITE_POKEFAN_M
 	db SPRITE_LASS
-	db SPRITE_BUENA
+	db SPRITE_BEAUTY
 	db SPRITE_SWIMMER_GIRL
 	db SPRITE_SAILOR
 	db SPRITE_POKEFAN_F
