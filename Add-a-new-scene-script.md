@@ -10,7 +10,7 @@ This tutorial is for adding a scene event to a map. We'll be Using Azalea Gym as
 
 ## 1. Define SceneID in WRAM
 
-Azalea Town Doesn't have a SceneID yet, so we need to define it. Edit [wram.asm](../blob/master/wram.asm):
+Azalea Town Doesn't have a SceneID yet, so we need to define it. Edit [ram/wram.asm](../blob/master/ram/wram.asm):
 
 ```diff
 INCLUDE "constants.asm"
