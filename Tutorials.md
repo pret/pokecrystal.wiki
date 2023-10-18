@@ -207,7 +207,6 @@ Feel free to contribute one of these!
 - Features from other generations
     - Implement dynamic overhead+underfoot bridges
     - Trainer dialog and music change for their last Pokémon
-    - Items that act like overworld moves
     - Safari Game
     - Ghost and Silph Scope
     - Show quantity already in Pack in Marts
