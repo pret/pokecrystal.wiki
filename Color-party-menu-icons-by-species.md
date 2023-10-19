@@ -10,7 +10,8 @@
 5. [Load the correct icon palettes for species and shininess](#5-load-the-correct-icon-palettes-for-species-and-shininess)
 6. [Make the overworld Fly animation use the right palette](#6-make-the-overworld-fly-animation-use-the-right-palette)
 7. [Day care Pokémons use their custom palette](#7-day-care-pokémons-use-their-custom-palette)
-8. [Fix a bank overflow error](#8-fix-a-bank-overflow-error)
+8. [Make the Move Deleter's delete move menu display shiny palettes](#8-make-the-move-deleters-delete-move-menu-display-shiny-palettes)
+9. [Fix a bank overflow error](#9-fix-a-bank-overflow-error)
 
 
 ## 1. Define the eight icon palettes
@@ -722,8 +723,31 @@ Add the following code at the end of `LoadMapPals` in [engine/gfx/color.asm](../
 +	call FarCopyWRAM
 	ret
 ```
+## 8. Make the Move Deleter's delete move menu display shiny palettes
 
-## 8. Fix a bank overflow error
+Everything should be working now except for the Move Deleter's delete move menu. It will load the correct colors for unshiny Pokémon but will not show shiny colors (it may even show colors not even defined in this tutorial). Thankfully, this is an easy fix.
+
+Edit [engine/pokemon/mon_menu.asm](../blob/master/engine/pokemon/mon_menu.asm):
+
+```diff
+ChooseMoveToDelete:
+	ld hl, wOptions
+	ld a, [hl]
+	push af
+	set NO_TEXT_SCROLL, [hl]
+-	call LoadFontsBattleExtra
++	farcall LoadPartyMenuGFX
+	call .ChooseMoveToDelete
+	pop bc
+	ld a, b
+	ld [wOptions], a
+	push af
+	call ClearBGPalettes
+	pop af
+	ret
+```
+
+## 9. Fix a bank overflow error
 
 We're done implementing the new palettes, but probably we'll have this error when building the ROM:
 
