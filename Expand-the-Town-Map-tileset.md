@@ -20,21 +20,30 @@ First, edit [gfx/pokegear/town_map.png](../blob/master/gfx/pokegear/town_map.png
 
 You can then delete [gfx/pokegear/pokegear.png](../blob/master/gfx/pokegear/pokegear.png).
 
-Then edit [main.asm](../blob/master/main.asm):
+Then edit [gfx/misc.asm](../blob/master/gfx/misc.asm):
 
 ```diff
- SECTION "bank77_2", ROMX
+SECTION "Unown Font", ROMX
 
- INCLUDE "engine/rtc/print_hours_mins.asm"
- INCLUDE "engine/events/diploma.asm"
- INCLUDE "engine/pokedex/pokedex_3.asm"
- INCLUDE "engine/events/catch_tutorial_input.asm"
- INCLUDE "engine/pokegear/townmap_convertlinebreakcharacters.asm"
+UnownFont::
+INCBIN "gfx/font/unown_font.2bpp"
+
+
+-SECTION "Pokégear GFX", ROMX
 -
--PokegearGFX:
+-PokegearGFX::
 -INCBIN "gfx/pokegear/pokegear.2bpp.lz"
--
- INCLUDE "engine/pokemon/european_mail.asm"
+```
+
+Edit [layout.link](../blob/master/layout.link):
+```diff
+ROMX $77
+	"Unown Font"
+	"Print Party"
+	"Tileset Data 7"
+	"bank77"
+-	"Pokégear GFX"
+	"European Mail"
 ```
 
 Edit the [Makefile](../blob/master/Makefile):
@@ -141,6 +150,7 @@ Then edit [gfx/pokegear/town_map_palette_map.asm](../blob/master/gfx/pokegear/to
  	townmappals EARTH,    EARTH,    BORDER,   EARTH,    EARTH,    BORDER,   BORDER,   BORDER
  	townmappals EARTH,    EARTH,    EARTH,    MOUNTAIN, MOUNTAIN, MOUNTAIN, BORDER,   BORDER
  	townmappals BORDER,   BORDER,   BORDER,   BORDER,   BORDER,   BORDER,   BORDER,   BORDER
+-; gfx/pokegear/pokegear.png
  	townmappals BORDER,   BORDER,   BORDER,   BORDER,   POI,      POI,      POI,      BORDER
  	townmappals BORDER,   BORDER,   BORDER,   BORDER,   BORDER,   BORDER,   BORDER,   BORDER
  	townmappals CITY,     CITY,     CITY,     CITY,     CITY,     CITY,     CITY,     CITY
