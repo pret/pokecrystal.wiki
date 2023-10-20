@@ -150,6 +150,7 @@ The dialogue of the script is taken from pokered's [/text/CinnabarLabFossilRoom.
 +	playsound SFX_CAUGHT_MON
 +	waitsfx
 +	waitbutton
++	writetext FossilScientistMonText
 +	givepoke AERODACTYL, 30
 +	closetext
 +	end
@@ -165,7 +166,7 @@ The dialogue of the script is taken from pokered's [/text/CinnabarLabFossilRoom.
 +	playsound SFX_CAUGHT_MON
 +	waitsfx
 +	waitbutton
-+	writetext FossilScientistKabutoText
++	writetext FossilScientistMonText
 +	givepoke KABUTO, 30
 +	closetext
 +	end
@@ -181,7 +182,7 @@ The dialogue of the script is taken from pokered's [/text/CinnabarLabFossilRoom.
 +	playsound SFX_CAUGHT_MON
 +	waitsfx
 +	waitbutton
-+	writetext FossilScientistOmanyteText
++	writetext FossilScientistMonText
 +	givepoke OMANYTE, 30
 +	closetext
 +	end
