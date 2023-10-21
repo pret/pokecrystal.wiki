@@ -62,7 +62,7 @@ Okay, let's add some code that hooks to the special we just added.
 We want our new NPC to face the player when spoken to, we need to show a text box because the first thing we're going to do in the actual meat of the process is show some text, and we also need to close that textbox when everything's done. We'll also be including a line to make that final textbox wait for a button press to close. Here's what we've added:
 
 ```diff
-+Trader: ; not from Crystal
++ Trader: ; not from Crystal
 + faceplayer
 + opentext
 + special trader
