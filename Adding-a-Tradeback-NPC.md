@@ -1,4 +1,4 @@
-## Contents
+Contents
 
 1. [Introduction](#1-introduction)
 2. [Define a New File to Be Imported](#2-define-a-new-file-to-be-imported)
