@@ -1,14 +1,21 @@
-Contents
+This tutorial explains how to add an NPC that the player can trade a Pokémon too and immediately back.
 
-1. [Introduction](#1-introduction)
+## Contents
+
+1. [Purpose of a Tradeback NPC](#1-purpose-of-a-tradeback-npc)
 2. [Define a New File to Be Imported](#2-define-a-new-file-to-be-imported)
 3. [Create a Special Routine](#3-create-a-special-routine)
+   - [Special Pointer](#special-pointer)
+   - [Special Routine](#special-routine)
 4. [Create a Tradeback NPC](#4-create-a-tradeback-npc)
+   - [Object Constant](#object-constant)
+   - [Object Script](#object-script)
+   - [Object Event](#object-event)
 5. [Create the Tradeback NPC Function](#5-create-the-tradeback-npc-function)
 
-## 1. Introduction
+## 1. Purpose of a Tradeback NPC
 
-The purpose of this tutorial is to add an NPC that the player can trade a Pokémon too and immediately back. This is to provide an alternative way for the player to evolve Pokémon who normally evolve after being traded (either by themselves or with an item) within a single game.
+This provides an alternative way for the player to evolve Pokémon who normally evolve after being traded (either by themselves or with an item) within a single game.
 
 Pokémon who evolve by trading:
 
@@ -49,6 +56,8 @@ INCLUDE "engine/events/mom_phone.asm"
 
 In this next section we will be adding a "special pointer" which will allow us to create a corresponding "special routine" that can be called with the "special" map script command.
 
+### Special Pointer
+
 Add a new special pointer for the Tradeback NPC to the bottom of the file. The comment is not needed if you don't want it, but it can be useful to keep track of what you've added to the game.
 
 Edit [data/events/special_pointers.asm](../blob/master/data/events/special_pointers.asm):
@@ -65,8 +74,7 @@ Edit [data/events/special_pointers.asm](../blob/master/data/events/special_point
 +	add_special TradebackNPC
 
 ```
-
-***
+### Special Routine
 
 The second part of this section is to create a "special routine" for the corresponding "special pointer" that we just created. This special routine will hook the NPC that we will make in the next section, to the file that we will make in the very last section.
 
@@ -99,6 +107,8 @@ Now we need to create the Tradeback NPC object who can actually perform the trad
 
 Choose a map that you want your Tradeback NPC to appear in, and open the .asm file for that map. In this example, We will use Elm's Lab as it is an easy starting location for testing, but you can put the NPC anywhere you like.
 
+### Object Constant
+
 First we will add a new object constant for the Tradeback NPC (this is not necessary for this tutorial, but it is essential if you wish to control them outside of this script).
 
 Edit [maps/ElmsLab.asm](../blob/master/maps/ElmsLab.asm):
@@ -115,11 +125,11 @@ Edit [maps/ElmsLab.asm](../blob/master/maps/ElmsLab.asm):
 ```
 Keep this file open for the next step.
 
-***
+### Object Script
 
-Now we will add a script to control the Tradeback NPC's actions (scripts can be called from player interactions, other scripts and scenes). In this case the script will run when the player interacts with the Tradeback NPC).
+Now we will add an object script to control the Tradeback NPC's actions when you interact with them (scripts can also be called from player interactions, other scripts and scenes but that's beyond the scope of this tutorial).
 
-Firstly we will make a label for the Tradeback NPC to be attached to. Within that script we will have it perform the following commands:
+Firstly, we will make a label for the Tradeback NPC to be attached to. Within that script we will have it perform the following commands:
 
 1. Make the Tradeback NPC face the player.
 2. Show a text box.
@@ -155,7 +165,7 @@ ElmsLabTravelTip1:
 ```
 Keep this file open for the next step.
 
-***
+### Object Event
 
 The last thing we have to do in this section is create the NPC object itself. We will define their initial location, select their sprite, give them movement patterns (in this tutorial they are static and don't move), their color palette and more.
 
