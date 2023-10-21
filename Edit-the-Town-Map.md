@@ -31,6 +31,26 @@ You can view the palette with BGB's VRAM viewer again:
 
 ![Screenshot](screenshots/town-map-palette-vram.png)
 
+Do note that while only six palettes are ever loaded in vanilla Crystal, the other two slots can still be used. To take advantage of them, edit [engine/gfx/cgb_layouts.asm](../blob/master/engine/gfx/cgb_layouts.asm):
+
+```diff
+_CGB_PokegearPals:
+
+...
+
+.got_pals
+	ld hl, PokegearPals
+	ld de, wBGPals1
+-	ld bc, 6 palettes
++	ld bc, 8 palettes
+	ld a, BANK(wBGPals1)
+	call FarCopyWRAM
+	call ApplyPals
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ret
+```
+
 Anyway, [gfx/pokegear/town_map_palette_map.asm](../blob/master/gfx/pokegear/town_map_palette_map.asm) defines the correspondence between tiles and colors. For example, notice how the nine `MOUNTAIN` entries in that file correspond with the nine mountain tiles in [gfx/pokegear/town_map.png](../blob/master/gfx/pokegear/town_map.png).
 
 
