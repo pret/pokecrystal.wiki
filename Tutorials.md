@@ -147,6 +147,7 @@ Tutorials may use diff syntax to show edits:
 - [Add spinner tiles from Generation I Rocket Hideout](Add-spinner-tiles-from-Generation-I-Rocket-Hideout)
 - [Grant Grass-type Pokémon immunity to Powder/Spore-based moves](Grant-Grass-type-Pokémon-immunity-to-Powder-Spore-based-moves)
 - [Add Hail as a new weather condition](Add-Hail-as-a-new-weather-condition)
+- [Allow tall grass in forests](Allow-tall-grass-in-forests)
 - [Battle Autoprompts](Battle-Autoprompts)
 - [SWSH Friendship Endure](SWSH-Friendship-Endure)
 - [Replace the Freeze status with Frostbite](Replace-the-Freeze-status-with-Frostbite)
