@@ -217,7 +217,6 @@ Feel free to contribute one of these!
     - Move reminder
 - Gameplay tweaks
     - Bill calls to switch boxes when one is full
-    - Let Pokémon use HM moves just by being compatible with them (from [Coral](https://hax.iimarckus.org/post/45725/))
     - Nuzlocke mode (an in-game enforced [Nuzlocke Challenge](https://bulbapedia.bulbagarden.net/wiki/Nuzlocke_Challenge))
     - Show metric units
 - Code tweaks
