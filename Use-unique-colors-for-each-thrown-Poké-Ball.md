@@ -4,6 +4,8 @@ This tutorial will add unique colors for each type of Ball, although they'll all
 
 (The code for this feature was adapted from [Sour Crystal](https://github.com/SoupPotato/Sourcrystal/).)
 
+Note: For older versions of the pokecrystal disassembly, the 'BATTLE_ANIM_GFX_POKE_BALL' AnimObjGFX index was 'ANIM_GFX_POKE_BALL'. It was changed on Sep 18, 2023.
+
 
 ## Contents
 
@@ -114,7 +116,7 @@ Edit [engine/battle_anims/helpers.asm](../blob/master/engine/battle_anims/helper
 ```diff
  LoadBattleAnimGFX:
  	push hl
-+	cp ANIM_GFX_POKE_BALL
++	cp BATTLE_ANIM_GFX_POKE_BALL
 +	call z, .LoadBallPalette
  	ld l, a
  	ld h, 0
@@ -177,13 +179,13 @@ Edit [engine/battle_anims/helpers.asm](../blob/master/engine/battle_anims/helper
 +	pop af
 +	ld [rSVBK], a
 +	; restore the graphics index to be loaded
-+	ld a, ANIM_GFX_POKE_BALL
++	ld a, BATTLE_ANIM_GFX_POKE_BALL
 +	ret
 +
 +INCLUDE "data/battle_anims/ball_colors.asm"
 ```
 
-`LoadBattleAnimGFX` is called with an `ANIM_GFX_*` constant in `a`; it loads the appropriate graphics for that constant in preparation for animating the move. If we inspect [data/moves/animations.asm](../blob/master/data/moves/animations.asm), we can see that `ANIM_GFX_POKE_BALL` is used for throwing Poké Balls, and only for throwing Poké Balls; so if we know it's being loaded, that's the right time to load our unique colors too.
+`LoadBattleAnimGFX` is called with an `BATTLE_ANIM_GFX_*` constant in `a`; it loads the appropriate graphics for that constant in preparation for animating the move. If we inspect [data/moves/animations.asm](../blob/master/data/moves/animations.asm), we can see that `BATTLE_ANIM_GFX_POKE_BALL` is used for throwing Poké Balls, and only for throwing Poké Balls; so if we know it's being loaded, that's the right time to load our unique colors too.
 
 Now we can see the unique colors in action:
 
