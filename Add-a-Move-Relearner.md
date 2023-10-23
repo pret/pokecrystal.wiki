@@ -537,7 +537,7 @@ https://github.com/TwitchPlaysPokemon/tppcrystal251pub/blob/public/event/move_re
 
 The original also had non-vanilla feature accommodations like Physical-Special split and additional types. Segueing into types, if your project makes alteration to types, like adding Fairy or making Ghost Special and Dark Physical, or other common edits, you will need to modify type names under `.Types` to align with what you have in `data/types/names.asm`.
 
-## 2. Integration in game files
+## 2. Integration into game files
 First, we will need to instruct the game to include this new file. Open `main.asm` and make the following edit.
 ```diff
 SECTION "bankB", ROMX
