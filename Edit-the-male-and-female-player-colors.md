@@ -2,6 +2,8 @@ The male player, Chris, is red, and the female player, Kris, is blue. This affec
 
 As an example, we'll be making Chris gold (with a brown overworld sprite) and Kris teal (with a green overworld sprite).
 
+Note: For older versions of the pokecrystal disassembly, please check the file history of this tutorial for changes as many changes have occurred since the creation of this tutorial.
+
 
 ## Contents
 
@@ -147,27 +149,27 @@ There are various parts of the game which *look* like they're using standard ove
 Edit [constants/sprite_anim_constants.asm](../blob/master/constants/sprite_anim_constants.asm):
 
 ```diff
- ; SpriteAnimSeqData indexes (see data/sprite_anims/sequences.asm)
- 	const_def
- 	const SPRITE_ANIM_INDEX_PARTY_MON                ; 00
+; SpriteAnimObjects indexes (see data/sprite_anims/objects.asm)
+	const_def
+	const SPRITE_ANIM_OBJ_PARTY_MON                 ; 00
  	...
- 	const SPRITE_ANIM_INDEX_RED_WALK                 ; 0a
+	const SPRITE_ANIM_OBJ_RED_WALK                  ; 0a
  	...
--	const SPRITE_ANIM_INDEX_MAGNET_TRAIN_RED         ; 15
-+	const SPRITE_ANIM_INDEX_MAGNET_TRAIN_BROWN       ; 15
+-	const SPRITE_ANIM_OBJ_MAGNET_TRAIN_RED          ; 15
++	const SPRITE_ANIM_OBJ_MAGNET_TRAIN_BROWN        ; 15
  	...
--	const SPRITE_ANIM_INDEX_BLUE_WALK                ; 1e
-+	const SPRITE_ANIM_INDEX_GREEN_WALK               ; 1e
--	const SPRITE_ANIM_INDEX_MAGNET_TRAIN_BLUE        ; 1f
-+	const SPRITE_ANIM_INDEX_MAGNET_TRAIN_GREEN       ; 1f
+-	const SPRITE_ANIM_OBJ_BLUE_WALK                 ; 1e
++	const SPRITE_ANIM_OBJ_GREEN_WALK                ; 1e
+-	const SPRITE_ANIM_OBJ_MAGNET_TRAIN_BLUE         ; 1f
++	const SPRITE_ANIM_OBJ_MAGNET_TRAIN_GREEN        ; 1f
  	...
- 	const SPRITE_ANIM_INDEX_CELEBI                   ; 2c
-+	const SPRITE_ANIM_INDEX_BROWN_WALK
-NUM_SPRITE_ANIM_INDEXES EQU const_value
+ 	const SPRITE_ANIM_OBJ_CELEBI                    ; 2c
++	const SPRITE_ANIM_OBJ_BROWN_WALK
+DEF NUM_SPRITE_ANIM_OBJS EQU const_value
 ```
 
 ```diff
- ; SpriteAnimFrameData indexes (see data/sprite_anims/framesets.asm)
+; SpriteAnimFrameData indexes (see data/sprite_anims/framesets.asm)
  	const_def
  	const SPRITE_ANIM_FRAMESET_00                       ; 00
  	...
@@ -212,7 +214,7 @@ NUM_SPRITE_ANIM_FRAMESETS EQU const_value
 NUM_SPRITE_ANIM_OAMSETS EQU const_value
 ```
 
-As we'll see next, the `SpriteAnimSeqData` entries refer to `SpriteAnimFrameData` entries, the `SpriteAnimFrameData` entries refer to `SpriteAnimOAMData` entries, and finally the `SpriteAnimOAMData` declare the actual colors that get used.
+As we'll see next, the `SpriteAnimObjects` entries refer to `SpriteAnimFrameData` entries, the `SpriteAnimFrameData` entries refer to `SpriteAnimOAMData` entries, and finally the `SpriteAnimOAMData` declare the actual colors that get used.
 
 Notice that we simply rename the `BLUE` constants to `GREEN`, but have to add some new ones for `BROWN` instead of renaming everything `RED`. This is because the `BLUE` data was added just for Crystal version, and it's only used for Kris, but the `RED` data has certain uses besides for Chris.
 
@@ -221,35 +223,35 @@ Notice that we simply rename the `BLUE` constants to `GREEN`, but have to add so
 
 Now we'll edit the data files that correspond to those constants, as implied by the comments above each list.
 
-Edit [data/sprite_anims/sequences.asm](../blob/master/data/sprite_anims/sequences.asm):
+Edit [data/sprite_anims/objects.asm](../blob/master/data/sprite_anims/objects.asm):
 
 ```diff
- SpriteAnimSeqData:
- ; entries correspond to SPRITE_ANIM_INDEX_* constants
-	table_width 3, SpriteAnimSeqData
- 	; frameset sequence, tile
- ; SPRITE_ANIM_INDEX_PARTY_MON
-	db SPRITE_ANIM_FRAMESET_PARTY_MON,                 SPRITE_ANIM_SEQ_PARTY_MON,                 SPRITE_ANIM_DICT_DEFAULT
+SpriteAnimObjects:
+; entries correspond to SPRITE_ANIM_OBJ_* constants (see constants/sprite_anim_constants.asm)
+	table_width 3, SpriteAnimObjects
+	; frameset, sequence, tile
+; SPRITE_ANIM_OBJ_PARTY_MON
+	db SPRITE_ANIM_FRAMESET_PARTY_MON,                 SPRITE_ANIM_FUNC_PARTY_MON,                 SPRITE_ANIM_DICT_DEFAULT
  	...
--; SPRITE_ANIM_INDEX_MAGNET_TRAIN_RED
--	db SPRITE_ANIM_FRAMESET_MAGNET_TRAIN_RED,          SPRITE_ANIM_SEQ_NULL,                      SPRITE_ANIM_DICT_DEFAULT
-+; SPRITE_ANIM_INDEX_MAGNET_TRAIN_BROWN
-+	db SPRITE_ANIM_FRAMESET_MAGNET_TRAIN_BROWN,        SPRITE_ANIM_SEQ_NULL,                      SPRITE_ANIM_DICT_DEFAULT
+-; SPRITE_ANIM_OBJ_MAGNET_TRAIN_RED
+-	db SPRITE_ANIM_FRAMESET_MAGNET_TRAIN_RED,          SPRITE_ANIM_FUNC_NULL,                      SPRITE_ANIM_DICT_DEFAULT
++; SPRITE_ANIM_OBJ_MAGNET_TRAIN_BROWN
++	db SPRITE_ANIM_FRAMESET_MAGNET_TRAIN_BROWN,        SPRITE_ANIM_FUNC_NULL,                      SPRITE_ANIM_DICT_DEFAULT
  	...
--; SPRITE_ANIM_INDEX_BLUE_WALK
--	db SPRITE_ANIM_FRAMESET_BLUE_WALK,                 SPRITE_ANIM_SEQ_NULL,                      SPRITE_ANIM_DICT_DEFAULT
-+; SPRITE_ANIM_INDEX_GREEN_WALK
-+	db SPRITE_ANIM_FRAMESET_GREEN_WALK,                SPRITE_ANIM_SEQ_NULL,                      SPRITE_ANIM_DICT_DEFAULT
--; SPRITE_ANIM_INDEX_MAGNET_TRAIN_BLUE
--	db SPRITE_ANIM_FRAMESET_MAGNET_TRAIN_BLUE,         SPRITE_ANIM_SEQ_NULL,                      SPRITE_ANIM_DICT_DEFAULT
-+; SPRITE_ANIM_INDEX_MAGNET_TRAIN_GREEN
-+	db SPRITE_ANIM_FRAMESET_MAGNET_TRAIN_GREEN,        SPRITE_ANIM_SEQ_NULL,                      SPRITE_ANIM_DICT_DEFAULT
+-; SPRITE_ANIM_OBJ_BLUE_WALK
+-	db SPRITE_ANIM_FRAMESET_BLUE_WALK,                 SPRITE_ANIM_FUNC_NULL,                      SPRITE_ANIM_DICT_DEFAULT
++; SPRITE_ANIM_OBJ_GREEN_WALK
++	db SPRITE_ANIM_FRAMESET_GREEN_WALK,                SPRITE_ANIM_FUNC_NULL,                      SPRITE_ANIM_DICT_DEFAULT
+-; SPRITE_ANIM_OBJ_MAGNET_TRAIN_BLUE
+-	db SPRITE_ANIM_FRAMESET_MAGNET_TRAIN_BLUE,         SPRITE_ANIM_FUNC_NULL,                      SPRITE_ANIM_DICT_DEFAULT
++; SPRITE_ANIM_OBJ_MAGNET_TRAIN_GREEN
++	db SPRITE_ANIM_FRAMESET_MAGNET_TRAIN_GREEN,        SPRITE_ANIM_FUNC_NULL,                      SPRITE_ANIM_DICT_DEFAULT
  	...
- ; SPRITE_ANIM_INDEX_CELEBI
-	db SPRITE_ANIM_FRAMESET_CELEBI_LEFT,               SPRITE_ANIM_SEQ_NULL,                      SPRITE_ANIM_DICT_DEFAULT
-+; SPRITE_ANIM_INDEX_BROWN_WALK
-+	db SPRITE_ANIM_FRAMESET_BROWN_WALK,                SPRITE_ANIM_SEQ_NULL,                      SPRITE_ANIM_DICT_DEFAULT
-	assert_table_length NUM_SPRITE_ANIM_INDEXES
+ ; SPRITE_ANIM_OBJ_CELEBI
+	db SPRITE_ANIM_FRAMESET_CELEBI_LEFT,               SPRITE_ANIM_FUNC_NULL,                      SPRITE_ANIM_DICT_DEFAULT
++; SPRITE_ANIM_OBJ_BROWN_WALK
++	db SPRITE_ANIM_FRAMESET_BROWN_WALK,                SPRITE_ANIM_FUNC_NULL,                      SPRITE_ANIM_DICT_DEFAULT
+	assert_table_length NUM_SPRITE_ANIM_OBJS
 ```
 
 Edit [data/sprite_anims/framesets.asm](../blob/master/data/sprite_anims/framesets.asm):
@@ -277,80 +279,85 @@ Edit [data/sprite_anims/framesets.asm](../blob/master/data/sprite_anims/frameset
 
 ```diff
 -.Frameset_BlueWalk:
--	frame SPRITE_ANIM_OAMSET_BLUE_WALK_1,  8
--	frame SPRITE_ANIM_OAMSET_BLUE_WALK_2,  8
--	frame SPRITE_ANIM_OAMSET_BLUE_WALK_1,  8
--	frame SPRITE_ANIM_OAMSET_BLUE_WALK_2,  8, OAM_X_FLIP
+-	oamframe SPRITE_ANIM_OAMSET_BLUE_WALK_1,  8
+-	oamframe SPRITE_ANIM_OAMSET_BLUE_WALK_2,  8
+-	oamframe SPRITE_ANIM_OAMSET_BLUE_WALK_1,  8
+-	oamframe SPRITE_ANIM_OAMSET_BLUE_WALK_2,  8, OAM_X_FLIP
 +.Frameset_GreenWalk:
-+	frame SPRITE_ANIM_OAMSET_GREEN_WALK_1,  8
-+	frame SPRITE_ANIM_OAMSET_GREEN_WALK_2,  8
-+	frame SPRITE_ANIM_OAMSET_GREEN_WALK_1,  8
-+	frame SPRITE_ANIM_OAMSET_GREEN_WALK_2,  8, OAM_X_FLIP
- 	dorestart
++	oamframe SPRITE_ANIM_OAMSET_GREEN_WALK_1,  8
++	oamframe SPRITE_ANIM_OAMSET_GREEN_WALK_2,  8
++	oamframe SPRITE_ANIM_OAMSET_GREEN_WALK_1,  8
++	oamframe SPRITE_ANIM_OAMSET_GREEN_WALK_2,  8, OAM_X_FLIP
+ 	oamrestart
 
 -.Frameset_MagnetTrainBlue:
--	frame SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BLUE_1,  8
--	frame SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BLUE_2,  8
--	frame SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BLUE_1,  8
--	frame SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BLUE_2,  8, OAM_X_FLIP
+-	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BLUE_1,  8
+-	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BLUE_2,  8
+-	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BLUE_1,  8
+-	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BLUE_2,  8, OAM_X_FLIP
 +.Frameset_MagnetTrainGreen:
-+	frame SPRITE_ANIM_OAMSET_MAGNET_TRAIN_GREEN_1,  8
-+	frame SPRITE_ANIM_OAMSET_MAGNET_TRAIN_GREEN_2,  8
-+	frame SPRITE_ANIM_OAMSET_MAGNET_TRAIN_GREEN_1,  8
-+	frame SPRITE_ANIM_OAMSET_MAGNET_TRAIN_GREEN_2,  8, OAM_X_FLIP
- 	dorestart
++	oamframe  SPRITE_ANIM_OAMSET_MAGNET_TRAIN_GREEN_1,  8
++	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_GREEN_2,  8
++	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_GREEN_1,  8
++	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_GREEN_2,  8, OAM_X_FLIP
+ 	oamrestart
 ```
 
 ```diff
 -.Frameset_MagnetTrainRed:
--	frame SPRITE_ANIM_OAMSET_MAGNET_TRAIN_RED_1,  8
--	frame SPRITE_ANIM_OAMSET_MAGNET_TRAIN_RED_2,  8
--	frame SPRITE_ANIM_OAMSET_MAGNET_TRAIN_RED_1,  8
--	frame SPRITE_ANIM_OAMSET_MAGNET_TRAIN_RED_2,  8, OAM_X_FLIP
+-	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_RED_1,  8
+-	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_RED_2,  8
+-	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_RED_1,  8
+-	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_RED_2,  8, OAM_X_FLIP
 +.Frameset_MagnetTrainBrown:
-+	frame SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BROWN_1,  8
-+	frame SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BROWN_2,  8
-+	frame SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BROWN_1,  8
-+	frame SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BROWN_2,  8, OAM_X_FLIP
- 	dorestart
++	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BROWN_1,  8
++	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BROWN_2,  8
++	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BROWN_1,  8
++	oamframe SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BROWN_2,  8, OAM_X_FLIP
+ 	oamrestart
 ```
 
 ```diff
 +.Frameset_BrownWalk:
-+	frame SPRITE_ANIM_OAMSET_BROWN_WALK_1,  8
-+	frame SPRITE_ANIM_OAMSET_BROWN_WALK_2,  8
-+	frame SPRITE_ANIM_OAMSET_BROWN_WALK_1,  8
-+	frame SPRITE_ANIM_OAMSET_BROWN_WALK_2,  8, OAM_X_FLIP
-+	dorestart
++	oamframe SPRITE_ANIM_OAMSET_BROWN_WALK_1,  8
++	oamframe SPRITE_ANIM_OAMSET_BROWN_WALK_2,  8
++	oamframe SPRITE_ANIM_OAMSET_BROWN_WALK_1,  8
++	oamframe SPRITE_ANIM_OAMSET_BROWN_WALK_2,  8, OAM_X_FLIP
++	oamrestart
 ```
 
 And edit [data/sprite_anims/oam.asm](../blob/master/data/sprite_anims/oam.asm):
 
 ```diff
- SpriteAnimOAMData:
- ; entries correspond to SPRITE_ANIM_OAMSET_* constants
+MACRO spriteanimoam
+; vtile offset, data pointer
+	db \1
+	dw \2
+ENDM
+
+SpriteAnimOAMData:
+; entries correspond to SPRITE_ANIM_OAMSET_* constants (see constants/sprite_anim_constants.asm)
 	table_width 3, SpriteAnimOAMData
- 	; vtile offset, data pointer
- 	dbw $00, .OAMData_RedWalk                  ; SPRITE_ANIM_OAMSET_RED_WALK_1
- 	dbw $04, .OAMData_RedWalk                  ; SPRITE_ANIM_OAMSET_RED_WALK_2
+ 	spriteanimoam $00, .OAMData_RedWalk                  ; SPRITE_ANIM_OAMSET_RED_WALK_1
+ 	spriteanimoam $04, .OAMData_RedWalk                  ; SPRITE_ANIM_OAMSET_RED_WALK_2
  	...
--	dbw $00, .OAMData_MagnetTrainRed           ; SPRITE_ANIM_OAMSET_MAGNET_TRAIN_RED_1
--	dbw $04, .OAMData_MagnetTrainRed           ; SPRITE_ANIM_OAMSET_MAGNET_TRAIN_RED_2
-+	dbw $00, .OAMData_MagnetTrainBrown         ; SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BROWN_1
-+	dbw $04, .OAMData_MagnetTrainBrown         ; SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BROWN_2
+-	spriteanimoam $00, .OAMData_MagnetTrainRed           ; SPRITE_ANIM_OAMSET_MAGNET_TRAIN_RED_1
+-	spriteanimoam $04, .OAMData_MagnetTrainRed           ; SPRITE_ANIM_OAMSET_MAGNET_TRAIN_RED_2
++	spriteanimoam $00, .OAMData_MagnetTrainBrown         ; SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BROWN_1
++	spriteanimoam $04, .OAMData_MagnetTrainBrown         ; SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BROWN_2
  	...
--	dbw $00, .OAMData_BlueWalk                 ; SPRITE_ANIM_OAMSET_BLUE_WALK_1
--	dbw $04, .OAMData_BlueWalk                 ; SPRITE_ANIM_OAMSET_BLUE_WALK_2
-+	dbw $00, .OAMData_GreenWalk                ; SPRITE_ANIM_OAMSET_GREEN_WALK_1
-+	dbw $04, .OAMData_GreenWalk                ; SPRITE_ANIM_OAMSET_GREEN_WALK_2
--	dbw $00, .OAMData_MagnetTrainBlue          ; SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BLUE_1
--	dbw $04, .OAMData_MagnetTrainBlue          ; SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BLUE_2
-+	dbw $00, .OAMData_MagnetTrainGreen         ; SPRITE_ANIM_OAMSET_MAGNET_TRAIN_GREEN_1
-+	dbw $04, .OAMData_MagnetTrainGreen         ; SPRITE_ANIM_OAMSET_MAGNET_TRAIN_GREEN_2
+-	spriteanimoam $00, .OAMData_BlueWalk                 ; SPRITE_ANIM_OAMSET_BLUE_WALK_1
+-	spriteanimoam $04, .OAMData_BlueWalk                 ; SPRITE_ANIM_OAMSET_BLUE_WALK_2
++	spriteanimoam $00, .OAMData_GreenWalk                ; SPRITE_ANIM_OAMSET_GREEN_WALK_1
++	spriteanimoam $04, .OAMData_GreenWalk                ; SPRITE_ANIM_OAMSET_GREEN_WALK_2
+-	spriteanimoam $00, .OAMData_MagnetTrainBlue          ; SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BLUE_1
+-	spriteanimoam  $04, .OAMData_MagnetTrainBlue          ; SPRITE_ANIM_OAMSET_MAGNET_TRAIN_BLUE_2
++	spriteanimoam $00, .OAMData_MagnetTrainGreen         ; SPRITE_ANIM_OAMSET_MAGNET_TRAIN_GREEN_1
++	spriteanimoam $04, .OAMData_MagnetTrainGreen         ; SPRITE_ANIM_OAMSET_MAGNET_TRAIN_GREEN_2
  	...
- 	dbw $00, .OAMData_GameFreakLogo4_11        ; SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_11
-+	dbw $00, .OAMData_BrownWalk                ; SPRITE_ANIM_OAMSET_BROWN_WALK_1
-+	dbw $04, .OAMData_BrownWalk                ; SPRITE_ANIM_OAMSET_BROWN_WALK_2
+ 	spriteanimoam $00, .OAMData_GameFreakLogo4_11        ; SPRITE_ANIM_OAMSET_GAMEFREAK_LOGO_11
++	spriteanimoam $00, .OAMData_BrownWalk                ; SPRITE_ANIM_OAMSET_BROWN_WALK_1
++	spriteanimoam $04, .OAMData_BrownWalk                ; SPRITE_ANIM_OAMSET_BROWN_WALK_2
 	assert_table_length NUM_SPRITE_ANIM_OAMSETS
 ```
 
@@ -410,8 +417,8 @@ Edit [engine/events/magnet_train.asm](../blob/master/engine/events/magnet_train.
  	ld d, (8 + 2) * TILE_WIDTH + 5
  	ld a, [wMagnetTrainPlayerSpriteInitX]
  	ld e, a
--	ld b, SPRITE_ANIM_INDEX_MAGNET_TRAIN_RED
-+	ld b, SPRITE_ANIM_INDEX_MAGNET_TRAIN_BROWN
+-	ld b, SPRITE_ANIM_OBJ_MAGNET_TRAIN_RED
++	ld b, SPRITE_ANIM_OBJ_MAGNET_TRAIN_BROWN
  	ldh a, [rSVBK]
  	push af
  	ld a, BANK(wPlayerGender)
@@ -419,8 +426,8 @@ Edit [engine/events/magnet_train.asm](../blob/master/engine/events/magnet_train.
  	ld a, [wPlayerGender]
  	bit PLAYERGENDER_FEMALE_F, a
  	jr z, .got_gender
--	ld b, SPRITE_ANIM_INDEX_MAGNET_TRAIN_BLUE
-+	ld b, SPRITE_ANIM_INDEX_MAGNET_TRAIN_GREEN
+-	ld b, SPRITE_ANIM_OBJ_MAGNET_TRAIN_BLUE
++	ld b, SPRITE_ANIM_OBJ_MAGNET_TRAIN_GREEN
 ```
 
 Edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm):
@@ -429,13 +436,13 @@ Edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm)
  PokegearMap_InitPlayerIcon:
  	push af
  	depixel 0, 0
--	ld b, SPRITE_ANIM_INDEX_RED_WALK
-+	ld b, SPRITE_ANIM_INDEX_BROWN_WALK
+-	ld b, SPRITE_ANIM_OBJ_RED_WALK
++	ld b, SPRITE_ANIM_OBJ_BROWN_WALK
  	ld a, [wPlayerGender]
  	bit PLAYERGENDER_FEMALE_F, a
  	jr z, .got_gender
--	ld b, SPRITE_ANIM_INDEX_BLUE_WALK
-+	ld b, SPRITE_ANIM_INDEX_GREEN_WALK
+-	ld b, SPRITE_ANIM_OBJ_BLUE_WALK
++	ld b, SPRITE_ANIM_OBJ_GREEN_WALK
  .got_gender
  	...
 ```
@@ -466,13 +473,13 @@ Edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm)
  	...
  ; Animation/palette
  	depixel 0, 0
--	ld b, SPRITE_ANIM_INDEX_RED_WALK ; Male
-+	ld b, SPRITE_ANIM_INDEX_BROWN_WALK ; Male
+-	ld b, SPRITE_ANIM_OBJ_RED_WALK ; Male
++	ld b, SPRITE_ANIM_OBJ_BROWN_WALK ; Male
  	ld a, [wPlayerGender]
  	bit PLAYERGENDER_FEMALE_F, a
  	jr z, .got_gender
--	ld b, SPRITE_ANIM_INDEX_BLUE_WALK ; Female
-+	ld b, SPRITE_ANIM_INDEX_GREEN_WALK ; Female
+-	ld b, SPRITE_ANIM_OBJ_BLUE_WALK ; Female
++	ld b, SPRITE_ANIM_OBJ_GREEN_WALK ; Female
  .got_gender
  	...
 ```
@@ -482,14 +489,14 @@ Edit [engine/menus/naming_screen.asm](../blob/master/engine/menus/naming_screen.
 ```diff
  .LoadSprite:
  	...
- 	ld b, SPRITE_ANIM_INDEX_RED_WALK
+ 	ld b, SPRITE_ANIM_OBJ_RED_WALK
 +	ld a, d
 +	cp HIGH(ChrisSpriteGFX)
 +	jr nz, .not_chris
 +	ld a, e
 +	cp LOW(ChrisSpriteGFX)
 +	jr nz, .not_chris
-+	ld b, SPRITE_ANIM_INDEX_BROWN_WALK
++	ld b, SPRITE_ANIM_OBJ_BROWN_WALK
 +	jr .not_kris
 +.not_chris
  	ld a, d
@@ -498,8 +505,8 @@ Edit [engine/menus/naming_screen.asm](../blob/master/engine/menus/naming_screen.
  	ld a, e
  	cp LOW(KrisSpriteGFX)
  	jr nz, .not_kris
--	ld b, SPRITE_ANIM_INDEX_BLUE_WALK
-+	ld b, SPRITE_ANIM_INDEX_GREEN_WALK
+-	ld b, SPRITE_ANIM_OBJ_BLUE_WALK
++	ld b, SPRITE_ANIM_OBJ_GREEN_WALK
  .not_kris
  	ld a, b
  	depixel 4, 4, 4, 0
@@ -507,7 +514,7 @@ Edit [engine/menus/naming_screen.asm](../blob/master/engine/menus/naming_screen.
  	ret
 ```
 
-Notice how the naming screen does not simply change `SPRITE_ANIM_INDEX_RED_WALK` to `SPRITE_ANIM_INDEX_BROWN_WALK`; it only does so if the current sprite is using `ChrisSpriteGFX`. That's because the default `SPRITE_ANIM_INDEX_RED_WALK` also gets used for naming other things, including your rival, your Pokémon, and Bill's PC boxes.
+Notice how the naming screen does not simply change `SPRITE_ANIM_OBJ_RED_WALK` to `SPRITE_ANIM_OBJ_BROWN_WALK`; it only does so if the current sprite is using `ChrisSpriteGFX`. That's because the default `SPRITE_ANIM_OBJ_RED_WALK` also gets used for naming other things, including your rival, your Pokémon, and Bill's PC boxes.
 
 
 ## 6. Sync the Pokégear and overworld palettes
@@ -581,7 +588,7 @@ Edit [constants/trainer_constants.asm](../blob/master/constants/trainer_constant
  	const PHONECONTACT_BUENA
 NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 
--KRIS EQU __trainer_class__
+-DEF KRIS EQU __trainer_class__
  	trainerclass FALKNER ; 1
  	const FALKNER1
 
@@ -590,7 +597,7 @@ NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
  	trainerclass MYSTICALMAN ; 43
  	const EUSINE
 
-+KRIS EQU __trainer_class__
++DEF KRIS EQU __trainer_class__
  NUM_TRAINER_CLASSES EQU __trainer_class__ - 1
 ```
 
@@ -606,7 +613,7 @@ Create **gfx/player/chris.pal**:
 +	RGB 22, 15, 00
 ```
 
-And create **gfx/player/kris/pal**:
+And create **gfx/player/kris.pal**:
 
 ```diff
 +	RGB 30, 22, 17
