@@ -139,7 +139,7 @@ Edit [engine/overworld/map_setup.asm](../blob/master/engine/overworld/map_setup.
 -	jr z, .no_biking
 ```
 
-Edit [engine\events\overworld.asm](../blob/master/engine\events\overworld.asm):
+Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 
 ```diff
 .CheckCanDig:
