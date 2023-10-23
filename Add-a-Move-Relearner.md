@@ -22,10 +22,10 @@ MoveRelearner:
 	call YesNoBox
 	jp c, .cancel
 	ld hl, .cost_to_relearn
-	ld de, $ffc3
+	ld de, hMoneyTemp
 	ld bc, 3
 	call CopyBytes
-	ld bc, $ffc3
+	ld bc, hMoneyTemp
 	ld de, wMoney
 	farcall CompareMoney
 	jp c, .not_enough_money
@@ -66,10 +66,10 @@ MoveRelearner:
 	and a
 	jr z, .skip_learn
 	ld hl, .cost_to_relearn
-	ld de, $ffc3
+	ld de, hMoneyTemp
 	ld bc, 3
 	call CopyBytes
-	ld bc, $ffc3
+	ld bc, hMoneyTemp
 	ld de, wMoney
 	farcall TakeMoney
 	ld de, SFX_TRANSACTION
@@ -260,12 +260,10 @@ ChooseMoveToLearn:
 	dw .menuData
 	db 1 ; default option
 
-
 .menuData:
 	db $30 ; pointers
 	db 5, 8 ; rows, columns
 	db 1 ; horizontal spacing
-	dba  wd002
 	dba .PrintMoveName
 	dba .PrintDetails
 	dba .PrintMoveDesc
@@ -296,8 +294,7 @@ ChooseMoveToLearn:
 	call GetFarByte
 	ld [wTempSpecies], a
 	; get move type
-	;and $3f
-	; 5 characters
+	; 6 characters
 	ld c, a
 	add a
 	add a
@@ -470,10 +467,10 @@ MoveRelearner:
 	call YesNoBox
 	jp c, .cancel
 -	ld hl, .cost_to_relearn
--	ld de, $ffc3
+-	ld de, hMoneyTemp
 -	ld bc, 3
 -	call CopyBytes
--	ld bc, $ffc3
+-	ld bc, hMoneyTemp
 -	ld de, wMoney
 -	farcall CompareMoney
 -	jp c, .not_enough_money
@@ -491,10 +488,10 @@ MoveRelearner:
 	and a
 	jr z, .skip_learn
 -	ld hl, .cost_to_relearn
--	ld de, $ffc3
+-	ld de, hMoneyTemp
 -	ld bc, 3
 -	call CopyBytes
--	ld bc, $ffc3
+-	ld bc, hMoneyTemp
 -	ld de, wMoney
 -	farcall TakeMoney
 -	ld de, SFX_TRANSACTION
