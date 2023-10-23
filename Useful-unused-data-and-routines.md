@@ -40,8 +40,10 @@ Just put that in a map event script and instead of a typical `setevent` command,
 
 From [constants/sprite_constants.asm](../blob/master/constants/sprite_constants.asm):
 
-- `SPRITE_UNUSED_GUY`: An old balding man with a moustache. Does not have walking frame graphics. Maybe the Safari Zone Warden?
+- `SPRITE_CAL`: The player's original spriteset from the SpaceWorld 1997 demos of *Gold and Silver*.
+- `SPRITE_UNUSED_GUY`: A generic old balding man with a moustache. Does not have walking frame graphics.
 - `SPRITE_OLD_LINK_RECEPTIONIST`: The Cable Club receptionist from RBY.
+- `SPRITE_PAPER`: The letter from RBY.
 
 Use them in [maps/\*.asm](../tree/master/maps/).
 
