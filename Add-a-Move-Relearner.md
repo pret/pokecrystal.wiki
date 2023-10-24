@@ -123,7 +123,7 @@ GetRelearnableMoves:
 
 	ld b, 0
 	ld de, wd002 + 1
-; based on GetEggMove in engine/breeding/egg.asm ; this file has since changed location and name.
+; based on GetEggMove in engine/pokemon/breeding.asm 
 	ld a, [wCurPartySpecies]
 	dec a
 	push bc
@@ -233,11 +233,10 @@ ChooseMoveToLearn:
 	call FadeToMenu
 	farcall BlankScreen
 	call UpdateSprites
-	ld hl, .MenuDataHeader
+	ld hl, .MenuHeader
 	call CopyMenuHeader
 	xor a
 	ld [wMenuCursorPosition], a
-	ld a, 1
 	ld [wMenuScrollPosition], a
 	call ScrollingMenu
 	call SpeechTextbox
@@ -253,17 +252,16 @@ ChooseMoveToLearn:
 	scf
 	ret
 
-.MenuDataHeader: 
-	db $40 ; flags
-	db 01, 01 ; start coords
-	db 11, 19 ; end coords
-	dw .menuData
+.MenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 1, 1, SCREEN_WIDTH - 1, 11
+	dw .MenuData
 	db 1 ; default option
 
-.menuData:
-	db $30 ; pointers
+.MenuData:
+	db SCROLLINGMENU_DISPLAY_ARROWS | SCROLLINGMENU_ENABLE_FUNCTION3 ; item format
 	db 5, 8 ; rows, columns
-	db 1 ; horizontal spacing
+	db SCROLLINGMENU_ITEMS_NORMAL ; horizontal spacing
 	dba  wd002
 	dba .PrintMoveName
 	dba .PrintDetails
@@ -296,12 +294,11 @@ ChooseMoveToLearn:
 	ld [wTempSpecies], a
 	; get move type
 	; 6 characters
-	ld c, a
-	add a
-	add a
-	add c
-	add c
-	add c
+	ld c, a ;character width loaded into c
+	add a ;double a (two characters)
+	add c ;add c to a (three charaters)
+	add a ;double a (six characters)
+	add c ;add c to a (seven charaters, needed for blank space at the end)
 	ld c, a
 	ld b, 0
 	ld hl, .Types
