@@ -1843,12 +1843,12 @@ Here is an example of a trainer with 3 random starters in their team:
  RandomPartyLists::
     ; RANDOMLIST_0
     db 6
-    db BULBASAUR,  10, $fe
-    db CHARMANDER, 10, $fe
-    db SQUIRTLE,   10, $fe
-    db CHIKORITA,  10, $fe
-    db CYNDAQUIL,  10, $fe
-    db TOTODILE,   10, $fe
+    db 10, BULBASAUR,  $fe
+    db 10, CHARMANDER, $fe
+    db 10, SQUIRTLE,   $fe
+    db 10, CHIKORITA,  $fe
+    db 10, CYNDAQUIL,  $fe
+    db 10, TOTODILE,   $fe
     db -1 ; end
 ```
 
