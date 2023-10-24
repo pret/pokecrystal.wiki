@@ -264,6 +264,7 @@ ChooseMoveToLearn:
 	db $30 ; pointers
 	db 5, 8 ; rows, columns
 	db 1 ; horizontal spacing
+	dba  wd002
 	dba .PrintMoveName
 	dba .PrintDetails
 	dba .PrintMoveDesc
@@ -551,7 +552,7 @@ Next, we will need to be able to call the function in game. Locate the file `dat
 
 `add_special MoveRelearner`
 
-Lastly, the `MoveRelearner::` script calls out for data in `data/pokemon/evos_attacks_pointers.asm`. In order for it to be able to see it, you will need to make the following change to that file.
+Lastly, the `MoveRelearner::` script calls out for data in `data/pokemon/evos_attacks.asm`. In order for it to be able to see it, you will need to make the following change to that file.
 
 ```diff
 INCLUDE "data/pokemon/evos_attacks_pointers.asm"
