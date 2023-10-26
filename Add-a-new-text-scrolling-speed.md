@@ -14,18 +14,18 @@ This tutorial details how to add an additional text speed option to the options 
 Edit [constants/wram_constants.asm](../blob/master/constants/wram_constants.asm):
 
 ```diff
- ; wOptions:: ; cfcc
- TEXT_DELAY_MASK EQU %111
- 	const_def 4
- 	const NO_TEXT_SCROLL ; 4
- 	const STEREO         ; 5
- 	const BATTLE_SHIFT   ; 6
- 	const BATTLE_SCENE   ; 7
- 
-+TEXT_DELAY_NONE EQU %000 ; 0
- TEXT_DELAY_FAST EQU %001 ; 1
- TEXT_DELAY_MED  EQU %011 ; 3
- TEXT_DELAY_SLOW EQU %101 ; 5
+; wOptions1::
+DEF TEXT_DELAY_MASK EQU %111
+	const_def 4
+	const NO_TEXT_SCROLL ; 4
+	const STEREO         ; 5
+	const BATTLE_SHIFT   ; 6
+	const BATTLE_SCENE   ; 7
+
++DEF TEXT_DELAY_NONE EQU %000 ; 0
+DEF TEXT_DELAY_FAST EQU %001 ; 1
+DEF TEXT_DELAY_MED  EQU %011 ; 3
+DEF TEXT_DELAY_SLOW EQU %101 ; 5
 ```
 
 As you can see we defined `TEXT_DELAY_NONE` as 0, which will print all characters with 0 frame delay.
