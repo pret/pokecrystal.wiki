@@ -21,14 +21,12 @@ Edit [constants/map_data_constants.asm](../blob/master/constants/map_data_consta
 +	const FOREST
 ```
 
-Edit [engine/battle/battle_transition.asm](../blob/master/engine/battle/battle_transition.asm):
+Edit [data/maps/maps.asm](../blob/master/data/maps/maps.asm):
 
 ```diff
-StartTrainerBattle_DetermineWhichAnimation:
-...
--	cp ENVIRONMENT_5
-+	cp FOREST
-	jr z, .cave
+;\2: tileset: a TILESET_* constant
+-;\3: environment: TOWN, ROUTE, INDOOR, CAVE, ENVIRONMENT_5, GATE, or DUNGEON
++;\3: environment: TOWN, ROUTE, INDOOR, CAVE, FOREST, GATE, or DUNGEON
 ```
 
 Edit [data/maps/environment_colors.asm](../blob/master/data/maps/environment_colors.asm):
@@ -48,6 +46,16 @@ Edit [data/maps/environment_colors.asm](../blob/master/data/maps/environment_col
 	db $18, $19, $1a, $1b, $1c, $1d, $1e, $1f ; dark
 ```
 
+Edit [engine/battle/battle_transition.asm](../blob/master/engine/battle/battle_transition.asm):
+
+```diff
+StartTrainerBattle_DetermineWhichAnimation:
+...
+-	cp ENVIRONMENT_5
++	cp FOREST
+	jr z, .cave
+```
+
 Edit [engine/gfx/sgb_layouts.asm](../blob/master/engine/gfx/sgb_layouts.asm):
 
 ```diff
@@ -64,14 +72,6 @@ Edit [engine/gfx/sgb_layouts.asm](../blob/master/engine/gfx/sgb_layouts.asm):
 +.forest
 	ld a, PREDEFPAL_VERMILION
 	ret
-```
-
-Edit [data/maps/maps.asm](../blob/master/data/maps/maps.asm):
-
-```diff
-;\2: tileset: a TILESET_* constant
--;\3: environment: TOWN, ROUTE, INDOOR, CAVE, ENVIRONMENT_5, GATE, or DUNGEON
-+;\3: environment: TOWN, ROUTE, INDOOR, CAVE, FOREST, GATE, or DUNGEON
 ```
 
 We'll be going back to the next two files later on this tutorial.
