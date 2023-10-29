@@ -49,7 +49,7 @@ SECTION "bank3F", ROMX
 INCLUDE "engine/tilesets/tileset_anims.asm"
 INCLUDE "engine/events/npc_trade.asm"
 INCLUDE "engine/events/mom_phone.asm"
-+INCLUDE "engine/events/tradeback_npc.asm" ; Tradeback NPC tutorial
++INCLUDE "engine/events/tradeback_npc.asm"
 ```
 
 ## 3. Create a Special Routine
@@ -70,7 +70,6 @@ Edit [data/events/special_pointers.asm](../blob/master/data/events/special_point
 	add_special InitialClearDSTFlag
 	add_special UnusedDummySpecial ; unused
 
-+; Tradeback NPC tutorial
 +	add_special TradebackNPC
 
 ```
@@ -95,7 +94,6 @@ TrainerHouse:
 	ld [wScriptVar], a
 	jp CloseSRAM
 
-+; Tradeback NPC tutorial
 +TradebackNPC:
 +	farcall TradebackGuy
 +	ret
@@ -121,7 +119,7 @@ Edit [maps/ElmsLab.asm](../blob/master/maps/ElmsLab.asm):
 	const ELMSLAB_POKE_BALL2
 	const ELMSLAB_POKE_BALL3
 	const ELMSLAB_OFFICER
-+	const ELMSLAB_TRADEBACKNPC ; Tradeback NPC tutorial
++	const ELMSLAB_TRADEBACKNPC
 ```
 Keep this file open for the next step.
 
@@ -151,7 +149,6 @@ Here's what it will look like:
 	closetext
 	end
 
-+; Tradeback NPC tutorial
 +TradebackNPCScript:
 +	faceplayer
 +	opentext
@@ -181,7 +178,7 @@ For the purposes of this tutorial, we will duplicate Professor Elm's NPC type an
 	object_event  7,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TotodilePokeBallScript, EVENT_TOTODILE_POKEBALL_IN_ELMS_LAB
 	object_event  8,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ChikoritaPokeBallScript, EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB
 	object_event  5,  3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CopScript, EVENT_COP_IN_ELMS_LAB
-+	object_event  4,  1, SPRITE_RED, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TradebackNPCScript, -1 ; Tradeback NPC tutorial
++	object_event  4,  1, SPRITE_RED, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TradebackNPCScript, -1
 ```
 
 ## 5. Create the Tradeback NPC Function
