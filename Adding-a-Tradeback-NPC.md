@@ -308,7 +308,7 @@ TradeWithTradebackGuy:
 
 TradebackGuyText::
 	text "Hello there! I'm"
-	line "the Tradeback Guy."
+	line "the TRADEBACK GUY."
 
 	para "I can trade a"
 	line "#MON of your"
@@ -327,7 +327,7 @@ TradebackGuyCanceledText::
 	done
 
 TradebackGuyCompleteText::
-	text "And... Done!"
+	text "And… Done!"
 
 	para "I hope that"
 	line "was helpful!"
