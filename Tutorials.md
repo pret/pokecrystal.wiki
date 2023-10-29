@@ -26,7 +26,7 @@ Tutorials may use diff syntax to show edits:
 - [Tips and tricks](Tips-and-tricks)
 - [Useful unused data and routines](Useful-unused-data-and-routines)
 - [Discovering GameShark cheat codes](Discovering-GameShark-cheat-codes)
-- [Simplify the Clock Reset Procedure](simplify-the-clock-reset-procedure)
+- [Simplify the Clock Reset Procedure](Simplify-the-Clock-Reset-Procedure)
 
 
 ## How to add a new…
@@ -61,6 +61,7 @@ Tutorials may use diff syntax to show edits:
 - [Move Tutor and new tutor moves](Move-Tutor-and-Tutor-Moves)
 - [Phone contact](Add-a-new-phone-contact)
 - [NPC that gives you an item](Adding-an-NPC-that-gives-you-an-item)
+- [Move Relearner/Reminder](Add-a-Move-Relearner)
 
 
 ## How to edit the…
