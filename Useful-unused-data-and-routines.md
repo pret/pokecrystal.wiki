@@ -13,6 +13,7 @@ This page is for pointing out unused data or routines that were left over in the
 - [Held item effects to prevent status conditions](#held-item-effects-to-prevent-status-conditions)
 - [Held item effects to raise stats mid-battle](#held-item-effects-to-raise-stats-mid-battle)
 - [Experience growth rates](#experience-growth-rates)
+- [Emotes](#emotes)
 - [NPCs that trade for a male Pokémon](#npcs-that-trade-for-a-male-pokémon)
 - [Move effect to defrost opponent and raise Attack](#move-effect-to-defrost-opponent-and-raise-attack)
 - [`unused_johto` tileset for beta towns and cities](#unused_johto-tileset-for-beta-towns-and-cities)
@@ -105,6 +106,15 @@ From [constants/pokemon_data_constants.asm](../blob/master/constants/pokemon_dat
 - `GROWTH_SLIGHTLY_SLOW`: Needs 949,930 experience to reach level 100.
 
 Use them in [data/pokemon/base_stats/\*.asm](../tree/master/data/pokemon/base_stats/).
+
+
+## Emotes
+
+From [constants/script_constants.asm](../blob/master/constants/script_constants.asm):
+
+- `EMOTE_*`: Along with the used `SHOCK`, `HEART`, `SHADOW`, `ROD`, `BOULDER_DUST`, and `GRASS_RUSTLE`, there are emotes from Yellow Version that are unused in GSC: `QUESTION`, `HAPPY`, `SAD` (a skull, not a frown), `BOLT`, `SLEEP`, and `FISH`.
+
+Use them in map scripts, etc.
 
 
 ## NPCs that trade for a male Pokémon
