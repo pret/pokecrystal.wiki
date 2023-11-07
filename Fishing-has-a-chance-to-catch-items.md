@@ -6,7 +6,7 @@ Adds a chance to catch items when you fail to catch a fish.
 
 ## Contents
 1. [Modifying the overworld functionality](#1-modifying-the-overworld-functionality)
-2. [Adding the rock item code](#2-adding-the-rock-item-code)
+2. [Adding the fishitem code](#2-adding-the-fish-item-code)
 3. [Adding support for more rods](#3-adding-support-for-more-rods)
 4. [Adding a fourth rod that only catches items](#4-adding-a-fourth-rod-that-only-catches-items)
 
