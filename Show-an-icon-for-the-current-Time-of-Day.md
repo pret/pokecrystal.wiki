@@ -7,6 +7,7 @@ This tutorial will also add an Icon in Battle to indicate the Time of Day. This 
 2. [Call Time Of Day Image](#2-call-time-of-day-image)
 3. [Finish calling the Time Of Day Images at the right time](#3-finish-calling-the-time-of-day-images-at-the-right-time)
 4. [Clear the Icon sprite when we don't need it](#4-clear-the-icon-sprite-when-we-don't-need-it)
+5. [Refit the Contest Battle Menu](#5-refit-the-contest-battle-menu)
 
 ## 1. Add the code to display the sprites
 NOTE: If you've already added the Weather Icon, skip Step 1 and go to Step 2.
@@ -216,6 +217,7 @@ Find `.Cancel`:
 	jp BattleMenu
 ```
 
+
 ## 4. Clear the Icon sprite when we don't need it.
 
 Find `BattleMenu_Fight:`
@@ -250,4 +252,57 @@ BattleMenu_Run:
 	jp BattleMenu
 ```
 
-And "Voila!", now a Time of Day Icon will appear in battle on your normal fight menu, and won't interfere with the weather icon tutorial that displays it's icon on your moves menu.
+Now find `BattleMenu_Pack:`, go down to `.contest`. This will clear the Time of Day Icon when using a Park Ball in the Bug-Catching Contest.
+
+```diff
+.contest
++    call ClearSprites
+	ld a, PARK_BALL
+	ld [wCurItem], a
+	call DoItemEffect
+```
+
+And "Voila!", now a Time of Day Icon will appear in battle on your normal fight menu, and won't interfere with the weather icon tutorial that displays it's icon on your moves menu. 
+
+However, now that we're talking about the Bug-Catching contest, the icon display doesn't really fit correctly, so let's make some changes in the next step.
+
+## 5. Refit the Contest Battle Menu
+
+Edit [engine/battle/menu.asm](../blob/master/engine/battle/menu.asm). This refit will provide visual consistency with the usual battle menu + time/weather icons. 
+
+Due to limited character space, I have shortened "PARKBALL" to "BALL". If POKéMON gets shortened to "PKMN" in the battle menu, then why would "PARKBALLx20" be so cumbersome? It just barely fits in the original since it lacks a time/weather icon, but sacrifices have to be made for aesthetic appeal. 
+
+
+```diff
+ContestBattleMenuHeader:
+	db MENU_BACKUP_TILES ; flags
++	menu_coords 4, 12, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
+-	menu_coords 2, 12, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
+	dw .MenuData
+	db 1 ; default option
+
+.MenuData:
+	db STATICMENU_CURSOR | STATICMENU_DISABLE_B ; flags
+	dn 2, 2 ; rows, columns
++	db 9 ; spacing
+-	db 12 ; spacing
+	dba .Text
+	dba .PrintParkBallsRemaining
+
+.Text:
+	db "FIGHT@"
+	db "<PKMN>@"
++	db "BALL×  @"
+-	db "PARKBALL×  @"
+	db "RUN@"
+
+.PrintParkBallsRemaining:
++	hlcoord 11, 16
+-	hlcoord 13, 16
+	ld de, wParkBallsRemaining
+	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
+	call PrintNum
+	ret
+```
+
+Now you should be all done! Obviously if you make any custom battle menus outside of the usual types of normal/tutorial/contest, you'll have to make it all fit again, but for the battle types available in the base game, this should work.
