@@ -78,7 +78,7 @@ Script_NotEvenANibble2:
 +	done
 ```
 
-These changes stop the `Script_NotEvenANibble` from ending if it doesn't find a Pokémon, jumping to `.no_battle` in that case, and then calling `FishItemEncounter` to determine whether or not an item will be found under the rock. If no item is selected, the script will jump to `.no_item`, ending the script and giving the player nothing. Due to how some data is carried, we have to call FishItemEncounter twice so the player will not receive a bugged item, while not efficient it does make the success rate a bit more reasonable. To account for a situation where the first call is a "Yes" but the second is a "No", the line will snap.
+These changes stop the `Script_NotEvenANibble` from ending if it doesn't find a Pokémon, jumping to `.no_battle` in that case, and then calling `FishItemEncounter` to determine whether or not an item will be found. If no item is selected, the script will jump to `.no_item`, ending the script and giving the player nothing. Due to how some data is carried, we have to call FishItemEncounter twice so the player will not receive a bugged item, while not efficient it does make the success rate a bit more reasonable. To account for a situation where the first call is a "Yes" but the second is a "No", the line will snap.
 
 But `FishItemEncounter` has yet to be defined, so these changes on their own will not work.
 
@@ -122,9 +122,9 @@ We have to define `FishItemEncounter`, and a suitable place to put it would be i
 
 This bit is taken from the rock smash tutorial, and applies basically word for word here:
 For starters, `FishItemEncounter` will load the  `.FishItems` table into `hl`, and then call `Random`, which will load a random byte (i.e., a value between 0 and 255) in `a`. With this random value generated, it performs comparisons against the probabilities encoded in the `.FishItems` table, picking an item with the listed odds (out of 256: in the example, there's a 1 in 256 chance of getting a Max Revive, and a 64 in 256 (or 1 in 4) chance of getting a Pokeball).
-Since the probabilities in the table add up to less than 256, the `db -1` line at the end indicates the end of the table. If this line is reached, the function will load a 0 (which represents `NO_ITEM`), indicating that the rocks didn't contain an item. If this is the case, the `iffalse .no_item` line in the script will skip giving an item to the player. Otherwise, the selected item, which will have already been loaded into the script variable (`wScriptVar`) by the function, will be awarded to the player by the script.
+Since the probabilities in the table add up to less than 256, the `db -1` line at the end indicates the end of the table. If this line is reached, the function will load a 0 (which represents `NO_ITEM`), indicating that the cast didn't contain an item. If this is the case, the `iffalse .no_item` line in the script will skip giving an item to the player. Otherwise, the selected item, which will have already been loaded into the script variable (`wScriptVar`) by the function, will be awarded to the player by the script.
 
-And there you have it, the player can now find items within smashed rocks! You can add your own items and chances by editing the `.FishItems` table in `checkhiddenitems.asm`.
+And there you have it, the player can now find items while fishing! You can add your own items and chances by editing the `.FishItems` table in `checkhiddenitems.asm`.
 
 Note that the probabilities can only add up to 256 or less. (If they add up to 256 exactly, the final `db -1` is not needed, but it can be left in place just in case.) If they add up to more than 256, the last entries in the table will be inaccessible.
 
