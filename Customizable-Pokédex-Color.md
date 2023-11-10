@@ -11,7 +11,7 @@ Ever wanted the color of your Pokédex to be something besides red? This is rath
 
 ## 1. Create a new WRAM Byte
 
-Edit [wram.asm](../blob/master/wram.asm):
+Edit [ram/wram.asm](../blob/master/ram/wram.asm):
 
 ```diff
 
