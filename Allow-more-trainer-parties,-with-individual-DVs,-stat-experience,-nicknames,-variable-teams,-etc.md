@@ -1445,6 +1445,62 @@ Now the enemy trainer's team will vary depending on how many badges you have. A 
 - Each party can have its own actual type (normal, item, moves, etc.).
 - Each stage ends in $fe (except the last one ends in $ff) so you cannot use it for individual DV values (unless you change the delimiter's value, of course).
 
+If this effect is applied to a trainer that calls your on the PokeGear, it will cause them to refer to their Pokemon with inappropriate or glitched names. Depending on the variable you use, you will need to write handling in `RandomPhoneMon:` in [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmons.asm) to fix it. The following should fix the use case above.
+
+```diff
+	ld a, [wTrainerGroupBank]
+	call GetFarByte
+	inc hl
+; b = trainer type
+	ld b, a
+
++; TRAINERTYPE_VARIABLE increment trainer group.
++	bit TRAINERTYPE_VARIABLE_F, b
++	jr z, .no_variance
++	; get badge count in c
++	push hl
++	ld hl, wBadges
++	ld b, 2
++	call CountSetBits
++	pop hl
++	; Skip that many $fe delimiters
++.countbadges
++	ld a, c
++	and a
++	jr z, .lastincrement
++.find_delimiter ;Find delimiter then load next byte
++	ld a, [wTrainerGroupBank]
++	call GetFarByte
++	inc hl
++	cp $fe
++	jr nz, .find_delimiter
++	dec c
++	jr .countbadges
++.lastincrement
++	ld a, [wTrainerGroupBank]
++	call GetFarByte
++	inc hl
++	ld b, a
++.no_variance
+
+; c = mon length
+; All trainers use 2 bytes for level and species
+
+[...]
+
+.count_mon
+	inc e
+	add hl, bc
+	ld a, [wTrainerGroupBank]
+	call GetFarByte
++	cp $fe
++	jr z, .delimiter
+	cp -1
+	jr nz, .count_mon
++.delimiter
+	pop hl
+```
+
 ## 7. Add a trainer type flag for happiness
 
 Normally all enemy Pokémon have base happiness (70), including trainers, so in this step we'll be able to give trainer parties different happiness values for each Pokémon, so that one Pokémon can have max power Return and another max power Frustration. Let's edit [constants/trainer_data_constants.asm](../blob/master/constants/trainer_data_constants.asm) to add a new trainer type flag:
