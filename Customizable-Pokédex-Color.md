@@ -485,7 +485,7 @@ Now the `.MenuActionJumptable` is a copy of the same one used by the options scr
 	db   "<PK><MN> are listed"
 	next "alphabetically.@"
 
-+.Color
++.Color:
 +	db   "Change the color"
 +	next "of the border.@"
 
