@@ -98,7 +98,7 @@ Now we'll change up `RepelEffect` function a bit.
 
 The repel items used to load the number of steps in register `b` and check if there's a repel active by checking `wRepelEffect`; if it was zero then it would load the value of `b` into it, if not then it would print a text indicating a repel is still in effect. What we did here is rework it so that we only need to load either `0` or `1` into `wRepelEffect` to indicate whether it's active or not and print the appropriate message.
 
-Finally, go to [data/text/common_3.asm](../blob/data/text/common_3.asm) edit a proper message:
+Finally, go to [data/text/common_3.asm](../blob/master/data/text/common_3.asm) edit a proper message:
 
 ```diff
 -_RepelUsedEarlierIsStillInEffectText::
