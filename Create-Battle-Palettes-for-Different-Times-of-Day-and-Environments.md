@@ -746,7 +746,7 @@ Each color is stored in two pairs, gggrrrrr and 0bbbbbGG. Since we want to modif
 
 Now you have multiple battle palettes for night, day, and environments --  but it only applies to the upper battle section of the screen! The lower text boxes still appear with a normal palette. If you would rather the entire battle screen have the new night palette this can be easily achieved with the following changes. Ideally you will use this, as the default white palette for the text box doesn't apply to Move Info textboxes due to their appearance on different lines.
 
-Alter the file - [engine/cgb_layouts.asm](https://github.com/pret/pokecrystal/blob/master/engine/cgb_layouts.asm)
+Alter the file - [engine/gfx/cgb_layouts.asm](https://github.com/pret/pokecrystal/blob/master/engine/gfx/cgb_layouts.asm)
 
 ```diff
 _CGB_FinishBattleScreenLayout:
