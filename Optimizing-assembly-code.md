@@ -20,6 +20,7 @@ WikiTI's advice fully applies here:
 - [8-bit registers](#8-bit-registers)
   - [Set `a` to 0](#set-a-to-0)
   - [Increment or decrement `a`](#increment-or-decrement-a)
+  - [Multiply `a` by 2](#multiply-a-by-2)
   - [Invert the bits of `a`](#invert-the-bits-of-a)
   - [Rotate the bits of `a`](#rotate-the-bits-of-a)
   - [Load from HRAM to `a` or from `a` to HRAM](#load-from-hram-to-a-or-from-a-to-hram)
@@ -129,6 +130,21 @@ If you don't need to set the carry flag, then do this:
 
 ```asm
 	dec a ; 1 byte, 1 cycle
+```
+
+
+### Multiply `a` by 2
+
+Don't do this:
+
+```asm
+	sla a ; 2 bytes, 2 cycles
+```
+
+Instead, do this:
+
+```asm
+	add a ; 1 byte, 1 cycle
 ```
 
 
