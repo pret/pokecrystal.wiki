@@ -1,9 +1,10 @@
-Generation 2 treats Ilex Forest as a cave internally, meaning that the player will encounter wild Pokémon just by walking around. However, this means that you can't just add tall grass there, or in any other forest map one may wish to implement.
+Internally, Generation 2 treats Ilex Forest as a cave, meaning that the player will encounter wild Pokémon just by walking around. However, this means that you can't just add tall grass there, or in any other forest map one may wish to implement.
 
 ## Contents
 1. [Understanding environment types](#1-understanding-environment-types)
 2. [Rename the environment constant](#2-rename-the-environment-constant)
 3. [Finalize map permissions](#3-finalize-map-permissions)
+4. [Update field move blocks](#4-update-field-move-blocks)
 
 ## 1. Understanding environment types
 
@@ -167,6 +168,22 @@ Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 +	cp FOREST
 +	jr z, .ok
 	jr .nope
+```
+
+## 4. Update field move blocks
+
+We only have one thing left to take care of, which is allow tall grass to be hacked away using Cut.
+
+To do so, we'll have to edit the table which handles block replacements related to overworld field moves. Here, we'll assume you added the new tall grass block at ID ``$28``. That's the target block, which is followed by the one it will be replaced with (in this case, the regular grassy floor block).
+
+Edit [data/collision/field_move_blocks.asm](../blob/master/data/collision/field_move_blocks.asm):
+
+```diff
+.forest:
+; facing block, replacement block, animation
+	db $0f, $17, 0
++	db $28, $01, 1
+	db -1 ; end
 ```
 
 And there we go! Now you can have maps use the ``FOREST`` type, which lets the player use the bike, Dig, and Escape Ropes, but restricts the use of Fly.
