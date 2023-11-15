@@ -53,6 +53,7 @@ WikiTI's advice fully applies here:
   - [Load a constant into `[hl]`](#load-a-constant-into-hl)
   - [Increment or decrement `[hl]`](#increment-or-decrement-hl)
   - [Load a constant into `[hl]` and increment or decrement `hl`](#load-a-constant-into-hl-and-increment-or-decrement-hl)
+  - [Load a register into `[hl]` and increment or decrement `hl`](#load-a-register-into-hl-and-increment-or-decrement-hl)
 - [Branching (control flow)](#branching-control-flow)
   - [Relative jumps](#relative-jumps)
   - [Compare `a` to 0](#compare-a-to-0)
@@ -1824,6 +1825,37 @@ Instead, do this:
 ```asm
 	; 3 bytes, 4 cycles
 	ld a, FOO
+	ld [hld], a
+```
+
+
+### Load a register into `[hl]` and increment or decrement `hl`
+
+Do this:
+
+```asm
+	; 2 bytes, 4 cycles
+	ld [hl], b
+	inc hl
+```
+
+```asm
+	; 2 bytes, 4 cycles
+	ld [hl], b
+	dec hl
+```
+
+Or if you can use `a`, then do this:
+
+```asm
+	; 2 bytes, 3 cycles
+	ld a, b
+	ld [hli], a
+```
+
+```asm
+	; 2 bytes, 3 cycles
+	ld a, b
 	ld [hld], a
 ```
 
