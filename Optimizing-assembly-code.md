@@ -1831,6 +1831,8 @@ Instead, do this:
 
 ### Load a register into `[hl]` and increment or decrement `hl`
 
+(The example uses `b`, but any of `c`, `d`, `e`, `h`, or `l` would also work.)
+
 Do this:
 
 ```asm
