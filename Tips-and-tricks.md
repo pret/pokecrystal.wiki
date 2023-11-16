@@ -12,6 +12,7 @@ This page is for small hints about how to edit pokecrystal that don't need an en
 - [Pan in cutscenes by making the player invisible](#pan-in-cutscenes-by-making-the-player-invisible)
 - [Align sprites to the tile grid](#align-sprites-to-the-tile-grid)
 - [Prevent NPCs' heads from flipping when they walk down](#prevent-NPCs-heads-from-flipping-when-they-walk-down)
+- [Use original Cycling Road behavior](#use-original-cycling-road-behavior)
 - [Use HG/SS behavior for fainting without saving on the S.S. Aqua](#use-hgss-behavior-for-fainting-without-saving-on-the-s.s.-aqua)
 - [Use more space in the home bank](#use-more-space-in-the-home-bank)
 
@@ -207,6 +208,31 @@ To disable this flipping for all overworld sprites, edit [data/sprites/facings.a
 
 Note that the player sprite in the naming screen and the Town Map are unaffected by this. Also, this prevents the bicycling player sprite from moving side to side.
 
+## Use original Cycling Road behavior
+The Cycling Road works a little differently in Generation II when compared to RB/FRLG. It's no longer possible to stop riding downhill by holding down the A or B button (or only the latter in FRLG).
+
+To restore the "brake" behavior, edit [engine/overworld/player_movement.asm](../blob/master/engine/overworld/player_movement.asm):
+
+```diff
+; Standing downhill instead moves down.
+
+    ld hl, wBikeFlags
+    bit BIKEFLAGS_DOWNHILL_F, [hl]
+    ret z
+
+    ld c, a
+    and D_PAD
+    ret nz
+
++    ld a, c
++    and A_BUTTON | B_BUTTON
++    ret nz
+
+    ld a, c
+    or D_DOWN
+    ld [wCurInput], a
+    ret
+```
 
 ## Use HG/SS behavior for fainting without saving on the S.S. Aqua
 
