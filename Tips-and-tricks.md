@@ -33,15 +33,15 @@ Also, the red Gyarados has hard-coded values for its DVs of 14/10/10/10; they're
 
 ## Change the speed of healing at a Pokémon Center
 
-When healing at a Pokémon Center (or at Prof. Elm's healing machine), the following process occurs when the placement of poké balls is called:
+When healing at a Pokémon Center (or at Prof. Elm's healing machine), the following process occurs when the placement of Poké Balls is called:
 1. The amount of Pokémon in the player's party is first loaded into the a register and then into the b register (this is where a loop begins).
-2. A poké ball tile is placed.
+2. A Poké Ball tile is placed.
 3. A sound effect plays between each placement.
 4. A delay is called.
 5. The b register decreases by 1.
 6. If the b register is not yet 0, then loop again. Otherwise return and the placement concludes.
 
-It takes roughly three seconds to place six poké balls on the machine. The delay can be decreased by modifying the value of the c register (which is what the `DelayFrame` label uses to determine the length of the delay).
+It takes roughly three seconds to place six Poké Balls on the machine. The delay can be decreased by modifying the value of the c register (which is what the `DelayFrame` label uses to determine the length of the delay).
 
 Edit [engine/events/heal_machine_anim.asm](../blob/master/engine/events/heal_machine_anim.asm):
 
@@ -62,9 +62,9 @@ Edit [engine/events/heal_machine_anim.asm](../blob/master/engine/events/heal_mac
 	jr nz, .party_loop
 	ret
 ```
-In this example, the time placing the poké balls is reduced by half.
+In this example, the time placing the Poké Balls is reduced by half.
 
-It is also possible to make the placement of the poké balls instant by removing the delay entirely:
+It is also possible to make the placement of the Poké Balls instant by removing the delay entirely:
 
 ```diff
 .LoadBallsOntoMachine:
@@ -88,7 +88,7 @@ It is also possible to make the placement of the poké balls instant by removing
 ```
 Notice that not only has the delay been removed, but the location of the sound effect has been moved to before the `.party_loop` local jump. This is to make the code more efficient as it only needs to be executed once, not each time the `.party_loop` local jump is executed, which can be six times if the player has six Pokémon.
 
-Note: Along with the healing machine at the Pokémon Center and Prof. Elm's lab, this modification will also affect the speed that poké balls are placed in the hall of fame's Pokémon registration machine. So that needs to be taken into consideration.
+Note: Along with the healing machine at the Pokémon Center and Prof. Elm's lab, this modification will also affect the speed that Poké Balls are placed in the hall of fame's Pokémon registration machine. So that needs to be taken into consideration.
 
 ## Stop the blue palette from animating its white hue
 
@@ -219,7 +219,7 @@ In between those script snippets, you can move the player around to look like th
 
 ## Align sprites to the tile grid
 
-Sprites such as NPCs, item balls, Berry trees, etc are shifted 4 pixels higher than the background tile grid. To align them exactly on the tile grid, as they were in [the Space World 1997 demo](https://github.com/pret/pokegold-spaceworld), edit [engine/overworld/map_objects.asm](../blob/master/engine/overworld/map_objects.asm):
+Sprites such as NPCs, itemballs, Berry trees, etc are shifted 4 pixels higher than the background tile grid. To align them exactly on the tile grid, as they were in [the Space World 1997 demo](https://github.com/pret/pokegold-spaceworld), edit [engine/overworld/map_objects.asm](../blob/master/engine/overworld/map_objects.asm):
 
 ```diff
  	ld hl, OBJECT_SPRITE_X
