@@ -33,7 +33,7 @@ Also, the red Gyarados has hard-coded values for its DVs of 14/10/10/10; they're
 
 ## Change the speed of healing at a Pokémon Center
 
-When healing at a Pokémon Center (or at Prof. Elm's healing machine), the following process occurs when the placement of Poké balls is called:
+When healing at a Pokémon Center (or at Prof. Elm's healing machine), the following process occurs when the placement of poké balls is called:
 1. The amount of Pokémon in the player's party is first loaded into the a register and then into the b register (this is where a loop begins).
 2. A poké ball tile is placed.
 3. A sound effect plays between each placement.
