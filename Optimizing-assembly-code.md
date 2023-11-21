@@ -839,6 +839,8 @@ And don't do this:
 	xor b
 ```
 
+(That would be applying the exact Z80 optimization from Retro Programming, without any SM83-specific operations.)
+
 Instead, do this:
 
 ```asm
