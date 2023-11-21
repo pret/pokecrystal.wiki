@@ -95,7 +95,7 @@ Here's the content for gfx\battle_anims\battle_anims_page_1.pal. This will serve
 
 The first palette, violet, corresponds to the constant `const PAL_BATTLE_OB_POISON`; the second palette, yellow-green, corresponds to the constant `const PAL_BATTLE_OB_RED_VIOLET`; and so on. The gray palette is added because sometimes, you may want to use gray for move animations. The gray will serve as a "universal color" for these move animations. **Warning:** Do not use palettes from different palette sets in a single move animation, otherwise some of them will not load correctly.
 
-Here's the content for gfx\battle_anims\battle_anims_page_2.pal. This will serve as the second new set of animation palettes, corresponding to the constants `const PAL_BATTLE_OB_DRAGON` to ``const PAL_BATTLE_OB_GRAY_3`. 
+Here's the content for gfx\battle_anims\battle_anims_page_2.pal. This will serve as the second new set of animation palettes, corresponding to the constants `const PAL_BATTLE_OB_DRAGON` to `const PAL_BATTLE_OB_GRAY_3`. 
 
 ```
 ; purple (dragon pulse)
