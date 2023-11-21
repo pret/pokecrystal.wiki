@@ -2014,6 +2014,20 @@ Instead, do this:
 	and MASK ; 2 bytes, 2 cycles; sets zero flag if a == 0
 ```
 
+And don't do this:
+
+```asm
+	; 3 bytes, 3 cycles; sets zero flag if a == 0
+	or MASK
+	and a
+```
+
+Instead, do this:
+
+```asm
+	or MASK ; 2 bytes, 2 cycles; sets zero flag if a == 0
+```
+
 
 ### Compare `a` to a mask after masking it
 
