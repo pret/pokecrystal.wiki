@@ -1712,7 +1712,7 @@ Instead, do this:
 
 Do this:
 
-```
+```asm
 	; 6 bytes, 6 cycles
 	ld a, e
 	add c
@@ -1724,7 +1724,7 @@ Do this:
 
 Or if you can spare `hl` and really want to optimize for size, then do this:
 
-```
+```asm
 	; 5 bytes, 6 cycles; uses hl
 	ld h, d
 	ld l, e
