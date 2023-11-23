@@ -49,6 +49,7 @@ WikiTI's advice fully applies here:
   - [Load from an address to `sp`](#load-from-an-address-to-sp)
   - [Exchange two 16-bit registers](#exchange-two-16-bit-registers)
   - [Subtract two 16-bit registers](#subtract-two-16-bit-registers)
+  - [Add two 16-bit registers `bc` and `de`](#add-two-16-bit-registers-bc-and-de)
   - [Load two constants into a register pair](#load-two-constants-into-a-register-pair)
   - [Load a constant into `[hl]`](#load-a-constant-into-hl)
   - [Increment or decrement `[hl]`](#increment-or-decrement-hl)
@@ -1702,6 +1703,34 @@ Instead, do this:
 	ld a, h
 	sbc d
 	ld h, a
+```
+
+
+### Add two 16-bit registers `bc` and `de`
+
+(The example adds `bc` to `de`, but adding `de` to `bc` would also work.)
+
+Do this:
+
+```
+	; 6 bytes, 6 cycles
+	ld a, e
+	add c
+	ld e, a
+	ld a, d
+	adc b
+	ld d, a
+```
+
+Or if you can spare `hl` and really want to optimize for size, then do this:
+
+```
+	; 5 bytes, 6 cycles; uses hl
+	ld h, d
+	ld l, e
+	add hl, bc
+	ld d, h
+	ld e, l
 ```
 
 
