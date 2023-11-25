@@ -402,7 +402,7 @@ NullIcon:
 
 Add icon constants for every Pokémon.
 
-Edit [constants/icons_constants.asm](../blob/master/constants/icons_constants.asm):
+Edit [constants/icon_constants.asm](../blob/master/constants/icon_constants.asm):
 
 <details> 
   <summary><b>Click here to view code</b></summary>
