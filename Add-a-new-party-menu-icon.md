@@ -7,6 +7,7 @@ This tutorial is for how to add a new party menu icon (the same icons are used o
 3. [Include and point to the graphics](#3-include-and-point-to-the-graphics)
 4. [Use the icon for a Pokémon](#4-use-the-icon-for-a-pokémon)
 5. [How to add a unique icon for each Pokémon](#5-how-to-add-a-unique-icon-for-each-pokémon)
+6. [Implement unique icons for Unown](#6-implement-unique-icons-for-unown)
 
 
 ## 1. Define an icon constant
@@ -1612,6 +1613,460 @@ Now edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm):
 +	ld b, BANK("Mon Icons 2")
 +	ret
 ```
+
+## 6. Implement unique icons for Unown
+
+As-is, every Pokémon has a unique icon aside from one unique case: Unown. Being the only Generation 2 Pokémon with different forms, it's quite an outlier, and thus requires some extra work so that each letter is assigned an icon proper.
+
+
+Start by creating **gfx/icons/unown_icons**, and then store your Unown icons in this folder.
+
+
+Next, edit [gfx/icons.asm](../blob/master/gfx/icons.asm) one last time:
+
+```diff
+EggIcon::          INCBIN "gfx/icons/egg.2bpp"
+
++
++SECTION "Unown Icons", ROMX
++
++
++UnownAIcon:       INCBIN "gfx/icons/unown_icons/unown_a.2bpp"
++UnownBIcon:       INCBIN "gfx/icons/unown_icons/unown_b.2bpp"
++UnownCIcon:       INCBIN "gfx/icons/unown_icons/unown_c.2bpp"
++UnownDIcon:       INCBIN "gfx/icons/unown_icons/unown_d.2bpp"
++UnownEIcon:       INCBIN "gfx/icons/unown_icons/unown_e.2bpp"
++UnownFIcon:       INCBIN "gfx/icons/unown_icons/unown_f.2bpp"
++UnownGIcon:       INCBIN "gfx/icons/unown_icons/unown_g.2bpp"
++UnownHIcon:       INCBIN "gfx/icons/unown_icons/unown_h.2bpp"
++UnownIIcon:       INCBIN "gfx/icons/unown_icons/unown_i.2bpp"
++UnownJIcon:       INCBIN "gfx/icons/unown_icons/unown_j.2bpp"
++UnownKIcon:       INCBIN "gfx/icons/unown_icons/unown_k.2bpp"
++UnownLIcon:       INCBIN "gfx/icons/unown_icons/unown_l.2bpp"
++UnownMIcon:       INCBIN "gfx/icons/unown_icons/unown_m.2bpp"
++UnownNIcon:       INCBIN "gfx/icons/unown_icons/unown_n.2bpp"
++UnownOIcon:       INCBIN "gfx/icons/unown_icons/unown_o.2bpp"
++UnownPIcon:       INCBIN "gfx/icons/unown_icons/unown_p.2bpp"
++UnownQIcon:       INCBIN "gfx/icons/unown_icons/unown_q.2bpp"
++UnownRIcon:       INCBIN "gfx/icons/unown_icons/unown_r.2bpp"
++UnownSIcon:       INCBIN "gfx/icons/unown_icons/unown_s.2bpp"
++UnownTIcon:       INCBIN "gfx/icons/unown_icons/unown_t.2bpp"
++UnownUIcon:       INCBIN "gfx/icons/unown_icons/unown_u.2bpp"
++UnownVIcon:       INCBIN "gfx/icons/unown_icons/unown_v.2bpp"
++UnownWIcon:       INCBIN "gfx/icons/unown_icons/unown_w.2bpp"
++UnownXIcon:       INCBIN "gfx/icons/unown_icons/unown_x.2bpp"
++UnownYIcon:       INCBIN "gfx/icons/unown_icons/unown_y.2bpp"
++UnownZIcon:       INCBIN "gfx/icons/unown_icons/unown_z.2bpp"
++
+```
+
+
+Now, create **data/unown_icon_pointers.asm**:
+
+```diff
++UnownIconPointers:
++; entries correspond to ICON_* constants (see constants/icon_constants.asm)
++	table_width 2, UnownIconPointers
++	dw NullIcon
++	dw UnownAIcon
++	dw UnownBIcon
++	dw UnownCIcon
++	dw UnownDIcon
++	dw UnownEIcon
++	dw UnownFIcon
++	dw UnownGIcon
++	dw UnownHIcon
++	dw UnownIIcon
++	dw UnownJIcon
++	dw UnownKIcon
++	dw UnownLIcon
++	dw UnownMIcon
++	dw UnownNIcon
++	dw UnownOIcon
++	dw UnownPIcon
++	dw UnownQIcon
++	dw UnownRIcon
++	dw UnownSIcon
++	dw UnownTIcon
++	dw UnownUIcon
++	dw UnownVIcon
++	dw UnownWIcon
++	dw UnownXIcon
++	dw UnownYIcon
++	dw UnownZIcon
++	assert_table_length NUM_UNOWN + 1
++
+```
+
+Edit [data/icon_pointers.asm](../blob/master/data/icon_pointers.asm):
+
+``` diff
+	dw MisdreavusIcon  ; C8
+-	dw UnownIcon       ; C9
++	dw UnownAIcon      ; C9
+	dw WobbuffetIcon   ; Ca
+
+...
+
+	dw CelebiIcon      ; Fb
+	dw EggIcon         ; Fc
+	assert_table_length NUM_ICONS +1
+
++	dw UnownBIcon
++	dw UnownCIcon
++	dw UnownDIcon
++	dw UnownEIcon
++	dw UnownFIcon
++	dw UnownGIcon
++	dw UnownHIcon
++	dw UnownIIcon
++	dw UnownJIcon
++	dw UnownKIcon
++	dw UnownLIcon
++	dw UnownMIcon
++	dw UnownNIcon
++	dw UnownOIcon
++	dw UnownPIcon
++	dw UnownQIcon
++	dw UnownRIcon
++	dw UnownSIcon
++	dw UnownTIcon
++	dw UnownUIcon
++	dw UnownVIcon
++	dw UnownWIcon
++	dw UnownXIcon
++	dw UnownYIcon
++	dw UnownZIcon
++
+```
+
+Edit [engine/overworld/overworld.asm](../blob/master/engine/overworld/overworld.asm):
+```diff
+.BreedMon1
+	ld a, [wBreedMon1Species]
++	ld d, 1
+	jr .Mon
+
+.BreedMon2
+	ld a, [wBreedMon2Species]
++	ld d, 2
+```
+
+Edit [engine/movie/trade_animation.asm](../blob/master/engine/movie/trade_animation.asm):
+```diff
+TradeAnim_TubeToOT1:
+	ld a, TRADEANIM_RIGHT_ARROW
+	call TradeAnim_PlaceTrademonStatsOnTubeAnim
+	ld a, [wLinkTradeSendmonSpecies]
+	ld [wTempIconSpecies], a
++	ld hl, wOTTrademonDVs
++	ldh a, [hSerialConnectionStatus]
++	cp USING_EXTERNAL_CLOCK
++	jr z, .player_2
++	ld hl, wPlayerTrademonDVs
++.player_2
++	ld a, [hli]
++	ld [wTempMonDVs], a
++	ld a, [hl]
++	ld [wTempMonDVs + 1], a
+	xor a
+	depixel 5, 11, 4, 0
+	ld b, $0
+
+...
+
+TradeAnim_TubeToPlayer1:
+	ld a, TRADEANIM_LEFT_ARROW
+	call TradeAnim_PlaceTrademonStatsOnTubeAnim
+	ld a, [wLinkTradeGetmonSpecies]
+	ld [wTempIconSpecies], a
++	ld hl, wPlayerTrademonDVs
++	ldh a, [hSerialConnectionStatus]
++	cp USING_EXTERNAL_CLOCK
++	jr z, .player_2
++	ld hl, wOTTrademonDVs
++.player_2
++	ld a, [hli]
++	ld [wTempMonDVs], a
++	ld a, [hl]
++	ld [wTempMonDVs + 1], a
+	ld a, TRADEANIMSTATE_2
+	depixel 9, 18, 4, 4
+	ld b, $4
+```
+
+Edit [engine/menus/naming_screen.asm](../blob/master/engine/menus/naming_screen.asm):
+
+(Skip this step if you have already implemented [colored Pokémon icons](Color-party-menu-icons-by-species).)
+
+
+```diff
+NamingScreen:
+	...
+
+ .Pokemon:
+	ld a, [wCurPartySpecies]
+	ld [wTempIconSpecies], a
+
++	; Is it a PartyMon or a BoxMon?
++	ld a, [wMonType]
++	and a
++	jr z, .party_mon
++
++	ld hl, sBoxMon1DVs
++	ld a, BANK(sBox)
++	call OpenSRAM
++	jr .start
++
++.party_mon
++	ld a, MON_DVS
++	call GetPartyParamLocation
++.start
++	ld de, wTempMonDVs
++	ld a, [hli]
++	ld [de], a
++	inc de
++	ld a, [hl]
++	ld [de], a
++	ld a, [wMonType]
++	cp BOXMON
++	call z, CloseSRAM
+ 	ld hl, LoadMenuMonIcon
+ 	ld a, BANK(LoadMenuMonIcon)
+ 	ld e, MONICON_NAMINGSCREEN
+ 	rst FarCall
+	...
+
+```
+
+
+And finally, edit [engine/gfx/mon_icons.asm](../blob/master/engine/gfx/mon_icons.asm):
+
+(If you've already implemented colored Pokémon icons, then skip implementing ``LoadPartyMenuMonIconDVs``, since ``LoadPartyMenuMonIconColors`` already covers the DV check).
+
+<details> 
+  <summary><b>Click here to view code</b></summary>
+
+```diff
+LoadOverworldMonIcon:
+	ld a, e
++	ld b, d
+	call ReadMonMenuIcon
+	ld [wCurIcon], a
++	cp ICON_UNOWN
++	jr nz, .not_unown
++
++	; Is it a Breedmon?
++	ld a, b
++	and a
++	jr z, .not_breedmon
++	
++	ld hl, wBreedMon1DVs
++	; Check which Breedmon we're using
++	dec a
++	jr z, .get_unown_letter
++	ld hl, wBreedMon2DVs
++.get_unown_letter
++	predef GetUnownLetter
++	ld a, [wUnownLetter]
++	ld l, a
++	ld h, 0
++	add hl, hl
++	ld de, UnownIconPointers
++	add hl, de
++	ld a, [hli]
++	ld e, a
++	ld d, [hl]
++	lb bc, BANK("Unown Icons"), 8
++	ret
++
++.not_breedmon
++	ld a, [wCurIcon]
++.not_unown
+	ld l, a
+	ld h, 0
+	add hl, hl
+	ld de, IconPointers
+	add hl, de
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	jp GetIconBank
+
++LoadPartyMenuMonIconDVs:
++	push hl
++	push de
++	push bc
++	push af
++
++	ld a, [wPartyCount]
++	sub c
++	ld [wCurPartyMon], a
++	ld e, a
++	ld d, 0
++
++	ld hl, wPartySpecies
++	add hl, de
++	ld a, [hl]
++	ld [wCurPartySpecies], a
++	ld a, MON_DVS
++	call GetPartyParamLocation
++	push af
++	ld a, [wCurPartyMon]
++	swap a
++	ld d, 0
++	ld e, a
++	add hl, de
++	pop af
++	jr _FinishMenuMonIconDVs
++
++_FinishMenuMonIconDVs:
++	pop af
++	pop bc
++	pop de
++	pop hl
++	ret
+
+...
+
+InitPartyMenuIcon:
++	call LoadPartyMenuMonIconDVs
+	ld a, [wCurIconTile]
+	push af
+	ldh a, [hObjectStructIndex]
+	ld hl, wPartySpecies
+	ld e, a
+	ld d, 0
+	add hl, de
+	ld a, [hl]
++	push hl
+	call ReadMonMenuIcon
+	ld [wCurIcon], a
++	pop hl
++	ld a, MON_DVS
++	call GetPartyParamLocation
++	ld e, l
++	ld d, h
+	call GetMemIconGFX
+	ldh a, [hObjectStructIndex]
+
+...
+
+NamingScreen_InitAnimatedMonIcon:
++	ld hl, wTempMonDVs
+	ld a, [wTempIconSpecies]
++	push hl
+	call ReadMonMenuIcon
++	pop de
+	ld [wCurIcon], a
+	xor a
+	call GetIconGFX
+	depixel 4, 4, 4, 0
+
+...
+
+MoveList_InitAnimatedMonIcon:
++	ld a, MON_DVS
++	call GetPartyParamLocation
+	ld a, [wTempIconSpecies]
++	push hl
+	call ReadMonMenuIcon
++	pop de
+	ld [wCurIcon], a
+	xor a
+
+...
+
+Trade_LoadMonIconGFX:
+	ld a, [wTempIconSpecies]
+	call ReadMonMenuIcon
+	ld [wCurIcon], a
+	ld a, $62
+	ld [wCurIconTile], a
++	ld de, wTempMonDVs
+	call GetMemIconGFX
+	ret
+
+GetSpeciesIcon:
+; Load species icon into VRAM at tile a
+	push de
+	ld a, [wTempIconSpecies]
++	push hl
+	call ReadMonMenuIcon
++	pop hl
+	ld [wCurIcon], a
+	pop de
+	ld a, e
++	ld e, l
++	ld d, h
+	jr GetIconGFX
+
+...
+
+GetIcon:
+; Load icon graphics into VRAM starting from tile hl.
+
+; One tile is 16 bytes long.
+rept 4
+	add hl, hl
+endr
+
++	push de
+	ld de, vTiles0
+	add hl, de
++	pop de
+	push hl
+
+; The icons are contiguous, in order and of the same
+; size, so the pointer table is somewhat redundant.
++	push hl
+	ld a, [wCurIcon]
++	cp ICON_UNOWN
++	jr nz, .not_unown
++	ld l, e
++	ld h, d
++	predef GetUnownLetter
++	ld a, [wUnownLetter]
++	ld l, a
++	ld h, 0
++	add hl, hl
++	ld de, UnownIconPointers
++	add hl, de
++	ld a, [hli]
++	ld e, a
++	ld d, [hl]
++	lb bc, BANK("Unown Icons"), 8
++	pop hl
++	jr .continue
++
++.not_unown
+	ld l, a
+	ld h, 0
+	add hl, hl
+	ld de, IconPointers
+	add hl, de
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	pop hl
+
+	call GetIconBank
++.continue
+	call GetGFXUnlessMobile
+
+	pop hl
+	ret
+
+...
+
+INCLUDE "data/icon_pointers.asm"
++
++INCLUDE "data/unown_icon_pointers.asm"
+
+INCLUDE "gfx/icons.asm"
+```
+</details>
+
 
 Now all the icons will load correctly, in the party menu and in the overworld:
 
