@@ -15,25 +15,26 @@ Much of the game logic can be changed via the files in [data/](../blob/master/da
 - [Vital Throw always goes last](#vital-throw-always-goes-last)
 - [Flame Wheel and Sacred Fire always defrost the user](#flame-wheel-and-sacred-fire-always-defrost-the-user)
 
+
 ## Tilesets that have per-mapgroup roofs
 
 This is caused by `LoadTilesetGFX` in [home/map.asm](../blob/master/home/map.asm):
 
 ```asm
-; These tilesets support dynamic per-mapgroup roof tiles.
-	ld a, [wTileset]
-	cp TILESET_JOHTO
-	jr z, .load_roof
-	cp TILESET_JOHTO_MODERN
-	jr z, .load_roof
-	cp TILESET_BATTLE_TOWER_OUTSIDE
-	jr z, .load_roof
-	jr .skip_roof
-
-.load_roof
-	farcall LoadMapGroupRoof
-
-.skip_roof
+ ; These tilesets support dynamic per-mapgroup roof tiles.
+ 	ld a, [wTileset]
+ 	cp TILESET_JOHTO
+ 	jr z, .load_roof
+ 	cp TILESET_JOHTO_MODERN
+ 	jr z, .load_roof
+ 	cp TILESET_BATTLE_TOWER_OUTSIDE
+ 	jr z, .load_roof
+ 	jr .skip_roof
+ 
+ .load_roof
+ 	farcall LoadMapGroupRoof
+ 
+ .skip_roof
 ```
 
 
@@ -42,25 +43,25 @@ This is caused by `LoadTilesetGFX` in [home/map.asm](../blob/master/home/map.asm
 This is caused by `ReturnFromMapSetupScript.CheckSpecialMap` in [engine/events/map_name_sign.asm](../blob/master/engine/events/map_name_sign.asm):
 
 ```asm
-.CheckSpecialMap:
-; These landmarks do not get pop-up signs.
-	cp -1
-	ret z
-	cp SPECIAL_MAP
-	ret z
-	cp RADIO_TOWER
-	ret z
-	cp LAV_RADIO_TOWER
-	ret z
-	cp UNDERGROUND_PATH
-	ret z
-	cp INDIGO_PLATEAU
-	ret z
-	cp POWER_PLANT
-	ret z
-	ld a, 1
-	and a
-	ret
+ .CheckSpecialMap:
+ ; These landmarks do not get pop-up signs.
+ 	cp -1
+ 	ret z
+ 	cp LANDMARK_SPECIAL ; redundant check
+ 	ret z
+ 	cp LANDMARK_RADIO_TOWER
+ 	ret z
+ 	cp LANDMARK_LAV_RADIO_TOWER
+ 	ret z
+ 	cp LANDMARK_UNDERGROUND_PATH
+ 	ret z
+ 	cp LANDMARK_INDIGO_PLATEAU
+ 	ret z
+ 	cp LANDMARK_POWER_PLANT
+ 	ret z
+ 	ld a, 1
+ 	and a
+ 	ret
 ```
 
 
@@ -71,17 +72,18 @@ Dig and Escape Rope take you out of a dungeon and back to the entrance you used.
 There's no "outdoor-within-indoor" map environment, so the few maps in this situation have to be hard-coded. It's caused by `LoadWarpData.SaveDigWarp` in [engine/overworld/warp_connection.asm](../blob/master/engine/overworld/warp_connection.asm):
 
 ```asm
-; MOUNT_MOON_SQUARE and TIN_TOWER_ROOF are outdoor maps within indoor maps.
-; Dig and Escape Rope should not take you to them.
-	ld a, [wPrevMapGroup]
-	cp GROUP_MOUNT_MOON_SQUARE ; aka GROUP_TIN_TOWER_ROOF
-	jr nz, .not_mt_moon_or_tin_tower
-	ld a, [wPrevMapNumber]
-	cp MAP_MOUNT_MOON_SQUARE
-	ret z
-	cp MAP_TIN_TOWER_ROOF
-	ret z
-.not_mt_moon_or_tin_tower
+ ; MOUNT_MOON_SQUARE and TIN_TOWER_ROOF are outdoor maps within indoor maps.
+ ; Dig and Escape Rope should not take you to them.
+ 	ld a, [wPrevMapGroup]
+ 	cp GROUP_MOUNT_MOON_SQUARE
+ 	jr nz, .not_mt_moon_square_or_tin_tower_roof
+ 	assert GROUP_MOUNT_MOON_SQUARE == GROUP_TIN_TOWER_ROOF
+ 	ld a, [wPrevMapNumber]
+ 	cp MAP_MOUNT_MOON_SQUARE
+ 	ret z
+ 	cp MAP_TIN_TOWER_ROOF
+ 	ret z
+ .not_mt_moon_square_or_tin_tower_roof
 ```
 
 
@@ -90,28 +92,28 @@ There's no "outdoor-within-indoor" map environment, so the few maps in this situ
 This is caused by `PokegearMap_KantoMap` and `PokegearMap_JohtoMap` in [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm):
 
 ```asm
-PokegearMap_KantoMap:
-	call TownMap_GetKantoLandmarkLimits
-	jr PokegearMap_ContinueMap
+ PokegearMap_KantoMap:
+ 	call TownMap_GetKantoLandmarkLimits
+ 	jr PokegearMap_ContinueMap
+ 
+ PokegearMap_JohtoMap:
+ 	ld d, LANDMARK_SILVER_CAVE
+ 	ld e, LANDMARK_NEW_BARK_TOWN
+ PokegearMap_ContinueMap:
+ 	...
 
-PokegearMap_JohtoMap:
-	ld d, SILVER_CAVE
-	ld e, NEW_BARK_TOWN
-PokegearMap_ContinueMap:
-	...
-
-TownMap_GetKantoLandmarkLimits:
-	ld a, [wStatusFlags]
-	bit STATUSFLAGS_HALL_OF_FAME_F, a
-	jr z, .not_hof
-	ld d, ROUTE_28
-	ld e, PALLET_TOWN
-	ret
-
-.not_hof
-	ld d, ROUTE_28
-	ld e, VICTORY_ROAD
-	ret
+ TownMap_GetKantoLandmarkLimits:
+ 	ld a, [wStatusFlags]
+ 	bit STATUSFLAGS_HALL_OF_FAME_F, a
+ 	jr z, .not_hof
+ 	ld d, LANDMARK_ROUTE_28
+ 	ld e, LANDMARK_PALLET_TOWN
+ 	ret
+ 
+ .not_hof
+ 	ld d, LANDMARK_ROUTE_28
+ 	ld e, LANDMARK_VICTORY_ROAD
+ 	ret
 ```
 
 If you access a map that's outside the limits, then scrolling through the Town Map can underflow and go past the defined landmark data, displaying garbage. ([Video](https://www.youtube.com/watch?v=r32agevxdw4))
@@ -122,23 +124,23 @@ If you access a map that's outside the limits, then scrolling through the Town M
 These are defined in [engine/menus/intro_menu.asm](../blob/master/engine/menus/intro_menu.asm):
 
 ```asm
-	ld a, LANDMARK_NEW_BARK_TOWN
-	ld [wPrevLandmark], a
-
-	ld a, SPAWN_HOME
-	ld [wDefaultSpawnpoint], a
+ 	ld a, LANDMARK_NEW_BARK_TOWN
+ 	ld [wPrevLandmark], a
+ 
+ 	ld a, SPAWN_HOME
+ 	ld [wDefaultSpawnpoint], a
 ```
 
 ```asm
-.SpawnAfterE4:
-	ld a, SPAWN_NEW_BARK
-	ld [wDefaultSpawnpoint], a
-	call PostCreditsSpawn
-	jp FinishContinueFunction
-
-SpawnAfterRed:
-	ld a, SPAWN_MT_SILVER
-	ld [wDefaultSpawnpoint], a
+ .SpawnAfterE4:
+ 	ld a, SPAWN_NEW_BARK
+ 	ld [wDefaultSpawnpoint], a
+ 	call PostCreditsSpawn
+ 	jp FinishContinueFunction
+ 
+ SpawnAfterRed:
+ 	ld a, SPAWN_MT_SILVER
+ 	ld [wDefaultSpawnpoint], a
 ```
 
 (The maps and coordinates that correspond to those spawn points are not hard-coded; they're in the `SpawnPoints` table in [data/maps/spawn_points.asm](../blob/master/data/maps/spawn_points.asm).)
@@ -149,13 +151,13 @@ SpawnAfterRed:
 This is caused by `InitEnemyTrainer` in [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
 
 ```asm
-	; RIVAL1's first mon has no held item
-	ld a, [wTrainerClass]
-	cp RIVAL1
-	jr nz, .ok
-	xor a
-	ld [wOTPartyMon1Item], a
-.ok
+ 	; RIVAL1's first mon has no held item
+ 	ld a, [wTrainerClass]
+ 	cp RIVAL1
+ 	jr nz, .ok
+ 	xor a
+ 	ld [wOTPartyMon1Item], a
+ .ok
 ```
 
 
@@ -199,11 +201,11 @@ Both of these classes are named "RIVAL", but battles just print "SILVER wants to
 This is caused by `PlaceEnemysName` in [home/text.asm](../blob/master/home/text.asm):
 
 ```asm
-	ld a, [wTrainerClass]
-	cp RIVAL1
-	jr z, .rival
-	cp RIVAL2
-	jr z, .rival
+ 	ld a, [wTrainerClass]
+ 	cp RIVAL1
+ 	jr z, .rival
+ 	cp RIVAL2
+ 	jr z, .rival
 ```
 
 
@@ -213,38 +215,38 @@ Most move effects' priorities are specified in `MoveEffectPriorities` in [data/m
 ...except for Vital Throw. This move shares its effect with a lot of other moves, and they couldn't be bothered to make a new move effect ID for it like `EFFECT_PRIORITY_HIT`, so they hard-coded this case, in `GetMovePriority` of [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
 
 ```asm
-GetMovePriority:
-; Return the priority (0-3) of move a.
-
-	ld b, a
-
-	; Vital Throw goes last.
-	cp VITAL_THROW
-	ld a, 0
-	ret z
+ GetMovePriority:
+ ; Return the priority (0-3) of move a.
+ 
+ 	ld b, a
+ 
+ 	; Vital Throw goes last.
+ 	cp VITAL_THROW
+ 	ld a, 0
+ 	ret z
 ```
 
 ## Flame Wheel and Sacred Fire always defrost the user
 
-These 2 moves allow the user to attack and defrost if they were frozen. While both their effects do indeed call Defrost as seen in [data/moves/effects.asm #1482](https://github.com/pret/pokecrystal/blob/master/data/moves/effects.asm#L1482) and [data/moves/effects.asm #1693](https://github.com/pret/pokecrystal/blob/master/data/moves/effects.asm#L1693), there is actually hard-coded logic dictating which moves can defrost the user. This logic resides in two places: BattleCommand_CheckTurn and CheckEnemyTurn; in [engine/battle/effect_commands.asm (BattleCommand_CheckTurn)](https://github.com/pret/pokecrystal/blob/master/engine/battle/effect_commands.asm#L191C1-L208C12) and [engine/battle/effect_commands.asm (CheckEnemyTurn)](https://github.com/pret/pokecrystal/blob/master/engine/battle/effect_commands.asm#L418C9-L418C9):
+These two moves allow the user to attack and defrost if they were frozen. While both their effects do indeed call `Defrost` as seen in [data/moves/effects.asm #1482](../blob/master/data/moves/effects.asm#L1482) and [data/moves/effects.asm #1693](../blob/master/data/moves/effects.asm#L1693), there is actually hard-coded logic dictating which moves can defrost the user. This logic resides in two places: `BattleCommand_CheckTurn` and `CheckEnemyTurn`; in [engine/battle/effect_commands.asm (BattleCommand_CheckTurn)](../blob/master/engine/battle/effect_commands.asm#L191C1-L208C12) and [engine/battle/effect_commands.asm (CheckEnemyTurn)](../blob/master/engine/battle/effect_commands.asm#L418C9-L418C9):
 
 ```asm
-.not_asleep
-
-	ld hl, wBattleMonStatus
-	bit FRZ, [hl]
-	jr z, .not_frozen
-
-	; Flame Wheel and Sacred Fire thaw the user.
-	ld a, [wCurPlayerMove]
-	cp FLAME_WHEEL
-	jr z, .not_frozen
-	cp SACRED_FIRE
-	jr z, .not_frozen
-
-	ld hl, FrozenSolidText
-	call StdBattleTextbox
-
-	call CantMove
-	jp EndTurn
+ .not_asleep
+ 
+ 	ld hl, wBattleMonStatus
+ 	bit FRZ, [hl]
+ 	jr z, .not_frozen
+ 
+ 	; Flame Wheel and Sacred Fire thaw the user.
+ 	ld a, [wCurPlayerMove]
+ 	cp FLAME_WHEEL
+ 	jr z, .not_frozen
+ 	cp SACRED_FIRE
+ 	jr z, .not_frozen
+ 
+ 	ld hl, FrozenSolidText
+ 	call StdBattleTextbox
+ 
+ 	call CantMove
+ 	jp EndTurn
 ```
