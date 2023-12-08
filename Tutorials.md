@@ -221,6 +221,7 @@ Feel free to contribute one of these!
     - Nuzlocke mode (an in-game enforced [Nuzlocke Challenge](https://bulbapedia.bulbagarden.net/wiki/Nuzlocke_Challenge))
     - Show metric units
 - Code tweaks
+    - Dynamic level scaling of Gym Leaders (like in the romhack Crystal Legacy) 
     - Move standing+walking sprites to VRAM0, standing-only sprites to VRAM1; allocate 1:E0-FF for the map name sign; allocate 1:80-DF for more map tiles; add Polished Map support
     - Show more than two Pokédex pages
 - Tutorials
