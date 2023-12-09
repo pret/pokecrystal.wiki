@@ -66,7 +66,7 @@ Much of the slowness in the process comes from the function that prints the `SAV
  	; ...
 ```
 
-The deleted function also references a text element, which in turn makes a far jump to the actual text in [data/text/common_3.asm](../blob/master/data/text/common_3.asm). Both of these elements may be deleted:
+The deleted function also references a text element, which in turn makes a far jump to the actual text in [engine/menus/save.asm](../blob/master/engine/menus/save.asm). Both of these elements may be deleted:
 
 ```diff
 -SavingDontTurnOffThePowerText:
