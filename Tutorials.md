@@ -154,6 +154,7 @@ Tutorials may use diff syntax to show edits:
 - [Replace the Freeze status with Frostbite](Replace-the-Freeze-status-with-Frostbite)
 - [Regional forms](Regional-forms)
 - [Name the rival during the intro](Name-the-rival-during-the-intro)
+- [Trashcan puzzle in Vermilion Gym](Trashcan-puzzle-in-Vermilion-Gym)
 - [Splash a Pokédex Entry from an Overworld Event (Generation I)](Splash-a-Pokédex-Entry-from-an-Overworld-Event-(Generation-I))
 - [Reviving Pokémon from Fossils (Gen I)](Reviving-Pokémon-from-Fossils-(Gen-I))
 - [Inverse Battles](Inverse-Battles)
