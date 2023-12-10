@@ -188,5 +188,5 @@ Edit [data/collision/field_move_blocks.asm](../blob/master/data/collision/field_
 
 And there we go! Now you can have maps use the ``FOREST`` type, which lets the player use the bike, Dig, and Escape Ropes, but restricts the use of Fly.
 
-![image](https://github.com/pret/pokecrystal/assets/64930003/833c0a08-83bb-44f6-9a6c-261d07365936)
-![image](https://github.com/pret/pokecrystal/assets/64930003/5970fa70-1f46-4cda-9724-d8cee6e19f5d)
+![image](https://cdn.discordapp.com/attachments/963912784523972648/1183535760499019827/TallGrassForest1.png)
+![image](https://cdn.discordapp.com/attachments/963912784523972648/1183535760700350534/TallGrassForest2.png)
