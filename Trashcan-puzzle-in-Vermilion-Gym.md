@@ -7,7 +7,7 @@ In Generations 2, the gym in Vermilion City no longer has its iconic trashcan pu
 
 1. [Add the door block](#1-add-the-door-block)
 2. [Define new switch flags](#2-define-new-switch-flags)
-3. [Implement puzzle behavior](#3-implement-puzzle_behavior)
+3. [Implement puzzle behavior](#3-implement-puzzle-behavior)
 4. [Edit Gym Guide dialogue](#4-edit-gym-guide-dialogue)
 
 
@@ -299,7 +299,9 @@ The puzzle is now working as it should, though we still have one little thing to
 
 ## 4. Edit Gym Guide dialogue
 
-Turns out, there is a mention of the trashcan puzzle not being activated. We can't let that one slip through. Edit [maps/VermilionGym.asm](../blob/master/maps/VermilionGym.asm) once more:
+Turns out, there is a mention of the trashcan puzzle not being activated. We can't let that one slip through.
+
+Edit [maps/VermilionGym.asm](../blob/master/maps/VermilionGym.asm) once more:
 
 ```diff
 VermilionGymGuideText:
