@@ -1,4 +1,4 @@
-In Generations 2, the gym in Vermilion City no longer has its iconic trashcan puzzle. Here's how to reimplement it.
+In Generation 2, the gym in Vermilion City no longer has its iconic trashcan puzzle. Here's how to reimplement it.
 
 (The code for this feature was adapted from [Polished Crystal](https://github.com/Rangi42/polishedcrystal).)
 
