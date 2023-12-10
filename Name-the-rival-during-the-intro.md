@@ -219,6 +219,6 @@ And now we're all set!
 
 Of course, this tutorial assumes that your hack will feature a new story. Otherwise, the only other changes required would be rewriting the officer cutscene in [maps/ElmsLab.asm](../blob/master/maps/ElmsLab.asm), and updating the rival's post-battle dialogue in [maps/CherrygroveCity.asm](../blob/master/maps/CherrygroveCity.asm), since it uses ``???`` instead of ```<RIVAL>```.
 
-![image](https://github.com/pret/pokecrystal/assets/64930003/ba9a1adb-5a10-4264-af65-070fb0c9d778)
-![image](https://github.com/pret/pokecrystal/assets/64930003/1cb80719-482b-48a4-aaf9-110ab5d3bfd3)
+![image](https://cdn.discordapp.com/attachments/963912784523972648/1183535760046051328/NameRivalntro1.png)
+![image](https://cdn.discordapp.com/attachments/963912784523972648/1183535760268337294/NameRivalntro2.png)
 
