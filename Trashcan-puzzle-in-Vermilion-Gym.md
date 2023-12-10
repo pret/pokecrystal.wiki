@@ -15,11 +15,11 @@ In Generation 2, the gym in Vermilion City no longer has its iconic trashcan puz
 
 First, we'll start by actually creating the door that will prevent the player from reaching Lt.Surge until the puzzle has been solved. For the sake of simplicity, we'll reuse the door tiles from the [``gate`` tileset](../blob/master/gfx/tilesets/gate.png). Edit [gfx/tilesets/game_corner.png](../blob/master/gfx/tilesets/game_corner.png):
 
-![game_corner](https://github.com/pret/pokecrystal/assets/64930003/67663eed-7c68-4517-950e-7f480c40db00)
+![game_corner](https://cdn.discordapp.com/attachments/963912784523972648/1183529817459675157/game_corner.png)
 
 Now, in the ``game_corner`` blockset, create a new block with two doors along its horizontal axis. Edit [maps/VermilionGym.blk](../blob/master/maps/VermilionGym.blk):
 
-![VermilionGym](https://github.com/pret/pokecrystal/assets/64930003/d39bc50a-ef63-42d4-9d39-d148e9f1136b)
+![VermilionGym](https://cdn.discordapp.com/attachments/963912784523972648/1183529817665179729/VermilionGym.png)
 
 
 ## 2. Define new switch flags
@@ -339,5 +339,4 @@ VermilionGymGuideText:
 
 Now we're done. Vermilion's gym is back to having a proper puzzle!
 
-![Vermilion puzzle in-game](https://github.com/pret/pokecrystal/assets/64930003/9337160d-3ebb-451c-9c59-35ecf384a863)
-
+![Vermilion puzzle in-game](https://cdn.discordapp.com/attachments/963912784523972648/1183529817887490180/Vermilion_puzzle_in-game.png)
