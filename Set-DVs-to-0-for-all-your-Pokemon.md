@@ -2,7 +2,7 @@
 
 1. [Force starter pokemon to have 0 DVs](#1-force-starter-pokemon-to-have-0-dvs)
 2. [Force regular wild pokemon to have 0 DVs](#2-force-regular-wild-pokemon-to-have-0-dvs)
-3. [Force roaming pokemon to have 0 DVs](#3-force-roaming-pokemon-to-have-0-dvs)
+3. [Force roaming pokemon to have 0 DVs](#3-force-roaming-pokemon-like-entei--raikou-to-have-0-dvs)
 4. [Force shiny gyarados to have 0 DVs](#4-force-shiny-gyarados-to-have-0-dvs-(eliminates-shininess))
 
 ## 1. Force starter pokemon to have 0 DVs
