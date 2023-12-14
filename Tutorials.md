@@ -27,6 +27,7 @@ Tutorials may use diff syntax to show edits:
 - [Useful unused data and routines](Useful-unused-data-and-routines)
 - [Discovering GameShark cheat codes](Discovering-GameShark-cheat-codes)
 - [Simplify the Clock Reset Procedure](Simplify-the-Clock-Reset-Procedure)
+- [Set DVs to 0 for all Pokemon](Set-DVs-to-0-for-all-Pokemon)
 
 
 ## How to add a new…
