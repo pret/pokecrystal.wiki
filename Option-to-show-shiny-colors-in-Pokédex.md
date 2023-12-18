@@ -81,8 +81,9 @@ Edit `_CGB_Pokedex` in [engine/gfx/cgb_layouts.asm](../blob/master/engine/gfx/cg
  .is_pokemon
  	call GetMonPalettePointer
 +	ld a, [wPokedexShinyToggle]
-+	bit 0, a
++	and a
 +	jr z, .not_shiny
++	; Get shiny palette pointer
 +	inc hl
 +	inc hl
 +	inc hl
@@ -142,7 +143,7 @@ Edit `Pokedex_UpdateDexEntryScreen` in [engine/pokedex/pokedex.asm](../blob/mast
 +	call Pokedex_GetSGBLayout
 +	; play sound based on setting
 +	ld a, [wPokedexShinyToggle]
-+	bit 0, a
++	and a
 +	ld de, SFX_BUMP
 +	jr z, .got_sound
 +	ld de, SFX_SHINE
@@ -154,13 +155,17 @@ Edit `Pokedex_UpdateDexEntryScreen` in [engine/pokedex/pokedex.asm](../blob/mast
 While not strictly a requirement, there's some additional code here for some audio feedback when the `SELECT` button is pressed, based on the setting. You're free to use any SFX that you like, or if you want none at all, you can do this:
 
 ```diff
- .update_palettes
- ; refresh palettes
+ .toggle_shininess
+ ; toggle the current shininess setting
+ 	ld a, [wPokedexShinyToggle]
+ 	xor 1
+ 	ld [wPokedexShinyToggle], a
+ 	; refresh palettes
  	ld a, SCGB_POKEDEX
 -	call Pokedex_GetSGBLayout
--; play sound based on setting
+-	; play sound based on setting
 -	ld a, [wPokedexShinyToggle]
--	bit 0, a
+-	and a
 -	ld de, SFX_BUMP
 -	jr z, .got_sound
 -	ld de, SFX_SHINE
@@ -184,7 +189,6 @@ Before we finish, we need to clear the toggle before exiting the Pokédex or els
 	ld a, [wCurDexMode]
 	ld [wLastDexMode], a
  
-+	ld a, [wPokedexShinyToggle]
 +	xor a
 +	ld [wPokedexShinyToggle], a
  
