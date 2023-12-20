@@ -422,6 +422,20 @@ And if certain conditions apply, then do something more efficient:
 <tr></tr>
 <tr><td>
 
+<code>CVAL</code>&nbsp;==&nbsp;<code>NCVAL&nbsp;+&nbsp;1</code>, <br>aka<br> <code>CVAL&nbsp;-&nbsp;1</code>&nbsp;==&nbsp;<code>NCVAL, <br>and <code>CVAL</code> is odd, <br>so <code>NCVAL</code> is even</code>
+
+</td><td>
+
+```asm
+	; 3 bytes, 3 cycles
+	ld a, NCVAL / 2
+	adc a ; a = a * 2 + carry
+```
+
+</td></tr>
+<tr></tr>
+<tr><td>
+
 <code>CVAL</code>&nbsp;==&nbsp;0
 
 </td><td>
@@ -452,7 +466,7 @@ And if certain conditions apply, then do something more efficient:
 <tr></tr>
 <tr><td>
 
-<code>CVAL</code>&nbsp;==&nbsp;<code>NCVAL&nbsp;+&nbsp;1</code>, <br>aka<br> <code>CVAL&nbsp;-&nbsp;1</code>&nbsp;==&nbsp;<code>NCVAL</code>
+<code>CVAL</code>&nbsp;==&nbsp;<code>NCVAL&nbsp;+&nbsp;1</code>, <br>aka<br> <code>CVAL&nbsp;-&nbsp;1</code>&nbsp;==&nbsp;<code>NCVAL, <br>and <code>CVAL</code> is even, <br>so <code>NCVAL</code> is odd</code>
 
 </td><td>
 
