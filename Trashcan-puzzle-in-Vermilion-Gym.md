@@ -203,7 +203,7 @@ Edit [maps/VermilionGym.asm](../blob/master/maps/VermilionGym.asm):
 +	ld a, TRUE
 +	jr z, .done
 +	dec a ; FALSE
-+.+done
++.done
 +	ld [wScriptVar], a
 +	pop af
 +	ldh [rSVBK], a
