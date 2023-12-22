@@ -46,7 +46,12 @@ Edit [constants/event_flags.asm](../blob/master/constants/event_flags.asm):
 Edit [ram/wram.asm](../blob/master/ram/wram.asm):
 
 ```diff
-	ds 18
+...
+wdc5f:: db
+wdc60:: db
+
+-	ds 18
++	ds 16
 
 +wVermilionGymTrashCan1:: db
 +wVermilionGymTrashCan2:: db
