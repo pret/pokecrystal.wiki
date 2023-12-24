@@ -80,7 +80,7 @@ Currently, a mixture of `UnusedFunction`, `Unreferenced_Function` and `StubbedFu
 
 ### Refer to docs/bugs_and_glitches.md instead of explaining a bug inline
 
-A lot of bugs aren't always objective in nature, and another requires an in-depth explanation of what's going wrong in order to get the point across. In order to reduce clutter in having huge explanatory comments, it's better to refer to the bugs_and_glitches document using a `; BUG:` marker, like so:
+A lot of bugs aren't always objective in nature, and others require an in-depth explanation of what's going wrong in order to get the point across. In order to reduce clutter in having huge explanatory comments, it's better to refer to the bugs_and_glitches document using a `; BUG:` marker, like so:
 ```
 .Cry:
 ; BUG: Playing Entei's Pokédex cry can distort Raikou's and Suicune's (see docs/bugs_and_glitches.md)
