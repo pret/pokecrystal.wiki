@@ -76,3 +76,13 @@ Currently, a mixture of `UnusedFunction`, `Unreferenced_Function` and `StubbedFu
 - `unused` for code or data that is referenced but never used, through branches that are never taken during normal gameplay
 - `unreferenced` for code or data that's never referenced, thus can never be used, even with glitches, short of arbitrary code execution
 - `stub` for functions that were supposed to do something but don't, because their functionality was removed
+
+
+### Refer to docs/bugs_and_glitches.md instead of explaining a bug inline
+
+A lot of bugs aren't always objective in nature, and another requires an in-depth explanation of what's going wrong in order to get the point across. In order to reduce clutter in having huge explanatory comments, it's better to refer to the bugs_and_glitches document using a `; BUG:` marker, like so:
+```
+.Cry:
+; BUG: Playing Entei's Pokédex cry can distort Raikou's and Suicune's (see docs/bugs_and_glitches.md)
+	call Pokedex_GetSelectedMon
+```
