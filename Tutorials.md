@@ -221,6 +221,7 @@ Feel free to contribute one of these!
 - Gameplay tweaks
     - Bill calls to switch boxes when one is full
     - Nuzlocke mode (an in-game enforced [Nuzlocke Challenge](https://bulbapedia.bulbagarden.net/wiki/Nuzlocke_Challenge))
+    - Challenge mode (forced set mode battles, no items can be used in battle by either the player or the AI, badge-dependent level caps)
     - Show metric units
 - Code tweaks
     - Dynamic level scaling of Gym Leaders (like in the romhack Crystal Legacy) 
