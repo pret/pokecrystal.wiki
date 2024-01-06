@@ -1,5 +1,7 @@
 If you're hacking pokecrystal you'll most likely want to add your own name to the title and splash screens. Doing so on the title screen is easy enough, as it's embedded into `logo.png`, however with the splash screen, you'll have to use more trickery.
 
+*IN PROGRESS: APPLY THIS TO CREDITS SEQUENCE + ADD CREDITS SEQUENCE PART*
+
 ## Edit the tiles
 
 The tiles are laid out in `gfx/splash/copyright.png`. You're going to want to expand the width of the file, as by default it will not have enough space in the PNG file to create the tiles. Remember to keep the width a multiple of 8.
@@ -146,5 +148,3 @@ In DMG mode:
 This is what we want to happen. Now you should have a brand new credit at the start of the game!
 
 Remember to follow these steps exactly (just skip pushing the tiles up to $80) every time you want to add a new credit.
-
-*TODO: FIGURE OUT IF THE CREDITS' SPLASH SCREEN IS AFFECTED BY THIS CODE*
