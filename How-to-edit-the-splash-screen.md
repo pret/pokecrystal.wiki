@@ -10,7 +10,7 @@ If you build the game now, you will experience some corruption. The new tiles wi
 
 ### Push the tiles up from $60 to $80
 
-By default, the tiles occupy the area from $60 to $7e. We *would* have been able to ignore this and just have a blank tile between the old and new tiles, however the truth is that there are two areas in Gameboy VRAM meant for $00-$7f tiles: `vTiles0` and `vTiles2`, which, in the splash screen, `vTiles2` is used by the background, so we can't do that. We will want to push the tiles up to `vTiles1`.
+By default, the tiles occupy the area from $60 to $7c. We *would* have been able to ignore this and just have a blank tile between the old and new tiles, however the truth is that there are two areas in Gameboy VRAM meant for $00-$7f tiles: `vTiles0` and `vTiles2`, which, in the splash screen, `vTiles2` is used by the background, so we can't do that. We will want to push the tiles up to `vTiles1`.
 
 Open `engine/menus/intro_menu.asm` and find `Copyright` as so:
 
@@ -45,7 +45,7 @@ Copyright:
 
 Since the GBC only screen starts *after* the splash screen, this means the splash screen is visible in GB mode. This means that, to keep the credits readable on a DMG, we **cannot use the second VRAM bank to store the tiles** (not that that would change anything).
 
-It's preferable to have these start at $80, since pushing them back to $50 is problematic (the $50-$5f row is full of control characters) and there are more control characters along $00-$4f. However, if you `make` now, you won't see any splash screen. This is because we still have not adjusted the text string yet.
+It's preferable to have these start at $80, since pushing them back to $50 is problematic (the $50-$5f row is full of control characters) and there are more control characters along $00-$4f. However, if you `make` now, you won't see any splash screen. This is because we still have not adjusted the text string yet. Don't worry about having the tiles be overwritten—unless you add something that expects these tiles to be in place, vanilla pokecrystal doesn't.
 
 ### Adjusting the copyright string
 
@@ -146,3 +146,5 @@ In DMG mode:
 This is what we want to happen. Now you should have a brand new credit at the start of the game!
 
 Remember to follow these steps exactly (just skip pushing the tiles up to $80) every time you want to add a new credit.
+
+*TODO: FIGURE OUT IF THE CREDITS' SPLASH SCREEN IS AFFECTED BY THIS CODE*
