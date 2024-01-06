@@ -1,14 +1,14 @@
 If you're hacking pokecrystal you'll most likely want to add your own name to the title and splash screens. Doing so on the title screen is easy enough, as it's embedded into `logo.png`, however with the splash screen, you'll have to use more trickery.
 
-# Edit the tiles
+## Edit the tiles
 
 The tiles are laid out in `gfx/splash/copyright.png`. You're going to want to expand the width of the file, as by default it will not have enough space in the PNG file to create the tiles. Remember to keep the width a multiple of 8.
 
-# Use the new tiles in the game
+## Use the new tiles in the game
 
 If you build the game now, you will experience some corruption. The new tiles will overwrite $7f (the space character), and subsequent tiles will reach into screen tilemap memory. We'll have to do some adjustments to this screen.
 
-## Push the tiles up from $60 to $80
+### Push the tiles up from $60 to $80
 
 By default, the tiles occupy the area from $60 to $7e. We *would* have been able to ignore this and just have a blank tile between the old and new tiles, however the truth is that there are two areas in Gameboy VRAM meant for $00-$7f tiles: `vTiles0` and `vTiles2`, which, in the splash screen, `vTiles2` is used by the background, so we can't do that. We will want to push the tiles up to `vTiles1`.
 
@@ -47,7 +47,7 @@ Since the GBC only screen starts *after* the splash screen, this means the splas
 
 It's preferable to have these start at $80, since pushing them back to $50 is problematic (the $50-$5f row is full of control characters) and there are more control characters along $00-$4f. However, if you `make` now, you won't see any splash screen. This is because we still have not adjusted the text string yet.
 
-## Adjusting the copyright string
+### Adjusting the copyright string
 
 The `©1995-2001 Creatures Inc., Nintendo, GAME FREAK inc.` screen is stored as a string.
 
@@ -90,7 +90,7 @@ CopyrightString:
 
 Now if you `make`, it will display the string once more. However you can't yet add your credits. First we need to sort something else out.
 
-## Making the game load more tiles
+### Making the game load more tiles
 
 The offender is this line:
 
@@ -100,7 +100,7 @@ lb bc, BANK(CopyrightGFX), 29
 
 This line tells the game to load 29 tiles, which works for the vanilla string. But for our case it's too little. Change the 29 to the width of your `gfx/splash/copyright.png` in pixels divided by 8 (or in other words, the width of the image in tiles). In my case the width was 352, and 352 / 8 is 44, so the correct line in my case is `lb bc, BANK(CopyrightGFX), 44`.
 
-## Utilising the tiles
+### Utilising the tiles
 
 Now we can finally add our tiles. Edit `CopyrightString` to your desire. For example:
 
@@ -129,11 +129,11 @@ Remember to have it start with a `next` and use a `db` on the second line. Also 
 
 If we run `make` now we'll see the screen is all complete, ..almost. It's off-centre. Adding a new line but we didn't update the position of where it draws the text, so we'll now do that.
 
-## Making the screen centred (optional)
+### Making the screen centred (optional)
 
 It's not necessary to do this, unless you're an aesthetics nut. This time, the culprit is the line ```hlcoord 2, 7``` in `Copyright`. You'll need to decrement this for every credit that you add. In my case I wanted to add just one new credit, so for me the line is `hlcoord 2, 6` instead.
 
-# The final result
+## The final result
 
 In GBC mode:
 
