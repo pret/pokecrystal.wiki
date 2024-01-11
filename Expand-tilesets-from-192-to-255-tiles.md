@@ -51,7 +51,7 @@ Note that the textbox frames aren't present in these graphics. That's because th
 
 ## 2. Update the character set
 
-Edit [charmap.asm](../blob/master/charmap.asm):
+Edit [constants/charmap.asm](../blob/master/constants/charmap.asm):
 
 ```diff
 -; Actual characters (from gfx/font/font_extra.png)
