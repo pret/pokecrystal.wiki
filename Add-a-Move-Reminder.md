@@ -849,7 +849,7 @@ MoveReminderMoveLearnedText:
 
 Now the Move Reminder has been fully implemented.
 
-![Move Reminder Implemented](https://github.com/SonicRay100/SonicRays-pokecrystal-Resources/assets/69745689/5ad24850-1f0a-424e-822e-789b7c4bf93c)
+![Move Reminder Implemented](https://github.com/pret/pokecrystal/assets/69745689/4ebf0579-7bd1-4f09-82b7-72b705ca4823)
 
 ***
 
@@ -980,7 +980,7 @@ MoveTypeString:
 
 Now the move's category will show when browsing through the Move Reminder's menu.
 
-![Physical-Special Split Customisation Implemented](https://github.com/SonicRay100/SonicRays-pokecrystal-Resources/assets/69745689/a89855d6-b7f9-4954-996c-34844b449ab1)
+![Physical-Special Split Customisation Implemented](https://github.com/pret/pokecrystal/assets/69745689/c2dfb8f9-6cc1-41ff-93e1-b9ddb1e2c3bd)
 
 ***
 
@@ -1546,7 +1546,7 @@ MoveReminderIntroText:
 ```
 Now the accuracy and status effect chance metrics will appear when browsing through the Move Reminder's menu.
 
-![Accuracy and Status Effect Chance Customisation Implemented](https://github.com/SonicRay100/SonicRays-pokecrystal-Resources/assets/69745689/c7e6ea4d-9750-4b7c-9a44-2eb926041507)
+![Accuracy and Status Effect Chance Customisation Implemented](https://github.com/pret/pokecrystal/assets/69745689/98b63e87-88b2-4dab-adcd-ad11ec2025b4)
 
 However, there is an additional modification that can be made to provide more accurate information to the player.
 
@@ -2075,7 +2075,7 @@ MoveEffectsPointers:
 ```
 Now every move that has perfect accuracy will display `---` instead of a number.
 
-![Accuracy and Status Effect Chance - Show Perfect Accuracy Moves as --- Customisation Implemented](https://github.com/SonicRay100/SonicRays-pokecrystal-Resources/assets/69745689/b39b999a-b6f2-4223-8767-c6dd57e4b6ae)
+![Accuracy and Status Effect Chance - Show Perfect Accuracy Moves as --- Customisation Implemented](https://github.com/pret/pokecrystal/assets/69745689/a4e01f44-8407-4809-8dba-ad380bb2dbfa)
 
 ***
 
@@ -2474,7 +2474,7 @@ MoveReminderMoveLearnedText:
 
 Now each move learned via the Move Reminder will cost the player ¥500 (unless the reader has opted to change this value).
 
-![Pay for Move Customisation Implemented](https://github.com/SonicRay100/SonicRays-pokecrystal-Resources/assets/69745689/29ab4ed4-7632-4df7-8aa1-53a270074789)
+![Pay for Move Customisation Implemented](https://github.com/pret/pokecrystal/assets/69745689/d6db5ab0-d94b-45a9-959c-77e587fade34)
 
 ***
 
@@ -2610,7 +2610,7 @@ This step will vary depending on whether the reader has already implemented the 
 
 Now the Pokémon's name and level will be centred on the screen and the text box border will not clip with the Pokémon's name.
 
-![Space Out Name and Level Customisation Implemented](https://github.com/SonicRay100/SonicRays-pokecrystal-Resources/assets/69745689/66878189-1e6c-4db7-b8fe-921a3b52f5a1)
+![Space Out Name and Level Customisation Implemented](https://github.com/pret/pokecrystal/assets/69745689/99dba5de-10a7-4b05-a683-f73ac6fb393b)
 
 ***
 
