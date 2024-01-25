@@ -109,6 +109,7 @@ Tutorials may use diff syntax to show edits:
 - [Harvest multiple items from fruit trees](Harvest-multiple-items-from-fruit-trees)
 - [Make the field move Headbutt work with Kanto trees](Make-the-field-move-Headbutt-work-with-Kanto-trees)
 - [Prevent Steel types from being poisoned by Twineedle](Prevent-Steel%E2%80%90types-from-being-poisoned-by-Twineedle)
+- [Expanding the limit of evo attacks](https://github.com/pret/pokecrystal/wiki/Expanding-the-limit-of-evo-attacks)
 
 
 ## Removing features
