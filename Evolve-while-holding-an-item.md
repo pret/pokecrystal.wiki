@@ -3,12 +3,12 @@ This tutorial will show how to make a pokémon evolve by level up while holding 
 
 
 ## Contents
-1. [Create the constant that will call the evolution method](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item/_edit#1-create-the-constant-that-will-call-the-evolution-method)
-2. [Read the method from the pokémon](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item/_edit#2-read-the-method-from-the-pok%C3%A9mon)
-3. [Create the conditions](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item/_edit#3-create-the-conditions)
-4. [Held item parameter](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item/_edit#4-extra-parameter)
-5. [Add the evolution method to a pokémon](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item/_edit#5-add-the-evolution-method-to-a-pok%C3%A9mon)
-6. [Extra: Removing the level requirement](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item/_edit#extra-removing-the-level-requirement)
+1. [Create the constant that will call the evolution method](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item#1-create-the-constant-that-will-call-the-evolution-method)
+2. [Read the method from the pokémon](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item#2-read-the-method-from-the-pok%C3%A9mon)
+3. [Create the conditions](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item#3-create-the-conditions)
+4. [Held item parameter](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item#4-extra-parameter)
+5. [Add the evolution method to a pokémon](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item#5-add-the-evolution-method-to-a-pok%C3%A9mon)
+6. [Extra: Removing the level requirement](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item#extra-removing-the-level-requirement)
 
 
 
