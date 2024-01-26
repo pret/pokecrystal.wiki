@@ -110,7 +110,7 @@ Tutorials may use diff syntax to show edits:
 - [Make the field move Headbutt work with Kanto trees](Make-the-field-move-Headbutt-work-with-Kanto-trees)
 - [Prevent Steel types from being poisoned by Twineedle](Prevent-Steel%E2%80%90types-from-being-poisoned-by-Twineedle)
 - [Expanding the limit of evo attacks](https://github.com/pret/pokecrystal/wiki/Expanding-the-limit-of-evo-attacks)
-
+- [Evolve while holding an item](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item)
 
 ## Removing features
 
