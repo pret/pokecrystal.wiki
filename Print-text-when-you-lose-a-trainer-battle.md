@@ -2,7 +2,7 @@ Enemy trainers all have set text that gets printed when you win a battle with th
 
 ![Screenshot](screenshots/loss-text.png)
 
-It turns out that all the other rival battles have unused loss text ([documented on The Cutting Room Floor](https://tcrf.net/Pok%C3%A9mon_Gold_and_Silver/Unused_Text)); and the battle with Red is also set to use the same "…" text whether you win or lose. Other trainers don't bother to set loss text, and just use 0 as a placeholder. For example, in [maps/Route30.asm](../blob/master/maps/Route30.asm):
+It turns out that all the other rival battles have unused loss text ([documented on The Cutting Room Floor](https://tcrf.net/Pokémon_Gold_and_Silver/Unused_Text#Rival_Encounters)); and the battle with Red is also set to use the same "…" text whether you win or lose. Other trainers don't bother to set loss text, and just use 0 as a placeholder. For example, in [maps/Route30.asm](../blob/master/maps/Route30.asm):
 
 ```
 TrainerYoungsterJoey:
@@ -14,7 +14,7 @@ And in [maps/VioletGym.asm](../blob/master/maps/VioletGym.asm):
 ```
 VioletGymFalknerScript:
 	...
-	winlosstext UnknownText_0x6854a, 0
+	winlosstext FalknerWinLossText, 0
 	loadtrainer FALKNER, FALKNER1
 	startbattle
 	reloadmapafterbattle
