@@ -128,9 +128,9 @@ Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm) again:
 
 +	ld hl, WantToBattlePluralText
 +	call IsPluralTrainer
-+	jr z, .PlaceBattleStartText
++	jr z, .PrintBattleStartText
  	ld hl, WantsToBattleText
- 	jr .PlaceBattleStartText
+ 	jr .PrintBattleStartText
 
  .wild
  	...
