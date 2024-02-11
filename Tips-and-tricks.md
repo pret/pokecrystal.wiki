@@ -174,17 +174,17 @@ If you simply lowercase all the names in [data/pokemon/names.asm](../blob/master
 
 ## Pan in cutscenes by making the player invisible
 
-The player's object is always at the center of the screen. So if you want to pan the camera during a cutscene, you have to get around that. The key is the `show_person` and `hide_person` movement commands, which make an object visible or invisible.
+The player's object is always at the center of the screen. So if you want to pan the camera during a cutscene, you have to get around that. The key is the `show_object` and `hide_object` movement commands, which make an object visible or invisible.
 
 Let's say you have a map with two placeholder sprites: `YOURMAP_CHRIS_PLACEHOLDER`, an `object_event` which uses `SPRITE_CHRIS`, and `YOURMAP_KRIS_PLACEHOLDER`, which uses `SPRITE_KRIS`. Then define these movement scripts:
 
 ```
-ShowPersonMovement:
-	show_person
+ShowObjectMovement:
+	show_object
 	step_end
 
-HidePersonMovement:
-	hide_person
+HideObjectMovement:
+	hide_object
 	step_end
 ```
 
@@ -198,13 +198,13 @@ In your cutscene script, to show the placeholder and make the player invisible:
 .ShowGirlPlaceholder
 	appear YOURMAP_KRIS_PLACEHOLDER
 .HidePlayer
-	applymovement PLAYER, HidePersonMovement
+	applymovement PLAYER, HideObjectMovement
 ```
 
 And to make the player visible again and disappear the placeholder:
 
 ```
-	applymovement PLAYER, ShowPersonMovement
+	applymovement PLAYER, ShowObjectMovement
 	checkflag ENGINE_PLAYER_IS_FEMALE
 	iftrue .HideGirlPlaceholder
 	disappear YOURMAP_CHRIS_PLACEHOLDER
