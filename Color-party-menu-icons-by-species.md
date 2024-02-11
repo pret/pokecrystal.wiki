@@ -331,9 +331,9 @@ Create **data/pokemon/menu_icon_pals.asm**:
 +	icon_pals GREEN, PINK   ; CELEBI
 +	assert_table_length NUM_POKEMON
 +
-+	icon_pals RED,    RED     ; 252
-+	icon_pals GREEN,  GREEN   ; EGG
-+	icon_pals RED,    RED     ; 254
++	icon_pals RED,    RED   ; 252
++	icon_pals GREEN,  BLUE  ; EGG
++	icon_pals RED,    RED   ; 254
 ```
 </details>
 
