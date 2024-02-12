@@ -486,9 +486,12 @@ Add these files to the [/gfx/trainer_card directory](../tree/master/gfx/trainer_
 
 **kanto_badges.png**
 
-![kanto_badges](https://user-images.githubusercontent.com/9028176/173699896-7c40bf3a-c229-4c34-8364-1de8cd387168.png)
+![kanto_badges](https://github.com/pret/pokecrystal/assets/147844433/a3b61155-5f0d-4591-95e6-dc4451d39409)
+
 
 ### 4.3) Load per-page palette and OAM data
+![kanto_badges](https://github.com/pret/pokecrystal/assets/147844433/a01bb86e-3113-45d1-bd5f-4193f75ba0b0)
+
 
 Here under `TrainerCard_Page1_LoadGFX`:
 
