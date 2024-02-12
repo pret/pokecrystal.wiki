@@ -501,7 +501,7 @@ Here under `TrainerCard_Page1_LoadGFX`:
 	call WaitBGMap
 +	ld b, SCGB_TRAINER_CARD
 +	call GetSGBLayout
-+	call SetPalettes
++	call SetDefaultBGPAndOBP ; updated from 'call SetPalettes' in recent function changes
 +	call WaitBGMap
 	ld de, CardStatusGFX
 	ld hl, vTiles2 tile $29
@@ -520,7 +520,7 @@ Here under `TrainerCard_Page2_LoadGFX`:
 	call WaitBGMap
 +	ld b, SCGB_TRAINER_CARD
 +	call GetSGBLayout
-+	call SetPalettes
++	call SetDefaultBGPAndOBP ; updated from 'call SetPalettes' in recent function changes
 +	call WaitBGMap
 	ld de, LeaderGFX
 	ld hl, vTiles2 tile $29
@@ -552,7 +552,7 @@ And here under `TrainerCard_Page3_LoadGFX`, this time with our new Kanto constan
 	call WaitBGMap
 +	ld b, SCGB_TRAINER_CARD_KANTO
 +	call GetSGBLayout
-+	call SetPalettes
++	call SetDefaultBGPAndOBP ; updated from 'call SetPalettes' in recent function changes
 +	call WaitBGMap
 	ld de, LeaderGFX2
 	ld hl, vTiles2 tile $29
