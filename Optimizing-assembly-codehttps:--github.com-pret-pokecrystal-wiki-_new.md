@@ -993,17 +993,14 @@ Or if you want to optimize for size over speed, then don't do this:
 But do this:
 
 ```asm
-	; 11 bytes, up to 67 cycles; counts bits in c
-	ld a, c
-	ld c, 0
+	; 9 bytes, up to 63 cycles (81 cycles if counting bits in [hl]); the example counts bits in c
+	ld a, -1
+.increment
+	inc a
 .loop
-	add a
-	jr nc, .next
-	inc c
-.next
-	and a
+	srl c
+	jr c, .increment
 	jr nz, .loop
-	ld a, c
 ```
 
 
