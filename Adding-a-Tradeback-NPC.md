@@ -1,4 +1,4 @@
-This tutorial explains how to add an NPC that the player can trade a Pokémon too and immediately back.
+This tutorial explains how to add an NPC that the player can trade a Pokémon to and immediately back.
 
 ## Contents
 
