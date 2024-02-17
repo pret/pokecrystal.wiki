@@ -113,7 +113,7 @@ Edit [engine/events/whiteout.asm](../blob/master/engine/events/whiteout.asm):
  	writetext .WhitedOutText
 +.text_done
  	waitbutton
- 	special FadeOutPalettes
+ 	special FadeOutToWhite ;older versions have FadeOutPalettes instead
  	pause 40
  	special HealParty
 -	checkflag ENGINE_BUG_CONTEST_TIMER
@@ -128,7 +128,7 @@ Edit [engine/events/whiteout.asm](../blob/master/engine/events/whiteout.asm):
  .bug_contest
 +	writetext .WhitedOutText
 +	waitbutton
-+	special FadeOutPalettes
++	special FadeOutToWhite ;older versions have FadeOutPalettes instead
 +	pause 40
 +	special HealParty
  	jumpstd BugContestResultsWarpScript
