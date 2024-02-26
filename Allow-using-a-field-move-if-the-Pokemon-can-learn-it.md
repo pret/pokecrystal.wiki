@@ -813,7 +813,7 @@ No badge check needed, first we check if the location is appropiate. Thankfully 
 ```diff
 +Can_Use_Sweet_Scent:
 +; Step 1: Location check
-+	farcall CanUseSweetScent
++	farcall CanEncounterWildMon ; CanUseSweetScent instead for older versions of pokecrystal
 +	ret nc
 +	farcall GetMapEncounterRate
 +	ld a, b
