@@ -181,7 +181,7 @@ Tutorials may use diff syntax to show edits:
 - [Allow using a field move if the Pokemon can learn it](Allow-Using-a-Field-Move-if-the-Pokemon-Can-Learn-It)
 - [Togglable Infinite Repel](Togglable-Infinite-Repel)
 - [Password system](Password-system)
-- [Replace Menu Acount with a small clock in the corner of the screen](Replace-Menu-Acount-with-a-small-clock-in-the-corner-of-the-screen)
+- [Replace Menu Acount with a small clock in the corner of the screen](Replace-Menu-Account-with-a-small-clock-in-the-corner-of-the-screen)
 
 Some features might have a [Feature branch](https://github.com/pret/pokecrystal/wiki/Branches#feature-branches) instead.
 
