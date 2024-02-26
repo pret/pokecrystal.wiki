@@ -688,7 +688,7 @@ Edit [engine/pokemon/mon_submenu.asm](../blob/master/engine/pokemon/mon_submenu.
 
 Again, I put ALL the following functions at the end of the file for convinience.
 
-Similarly to the interactable moves that we edited in ```engine/events/overworld.asm```, we use a multi-step system, but with a few changes. Namely, we check if the Pokemon knows the Move and allow it to be added to th submenu if it does know the Move, without checking if the TM/HM is in the bag.
+Similarly to the interactable moves that we edited in ```engine/events/overworld.asm```, we use a multi-step system, but with a few changes. Namely, we check if the Pokemon knows the Move and allow it to be added to the submenu if it does know the Move, without checking if the TM/HM is in the bag.
 
 I'll go into more detail later (the change was made because of Sweet Scent), ultimately it doesn't matter as all the checks will work in almost any order as long as you properly edit the return conditions to follow the logic you want.
 
