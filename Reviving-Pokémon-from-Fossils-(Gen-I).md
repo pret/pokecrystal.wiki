@@ -132,7 +132,8 @@ The dialogue of the script is taken from pokered's [/text/CinnabarLabFossilRoom.
 +	writetext FossilScientistTimeText
 +	waitbutton
 +	closetext
-+	; special FadeBlackQuickly ; uncomment the next five lines to immediately receive the fossil
++       ; older versions will use FadeBlackQuickly below instead
++	; special FadeOutToBlack ; uncomment the next five lines to immediately receive the fossil
 +	; special ReloadSpritesNoPalettes
 +	; playsound SFX_WARP_TO
 +	; waitsfx
