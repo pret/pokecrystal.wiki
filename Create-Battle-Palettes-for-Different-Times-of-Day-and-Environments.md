@@ -851,3 +851,10 @@ NewPokedexEntry:
         ...
 ```
 There! Now you should have a functional and modular battle palette system which doesn't impact displaying correct palettes elsewhere.
+
+
+![Screenshot from 2024-02-26 21-20-51](https://github.com/pret/pokecrystal/assets/86215864/5b7cf42f-89e7-490e-aec9-0b7f69571459)
+![Screenshot from 2024-02-26 21-26-45](https://github.com/pret/pokecrystal/assets/86215864/a18b653d-f319-4c67-856d-d01c6b13d296)
+
+
+
