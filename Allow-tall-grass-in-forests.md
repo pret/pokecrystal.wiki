@@ -131,7 +131,7 @@ CheckIndoorMap::
 Edit [engine/overworld/map_setup.asm](../blob/master/engine/overworld/map_setup.asm):
 
 ```diff
-.CheckSurfing2:
+.ResetSurfingOrBikingState:
 ...
 	call GetMapEnvironment
 	cp INDOOR
