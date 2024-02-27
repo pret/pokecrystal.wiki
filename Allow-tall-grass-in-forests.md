@@ -91,9 +91,9 @@ CheckUnknownMap:: ; unreferenced
 ```
 
 Edit [engine/overworld/map_setup.asm](../blob/master/engine/overworld/map_setup.asm):
-
+Note: in older versions of pokecrystal this is called .CheckSurfing2:
 ```diff
-.CheckSurfing2:
+.ResetSurfingOrBikingState:
 
 ...
 
