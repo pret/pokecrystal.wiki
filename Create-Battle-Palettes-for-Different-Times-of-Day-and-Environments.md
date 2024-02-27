@@ -124,14 +124,14 @@ FindFirstAliveMonAndStartBattle:
 +    ld a, 1
 +	ld [wBattleTimeOfDay], a
 +	jr .timeofdaypalset 
-
-.timeofdaypalset
-	xor a
-	ldh [hMapAnims], a
-	call DelayFrame
-	ld b, PARTY_LENGTH
-	ld hl, wPartyMon1HP
-	ld de, PARTYMON_STRUCT_LENGTH - 1	
++
++.timeofdaypalset
++	xor a
++	ldh [hMapAnims], a
++	call DelayFrame
++	ld b, PARTY_LENGTH
++	ld hl, wPartyMon1HP
++	ld de, PARTYMON_STRUCT_LENGTH - 1	
 ```
 
 Then edit [engine/battle/core.asm](https://github.com/pret/pokecrystal/blob/master/engine/battle/core.asm):
