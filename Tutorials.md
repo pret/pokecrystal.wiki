@@ -62,7 +62,7 @@ Tutorials may use diff syntax to show edits:
 - [Move Tutor and new tutor moves](Move-Tutor-and-Tutor-Moves)
 - [Phone contact](Add-a-new-phone-contact)
 - [NPC that gives you an item](Adding-an-NPC-that-gives-you-an-item)
-- [Move Relearner/Reminder](Add-a-Move-Relearner)
+- [Move Relearner/Reminder (Variant 1)](Add-a-Move-Relearner)
 
 
 ## How to edit the…
@@ -163,7 +163,7 @@ Tutorials may use diff syntax to show edits:
 - [Splash a Pokédex Entry from an Overworld Event (Generation I)](Splash-a-Pokédex-Entry-from-an-Overworld-Event-(Generation-I))
 - [Reviving Pokémon from Fossils (Gen I)](Reviving-Pokémon-from-Fossils-(Gen-I))
 - [Inverse Battles](Inverse-Battles)
-- [Move Reminder](Add-a-Move-Reminder)
+- [Move Reminder (Variant 2)](Add-a-Move-Reminder)
 
 
 ## Custom features
