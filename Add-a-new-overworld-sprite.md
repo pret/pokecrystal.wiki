@@ -172,3 +172,5 @@ When event scripts use variable sprites, they use the `variablesprite` command t
 Anyway, that's all we need to do. Now the new `SPRITE_*` constants can be used just like any others.
 
 ![Screenshot](screenshots/overworld-sprites.png)
+
+See also: [Improve the outdoor sprite system](Improve-the-outdoor-sprite-system)
