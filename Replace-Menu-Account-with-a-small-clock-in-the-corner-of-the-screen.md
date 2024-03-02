@@ -209,16 +209,9 @@ Edit [engine/menus/start_menu.asm](../blob/master/engine/menus/start_menu.asm):
 -	ld b, 3
 -	ld c, 8
 -	jp TextboxPalette
-+	push hl
 +	hlcoord 0, 15
 +	lb bc, 1, 8
-+	call Textbox
-+	hlcoord 0, 16
-+	ld b, 2
-+	ld c, 6
-+	call TextboxPalette
-+	pop hl
-+	ret
++	jp Textbox
 
 -.IsMenuAccountOn:
 +.IsMenuClockOn:
