@@ -162,12 +162,14 @@ Edit [engine/menus/start_menu.asm](../blob/master/engine/menus/start_menu.asm):
 +.MenuClockText:
 +    push bc
 +    push de
++    push hl
 +    ldh a, [hHours]
 +    ld b, a
 +    ldh a, [hMinutes]
 +    ld c, a
 +    decoord 1, 16
 +    farcall PrintHoursMins
++    pop hl
 +    pop de
 +    pop bc
 +    ret
@@ -181,7 +183,7 @@ Edit [engine/menus/start_menu.asm](../blob/master/engine/menus/start_menu.asm):
 
 -.DrawMenuAccount:
 -	jp ._DrawMenuAccount
-+.DrawMenuClock:
++.DrawMenuClockTextBox:
 +	jp ._DrawMenuClockTextBox
 
 -.PrintMenuAccount:
@@ -206,6 +208,7 @@ Edit [engine/menus/start_menu.asm](../blob/master/engine/menus/start_menu.asm):
 -	hlcoord 0, 13
 -	ld b, 3
 -	ld c, 8
+-	jp TextboxPalette
 +	push hl
 +	hlcoord 0, 15
 +	lb bc, 1, 8
@@ -213,8 +216,9 @@ Edit [engine/menus/start_menu.asm](../blob/master/engine/menus/start_menu.asm):
 +	hlcoord 0, 16
 +	ld b, 2
 +	ld c, 6
++	call TextboxPalette
 +	pop hl
-	jp TextboxPalette
++	ret
 
 -.IsMenuAccountOn:
 +.IsMenuClockOn:
@@ -323,7 +327,7 @@ Edit [engine/menus/start_menu.asm](../blob/master/engine/menus/start_menu.asm) o
 ld a, [wBattleMenuCursorPosition]
 	ld [wMenuCursorPosition], a
 -	call .DrawMenuAccount
-+	call .DrawMenuClock
++	call .DrawMenuClockTextBox
 	call DrawVariableLengthMenuBox
 	call .DrawBugContestStatusBox
 ...
@@ -354,7 +358,7 @@ ld a, [wBattleMenuCursorPosition]
 	call Call_ExitMenu
 	call ReloadTilesetAndPalettes
 -	call .DrawMenuAccount
-+	call .DrawMenuClock
++	call .DrawMenuClockTextBox
 	call DrawVariableLengthMenuBox
 	call .DrawBugContestStatus
 	call UpdateSprites
