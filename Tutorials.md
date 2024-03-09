@@ -111,6 +111,7 @@ Tutorials may use diff syntax to show edits:
 - [Prevent Steel types from being poisoned by Twineedle](Prevent-Steel%E2%80%90types-from-being-poisoned-by-Twineedle)
 - [Expanding the limit of evo attacks](https://github.com/pret/pokecrystal/wiki/Expanding-the-limit-of-evo-attacks)
 - [Evolve while holding an item](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item)
+- [Display more information on the move screen](https://github.com/pret/pokecrystal/wiki/Display-more-information-on-the-move-screen)
 
 ## Removing features
 
