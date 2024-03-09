@@ -989,15 +989,15 @@ Now the move's category will show when browsing through the Move Reminder's menu
 
 Accuracy and status effect chance are important metrics to consider when choosing moves. Unfortunately, they are not visible in game and require the player to look them up elsewhere. Fortunately, we can display these metrics on the Move Reminder's menu itself to make it more convenient for the player.
 
-All edits will be made in `engine/events/move_reminder.asm` for this entire section.
-
 Note: Both metrics can be made visible independently of each other. As such, notes have been left in every step that could be different if the reader decides to only make one metric visible.
 
 ***
 
 #### 7.2.1. Make Room for the Move Accuracy and Status Effect Chance Metrics
 
-Currently, there is not enough room to place these metrics in the description box. So we must perform several modifications to the menu first:
+Currently, there is not enough room to place these metrics in the description box. So we must perform several modifications to the menu first.
+
+All edits will be made in `engine/events/move_reminder.asm` for this entire subsection.
 
 ***
 
@@ -1291,6 +1291,8 @@ Now there is enough room to add both the accuracy and status effect chance metri
 #### 7.2.2. Add the Move Accuracy and Status Effect Chance Metrics
 
 Now that there is enough room, we can proceed to add the accuracy and status effect chance metrics.
+
+All edits will be made in `engine/events/move_reminder.asm` for this entire subsection.
 
 ***
 
@@ -2035,6 +2037,8 @@ MoveEffectsPointers:
 ***
 
 3. Modify the `.print_move_accuracy` and add the `.perfect_accuracy` local jumps in the Move Reminder's code so that `---` is printed instead of a number if the move effect has perfect accuracy.
+
+Edit engine/events/move_reminder.asm:
 
 ```diff
 ; This prints the move's accuracy number.
