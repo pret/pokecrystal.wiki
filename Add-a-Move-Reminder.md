@@ -4,6 +4,10 @@ This provides a way to teach Pokémon moves that were either skipped over during
 
 The code is extensively documented with comments that describe what each block of code is executing. Therefore, it is important to review the comments before making any changes to ensure functionality.
 
+#### Note for [pokecrystal16](https://github.com/vulcandth/pokecrystal16) Users:
+
+The reader may see differences in the code that make it appear that this tutorial will not work with pokecrystal16. That is not the case. This tutorial has been tested using pokecrystal16 and there is no functional reason why it cannot be implemented. Any code differences is the result of the delay between changes to the pokecrystal repository being implemented into to the pokecrystal16 repository. For example, currently the only difference is that `FadeOutPalettes` has not been changed to `FadeOutToWhite` in pokecrystal16 at the time this note was written. The reader is urged to check for recent changes made to the pokecrystal repository if carefully implementing this tutorial in pokecrystal16 results in errors while building.
+
 #### Note for Tutorial Editors:
 
 This tutorial provides compatibility code for all of the optional customisations, allowing them to be easily implemented in any order. It is designed to minimise confusion because the required modifications can vary significantly depending on the implementation order.
