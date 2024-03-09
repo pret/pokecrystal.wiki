@@ -826,7 +826,7 @@ SetUpMoveScreenBG:
 To remove the break line in the move's description we'll need to edit each move description in another file. Open 
 [data/moves/descriptions.asm](https://github.com/pret/pokecrystal/blob/master/data/moves/descriptions.asm).
 
-For each move description in the file, replace ``next` for `line`. Example:
+For each move description in the file, replace `next` for `line`. Example:
 
 ```diff
 PoundDescription:
