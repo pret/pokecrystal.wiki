@@ -195,9 +195,10 @@ Edit [maps/BlackthornCity.asm](../blob/master/maps/BlackthornCity.asm):
 ```Diff
 MoveDeletersHouseSignText:
 -	text "MOVE DELETER'S"
+-	line "HOUSE"
 +	text "MOVE DELETER"
 +	line "and REMINDER'S"
-	cont "HOUSE"
++	cont "HOUSE"
 	done
 ```
 
