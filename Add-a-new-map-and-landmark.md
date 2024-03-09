@@ -17,6 +17,8 @@ This tutorial is for how to add a new map and a new landmark. As an example, we'
 9. [Write its event scripts](#9-write-its-event-scripts)
 10. [Include the block and script data](#10-include-the-block-and-script-data)
 11. [Common mistakes](#11-common-mistakes)
+    - [Understanding the warp structure](#understanding-the-warp-structure)
+    - [Understanding the different warp types](#understanding-the-different-warp-types)
     - [Cave entrance/exit warp doesn't work](#cave-entranceexit-warp-doesnt-work)
 
 
@@ -533,6 +535,39 @@ Anyway, we're done!
 ## 11. Common mistakes
 
 ...Well, hopefully we're done. You may be having issues with some aspects of new maps. Here are some common ones and their fixes.
+
+### Understanding the warp structure
+
+The ``warp_event`` data is split into three components: the warp location (its X+Y coordinates), the map target (where you want the warp to take you), and finally the warp target (which warp do you want to enter from). It's a fairly common beginner mistake to always define the third value as ``1``, even for maps with more than one warp.
+
+Let's visualize it using the starting town: you're about to leave the player's house, and you step on the exit carpet. The game will check what warp you're currently on, and look what the map target and warp targets are (here, ``NEW_BARK_TOWN`` and ``2``). Then, the game looks into New Bark Town's ``def_warp_events`` data, and look for the second entry in the list. You'll thus be sent to New Bark Town, on coordinates ``13,  5``.
+
+```
+; PlayersHouse1F.asm
+	def_warp_events
+	warp_event  6,  7, NEW_BARK_TOWN, 2
+	warp_event  7,  7, NEW_BARK_TOWN, 2
+	warp_event  9,  0, PLAYERS_HOUSE_2F, 1
+
+;NewBarkTown
+	def_warp_events
+	warp_event  6,  3, ELMS_LAB, 1
+	warp_event 13,  5, PLAYERS_HOUSE_1F, 1
+	warp_event  3, 11, PLAYERS_NEIGHBORS_HOUSE, 1
+	warp_event 11, 13, ELMS_HOUSE, 1
+```
+
+### Understanding the different warp types
+
+The game has many different ways of taking the player in and out of a map, so much so that it can be confusing to keep track of them all, and each type's attributes:
+
+* ``COLL_DOOR``: Warping into a map onto a block with this collision type will always have the player stepping one space down.
+* ``COLL_STAIRCASE``/``COLL_CAVE``: Both work the same as ``COLL_DOOR``, but play a different sound effect each.
+* ``COLL_LADDER``: Warping into a map onto a block with this collision type will not move the player down. The direction the player faced upon being warped will be retained on the new map.
+* ``COLL_PIT``: A unique "falling from the sky" animation will play upon warping into the new map. The direction the player faced upon being warped will be retained on the new map.
+* ``COLL_WARP_PANEL``: A "fade to white" animation will play upon warping into the new map. The player will always face down after the warp.
+* ``COLL_WARP_CARPET_XXX`` (DOWN/LEFT/UP/RIGHT): Unique in that unlike the others, this set of collision types will *not* warp the player on contact. The player will have to push the d-pad in the correct direction while *on* the warp tile. Moreover, a solid surface needs to be adjacent to the carpet for it to work (for example, a warp with ``COLL_WARP_CARPET_RIGHT`` needs a solid block space directly to the right).
+
 
 ### Cave entrance/exit warp doesn't work
 
