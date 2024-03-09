@@ -193,8 +193,7 @@ Edit [data/maps/outdoor_sprites.asm](../blob/master/data/maps/outdoor_sprites.as
 +	db SPRITE_FRUIT_TREE
 +	db 0 ; end
 +
-+; Route11 and Route12 are connected
-+; Route12 and Route13 are connected
++; Route11, Route12 and Route13 are connected
 +VermilionGroupSprites:
 +; Route6, Route11, VermilionCity
 +LavenderGroupSprites:
