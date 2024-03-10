@@ -990,16 +990,32 @@ Or if you want to optimize for size over speed, then don't do this:
 	ld a, c
 ```
 
+And don't do this:
+
+```asm
+	; 11 bytes, up to 67 cycles; counts bits in c
+	ld a, c
+	ld c, 0
+.loop
+	add a
+	jr nc, .next
+	inc c
+.next
+	and a
+	jr nz, .loop
+	ld a, c
+```
+
 But do this:
 
 ```asm
-	; 9 bytes, up to 63 cycles (81 cycles if counting bits in [hl]); the example counts bits in c
+	; 9 bytes, up to 63 cycles; counts bits in c
 	ld a, -1
-.increment
+.next
 	inc a
 .loop
 	srl c
-	jr c, .increment
+	jr c, .next
 	jr nz, .loop
 ```
 
