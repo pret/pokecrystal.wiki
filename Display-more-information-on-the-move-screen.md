@@ -1,8 +1,8 @@
-Hello! This tutorial will show how to edit the pokémon move screen to add more information about the moves. The information you want to show can depend on the other tutorials, like if you set physical/special for moves and want to show that, but it is not particularly necessary for this tutorial, and you'll be able (hopefully) to customize the screen as you like.
+Hello! This tutorial will show how to edit the pokémon move screen to add more information about the moves. The information you want to show can depend on other tutorials, like if you used the new physical/special split for moves and want to show that, but it is not particularly necessary for this tutorial, and you'll be able (hopefully) to customize the screen as you like.
 
-This tutorial was made after the [Move Reminder (Variant 2)](https://github.com/pret/pokecrystal/wiki/Add-a-Move-Reminder). Thank you all for that tutorial, it helped me a lot! 
+Adding new types or changing move's category should not impact this tutorial.
 
-**_NOTE:_** To be clear, I don't know 100% of the code I'll present here, but I'll make the best efforts to bring all I learned so far in order to help you customize your own screen. I hope it helps, and maybe you can expand this tutorial in the future.
+This tutorial was made after the [Move Reminder (Variant 2)](https://github.com/pret/pokecrystal/wiki/Add-a-Move-Reminder). Thank you all for that tutorial, it helped me a lot! And I hope this one can help you too.
 
 
 ## Contents
@@ -21,7 +21,7 @@ This tutorial was made after the [Move Reminder (Variant 2)](https://github.com/
 
 ## 1. The move screen UI
 
-Basically, the move screen will show your Pokémon's moves and some information about each of them. This screen also allows change the move's order. You can access the move screen by clicking on your pokémon and then choosing the option "MOVE".
+Basically, the move screen will show the Pokémon's moves and some information about each one of them. This screen also allows change the move's order. The move screen can be accessed by selecting the pokémon and then choosing the option "MOVE".
 
 That will display a screen with the Pokémon's:
 
@@ -42,13 +42,13 @@ See:
 
 Just looking at the screen we can already understand that it doesn't have much room for more information, so we'll have to work on that.
 
-Another thing to have in mind is that some information is organized by other scripts that affects how UI functions in the game. That makes not a easy task to move the PP position for instance, as the game uses the same mechanic for listing items in the bag or in pokémon marts. So let's leave that for a future tutorial.
+Another thing to have in mind is that some information is organized by other scripts that affects how UI functions in the game. That makes not an easy task to move the PP position for instance, as the game uses the same mechanic for listing items in the bag or in pokémon marts. So let's leave that for a future tutorial.
 
 Basically, all information can be edited in one place: [engine/pokemon/mon_menu.asm](https://github.com/pret/pokecrystal/blob/master/engine/pokemon/move_mon.asm).
 
-Also there's information about each move we have in game but is not shown to the player, so we'll be adding that later.
+Also, there's information about the moves in game that is not displayed to the player, so we'll be adding that later.
 
-Open the file above to continue the tutorial from this point on.
+Before anything else, open the file above to continue the tutorial from this point on.
 
 
 ***
@@ -58,7 +58,7 @@ Open the file above to continue the tutorial from this point on.
 
 `PlaceMoveData` is where the most information we need is located.
 
-Let's make the code easier to read adding some comments, and at the same time you'll see where each part of the code displays the UI we saw before:
+Let's make the code easier to read adding some comments, and at the same time, understand where each part of the code displays the UI we saw before:
 
 ```diff
 PlaceMoveData:
@@ -122,7 +122,7 @@ String_MoveNoPower:
 	db "---@"
 ```
 
-If you want to display a text (UI element) on the screen, you'll need to add/edit the following:
+We can display a text (UI element) on the screen by adding/editting the following:
 
 ```
 	hlcoord 0, 0
@@ -135,18 +135,14 @@ String:
 
 Where:
 
-`hlcoord 0, 0` sets the screen position in "X, Y" coordinates (1 = 1 tile long).
-
-`ld de, String` get the text to display, in this case comes from `String`.
-
-`call PlaceString` is a function that display your text in the set position.
-
-`String:` sets a new string.
-
-`db "TEXT@"` sets the string text. It must end with "@". Text commands works, like `<NEXT>` to break a line.
+- `hlcoord 0, 0` sets the screen position in "X, Y" coordinates (1 = 1 tile long).
+- `ld de, String` get the text to display, in this case comes from `String`.
+- `call PlaceString` is a function that display your text in the set position.
+- `String:` sets a new string.
+- `db "TEXT@"` sets the string text. It must end with "@". Text commands works, like `<NEXT>` to break a line.
 
 
-Aside from commands that you are probably already familiar to, there are others special characters (charmaps) we can print within a string, which will help us customize the UI. Strings like: `"┌─────┐@"` can seem a bit confusing a first, but that makes possible to print a border instead of a common letter. In this case, it will create that tab on the left above the description.
+Aside from commands, there are others special characters (charmaps) it's possible to print within a string, which will help in customizing the UI. Strings like: `"┌─────┐@"` can seem a bit confusing a first, but that makes possible to print a border instead of a common letter. In this case, it will create that tab on the top-left corner of the description.
 
 See:
 
@@ -162,11 +158,12 @@ The available charmaps and commands within a string can be found at [constants/c
 
 ## 3. Display move's accuracy
 
-We can display the accuracy of each move on the screen, as this information is already available in the game. We need to find a suitable location on the screen for this feature, though. For now, I'll place it below the attack power of the move.
+We can display to the player the accuracy of each move on the screen, as this information is already available in the game. But first, we need to find a suitable location on the screen for this feature. For now, I'll place it below the attack power of the move.
 
-Here is my plan:
+Here is the plan:
 
 ![pokecrystal-1_acc](https://github.com/pret/pokecrystal/assets/112440716/43179800-ab1d-4b69-8f86-83f58e57401a)
+
 
 Next step is to create a string which will print "ACC/" before the accuracy value:
 
@@ -188,7 +185,8 @@ String_MoveNoPower:
 
 ```
 
-To position at the right place, we'll need to set the coordinates. In this case it will be 1 tile bellow the "ATK" string.
+
+Next, we'll need to set the coordinates to position it in the intended place. In this case it will be 1 tile bellow the "ATK" string.
 
 ```diff
 PlaceMoveData:
@@ -235,7 +233,8 @@ PlaceMoveData:
 
 ```
 
-The following three lines in the code calls a custom function to convert the accuracy value:
+The following three lines in the code calls a custom function to convert the accuracy value.
+
 ```
 	; Call ConvertPercentages
 	; ld [wBuffer1], a
@@ -244,10 +243,11 @@ The following three lines in the code calls a custom function to convert the acc
 
 The coordinates in `hlcoord 16, 13` set the position.
 
-Printing accuracy is tricky, as it's value comes in 256 format. We need to convert it to show in percentage. For that, you can use the code from the [Move Reminder (Variant 2)](https://github.com/pret/pokecrystal/wiki/Add-a-Move-Reminder) tutorial to convert the value.
+Printing accuracy is tricky, as it's value comes in 256 format. We need to convert it to show in percentage. For that, we'll use the help of a code from the [Move Reminder (Variant 2)](https://github.com/pret/pokecrystal/wiki/Add-a-Move-Reminder) tutorial to convert the value.
 
-If you already followed the Move Reminder (variant 2) tutorial, you'll probably won't need to add the conversion code again, as it can run from the other script, but if you did not, you should add the code below at **_the end_** of `PlaceMoveData`. In both cases, you should make sure set a space in `wram` to handle that, if you already not.
+If Move Reminder (variant 2) is already implemented, there's no need to add the conversion code again, as it can run from the other script. However, if the code was not already implemented, here is how to do it:
 
+1. Copy the code:
 <details>
   <summary><b>Conversion code from Move Reminder (variant 2) tutorial:</b></summary>
 <br>
@@ -302,10 +302,22 @@ If you already followed the Move Reminder (variant 2) tutorial, you'll probably 
 +	add a, h
 +	ret
 ```
-
 </details>
 
-As mentioned in the Move Reminder (variant 2) tutorial, edit [ram/wram.asm](https://github.com/pret/pokecrystal/blob/master/ram/wram.asm):
+2. Paste it in a good place (before the UI Elements is a good spot)
+
+```diff
++ConvertPercentages:
++...
+
+; UI elements
+String_MoveType_Top:
+	db "┌─────┐@"
+```
+
+3. Make space in `wram`
+
+In any case, make sure to set a space in `wram`, if already not, as mentioned in the Move Reminder (variant 2) tutorial, edit [ram/wram.asm](https://github.com/pret/pokecrystal/blob/master/ram/wram.asm).
 
 ```diff
 wBattleMenuCursorPosition:: db
@@ -315,6 +327,7 @@ wBattleMenuCursorPosition:: db
 
 wCurBattleMon::
 ```
+
 
 It should already be working as intended.
 
@@ -328,13 +341,14 @@ It should already be working as intended.
 
 Another information present in moves that we can display is the chance of performing an additional effect. For instance, EMBER has 10% chance to burn opponents. So let's shows that in the move screen. Again, we'll need to find a place for that.
 
-Here is my plan:
+Here is the plan:
 
 ![pokecrystal-2-eff](https://github.com/pret/pokecrystal/assets/112440716/23306a32-f867-4430-9d85-9c515f832378)
 
-**_NOTE:_** It's importante do say that you don't need to show the accuracy to also show the effect chance, they are independent from one to another. For this tutorial, I'll keep adding them up, just ignore the "ACC" blocks if you want to skip that.
+**_NOTE:_** It is important to note that displaying the accuracy is not necessary for displaying the effect chance. They are independent of each other.
 
-Next step is to create a string which will print "EFF/" on the screen:
+
+Create a string which will print "EFF/" on the screen.
 
 ```diff
 PlaceMoveData:
@@ -417,7 +431,7 @@ PlaceMoveData:
 
 ```
 
-The same value problem that happenned with the accuracy also happens with the effect chance, they both need its value converted in order do show as percentage in the screen. The following three lines in the code is what calls the custom function to convert the effect chance value:
+The same value problem that happenned with the accuracy also happens with the effect chance, they both need its value converted in order do show as percentage in the screen. The following three lines in the code is what calls the custom function to convert the effect chance value.
 
 ```
 	; Call ConvertPercentages
@@ -431,6 +445,7 @@ The coordinates in `hlcoord 8, 13` set the position.
 
 For the effect chance, we'll print `String_MoveNoPower` if the move has zero chances of adding an effect in the `.if_null_chance`. But if there's a chance to add an effect, it should skip that, print the value, and continue the code as we see in `.skip_null_chance`.
 
+
 It should already be working as intended:
 
 ![pokecrystal-3](https://github.com/pret/pokecrystal/assets/112440716/b4c793f5-58d0-4789-a418-512cfc4a0d85)
@@ -441,7 +456,7 @@ It should already be working as intended:
 
 ## 5. Display OLD move's category
 
-**_NOTE:_** The categories of a move I refer here is PHYSICAL and SPECIAL categories from the Pokémon Crystal, which are already present in the game. If you implemented the new system from the [Physical/Special split](https://github.com/pret/pokecrystal/wiki/Physical-Special-split) tutorial, just skip to the next session.
+**_NOTE:_** The categories of a move refered here is PHYSICAL and SPECIAL categories from the Pokémon Crystal, which are already present in the game. If the new system from the [Physical/Special split](https://github.com/pret/pokecrystal/wiki/Physical-Special-split) tutorial was implemented, just skip to the next session.
 
 Each move can be one of the two categories based of the move's type. We can see that in the file [constants/type_constants.asm](https://github.com/pret/pokecrystal/blob/master/constants/type_constants.asm).
 
@@ -475,15 +490,18 @@ DEF SPECIAL EQU const_value
 	const DARK
 ```
 
-To display that, we'll do some magic, as it doesn't have a fast way to print the category, as well as no current way to tell if a move is a status moves (there's no such category). I found a way to make that work, but I'm sure there's a much simpler way to do that. For now, let's stick with how I did it.
+To display that, we'll do some magic, as it doesn't have a fast way to print the category, as well as no current way to tell if a move is a status moves (there's no such category). Found a way to make that work, but I'm sure there's a much simpler way to do that. For now, let's stick with how I did it.
+
 
 But first, the plan:
 
 ![pokecrystal-3-cat](https://github.com/pret/pokecrystal/assets/112440716/1395fa10-f8aa-40e4-9098-c902a34b78f6)
 
-I'll replace the text `TYPE/` with the category name. To do that we must consider that **PHYSYCAL** have 8 characters, so we'll need to expand the tab. I'll also add the slash before just to fill the gap. Let's do it:
 
-Change the `String_MoveType_Top` and `String_MoveType_Bottom` strings to make space for printing the category. Create the strings which will print "PHYSICAL", "SPECIAL", and "STATUS" on the screen:
+Let's replace the text `TYPE/` with the category name. To do that we must consider that **PHYSYCAL** have 8 characters, so we'll need to expand the tab. Also, adding a slash before the category just feels right.
+
+Change the `String_MoveType_Top` and `String_MoveType_Bottom` strings to make space for printing the category. Create the strings which will print "PHYSICAL", "SPECIAL", and "STATUS" on the screen.
+
 
 ```diff
 PlaceMoveData:
@@ -513,9 +531,9 @@ String_MoveNoPower:
 
 ```
 
-Note that I adjusted the strings to fit the bigger one (PHYSICAL). The minor ones I filled with blank spaces just to guarantee it won't render any other character in that place.
+Note that we adjusted the strings to fit the bigger one (PHYSICAL). The minor ones are filled with blank spaces just to guarantee it won't render any other character in that place.
 
-We can go straight to the code that will print the category.
+We can now go straight to the code that will print the category.
 
 ```diff
 PlaceMoveData:
@@ -585,9 +603,10 @@ The code is very simple:
   * IF NOT SPECIAL, sprint `String_MovePhy`
 * IF NOT, sprint `String_MoveSta`
 
+
 At the end, it prints a slash before the name of the type.
 
-As I said before, may be there's a better way to code that. But for now, it should already be working.
+It should be working. Note that in the images below RAZOR LEAF is listed as special because in this game all GRASS-TYPE moves are in special category. REFLECT should also be listed as special because it is PSYCHIC-TYPE, however, our code identifies that REFLECT has no damage value, so instead of printing "special" it prints "status".
 
 ![pokecrystal-9](https://github.com/pret/pokecrystal/assets/112440716/7351705a-a9d6-44e2-88ce-76a1fdbfa70b)
 ![pokecrystal-10](https://github.com/pret/pokecrystal/assets/112440716/bf61378a-21cb-4898-a654-8011bf73158c)
@@ -600,15 +619,17 @@ As I said before, may be there's a better way to code that. But for now, it shou
 
 ## 6. Display NEW move's category
 
-The categories of a move I refer here is the system from the newer games. All moves have can be PHYSICAL, SPECIAL, or STATUS, and that is independent from its type. That is **NOT** implemented in the base game, as these categories are from future generations, but they can be implemented following this tutorial: [Physical/Special split](https://github.com/pret/pokecrystal/wiki/Physical-Special-split).
+The categories of a move referred here is the system from the newer games. Any move, independently of its type, can be in PHYSICAL, SPECIAL, or STATUS category. That is **NOT** implemented in the base game, as these categories are from future generations, but they can be implemented following this tutorial: [Physical/Special split](https://github.com/pret/pokecrystal/wiki/Physical-Special-split).
 
-If you did implement that and want to show on the screen, here is how.
+If it is implemented, here is how to display that on the screen.
+
 
 The plan:
 
 ![pokecrystal-3-cat](https://github.com/pret/pokecrystal/assets/112440716/1395fa10-f8aa-40e4-9098-c902a34b78f6)
 
-I'll replace the text `TYPE/` with the category name. To do that we must consider that **PHYSYCAL** have 8 characters, so we'll need to expand the tab. I'll also add the slash before just to fill the gap.
+
+Let's replace the text `TYPE/` with the category name. To do that we must consider that **PHYSYCAL** have 8 characters, so we'll need to expand the tab. Also, adding a slash before the category just feels right.
 
 Change the `String_MoveType_Top` and `String_MoveType_Bottom` strings to make space for printing the category.
 
@@ -656,6 +677,7 @@ The `hlcoord 1, 11` coordinates set the position for the category text.
 
 The `hlcoord 1, 12` coordinates set the position for the slash before the name of the move's type.
 
+
 That's it! It should be working.
 
 ![pokecrystal-12](https://github.com/pret/pokecrystal/assets/112440716/1aa5da13-a210-4b3c-a955-4050b42278ed)
@@ -663,18 +685,19 @@ That's it! It should be working.
 ![pokecrystal-14](https://github.com/pret/pokecrystal/assets/112440716/3386069c-ebfd-434d-b6e1-a95c2a9eae35)
 
 
+
 ***
 
 
 ## 7. Improving UI
 
-Ok... You implement all of that. But now there's too much going on... 
+Ok... We implement all of that. But now there's too much going on... 
 
-Let's make a new plan aiming the creation of a better experience for the UI.
+Let's make a new plan aiming a better experience for the player.
 
 ![pokecrystal-13-plan](https://github.com/pret/pokecrystal/assets/112440716/3638a82a-5d29-4a8b-a322-196da79ce125)
 
-My ideas are:
+The thoughts here are:
 * Remove the side lines to make it feel less heavy
 * As we'll won't move PPs, we should work around it
 * The left side of the description can fit 3 small data, good positions for ATK, ACC, and EFF
@@ -682,7 +705,9 @@ My ideas are:
 * We'll make changes in the tab to better fit these information
 * We'll make changes to not break a line in the move description
 
+
 So, let's begin!
+
 
 ```diff
 PlaceMoveData:
@@ -795,7 +820,9 @@ String_MoveNoPower:
 
 All elements are now in the right position. But there are more changes to make...
 
-Edit the following function to change the side bar's position. I decided to not remove them, just to move them upwards to keep visible at the top of the screen.
+
+Edit the following function to change the side bar's position. Let's just move them upwards to keep visible at the top of the screen.
+
 
 ```diff
 SetUpMoveScreenBG:
@@ -864,9 +891,10 @@ String_MoveWhere:
 
 ```
 
-I changed the "Where" text just to add some flavor.
+The change in "Where" text is just to add some flavor.
 
-And for bonus point: sound effects!
+
+And for bonus point: **sound effects**!
 
 It will play when switching between Pokémon.
 
@@ -914,7 +942,7 @@ It will play when switching between Pokémon.
 
 ## 8. Results
 
-That was a long journey! But I liked the results. What do you think?
+That' all!
 
 ![pokecrystal-18](https://github.com/pret/pokecrystal/assets/112440716/e2f81c1b-1e5a-4423-a496-7099417675bf)
 ![pokecrystal-17](https://github.com/pret/pokecrystal/assets/112440716/f077bbd3-22c7-49ce-9c6f-d7a430a72013)
