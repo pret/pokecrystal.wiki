@@ -142,7 +142,7 @@ Where:
 - `db "TEXT@"` sets the string text. It must end with "@". Text commands works, like `<NEXT>` to break a line.
 
 
-Aside from commands, there are others special characters (charmaps) it's possible to print within a string, which will help in customizing the UI. Strings like: `"┌─────┐@"` can seem a bit confusing a first, but that makes possible to print a border instead of a common letter. In this case, it will create that tab on the top-left corner of the description.
+Aside from commands, there are others special characters (charmaps) it's possible to print within a string, which will help in customizing the UI. Strings like: `"┌─────┐@"` can seem a bit confusing at first, but that makes possible to print a border instead of a common letter. In this case, it will create that tab on the top-left corner of the description.
 
 See:
 
@@ -165,7 +165,7 @@ Here is the plan:
 ![pokecrystal-1_acc](https://github.com/pret/pokecrystal/assets/112440716/43179800-ab1d-4b69-8f86-83f58e57401a)
 
 
-Next step is to create a string which will print "ACC/" before the accuracy value:
+Next step is to create the string which will print "ACC/" before the accuracy value:
 
 ```diff
 PlaceMoveData:
@@ -490,7 +490,7 @@ DEF SPECIAL EQU const_value
 	const DARK
 ```
 
-To display that, we'll do some magic, as it doesn't have a fast way to print the category, as well as no current way to tell if a move is a status moves (there's no such category). Found a way to make that work, but I'm sure there's a much simpler way to do that. For now, let's stick with how I did it.
+To display that, we'll do some magic, as it doesn't have a fast way to print the category, as well as no current way to tell if a move is a status moves (there's no such category). Found a way to make that work, but I'm sure there's a simpler way to do that. For now, let's stick with how I did it.
 
 
 But first, the plan:
@@ -599,9 +599,9 @@ PlaceMoveData:
 The code is very simple:
 * Verify if the move has Attack Power
 * If YES, verify if it's SPECIAL
-  * IF SPECIAL, sprint `String_MoveSpe`
-  * IF NOT SPECIAL, sprint `String_MovePhy`
-* IF NOT, sprint `String_MoveSta`
+  * IF SPECIAL, print `String_MoveSpe`
+  * IF NOT SPECIAL, print `String_MovePhy`
+* IF NOT, print `String_MoveSta`
 
 
 At the end, it prints a slash before the name of the type.
