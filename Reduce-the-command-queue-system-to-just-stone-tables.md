@@ -44,23 +44,23 @@ Edit [macros/scripts/events.asm](../blob/master/macros/scripts/events.asm):
 
 ```diff
 -	const writecmdqueue_command ; $7d
--writecmdqueue: MACRO
+-MACRO writecmdqueue
 -	db writecmdqueue_command
 -	dw \1 ; queue_pointer
 -ENDM
 +	const usestonetable_command ; $7d
-+usestonetable: MACRO
++MACRO usestonetable
 +	db usestonetable_command
 +	dw \1 ; stonetable_pointer
 +ENDM
 
 -	const delcmdqueue_command ; $7e
--delcmdqueue: MACRO
+-MACRO delcmdqueue
 -	db delcmdqueue_command
 -	db \1 ; byte
 -ENDM
 +	const clearstonetable_command ; $7e
-+clearstonetable: MACRO
++MACRO clearstonetable
 +	db clearstonetable_command
 +ENDM
 ```
