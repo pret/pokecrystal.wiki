@@ -20,30 +20,31 @@ Edit [constants/collision_constants.asm](../blob/master/constants/collision_cons
 
 ```diff
  ; collision data types (see data/tilesets/*_collision.asm)
- ; TileCollisionTable indexes (see data/collision/collision_permissions.asm)
- COLL_FLOOR             EQU $00
- COLL_01                EQU $01 ; garbage
-+COLL_PUDDLE            EQU $02
- COLL_03                EQU $03 ; garbage
- COLL_04                EQU $04 ; garbage
- COLL_WALL              EQU $07
+ ; CollisionPermissionTable indexes (see data/collision/collision_permissions.asm)
+ DEF COLL_FLOOR             EQU $00
+ DEF COLL_01                EQU $01 ; garbage
++DEF COLL_PUDDLE            EQU $02
+ DEF COLL_03                EQU $03 ; garbage
+ DEF COLL_04                EQU $04 ; garbage
+ DEF COLL_WALL              EQU $07
  ...
 ```
 
 And edit [data/collision/collision_permissions.asm](../blob/master/data/collision/collision_permissions.asm):
 
 ```diff
- TileCollisionTable::
+ CollisionPermissionTable::
  ; entries correspond to COLL_* constants
- 	db  LANDTILE ; COLL_FLOOR
- 	db  LANDTILE ; COLL_01
--	db  LANDTILE ; 02
-+	db  LANDTILE ; COLL_PUDDLE
- 	db  LANDTILE ; COLL_03
- 	db  LANDTILE ; COLL_04
- 	db  LANDTILE ; 05
- 	db  LANDTILE ; 06
- 	db  WALLTILE ; COLL_WALL
+ 	table_width 1, CollisionPermissionTable
+ 	db LAND_TILE         ; COLL_FLOOR
+ 	db LAND_TILE         ; COLL_01
+-	db LAND_TILE         ; 02
++	db LAND_TILE         ; COLL_PUDDLE
+ 	db LAND_TILE         ; COLL_03
+ 	db LAND_TILE         ; COLL_04
+ 	db LAND_TILE         ; 05
+ 	db LAND_TILE         ; 06
+ 	db WALL_TILE         ; COLL_WALL
  	...
 ```
 
@@ -55,33 +56,45 @@ Puddles don't do anything when "talked" to (unlike Cut trees or whirlpools, for 
 Edit [constants/sfx_constants.asm](../blob/master/constants/sfx_constants.asm):
 
 ```diff
+ ; SFX indexes (see audio/sfx_pointers.asm)
+ 	const_def
+ 	const SFX_DEX_FANFARE_50_79           ; 00
+ 	const SFX_ITEM      
  	...
  	const SFX_4_NOTE_DITTY                ; cd
  	const SFX_TWINKLE                     ; ce
 +	const SFX_PUDDLE
+ DEF NUM_SFX EQU const_value
 ```
 
 Edit [audio/sfx_pointers.asm](../blob/master/audio/sfx_pointers.asm):
 
 ```diff
+ SFX:
+ ; entries correspond to SFX_* constants
+ 	table_width 3, SFX
+ 	dba Sfx_DexFanfare5079
+ 	dba Sfx_Item
  	...
  	dba Sfx_4NoteDitty
  	dba Sfx_Twinkle
 +	dba Sfx_Puddle
+ 	assert_table_length NUM_SFX
 ```
 
-And edit [audio/sfx_crystal.asm](../blob/master/audio/sfx_crystal.asm):
+And edit [audio/sfx_crystal.asm](../blob/master/audio/sfx_crystal.asm), at the end:
 
 ```diff
 +Sfx_Puddle:
-+	musicheader 1, 5, Sfx_Puddle_Ch5
++	channel_count 1
++	channel 5, Sfx_Puddle_Ch5
 +
 +Sfx_Puddle_Ch5:
-+	dutycycle $1
-+	soundinput $97
-+	sound __, 16, $98, $0700
-+	soundinput $8
-+	endchannel
++	duty_cycle $1
++	pitch_sweep 9, 7
++	square_note 15, 9, 8, 1792
++	pitch_sweep 0, 8
++	sound_ret
 ```
 
 This is based off of `Sfx_WaterGun_Ch5`.
@@ -119,26 +132,28 @@ Then edit [constants/script_constants.asm](../blob/master/constants/script_const
  ; showemote arguments
  ; Emotes indexes (see data/sprites/emotes.asm)
  	const_def
- 	const EMOTE_SHOCK ; 0
- 	const EMOTE_QUESTION ; 1
- 	const EMOTE_HAPPY ; 2
- 	const EMOTE_SAD ; 3
- 	const EMOTE_HEART ; 4
- 	const EMOTE_BOLT ; 5
- 	const EMOTE_SLEEP ; 6
- 	const EMOTE_FISH ; 7
- 	const EMOTE_SHADOW ; 8
- 	const EMOTE_ROD ; 9
- 	const EMOTE_BOULDER_DUST ; 10
- 	const EMOTE_GRASS_RUSTLE ; 11
+ 	const EMOTE_SHOCK
+ 	const EMOTE_QUESTION
+ 	const EMOTE_HAPPY
+ 	const EMOTE_SAD
+ 	const EMOTE_HEART
+ 	const EMOTE_BOLT
+ 	const EMOTE_SLEEP
+ 	const EMOTE_FISH
+ 	const EMOTE_SHADOW
+ 	const EMOTE_ROD
+ 	const EMOTE_BOULDER_DUST
+ 	const EMOTE_GRASS_RUSTLE
 +	const EMOTE_PUDDLE_SPLASH
- EMOTE_MEM EQU -1
+ DEF NUM_EMOTES EQU const_value
+ DEF EMOTE_FROM_MEM EQU -1
+ DEF EMOTE_LENGTH EQU 6
 ```
 
 And edit [data/sprites/emotes.asm](../blob/master/data/sprites/emotes.asm):
 
 ```diff
- emote: MACRO
+ MACRO emote
  ; graphics pointer, length, starting tile
  	dw \1
  	db \2 tiles, BANK(\1)
@@ -147,10 +162,12 @@ And edit [data/sprites/emotes.asm](../blob/master/data/sprites/emotes.asm):
  
  Emotes:
  ; entries correspond to EMOTE_* constants
+ 	table_width EMOTE_LENGTH, Emotes
  	emote ShockEmote,     4, $f8
  	...
  	emote GrassRustleGFX, 1, $fe
 +	emote PuddleSplashGFX, 1, $ff
+ 	assert_table_length NUM_EMOTES
 ```
 
 Be careful here! As of July 2018, pokecrystal mentions `vTiles0` in the `emote` macro, so the emotes' tile IDs range from $f8 to $ff. Older versions used `vTiles1` with tile IDs from $78 to $7f. If you have an older copy, then do this instead:
@@ -186,7 +203,7 @@ Edit [constants/map_object_constants.asm](../blob/master/constants/map_object_co
  	const SPRITEMOVEDATA_GRASS                ; 23
  	const SPRITEMOVEDATA_SWIM_WANDER          ; 24
 +	const SPRITEMOVEDATA_PUDDLE
- NUM_SPRITEMOVEDATA EQU const_value
+ DEF NUM_SPRITEMOVEDATA EQU const_value
 
  ; MapObjectMovementPattern.Pointers indexes (see engine/overworld/map_objects.asm)
  	const_def
@@ -194,6 +211,7 @@ Edit [constants/map_object_constants.asm](../blob/master/constants/map_object_co
  	...
  	const SPRITEMOVEFN_GRASS                 ; 1b
 +	const SPRITEMOVEFN_PUDDLE
+ DEF NUM_SPRITEMOVEFN EQU const_value
 
  ...
 
@@ -204,6 +222,7 @@ Edit [constants/map_object_constants.asm](../blob/master/constants/map_object_co
  	const OBJECT_ACTION_GRASS_SHAKE   ; 0f
  	const OBJECT_ACTION_SKYFALL       ; 10
 +	const OBJECT_ACTION_PUDDLE_SPLASH
+ DEF NUM_OBJECT_ACTIONS EQU const_value
 
  ; Facings indexes (see data/sprites/facings.asm)
  	const_def
@@ -213,6 +232,7 @@ Edit [constants/map_object_constants.asm](../blob/master/constants/map_object_co
  	const FACING_GRASS_2        ; 1f
 +	const FACING_SPLASH_1
 +	const FACING_SPLASH_2
+ DEF NUM_FACINGS EQU const_value
 ```
 
 Edit [data/sprites/map_objects.asm](../blob/master/data/sprites/map_objects.asm):
@@ -234,13 +254,6 @@ Edit [data/sprites/map_objects.asm](../blob/master/data/sprites/map_objects.asm)
  	db 0 ; flags2
  	db SWIMMING ; palette flags
 
--; 25
--	db SPRITEMOVEFN_00 ; movement function
--	db DOWN ; facing
--	db OBJECT_ACTION_STAND ; action
--	db 0 ; flags1
--	db 0 ; flags2
--	db 0 ; palette flags
 +; SPRITEMOVEDATA_PUDDLE
 +	db SPRITEMOVEFN_PUDDLE ; movement function
 +	db DOWN ; facing
@@ -248,30 +261,41 @@ Edit [data/sprites/map_objects.asm](../blob/master/data/sprites/map_objects.asm)
 +	db WONT_DELETE | FIXED_FACING | SLIDING | EMOTE_OBJECT ; flags1
 +	db HIGH_PRIORITY ; flags2
 +	db 0 ; palette flags
+ 
+ 	assert_table_length NUM_SPRITEMOVEDATA
+
+-; unused
+-	db SPRITEMOVEFN_00 ; movement function
+-	db DOWN ; facing
+-	db OBJECT_ACTION_STAND ; action
+-	db 0 ; flags1
+-	db 0 ; flags2
+-	db 0 ; palette flags
 ```
 
 Edit [engine/overworld/map_objects.asm](../blob/master/engine/overworld/map_objects.asm):
 
 ```diff
- MapObjectMovementPattern:
+ StepFunction_FromMovement:
  	...
  
  .Pointers:
- ; entries correspond to SPRITEMOVEFN_* constants
- 	dw .Null_00 ; 00
+ ; entries correspond to SPRITEMOVEFN_* constants (see constants/map_object_constants.asm)
+ 	dw MovementFunction_Null                 ; 00
  	...
- 	dw .MovementShakingGrass ; 1b
-+	dw .MovementSplashingPuddle
+ 	dw MovementFunction_ShakingGrass         ; 1b
++	dw MovementFunction_SplashingPuddle
+	assert_table_length NUM_SPRITEMOVEFN
  
  ...
 
- .MovementShakingGrass:
+ MovementFunction_ShakingGrass:
  	call EndSpriteMovement
- 	call ._MovementShadow_Grass_Emote_BoulderDust
+ 	call InitMovementField1dField1e
  	ld hl, OBJECT_ACTION
  	add hl, bc
  	ld [hl], OBJECT_ACTION_GRASS_SHAKE
-+._MovementGrass_Puddle_End:
++ContinueMovement_Grass_Puddle:
  	ld hl, OBJECT_STEP_DURATION
  	add hl, de
  	ld a, [hl]
@@ -284,25 +308,28 @@ Edit [engine/overworld/map_objects.asm](../blob/master/engine/overworld/map_obje
  	ld [hl], STEP_TYPE_TRACKING_OBJECT
  	ret
 +
-+.MovementSplashingPuddle:
++MovementFunction_SplashingPuddle:
 +	call EndSpriteMovement
-+	call ._MovementShadow_Grass_Emote_BoulderDust
++	call InitMovementField1dField1e
 +	ld hl, OBJECT_ACTION
 +	add hl, bc
 +	ld [hl], OBJECT_ACTION_PUDDLE_SPLASH
-+	jr ._MovementGrass_Puddle_End
++	jr ContinueMovement_Grass_Puddle
 ```
 
 Edit [engine/overworld/map_object_action.asm](../blob/master/engine/overworld/map_object_action.asm):
 
 ```diff
  ObjectActionPairPointers:
- ; entries correspond to OBJECT_ACTION_* constants
+ ; entries correspond to OBJECT_ACTION_* constants (see constants/map_object_constants.asm)
+	table_width 2 + 2, ObjectActionPairPointers
+	;  normal action,                  frozen action
  	dw SetFacingStanding,              SetFacingStanding
  	...
  	dw SetFacingGrassShake,            SetFacingStanding
  	dw SetFacingSkyfall,               SetFacingCurrent
 +	dw SetFacingPuddleSplash,          SetFacingStanding
+	assert_table_length NUM_OBJECT_ACTIONS
 
 ...
 
@@ -311,7 +338,7 @@ Edit [engine/overworld/map_object_action.asm](../blob/master/engine/overworld/ma
  	add hl, bc
  	inc [hl]
  	ld a, [hl]
- 	ld hl, OBJECT_FACING_STEP
+ 	ld hl, OBJECT_FACING
  	add hl, bc
  	and 4
  	ld a, FACING_GRASS_1
@@ -327,13 +354,13 @@ Edit [engine/overworld/map_object_action.asm](../blob/master/engine/overworld/ma
 +	add hl, bc
 +	inc [hl]
 +	ld a, [hl]
-+	ld hl, OBJECT_FACING_STEP
++	ld hl, OBJECT_FACING
 +	add hl, bc
 +	and 4
 +	ld a, FACING_SPLASH_1
 +	jr z, .ok
 +	inc a ; FACING_SPLASH_2
-+
++	assert FACING_GRASS_1 + 1 == FACING_GRASS_2
 +.ok
 +	ld [hl], a
 +	ret
@@ -343,15 +370,16 @@ Finally, edit [data/sprites/facings.asm](../blob/master/data/sprites/facings.asm
 
 ```diff
  Facings:
- ; entries correspond to FACING_* constants
+ ; entries correspond to FACING_* constants (see constants/map_object_constants.asm)
+	table_width 2, Facings
  	dw FacingStepDown0
  	...
  	dw FacingGrass1
  	dw FacingGrass2
 +	dw FacingSplash1
 +	dw FacingSplash2
- .End
- 	dw 0
+ 	assert_table_length NUM_FACINGS
+ 	dw 0 ; end
 
  ...
 
@@ -382,9 +410,11 @@ Finally, edit [data/sprites/facings.asm](../blob/master/data/sprites/facings.asm
 Edit [engine/overworld/overworld.asm](../blob/master/engine/overworld/overworld.asm):
 
 ```diff
- LoadUsedSpritesGFX:
- 	...
-
+ LoadMiscTiles:
+ 	ld a, [wSpriteFlags]
+ 	bit 6, a
+ 	ret nz
+ 
  	ld c, EMOTE_SHADOW
  	farcall LoadEmote
  	call GetMapEnvironment
@@ -392,12 +422,13 @@ Edit [engine/overworld/overworld.asm](../blob/master/engine/overworld/overworld.
 -	ld c, EMOTE_GRASS_RUSTLE
  	jr z, .outdoor
  	ld c, EMOTE_BOULDER_DUST
-+	farcall LoadEmote
-+	ret
++	jr .load_emote
++
  .outdoor
 +	ld c, EMOTE_GRASS_RUSTLE
 +	farcall LoadEmote
 +	ld c, EMOTE_PUDDLE_SPLASH
+.load_emote
  	farcall LoadEmote
  	ret
 ```
@@ -406,20 +437,6 @@ Outdoor maps will load `EMOTE_GRASS_RUSTLE` into tile $fe and `EMOTE_PUDDLE_SPLA
 
 
 ## 6. Show splash graphics and play sound for puddle tiles
-
-Edit [home/map_objects.asm](../blob/master/home/map_objects.asm):
-
-```diff
- CheckSuperTallGrassTile::
- 	cp COLL_LONG_GRASS
- 	ret z
- 	cp COLL_LONG_GRASS_1C
- 	ret
-+
-+CheckPuddleTile::
-+	cp COLL_PUDDLE
-+	ret
-```
 
 Edit [engine/overworld/movement.asm](../blob/master/engine/overworld/movement.asm):
 
@@ -431,12 +448,12 @@ Edit [engine/overworld/movement.asm](../blob/master/engine/overworld/movement.as
  	add hl, bc
  	ld [hl], OBJECT_ACTION_STEP
 
- 	ld hl, OBJECT_NEXT_TILE
+ 	ld hl, OBJECT_TILE_COLLISION
  	add hl, bc
  	ld a, [hl]
  	call CheckSuperTallGrassTile
  	jr z, .shake_grass
-+	call CheckPuddleTile
++	cp COLL_PUDDLE
 +	jr z, .splash_puddle
 
  	call CheckGrassTile
@@ -449,7 +466,6 @@ Edit [engine/overworld/movement.asm](../blob/master/engine/overworld/movement.as
 +.splash_puddle
 +	call SplashPuddle
 +	; fallthrough
-
  .skip_grass
  	ld hl, wCenteredObject
  	ldh a, [hMapObjectIndex]
@@ -489,10 +505,10 @@ Edit [engine/overworld/map_objects.asm](../blob/master/engine/overworld/map_obje
 +	call InitTempObject
 +	pop bc
 +	ld de, SFX_PUDDLE
-+	call PlaySFX
-+	ret
++	jp PlaySFX
 +
 +.PuddleObject
+ 	; vtile, palette, movement
 +	db $00, PAL_OW_BLUE, SPRITEMOVEDATA_PUDDLE
 ```
 
