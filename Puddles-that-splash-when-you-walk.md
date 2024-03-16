@@ -205,7 +205,7 @@ Edit [constants/map_object_constants.asm](../blob/master/constants/map_object_co
 +	const SPRITEMOVEDATA_PUDDLE
  DEF NUM_SPRITEMOVEDATA EQU const_value
 
- ; MapObjectMovementPattern.Pointers indexes (see engine/overworld/map_objects.asm)
+ ; StepFunction_FromMovement.Pointers indexes (see engine/overworld/map_objects.asm)
  	const_def
  	const SPRITEMOVEFN_00                    ; 00
  	...
@@ -360,7 +360,7 @@ Edit [engine/overworld/map_object_action.asm](../blob/master/engine/overworld/ma
 +	ld a, FACING_SPLASH_1
 +	jr z, .ok
 +	inc a ; FACING_SPLASH_2
-+	assert FACING_GRASS_1 + 1 == FACING_GRASS_2
++	assert FACING_SPLASH_1 + 1 == FACING_SPLASH_2
 +.ok
 +	ld [hl], a
 +	ret
@@ -508,7 +508,7 @@ Edit [engine/overworld/map_objects.asm](../blob/master/engine/overworld/map_obje
 +	jp PlaySFX
 +
 +.PuddleObject
- 	; vtile, palette, movement
++	; vtile, palette, movement
 +	db $00, PAL_OW_BLUE, SPRITEMOVEDATA_PUDDLE
 ```
 
