@@ -101,8 +101,8 @@ Edit [constants/map_constants.asm](../blob/master/constants/map_constants.asm):
 +	map_const GLOBAL_TERMINAL_1F,                           9,  6 ;  2
 +	endgroup
 
--NUM_MAP_GROUPS EQU const_value ; 26
-+NUM_MAP_GROUPS EQU const_value ; 27
+-DEF NUM_MAP_GROUPS EQU const_value ; 26
++DEF NUM_MAP_GROUPS EQU const_value ; 27
 ```
 
 Map constants have two parts: the group ID and the map ID. Groups are significant for outdoor maps because they share a roof palette and an outdoor sprite set (more on those later). For indoor maps, groups don't really matter, but they're usually grouped with their corresponding outdoor maps for the sake of organization.
@@ -566,7 +566,7 @@ The game has many different ways of taking the player in and out of a map, so mu
 * ``COLL_LADDER``: Warping into a map onto a block with this collision type will not move the player down. The direction the player faced upon being warped will be retained on the new map.
 * ``COLL_PIT``: A unique "falling from the sky" animation will play upon warping into the new map. The direction the player faced upon being warped will be retained on the new map.
 * ``COLL_WARP_PANEL``: A "fade to white" animation will play upon warping into the new map. The player will always face down after the warp.
-* ``COLL_WARP_CARPET_XXX`` (DOWN/LEFT/UP/RIGHT): Unique in that unlike the others, this set of collision types will *not* warp the player on contact. The player will have to push the d-pad in the correct direction while *on* the warp tile. Moreover, a solid surface needs to be adjacent to the carpet for it to work (for example, a warp with ``COLL_WARP_CARPET_RIGHT`` needs a solid block space directly to the right).
+* ``COLL_WARP_CARPET_*`` (DOWN/LEFT/UP/RIGHT): Unique in that, unlike the others, this set of collision types will *not* warp the player on contact. The player will have to push the D-Pad in the correct direction while *on* the warp tile. Moreover, a solid surface needs to be adjacent to the carpet for it to work (for example, a warp with ``COLL_WARP_CARPET_RIGHT`` needs a block space with a `WALL` collision directly to the right).
 
 
 ### Cave entrance/exit warp doesn't work
