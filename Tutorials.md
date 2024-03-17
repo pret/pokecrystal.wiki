@@ -27,7 +27,7 @@ Tutorials may use diff syntax to show edits:
 - [Useful unused data and routines](Useful-unused-data-and-routines)
 - [Discovering GameShark cheat codes](Discovering-GameShark-cheat-codes)
 - [Simplify the Clock Reset Procedure](Simplify-the-Clock-Reset-Procedure)
-- [Set DVs to 0 for all your Pokemon](Set-DVs-to-0-for-all-your-Pokemon)
+- [Set DVs to 0 for all your Pokémon](Set-DVs-to-0-for-all-your-Pokemon)
 
 
 ## How to add a new…
@@ -179,7 +179,7 @@ Tutorials may use diff syntax to show edits:
 - [Tweak ReadNoiseSample so Generation I music sounds properly](Fix-ReadNoiseSample-'inc-a'-distorting-channel-4-percussion)
 - [Create Battle Palettes for Different Times of Day and Environments](Create-Battle-Palettes-for-Different-Times-of-Day-and-Environments)
 - [Improving the Swarm System](Improving-the-Swarm-System)
-- [Allow using a field move if the Pokemon can learn it](Allow-Using-a-Field-Move-if-the-Pokemon-Can-Learn-It)
+- [Allow using a field move if the Pokémon can learn it](Allow-Using-a-Field-Move-if-the-Pokemon-Can-Learn-It)
 - [Togglable Infinite Repel](Togglable-Infinite-Repel)
 - [Password system](Password-system)
 - [Replace Menu Account with a small clock in the corner of the screen](Replace-Menu-Account-with-a-small-clock-in-the-corner-of-the-screen)
