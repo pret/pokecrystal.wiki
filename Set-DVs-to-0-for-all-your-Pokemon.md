@@ -6,10 +6,10 @@ If you want to make it so that the player can only get Pokémon with 0 DVs, this
 
 ## Contents
 
-1. [Force gift Pokémon to have 0 DVs](#1-force-gift-pokemon-to-have-0-dvs)
-2. [Force regular wild Pokémon to have 0 DVs](#2-force-regular-wild-pokemon-to-have-0-dvs)
-3. [Force roaming Pokémon to have 0 DVs](#3-force-roaming-pokemon-to-have-0-dvs)
-4. [Force the shiny Gyarados to have 0 DVs](#4-force-the-shiny-gyarados-to-have-0-dvs-eliminates-shininess)
+1. [Force gift Pokémon to have 0 DVs](#1-force-gift-pok%C3%A9mon-to-have-0-dvs)
+2. [Force regular wild Pokémon to have 0 DVs](#2-force-regular-wild-pok%C3%A9mon-to-have-0-dvs)
+3. [Force roaming Pokémon to have 0 DVs](#3-force-roaming-pok%C3%A9mon-to-have-0-dvs)
+4. [Force the shiny Gyarados to have 0 DVs](#4-force-shiny-gyarados-to-have-0-dvs)
 
 
 ## 1. Force gift Pokémon to have 0 DVs
