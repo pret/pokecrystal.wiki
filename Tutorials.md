@@ -182,7 +182,6 @@ Tutorials may use diff syntax to show edits:
 - [Togglable Infinite Repel](Togglable-Infinite-Repel)
 - [Password system](Password-system)
 - [Replace Menu Account with a small clock in the corner of the screen](Replace-Menu-Account-with-a-small-clock-in-the-corner-of-the-screen)
-- [Fight a copy of your own party in the Trainer House](Fight-a-copy-of-your-own-party-in-the-Trainer-House)
 
 Some features might have a [Feature branch](https://github.com/pret/pokecrystal/wiki/Branches#feature-branches) instead.
 
