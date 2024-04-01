@@ -4,7 +4,8 @@ This tutorial will cover adding new collision types for spinner tiles in all fou
 
 1. [Create Constants for the New Collision Types](#1-create-constants-for-the-new-collision-types)
 2. [Implement New Movement Functionality](#2-implement-new-movement-functionality)
-3. [Prevent Oddities When Losing Battles](#3-prevent-oddities-when-losing-battles)
+3. [Prevent Overworld Button Actions](#3-prevent-overworld-button-actions)
+4. [Prevent Oddities When Losing Battles](#4-prevent-oddities-when-losing-battles)
 
 
 ## 1. Create Constants for the New Collision Types
@@ -220,7 +221,26 @@ DoPlayerMovement::
  	ld a, movement_step_sleep
 ```
 
-## 3. Prevent Oddities When Losing Battles
+## 3. Prevent Overworld Button Actions
+
+The base game has handling for situations like sliding on ice to ensure the player can't perform actions like pausing the game or collecting items. We'll need to make one more change to ensure the same behavior while spinning.
+
+Edit [engine/overworld/events.asm](../blob/master/engine/overworld/events.asm)
+```diff
+; Can't perform button actions while sliding on ice.
+	farcall CheckStandingOnIce
+	jr c, .NoAction
+
++; Can't perform button actions while spinning.
++	ld a, [wSpinning]
++	and a
++	jr nz, .NoAction
++
+	call CheckAPressOW
+	jr c, .Action
+```
+
+## 4. Prevent Oddities When Losing Battles
 
 Since it is possible for battles to begin if trainers spot you while you are spinning, a slight addition must be made to the whiteout engine event script to account for a scenario where the player would never stop spinning.
 
