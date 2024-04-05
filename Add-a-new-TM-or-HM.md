@@ -20,12 +20,12 @@ Edit [constants/item_constants.asm](../blob/master/constants/item_constants.asm)
 ```diff
  ...
  ; see data/moves/tmhm_moves.asm for moves
- TM01 EQU const_value
+ DEF TM01 EQU const_value
  	add_tm DYNAMICPUNCH ; bf
  	...
  	add_tm NIGHTMARE    ; f2
 +	add_tm AEROBLAST
- NUM_TMS EQU __tmhm_value__ - 1
+ DEF NUM_TMS EQU __tmhm_value__ - 1
 
  ...
 
@@ -33,7 +33,7 @@ Edit [constants/item_constants.asm](../blob/master/constants/item_constants.asm)
  	...
  	add_hm WATERFALL    ; f9
 +	add_hm SOFTBOILED
- NUM_HMS EQU __tmhm_value__ - NUM_TMS - 1
+ DEF NUM_HMS EQU __tmhm_value__ - NUM_TMS - 1
 ```
 
 The `add_tm` and `add_hm` macros simultaneously define the next item constant (`TM_AEROBLAST` and `HM_SOFTBOILED` respectively) and the next `TMNUM` constant (`AEROBLAST_TMNUM` and `SOFTBOILED_TMNUM`). The item constants are used for `giveitem` scripts, in Mart inventories, etc. The `TMNUM` constants are not used directly, but get referred to by the `tmhm` learnsets in Pokémon base data. (We'll see how that works later.)
@@ -107,7 +107,8 @@ Notice how the `ItemNames` and `ItemAttributes` both already had the maximum 256
 
 ## 3. Update the TM/HM move table
 
-**NOTE:** This step is no longer required in current versions of pokecrystal.
+**NOTE:** This only applies to older versions of pokecrystal made before July 6th, 2020. **DO NOT FOLLOW THIS STEP if your copy is more recent.**
+
 Edit [data/moves/tmhm_moves.asm](../blob/master/data/moves/tmhm_moves.asm):
 
 ```diff
@@ -166,11 +167,7 @@ Anyway, that's all:
 
 ## 6. Adding up to 120 new TMs or HMs
 
-As you keep adding new TMs or HMs, at one point the base data will become too large to fit in a ROM bank and you'll get an error when you run `make`:
-
-```
-error: Section 'bank14' is too big (max size = 0x4000 bytes).
-```
+As you keep adding new TMs or HMs, at one point the base data will become too large to fit in a ROM bank and you'll get an error when you run `make`.
 
 One way to fix this is to remove the six unknown/padding bytes from all the base data.
 
@@ -180,7 +177,7 @@ First edit all the [data/pokemon/base_stats/\*.asm](../blob/master/data/pokemon/
 - `db 5 ; unknown 2`
 - `dw NULL, NULL ; unused (beta front/back pics)`
 
-Then edit [wram.asm](../blob/master/wram.asm):
+Then edit [ram/wram.asm](../blob/master/ram/wram.asm):
 
 ```diff
  ; corresponds to the data/pokemon/base_stats/*.asm contents
@@ -222,36 +219,36 @@ And also [constants/pokemon_data_constants.asm](../blob/master/constants/pokemon
 ```diff
  ; base data struct members (see data/pokemon/base_stats/*.asm)
  rsreset
- BASE_DEX_NO      rb
- BASE_STATS       rb NUM_STATS
+ DEF BASE_DEX_NO      rb
+ DEF BASE_STATS       rb NUM_STATS
  rsset BASE_STATS
- BASE_HP          rb
- BASE_ATK         rb
- BASE_DEF         rb
- BASE_SPD         rb
- BASE_SAT         rb
- BASE_SDF         rb
- BASE_TYPES       rw
+ DEF BASE_HP          rb
+ DEF BASE_ATK         rb
+ DEF BASE_DEF         rb
+ DEF BASE_SPD         rb
+ DEF BASE_SAT         rb
+ DEF BASE_SDF         rb
+ DEF BASE_TYPES       rw
  rsset BASE_TYPES
- BASE_TYPE_1      rb
- BASE_TYPE_2      rb
- BASE_CATCH_RATE  rb
- BASE_EXP         rb
- BASE_ITEMS       rw
+ DEF BASE_TYPE_1      rb
+ DEF BASE_TYPE_2      rb
+ DEF BASE_CATCH_RATE  rb
+ DEF BASE_EXP         rb
+ DEF BASE_ITEMS       rw
  rsset BASE_ITEMS
- BASE_ITEM_1      rb
- BASE_ITEM_2      rb
- BASE_GENDER      rb
--                 rb_skip
- BASE_EGG_STEPS   rb
--                 rb_skip
- BASE_PIC_SIZE    rb
--BASE_FRONTPIC    rw
--BASE_BACKPIC     rw
- BASE_GROWTH_RATE rb
- BASE_EGG_GROUPS  rb
- BASE_TMHM        rb (NUM_TM_HM_TUTOR + 7) / 8
- BASE_DATA_SIZE EQU _RS
+ DEF BASE_ITEM_1      rb
+ DEF BASE_ITEM_2      rb
+ DEF BASE_GENDER      rb
+-                     rb_skip
+ DEF BASE_EGG_STEPS   rb
+-                     rb_skip
+ DEF BASE_PIC_SIZE    rb
+-DEF BASE_FRONTPIC    rw
+-DEF BASE_BACKPIC     rw
+ DEF BASE_GROWTH_RATE rb
+ DEF BASE_EGG_GROUPS  rb
+ DEF BASE_TMHM        rb (NUM_TM_HM_TUTOR + 7) / 8
+ DEF BASE_DATA_SIZE EQU _RS
 ```
 
 Additionally, the label wBaseUnusedFrontpic is used once in [home/pokemon.asm](../blob/master/home/pokemon.asm), but this reference is safe to comment out or delete entirely as it is only used in the Spaceworld Demo for Pokemon Gold.
