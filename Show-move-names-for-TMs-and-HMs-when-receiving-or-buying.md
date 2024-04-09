@@ -247,4 +247,4 @@ In case you're wondering why we didn't just edit the existing PlaceMenuItemName 
 
 Now your Marts should show the names of moves!
 
-![image](https://github.com/pret/pokecrystal/assets/46578092/04dc3d4e-583f-4cb5-9532-75b20f20c17f)
+![image](https://github.com/pret/pokecrystal/assets/46578092/ec04d378-ff44-4584-9d3f-d2a3034fa6ce)
