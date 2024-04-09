@@ -5,7 +5,8 @@ In Gen 2, acquiring a TM or HM would just say "*PLAYER* received TM##." when you
 
 1. [Define a routine to append move names after TM/HM item names](#1-define-a-routine-to-append-move-names-after-tmhm-item-names)
 2. [Use the new routine in all cases where you acquire an item](#2-use-the-new-routine-in-all-cases-where-you-acquire-an-item)
-3. [Update the hard-coded TM24 messages](#3-update-the-hard-coded-tm24-messages)
+3. [Update the hard-coded TM13 and TM24 messages](#3-update-the-hard-coded-tm13-and-tm24-messages)
+4. [Define a new routine to show move names when buying TMs](#4-define-a-new-routine-to-show-move-names-when-buying-tms)
 
 
 ## 1. Define a routine to append move names after TM/HM item names
@@ -196,4 +197,54 @@ Now we'll see the move name along with the TM/HM number when it's first acquired
 
 ![Screenshot](screenshots/tm-move-names.png)
 
-TODO: Show move names when buying TMs.
+## 4. Define a new routine to show move names when buying TMs
+
+Edit [engine/menus/menu_2.asm](../blob/master/engine/menus/menu_2.asm):
+
+```diff
+	call PlaceString
+	ret
+
++PlaceMartMenuItemName:
++	push de
++	ld a, [wMenuSelection]
++	ld [wNamedObjectIndex], a
++	call GetItemName
++	cp TM01
++	jr c, .place_string
++	ld hl, wStringBuffer1
++	ld de, wStringBuffer4
++	ld bc, STRING_BUFFER_LENGTH
++	call CopyBytes
++	ld de, wStringBuffer4 + STRLEN("TM##")
++	callfar AppendTMHMMoveName
++	ld de, wStringBuffer4
++.place_string:
++	pop hl
++	call PlaceString
++	ret
++
+PlaceMenuItemQuantity:
+	push de
+	ld a, [wMenuSelection]
+```
+
+This routine applies the same exact logic as PlaceMenuItemName for non-TM/HM items. For TMs/HMs, however, it calls the previously defined AppendTMHMMoveName method to fetch the move name and add it to the TM## name the mart usually shows. Now that we have this method, we need to reference it when defining Mart menus.
+
+Edit [engine/items/mart.asm](../blob/master/engine/items/mart.asm):
+
+```diff
+	db 4, 8 ; rows, columns
+	db SCROLLINGMENU_ITEMS_NORMAL ; item format
+	dbw 0, wCurMartCount
+-	dba PlaceMenuItemName
++	dba PlaceMartMenuItemName
+	dba .PrintBCDPrices
+	dba UpdateItemDescription
+```
+
+In case you're wondering why we didn't just edit the existing PlaceMenuItemName function, it's because that function is used in the PC to draw item names, and the PC doesn't have enough room to write out move names in the same manner we've done here.
+
+Now your Marts should show the names of moves!
+
+![image](https://github.com/pret/pokecrystal/assets/46578092/04dc3d4e-583f-4cb5-9532-75b20f20c17f)
