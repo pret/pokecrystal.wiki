@@ -134,7 +134,7 @@ Tutorials may use diff syntax to show edits:
 - [Lose money proportional to badges and level](Lose-money-proportional-to-badges-and-level)
 - [Survive poisoning with 1 HP](Survive-poisoning-with-1-HP)
 - [Don't lose HP from poisoning in the overworld](Don't-lose-HP-from-poisoning-in-the-overworld)
-- [Show move names for TMs and HMs when receiving/buying](Show-move-names-for-TMs-and-HMs-when-receiving-buying)
+- [Show move names for TMs and HMs when receiving or buying](Show-move-names-for-TMs-and-HMs-when-receiving-or-buying)
 - [Infinitely reusable TMs](Infinitely-reusable-TMs)
 - [Automatically reuse Repel](Automatically-reuse-Repel)
 - [Evolution moves](Evolution-moves)
