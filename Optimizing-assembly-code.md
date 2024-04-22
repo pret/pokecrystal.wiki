@@ -2089,6 +2089,14 @@ If you don't need to set the carry flag, and don't need the masked value of `a`,
 	inc a
 ```
 
+Or do this:
+
+```asm
+	; 3 bytes, 3 cycles; sets zero flag if a was equal to MASK
+	cpl
+	and MASK
+```
+
 
 ### Test whether `a` is negative (compare `a` to $80)
 
