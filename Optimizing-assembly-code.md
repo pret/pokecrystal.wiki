@@ -938,7 +938,7 @@ endr
 
 (This optimization is based on [WikiTI](https://wikiti.brandonw.net/index.php?title=Z80_Routines:Optimized:PopCountA)).
 
-(The examples count the set bits of `c` and also use `b`, but any registers besides `a` would also work.)
+(The examples count the set bits of `c` and may also use `b`, but any registers besides `a` would also work.)
 
 Don't do this:
 
@@ -1006,7 +1006,7 @@ And don't do this:
 	ld a, c
 ```
 
-But do this:
+And don't do this:
 
 ```asm
 	; 9 bytes, up to 63 cycles; counts bits in c
@@ -1016,6 +1016,18 @@ But do this:
 .loop
 	srl c
 	jr c, .next
+	jr nz, .loop
+```
+
+But do this:
+
+```asm
+	; 7 bytes, up to 49 cycles; counts bits in c
+	ld a, c
+	add c
+.loop
+	sub c
+	srl c
 	jr nz, .loop
 ```
 
