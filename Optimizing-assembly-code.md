@@ -251,6 +251,21 @@ Instead, do this:
 	add FOOBAR + 1
 ```
 
+Or if the constant is zero (i.e. `FOOBAR` == 0 and `FOOBAR - a` == `-a`), then do this:
+
+```asm
+	; 2 bytes, 2 cycles
+	cpl
+	inc a
+```
+
+Or if the constant is $FF (aka −1) (i.e. `FOOBAR` == $FF and `FOOBAR - a` == `~a`), then do this:
+
+```asm
+	; 1 byte, 1 cycle
+	cpl
+```
+
 
 ### Set `a` to one constant or another depending on the carry flag
 
