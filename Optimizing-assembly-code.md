@@ -1748,6 +1748,18 @@ And don't do this:
 	inc hl
 ```
 
+And don't do this:
+
+```asm
+	; 7 bytes, 7 cycles
+	xor a
+	sub l
+	ld l, a
+	ld a, 0
+	sbc h
+	ld h, a
+```
+
 Instead, do this:
 
 ```asm
