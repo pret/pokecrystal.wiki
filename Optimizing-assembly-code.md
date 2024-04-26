@@ -48,6 +48,7 @@ WikiTI's advice fully applies here:
   - [Load from an address to `hl`](#load-from-an-address-to-hl)
   - [Load from an address to `sp`](#load-from-an-address-to-sp)
   - [Exchange two 16-bit registers](#exchange-two-16-bit-registers)
+  - [Negate a 16-bit register](#negate-a-16-bit-register)
   - [Subtract two 16-bit registers](#subtract-two-16-bit-registers)
   - [Add two 16-bit registers `bc` and `de`](#add-two-16-bit-registers-bc-and-de)
   - [Load two constants into a register pair](#load-two-constants-into-a-register-pair)
@@ -1702,6 +1703,49 @@ If you care about size, then do this:
 ```
 
 
+### Negate a 16-bit register
+
+(The example uses `hl`, but `bc` or `de` would also work.)
+
+Don't do this:
+
+```asm
+	; 9 bytes, 10 cycles
+	ld a, $ff
+	xor h
+	ld h, a
+	ld a, $ff
+	xor l
+	ld l, a
+	inc hl
+```
+
+And don't do this:
+
+```asm
+	; 7 bytes, 8 cycles
+	ld a, h
+	cpl
+	ld h, a
+	ld a, l
+	cpl
+	ld l, a
+	inc hl
+```
+
+Instead, do this:
+
+```asm
+	; 6 bytes, 6 cycles
+	xor a
+	sub l
+	ld l, a
+	sbc a
+	sub h
+	ld h, a
+```
+
+
 ### Subtract two 16-bit registers
 
 (The example uses `hl` and `de`, but any pair of `bc`, `de`, or `hl` would also work.)
@@ -1709,13 +1753,14 @@ If you care about size, then do this:
 Don't do this:
 
 ```asm
-	; 9 bytes, 10 cycles; modifies subtrahend de
-	ld a, $ff
-	xor d
+	; 8 bytes, 10 cycles; modifies subtrahend de
+	ld a, d
+	cpl
 	ld d, a
-	ld a, $ff
-	xor e
+	ld a, e
+	cpl
 	ld e, a
+	inc de
 	add hl, de
 ```
 
@@ -1723,12 +1768,12 @@ And don't do this:
 
 ```asm
 	; 7 bytes, 8 cycles; modifies subtrahend de
-	ld a, d
-	cpl
-	ld d, a
-	ld a, e
-	cpl
+	xor a
+	sub e
 	ld e, a
+	sbc a
+	sub d
+	ld d, a
 	add hl, de
 ```
 
