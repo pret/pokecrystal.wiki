@@ -35,7 +35,7 @@ Instead, Kurt is going to say he'll begin work immediately, the screen will fade
 -	writetext KurtsHouseKurtItWillTakeADayText
 -	waitbutton
 	closetext
-+	special FadeBlackQuickly
++	special FadeOutToBlack
 +	special ReloadSpritesNoPalettes
 +	playsound SFX_WARP_TO
 +	waitsfx
