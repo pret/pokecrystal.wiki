@@ -622,7 +622,7 @@ DragonDensSignText:
 	text "DRAGON'S DEN"
 ```
 
-With all that done, you should find the Move Relearner in the same house in Blachthorn City as the Move Deleter. 
+With all that done, you should find the Move Relearner in the same house in Blackthorn City as the Move Deleter. 
 
 ![bgb00002](https://github.com/pret/pokecrystal/assets/146050985/49546130-66f5-4ccc-92a3-42f91ec8e8a3) ![bgb00003](https://github.com/pret/pokecrystal/assets/146050985/8c34f1e3-7e68-4253-98b1-d9a404a0276d)
 
