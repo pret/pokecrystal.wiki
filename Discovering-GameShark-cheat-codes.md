@@ -13,7 +13,7 @@ For example, the code `010730D2` writes `07` to `01:D230`. We can look up this a
 
 We can design new codes this way. If your pokecrystal-based hack project ended up shifting the location of `wBattleType`, or changed the value of `BATTLETYPE_SHINY`, then the code `010730D2` would affect something else, and might do nothing, cause glitches, or crash the game. But you can just find the new address of `wBattleType` in your own .sym file and edit the code to use that.
 
-For example, if your hack's .sym file has a line `01:D345 wBattleType`, that means it shifted `wBattleType` to address $D345. Then the edited code for shiny battles would be `010745D3`.
+For example, if your hack's .sym file has a line `01:d345 wBattleType`, that means it shifted `wBattleType` to address $D345. Then the edited code for shiny battles would be `010745D3`.
 
 Note that not every address has its own label. For example, [Matthew Robinson](https://www.ocf.berkeley.edu/~jdonald/pokemon/pokemonccodes.txt) lists these four codes as "skill modifiers":
 
