@@ -3,7 +3,7 @@ There are a lot of popular cheat codes in Pokémon games: walk through walls, ge
 A GameShark cheat code looks like this: `ttvvllhh`
 
 - `tt` is the code type. `01` stays in the current WRAM bank. `9x` will switch to WRAM bank `x`. `8x` will switch to SRAM bank `x`.
-  - Some Pokémon cheat guides, like the [Glicth City Wiki](https://glitchcity.wiki/wiki/Pok%C3%A9mon_Gold_and_Silver_GameShark_codes), suggest to start codes with 01 "but if it doesn't work, change it to 91". This is because many meaningful values in Pokémon GSC are in WRAM bank 1, and the game is often already in that bank (so 01 is fine), but in some circumstances a code may need to explicitly switch to it.
+  - Some Pokémon cheat guides, like the [Glitch City Wiki](https://glitchcity.wiki/wiki/Pok%C3%A9mon_Gold_and_Silver_GameShark_codes), suggest to start codes with 01 "but if it doesn't work, change it to 91". This is because many meaningful values in Pokémon GSC are in WRAM bank 1, and the game is often already in that bank (so 01 is fine), but in some circumstances a code may need to explicitly switch to it.
 - `vv` is the value to write into RAM. It's a [hexadecimal](https://en.wikipedia.org/wiki/Hexadecimal) byte from $00 to $FF.
 - `hhll` is the RAM address to write to. Note that it's [little-endian](https://en.wikipedia.org/wiki/Endianness) in the code, low byte first.
 
