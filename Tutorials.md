@@ -164,6 +164,7 @@ Tutorials may use diff syntax to show edits:
 - [Reviving Pokémon from Fossils (Gen I)](Reviving-Pokémon-from-Fossils-(Gen-I))
 - [Inverse Battles](Inverse-Battles)
 - [Move Reminder (Variant 2)](Add-a-Move-Reminder)
+- [Allow fishing while surfing](Allow-fishing-while-surfing)
 
 
 ## Custom features
