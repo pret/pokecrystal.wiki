@@ -140,7 +140,7 @@ First, edit [engine/battle/effect_commands.asm](../blob/master/engine/battle/eff
 4. `BattleCommand_DamageCalc`
 5. `CheckMoveTypeMatchesTarget`
 
-Be careful not to add this code to 'DoMove'. Doing so will cause certain moves to have the wrong effect.
+Be careful not to add this code to 'DoMove' . Doing so will cause certain moves to have the wrong effect.
 
 Just use your text editor to find all five occurrences of "`BATTLE_VARS_MOVE_TYPE`" in the file, and make that one-line change to all of them.
 
