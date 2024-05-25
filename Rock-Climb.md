@@ -36,7 +36,7 @@ Edit [constants/collision_constants.asm](../blob/master/constants/collision_cons
 
 ```diff
  ; collision data types (see data/tilesets/*_collision.asm)
- ; TileCollisionTable indexes (see data/collision_permissions.asm)
+ ; TileCollisionTable indexes (see data/collision/collision_permissions.asm)
  COLL_FLOOR             EQU $00
  COLL_01                EQU $01 ; garbage
  COLL_03                EQU $03 ; garbage
@@ -46,24 +46,24 @@ Edit [constants/collision_constants.asm](../blob/master/constants/collision_cons
  ...
 ```
 
-And edit [data/collision_permissions.asm](../blob/master/data/collision_permissions.asm):
+And edit [data/collision/collision_permissions.asm](../blob/master/data/collision/collision_permissions.asm):
 
 ```diff
  TileCollisionTable::
  ; entries correspond to COLL_* constants
- 	NONTALKABLE  LANDTILE ; COLL_FLOOR
- 	NONTALKABLE  LANDTILE ; COLL_01
- 	NONTALKABLE  LANDTILE ; 02
- 	NONTALKABLE  LANDTILE ; COLL_03
- 	NONTALKABLE  LANDTILE ; COLL_04
- 	NONTALKABLE  LANDTILE ; 05
--	NONTALKABLE  LANDTILE ; 06
-+	   TALKABLE  WALLTILE ; COLL_ROCKY_WALL
- 	NONTALKABLE  WALLTILE ; COLL_WALL
+ 	db LANDTILE ; COLL_FLOOR
+ 	db LANDTILE ; COLL_01
+ 	db LANDTILE ; 02
+ 	db LANDTILE ; COLL_03
+ 	db LANDTILE ; COLL_04
+ 	db LANDTILE ; 05
+-	db LANDTILE ; 06
++	db WALLTILE ; COLL_ROCKY_WALL
+ 	db WALLTILE ; COLL_WALL
  	...
 ```
 
-Rocky walls will prompt to use Rock Climb when talked to, so they need to be `TALKABLE`.
+Rocky walls will prompt to use Rock Climb when talked to. It needs to be "WALLTILE" so the player can't walk on it.
 
 
 ## 4. Start to prepare the Rock Climb field move effect
@@ -267,7 +267,7 @@ Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 +.CheckContinueRockClimb:
 +	xor a
 +	ld [wScriptVar], a
-+	ld a, [wPlayerStandingTile]
++	ld a, [wPlayerTileCollision]
 +	call CheckRockyWallTile
 +	ret z
 +	ld a, $1
