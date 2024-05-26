@@ -245,6 +245,8 @@ Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 +	callasm GetPartyNick
 +	writetext UsedRockClimbText
 +	closetext
++	loadvar VAR_MOVEMENT, PLAYER_NORMAL
++	special UpdatePlayerSprite
 +	waitsfx
 +	playsound SFX_STRENGTH
 +	readvar VAR_FACING
@@ -306,6 +308,8 @@ Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 ```
 
 You can study how this routine works; it's similar to other field moves. Just like in HG/SS, you need the Earth Badge to use it. (If you don't want that, remove the two checks for `ENGINE_EARTHBADGE`.) When you're facing up or down toward a rocky wall, you can climb it. Just like waterfalls, you'll continue moving until you reach a different type of tile.
+
+`loadvar VAR_MOVEMENT, PLAYER_NORMAL` followed `special UpdatePlayerSprite` will make sure you won't climb with a bike.
 
 Anyway, the requisite move, HM, and field effect are all done, but we still have a few improvements to make.
 
