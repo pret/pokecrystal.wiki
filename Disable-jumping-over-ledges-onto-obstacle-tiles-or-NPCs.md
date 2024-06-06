@@ -4,14 +4,14 @@ Edit `DoPlayerMovement` in [engine/overworld/player_movement.asm](../blob/master
 
 ```diff
 +; d = x coordinate of tile across the ledge
-+	ld a, [wPlayerStandingMapX]
++	ld a, [wPlayerMapX]
 +	ld d, a
 +	ld a, [wWalkingX]
 +	add a
 +	add d
 +	ld d, a
 +; e = y coordinate of tile across the ledge
-+	ld a, [wPlayerStandingMapY]
++	ld a, [wPlayerMapY]
 +	ld e, a
 +	ld a, [wWalkingY]
 +	add a
