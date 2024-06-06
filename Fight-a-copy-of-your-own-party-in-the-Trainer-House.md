@@ -594,6 +594,8 @@ InitializeEvents:
 	...
 ```
 
+Keep in mind that in other hacks, `sMysteryGiftTrainerHouseFlag` may lie at a different location in SRAM, may have a different name, or may not even *exist*. Because of such things, messing with SRAM can result in the wrong saved data bytes being altered if you don't know what you're doing, which can corrupt save files, so do be careful.
+
 ***
 
 And there we have it! The Trainer House is no longer virtually pointless in a ROM.
