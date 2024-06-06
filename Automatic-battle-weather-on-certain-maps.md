@@ -21,9 +21,11 @@ Create **data/battle/automatic_weather.asm**:
 +	const AUTOMATIC_SANDSTORM
 +
 +AutomaticWeatherMaps:
-+auto_weather_map: MACRO
-+	map_id \1 ; map
-+	db \2 ; AUTOMATIC_* weather index
++MACRO auto_weather_map
++;\1: map id
++;\2: AUTOMATIC_* weather index
++	map_id \1
++	db \2
 +ENDM
 +	auto_weather_map TIN_TOWER_ROOF, AUTOMATIC_SUN
 +	auto_weather_map ROUTE_43, AUTOMATIC_RAIN
@@ -33,10 +35,13 @@ Create **data/battle/automatic_weather.asm**:
 +
 +AutomaticWeatherEffects:
 +; entries correspond to AUTOMATIC_* constants
-+auto_weather_effect: MACRO
-+	db \1 ; battle weather
-+	dw \2 ; animation
-+	dw \3 ; text
++MACRO auto_weather_effect
++;\1: battle weather
++;\2: animation
++;\3: text
++	db \1
++	dw \2
++	dw \3
 +ENDM
 +	auto_weather_effect WEATHER_SUN, SUNNY_DAY, SunGotBrightText
 +	auto_weather_effect WEATHER_RAIN, RAIN_DANCE, DownpourText
