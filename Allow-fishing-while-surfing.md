@@ -28,8 +28,9 @@ Add the following two sprites:
 
 ![kris_surf](https://github.com/pret/pokecrystal/assets/9028176/9a223b43-e519-4a77-a1bb-8081d64570ec)
 
-Once you add both sprites, there is one final thing to do. Go to data/sprites/player_sprites.asm:
+Once you add both sprites, there is one final thing to do. Go to [data/sprites/player_sprites.asm](https://github.com/pret/pokecrystal/blob/master/data/sprites/player_sprites.asm):
 
+```diff
 ChrisStateSprites:
 	db PLAYER_NORMAL,    SPRITE_CHRIS
 	db PLAYER_BIKE,      SPRITE_CHRIS_BIKE
@@ -47,6 +48,7 @@ KrisStateSprites:
 	db PLAYER_SURF_PIKA, SPRITE_SURFING_PIKACHU
 	db PLAYER_RUN,       SPRITE_KRIS_RUN
 	db -1 ; end
+```
 
 ## 2) Remove check in fishing event code
 
