@@ -28,6 +28,7 @@ Tutorials may use diff syntax to show edits:
 - [Discovering GameShark cheat codes](Discovering-GameShark-cheat-codes)
 - [Simplify the Clock Reset Procedure](Simplify-the-Clock-Reset-Procedure)
 - [Set DVs to 0 for all your Pokémon](Set-DVs-to-0-for-all-your-Pokemon)
+- [How to find ROM offsets](How-to-find-ROM-offsets)
 
 
 ## How to add a new…
