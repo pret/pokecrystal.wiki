@@ -2,7 +2,7 @@
 
 When building external tools, you may need to know where the relevant data is stored in the rom. This need is irrelevant for tools that work directly with the source files of this project, but it is relevant for tools that interface with rom files directly. So, in those cases, you may want to find the relevant rom file offsets.
 
-Luckily, you can use this projects' data to help you find these offsets for the vanilla Crystal roms. This can also apply for rom hacks based on this project if you apply the steps below on their respective git repos.
+Luckily, you can use this projects' data to help you find these offsets for the vanilla Crystal roms. This guide can also apply for rom hacks based on this project if you apply the steps below on their respective git repos.
 
 # Guide
 
