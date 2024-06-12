@@ -24,7 +24,7 @@ Let me explain: the offset you found earlier is the memory address the data you 
 
 If we apply this calculation to the `BaseData` example earlier, it looks like this:
 
-   ($14 * $4000) + ($5424 - $4000) = $51424
+    ($14 * $4000) + ($5424 - $4000) = $51424
 
 So 0x51424 would be the absolute ROM offset you'd be looking for.
 
