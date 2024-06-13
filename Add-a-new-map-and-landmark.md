@@ -19,6 +19,7 @@ This tutorial is for how to add a new map and a new landmark. As an example, we'
 11. [Common mistakes](#11-common-mistakes)
     - [Understanding the warp structure](#understanding-the-warp-structure)
     - [Understanding the different warp types](#understanding-the-different-warp-types)
+    - [Some maps have "missing" .blk files](#some-maps-have-missing-blk-files)
     - [Cave entrance/exit warp doesn't work](#cave-entranceexit-warp-doesnt-work)
 
 
@@ -567,6 +568,29 @@ The game has many different ways of taking the player in and out of a map, so mu
 * ``COLL_PIT``: A unique "falling from the sky" animation will play upon warping into the new map. The direction the player faced upon being warped will be retained on the new map.
 * ``COLL_WARP_PANEL``: A "fade to white" animation will play upon warping into the new map. The player will always face down after the warp.
 * ``COLL_WARP_CARPET_*`` (DOWN/LEFT/UP/RIGHT): Unique in that, unlike the others, this set of collision types will *not* warp the player on contact. The player will have to push the D-Pad in the correct direction while *on* the warp tile. Moreover, a solid surface needs to be adjacent to the carpet for it to work (for example, a warp with ``COLL_WARP_CARPET_RIGHT`` needs a block space with a `WALL` collision directly to the right).
+
+
+### Some maps have "missing" .blk files
+
+A beginner's first look through pokecrystal's `maps` directory may prove a tad confusing, since a good handful of map scripts seem to be missing their corresponding .blk maps. This simply boils down to optimization, seeing that a lot of locations share the same layout (Pokémon Centers, Poké Marts, NPC houses, etc.), having multiple copies of identical maps would be terribly inneficient, all while taking up a lot of space. 
+
+Reusing an already existing .blk like this is actually a really easy thing to do. For example, if one wishes to add a café in Goldenrod City, they can reuse the design of Celadon's own café by `INCLUDE`-ing it like so in [data/maps/blocks.asm](../blob/master/data/maps/blocks.asm):
+
+```diff
+CeladonCafe_Blocks:
++ GoldenrodCafe_Blocks:
+	INCBIN "maps/CeladonCafe.blk"
+```
+
+
+This skips the map creation part of things, though obviously this will only copy the actual look of the map, and not the data that comes with it (dimensions, tileset, music, etc.) To edit the script of a map with a shared .blk, simply open the "base" map file (a common list of which is found below) in PolishedMap, and from there Select `Data` and `Load Event Script`, also accessed through the `Ctrl+A` shortcut.
+
+* ``House1.blk``: The standard NPC house that's used across the entire game.
+* ``House2.blk``: The "traditional" NPC house, used in Violet City and Ecruteak City. 
+* ``Pokecenter1F.blk``: The Pokémon Center lobby.
+* ``Mart.blk``: The Poké Mart.
+* ``EastWestGate.blk``: The horizontal gate houses.
+* ``NorthSouthGate.blk``: The vertical gate houses.
 
 
 ### Cave entrance/exit warp doesn't work
