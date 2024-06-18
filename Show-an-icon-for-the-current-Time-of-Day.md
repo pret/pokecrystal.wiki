@@ -39,12 +39,12 @@ Add this function in the same file:
 +	cp NITE_F
 +	jr z, .NightImage
 +.DayImage
-+ ld de, DayBattleImage
++ ld de, DayTimeImage
 + lb bc, PAL_BATTLE_OB_YELLOW, 4
 + jr .done	
 +	
 + .NightImage
-+ ld de, NightBattleImage
++ ld de, NightTimeImage
 + lb bc, PAL_BATTLE_OB_BLUE, 4
 +
 +.done
