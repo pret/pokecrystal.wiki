@@ -29,6 +29,7 @@ Edit [constants/pokemon_data_constants.asm](../blob/master/constants/pokemon_dat
  	const GROWTH_SLOW
 +	const GROWTH_ERRATIC
 +	const GROWTH_FLUCTUATING
+ DEF NUM_GROWTH_RATES EQU const_value
 ```
 
 
@@ -37,6 +38,18 @@ Edit [constants/pokemon_data_constants.asm](../blob/master/constants/pokemon_dat
 Edit [data/growth_rates.asm](../blob/master/data/growth_rates.asm):
 
 ```diff
+ GrowthRates:
+ ; entries correspond to GROWTH_* (see constants/pokemon_data_constants.asm)
+ 	table_width 4, GrowthRates
+ 	growth_rate 1, 1,   0,   0,   0 ; Medium Fast
+ 	growth_rate 3, 4,  10,   0,  30 ; Slightly Fast
+ 	growth_rate 3, 4,  20,   0,  70 ; Slightly Slow
+ 	growth_rate 6, 5, -15, 100, 140 ; Medium Slow
+ 	growth_rate 4, 5,   0,   0,   0 ; Fast
+ 	growth_rate 5, 4,   0,   0,   0 ; Slow
+-	assert_table_length NUM_GROWTH_RATES
++	assert_table_length NUM_GROWTH_RATES - 2 ; exclude Erratic and Fluctuating
++
 +ErraticExperience:
 +	table_width 3, ErraticExperience
 +	for n, 1, MAX_LEVEL + 1
