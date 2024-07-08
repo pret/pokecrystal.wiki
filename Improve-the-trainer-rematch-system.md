@@ -70,6 +70,50 @@ Again, you will need remove this code from every rematch trainer script. And tha
 
 Optionally, you can remove the counter variables in [wram.asm](../blob/master/wram.asm), as these map files were the only places where they were being used. Removing those variables can free up to 28 bytes. Be sure to replace them with something else, or padding with a `ds`, or you will end up shifting all variables stored after, therefore rendering your save file corrupted.
 
+```diff
+...
+wMobileBattleRoomSceneID::                        db
+
+-	ds 49
+-
+-; fight counts
+-wJackFightCount::    db
+-wBeverlyFightCount:: db ; unreferenced
+-wHueyFightCount::    db
+-wGavenFightCount::   db
+-wBethFightCount::    db
+-wJoseFightCount::    db
+-wReenaFightCount::   db
+-wJoeyFightCount::    db
+-wWadeFightCount::    db
+-wRalphFightCount::   db
+-wLizFightCount::     db
+-wAnthonyFightCount:: db
+-wToddFightCount::    db
+-wGinaFightCount::    db
+-wIrwinFightCount::   db ; unreferenced
+-wArnieFightCount::   db
+-wAlanFightCount::    db
+-wDanaFightCount::    db
+-wChadFightCount::    db
+-wDerekFightCount::   db ; unreferenced
+-wTullyFightCount::   db
+-wBrentFightCount::   db
+-wTiffanyFightCount:: db
+-wVanceFightCount::   db
+-wWiltonFightCount::  db
+-wKenjiFightCount::   db ; unreferenced
+-wParryFightCount::   db
+-wErinFightCount::    db
+-
+-	ds 100
++	ds 177
+
+wEventFlags:: flag_array NUM_EVENTS
+
+...
+```
+
 ## 3. Tips
 The events that are checked in order to determine which party to load can be easily modified by swapping a `checkflag` ______ or `checkevent` ______ with any other listed in either [flypoints.asm](../blob/master/data/maps/flypoints.asm) or [event_flags.asm](../blob/master/constants/event_flags.asm). This is especially useful if you wish to add rematch parties or simply have rematch parties updated more frequently, progression-wise. 
 
