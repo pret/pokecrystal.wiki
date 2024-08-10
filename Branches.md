@@ -23,7 +23,8 @@ Base branches are typically not very portable and are designed for user's to use
 - [newbox](https://github.com/fellowship-of-the-roms/pokecrystal/tree/newbox) - Brings a complete overhaul of Bill's PC to vanilla pokecrystal.
 - [GS-Intro-Movie](https://github.com/thegsproj/pokegscrystal/blob/GS-Intro-Movie/docs/gs_intro_movie.md) - Ports the intro movie from pokegold.
 - [pokecrystal16](https://github.com/vulcandth/pokecrystal16) - 16-bit index expansion for Crystal. Currently, this allows for 16-bit indexes for Pokémon and Moves. Currently recommend using the `expand-move-ID` branch which contains both Pokémon and Move index expansions.
-- [Nayru's Pokedex BETA](https://github.com/Nayru62/pokecrystal/tree/Nayrus-Pokedex-BETA) New super-pokedex aids players of highly customized ROMHacks to show Base Stats information, Level-Up learn sets, egg moves, and learnable TMs/HMs/Move Tutor Moves. Includes highly detailed Area information with Time of Day percentages. Includes Evolution flow chart. 
+- [Nayru's Pokedex](https://github.com/Nayru62/pokecrystal/tree/8.0_Nayrus_Pokedex) New super-pokedex aids players of highly customized ROMHacks to show Base Stats information, Level-Up learn sets, egg moves, and learnable TMs/HMs/Move Tutor Moves. Includes highly detailed Area information with Time of Day percentages. Includes Evolution flow chart.
+- [Nayru's Pokedex-Newbox](https://github.com/Nayru62/pokecrystal16/tree/newbox_NayrusPokedex) Combining Pokecrystal16's Newbox and other [Pokecrystal16](https://github.com/vulcandth/pokecrystal16) expansions.
 
 ## Fix Branches
 
