@@ -46,14 +46,14 @@ Edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.as
 +
 +MasterRodEffect:
 +	ld e, $3
-+	jr UseRod
++	; fallthrough
 
  UseRod:
  	farcall FishFunction
  	ret
 ```
 
-Pretty simple; we just observe how the other three Rods work, and follow their pattern.
+Pretty simple; we just observe how the other three Rods work, and follow their pattern. Since `UseRod` is right there underneath where we're editing, we can just fall through to it instead of jumping with `jr`; in fact, Game Freak could have done this themselves with `SuperRodEffect`.
 
 
 ## 3. Define wild data for the new Rod
