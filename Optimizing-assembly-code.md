@@ -47,10 +47,10 @@ WikiTI's advice fully applies here:
   - [Add or subtract the carry flag from a 16-bit register](#add-or-subtract-the-carry-flag-from-a-16-bit-register)
   - [Load from an address to `hl`](#load-from-an-address-to-hl)
   - [Load from an address to `sp`](#load-from-an-address-to-sp)
-  - [Exchange two 16-bit registers](#exchange-two-16-bit-registers)
   - [Negate a 16-bit register](#negate-a-16-bit-register)
-  - [Subtract two 16-bit registers](#subtract-two-16-bit-registers)
+  - [Exchange two 16-bit registers](#exchange-two-16-bit-registers)
   - [Add two 16-bit registers `bc` and `de`](#add-two-16-bit-registers-bc-and-de)
+  - [Subtract two 16-bit registers](#subtract-two-16-bit-registers)
   - [Load two constants into a register pair](#load-two-constants-into-a-register-pair)
   - [Load a constant into `[hl]`](#load-a-constant-into-hl)
   - [Increment or decrement `[hl]`](#increment-or-decrement-hl)
@@ -1691,33 +1691,6 @@ Instead, do this:
 ```
 
 
-### Exchange two 16-bit registers
-
-(The example uses `hl` and `de`, but any pair of `bc`, `de`, or `hl` would also work.)
-
-If you care about speed, then do this:
-
-```asm
-	; 6 bytes, 6 cycles
-	ld a, d
-	ld d, h
-	ld h, a
-	ld a, e
-	ld e, l
-	ld l, a
-```
-
-If you care about size, then do this:
-
-```asm
-	; 4 bytes, 9 cycles
-	push de
-	ld d, h
-	ld e, l
-	pop hl
-```
-
-
 ### Negate a 16-bit register
 
 (The example uses `hl`, but `bc` or `de` would also work.)
@@ -1773,6 +1746,68 @@ Instead, do this:
 ```
 
 
+### Exchange two 16-bit registers
+
+(The example uses `hl` and `de`, but any pair of `bc`, `de`, or `hl` would also work.)
+
+If you care about speed, then do this:
+
+```asm
+	; 6 bytes, 6 cycles
+	ld a, d
+	ld d, h
+	ld h, a
+	ld a, e
+	ld e, l
+	ld l, a
+```
+
+If you care about size, then do this:
+
+```asm
+	; 4 bytes, 9 cycles
+	push de
+	ld d, h
+	ld e, l
+	pop hl
+```
+
+
+### Add two 16-bit registers
+
+(The example adds `bc` to `de`, but adding `de` to `bc` would also work.)
+
+Do this:
+
+```asm
+	; 6 bytes, 6 cycles
+	ld a, e
+	add c
+	ld e, a
+	ld a, d
+	adc b
+	ld d, a
+```
+
+Or if you can spare `hl` and really want to optimize for size, then do this:
+
+```asm
+	; 5 bytes, 6 cycles; uses hl
+	ld h, d
+	ld l, e
+	add hl, bc
+	ld d, h
+	ld e, l
+```
+
+Or if `hl` is one of the registers you want to add, then do this:
+
+```asm
+	; 1 byte, 2 cycles
+	add hl, bc
+```
+
+
 ### Subtract two 16-bit registers
 
 (The example uses `hl` and `de`, but any pair of `bc`, `de`, or `hl` would also work.)
@@ -1814,34 +1849,6 @@ Instead, do this:
 	ld a, h
 	sbc d
 	ld h, a
-```
-
-
-### Add two 16-bit registers `bc` and `de`
-
-(The example adds `bc` to `de`, but adding `de` to `bc` would also work.)
-
-Do this:
-
-```asm
-	; 6 bytes, 6 cycles
-	ld a, e
-	add c
-	ld e, a
-	ld a, d
-	adc b
-	ld d, a
-```
-
-Or if you can spare `hl` and really want to optimize for size, then do this:
-
-```asm
-	; 5 bytes, 6 cycles; uses hl
-	ld h, d
-	ld l, e
-	add hl, bc
-	ld d, h
-	ld e, l
 ```
 
 
