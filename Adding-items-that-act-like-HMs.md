@@ -568,3 +568,7 @@ TownMapMon:
 This will force the icon to be `ICON_BIRD` if we're flying with the Airplane. You can use whichever icon you want there, depending on the name of your Fly item, or you can create new graphics for it. (Note that it may still look screwy if used when you have no Pokémon in your party, so be careful about giving it to the player before they grab their starter.)
 
 And with that, your Fly item will work even when registered to Select! Air travel has never been faster.
+
+***
+
+NOTE: `StubbedTrainerRankings_Fly` is one of several functions meant to track player statistics for ranking over mobile communications. If you look at the definition of these functions in [mobile/mobile_41.asm](../blob/master/mobile/mobile_41.asm), you'll see that they begin with `ret`, meaning they no longer do anything. You can remove that initial `ret` to make them tally their values again, but you'd have to decide how to display this information to the player for it to be of any use. Long story short, you can delete that `farcall StubbedTrainerRankings_Fly` line from your Fly item function if you don't plan to do all that.
