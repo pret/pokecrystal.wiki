@@ -66,7 +66,7 @@ For a detailed explanation about how the `overworld_sprite` macro works, please 
 
 ## 2. Adding a new player state
 
-The new sprites are in the ROM and it can be assembled just fine, but we need a way to use them. Whenever our player sprite changes from normal to surfing and vice versa it's because of constants used as states and stored in `wPlayerState`. This data is in [constants/wram_constants.asm](..blob/master/constants/wram_constants.asm) and we'll edit it to add a new constant to define the running state:
+The new sprites are in the ROM and it can be assembled just fine, but we need a way to use them. Whenever our player sprite changes from normal to surfing and vice versa it's because of constants used as states and stored in `wPlayerState`. This data is in [constants/ram_constants.asm](..blob/master/constants/ram_constants.asm) and we'll edit it to add a new constant to define the running state:
 
 ```diff
  ; wPlayerState::
