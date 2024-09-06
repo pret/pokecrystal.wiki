@@ -248,12 +248,6 @@ Edit [maps/VermilionGym.asm](../blob/master/maps/VermilionGym.asm):
 +	add a
 +	add e
 +	add d
-+	dec a
-+	dec a
-+	dec a
-+	dec a
-+	dec a
-+	dec a
 +	ret
 
 ...
