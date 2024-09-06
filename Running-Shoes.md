@@ -109,18 +109,18 @@ We'll need transition functions to sequentially change the player state to `PLAY
  DoPlayerMovement::
 	...
 +.StartRunning:
++	push bc
 +	ld a, PLAYER_RUN
 +	ld [wPlayerState], a
-+	push bc
-+	farcall UpdatePlayerSprite
++	call UpdatePlayerSprite
 +	pop bc
 +	ret
 +
 +.StartWalking:
++	push bc
 +	ld a, PLAYER_NORMAL
 +	ld [wPlayerState], a
-+	push bc
-+	farcall UpdatePlayerSprite
++	call UpdatePlayerSprite
 +	pop bc
 +	ret
 +
