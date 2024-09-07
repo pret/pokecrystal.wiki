@@ -166,7 +166,7 @@ Edit [engine/events/overworld.asm](../blob/master/engine/events/overworld.asm):
 +EarthquakeScript:
 +	reloadmappart
 +	special UpdateTimePals
-+	callasm GetPartyNick
++	callasm GetPartyNickname
 +	writetext UsedEarthquakeText
 +	waitbutton
 +	closetext
