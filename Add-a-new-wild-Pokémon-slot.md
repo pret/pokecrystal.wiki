@@ -115,4 +115,4 @@ Anyway, that's it! As long as `NUM_GRASSMON` and `NUM_WATERMON` match the length
 
 (If your copy of pokecrystal is from before June 24, 2018, you'll also need to make [these changes](https://github.com/pret/pokecrystal/pull/530/files#diff-d62d77ad5b721f6248886dfbdd5174aa) to [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmons.asm), replacing some hard-coded numbers with constant expressions.)
 
-If you want to make more specific changes to the logic of how wild Pokémon are encountered, then study the code in [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmons.asm) and look for where its algorithms would neeed editing.
+If you want to make more specific changes to the logic of how wild Pokémon are encountered, then study the code in [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmons.asm) and look for where its algorithms would need editing.
