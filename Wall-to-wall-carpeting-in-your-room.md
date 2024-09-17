@@ -473,7 +473,7 @@ Edit [engine/tilesets/map_palettes.asm](../blob/master/engine/tilesets/map_palet
  	ld a, [hl]
 +	jr nz, .not_floor
 +	ld a, [wCarpetTile] ; ...use the palette of [wCarpetTile] instead
- .not_floor
++.not_floor
  	push hl
  	srl a
  	jr c, .UpperNybble
