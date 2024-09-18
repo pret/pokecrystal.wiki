@@ -597,7 +597,7 @@ This is another jumptable, but for using the Pack during battle. Again, we add p
 +	ret
 ```
 
-Just like before, we insert the Berry pocket between the Ball and Key Item pockets, and base the Berry pocket's subroutines on the pre-existing Ball pocket ones.
+Unlike before, we insert the Berry pocket after the TMHM pocket because of the absence of the intermediate `INIT` states. We base the Berry pocket's subroutines on the pre-existing Ball pocket ones.
 
 ```diff
  DepositSellPack:
@@ -607,9 +607,9 @@ Just like before, we insert the Berry pocket between the Ball and Key Item pocke
  ; entries correspond to *_POCKET constants
  	dw .ItemsPocket
  	dw .BallsPocket
-+	dw .BerryPocket
  	dw .KeyItemsPocket
  	dw .TMHMPocket
++	dw .BerryPocket
 
  ...
 
@@ -646,7 +646,7 @@ Just like before, we insert the Berry pocket between the Ball and Key Item pocke
 +	ret
 ```
 
-Here's a jumptable for when the Pack is opened to deposit or sell an item; it has entries for each individual pocket, less complicated than the previous jumptables with their intermediate `INIT` states. Since `DepositeSellPack` isn't hardcoded like the others, we will move `dw .BerryPocket` to after `dw .BallsPocket` in order to nagivate the pockets in the same order as the overworld. As usual, we just look at how the other pockets work and do what they do but with the word "Berry" in the right places.
+Here's a jumptable for when the Pack is opened to deposit or sell an item; it has entries for each individual pocket, less complicated than the previous jumptables with their intermediate `INIT` states. It is crucial to move `dw .BerryPocket` to after `dw .TMHMPocket` in order to navigate the pockets in the same order as the overworld. As usual, we just look at how the other pockets work and do what they do but with the word "Berry" in the right places.
 
 ```diff
  .d_left
