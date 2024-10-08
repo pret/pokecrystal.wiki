@@ -63,6 +63,7 @@ Tutorials may use diff syntax to show edits:
 - [Move Tutor and new tutor moves](Move-Tutor-and-Tutor-Moves)
 - [Phone contact](Add-a-new-phone-contact)
 - [NPC that gives you an item](Adding-an-NPC-that-gives-you-an-item)
+- [NPC that gives you a Pokémon](Adding-an-NPC-that-gives-you-a-Pokémon)
 - [Move Relearner/Reminder (Variant 1)](Add-a-Move-Relearner)
 
 
