@@ -101,7 +101,7 @@ We then need to go back to the NPC we created earlier and add the event to the s
 GiftPokemonDudeScript:
 	faceplayer
 +	checkevent EVENT_GOT_ROUTE_29_GIFT_POKE
-+	iftrue .AlreadyGotGift
++	iftrue .AlreadyGotGiftPoke
 	readvar VAR_PARTYCOUNT
 	ifequal PARTY_LENGTH, .PartyFullGift
 	opentext
@@ -122,7 +122,7 @@ GiftPokemonDudeScript:
 	closetext
 	end
 
-+.AlreadyGotGift:
++.AlreadyGotGiftPoke:
 +	opentext
 +	writetext AlreadyGotGiftText
 +	waitbutton
