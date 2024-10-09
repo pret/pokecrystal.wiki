@@ -165,4 +165,4 @@ ReceivedGiftText:
 ...
 
 ```
-Now we are set! The NPC will check if the event flag has been set or not. If there is space for the gift Pokémon somewhere, be that in your party or the Pokémon boxes, and the event has not been set, then you will recieve the gift Pokémon. Otherwise you get a message telling you to make space for the gift Pokémon, or, if you already got the Pokémon gift, it prints a different message, depending on what text you placed in AlreadyGotGiftText.
+Now we are set! The NPC will check if the event flag has been set or not. If there is space for the gift Pokémon in your party, and the event has not been set, then you will recieve the gift Pokémon. Otherwise you get a message telling you to make space for the gift Pokémon, or, if you already got the Pokémon gift, it prints a different message, depending on what text you placed in AlreadyGotGiftText.
