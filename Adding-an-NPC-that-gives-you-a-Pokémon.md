@@ -27,16 +27,13 @@ This will add the cool trainer sprite to the beggining of Route 29.
 
 
 ## 2. Creating the script for the NPC
-Next, we need to provide contents for `GiftPokemonDudeScript`, which is the script this NPC is assigned. We will use `VAR_PARTYCOUNT` to check if our party is full and `VAR_BOXSPACE` to query if the pokemon box is full.
+Next, we need to provide contents for `GiftPokemonDudeScript`, which is the script this NPC is assigned. We will use `VAR_PARTYCOUNT` to check if our party is full, if our party is full then the NPC will tell us so, and won't give us the Pokémon.
 
 ```diff
 +GiftPokemonDudeScript:
 +	faceplayer
 +	readvar VAR_PARTYCOUNT
 +	ifequal PARTY_LENGTH, .PartyFullGift
-+	sjump .NotFullGift
-
-+.NotFullGift:
 +	opentext
 +	writetext GiftPokemonDudeGiftText
 +	promptbutton
@@ -46,25 +43,20 @@ Next, we need to provide contents for `GiftPokemonDudeScript`, which is the scri
 +	givepoke MEWTWO, 100, BERRY
 +	closetext
 +	end
-
-+.PartyFullGift:
-+	readvar VAR_BOXSPACE
-+	ifequal 0, .BoxFullGift
-+	sjump .NotFullGift
 	
-+.BoxFullGift:
++.PartyFullGift:
 +	opentext
-+	writetext BoxFullGiftText
++	writetext PartyFullGiftText
 +	waitbutton
 +	closetext
 +	end
 
-+BoxFullGiftText:
++PartyFullGiftText:
 +	text "I was going to"
 +	line "give you something"
 
-+	para "but your party and"
-+	line "box are full."
++	para "but your party"
++	line "seems to be full."
 +	done
 
 +GiftPokemonDudeGiftText:
@@ -88,7 +80,7 @@ Next, we need to provide contents for `GiftPokemonDudeScript`, which is the scri
 +	done
 ```
 
-Great!!! This code will make the NPC we talk to give us a specified Pokémon at a certain level after checking if we have space somewhere for him (in our case, a level 100 MEWTWO, but you can decide what pokemon to add at what level). However, speaking to them again will give you another Pokémon (of the same species and level), and another for each time you speak to them. To combat this, we need to provide an *EVENT_FLAG*.
+Great!!! This code will make the NPC we talk to give us a specified Pokémon at a certain level after checking if we have space in our party for him (in our case, a level 100 MEWTWO, but you can decide what pokemon to add at what level). However, speaking to them again will give you another Pokémon (of the same species and level), and another for each time you speak to them. To combat this, we need to provide an *EVENT_FLAG*.
 
 # 3. Setting an Event Flag to prevent farming
 
@@ -112,9 +104,6 @@ GiftPokemonDudeScript:
 +	iftrue .AlreadyGotGift
 	readvar VAR_PARTYCOUNT
 	ifequal PARTY_LENGTH, .PartyFullGift
-	sjump .NotFullGift
-
-.NotFullGift:
 	opentext
 	writetext GiftPokemonDudeGiftText
 	promptbutton
@@ -125,15 +114,10 @@ GiftPokemonDudeScript:
 +	setevent EVENT_GOT_ROUTE_29_GIFT_POKE
 	closetext
 	end
-
-.PartyFullGift:
-	readvar VAR_BOXSPACE
-	ifequal 0, .BoxFullGift
-	sjump .NotFullGift
 	
-.BoxFullGift:
+.PartyFullGift:
 	opentext
-	writetext BoxFullGiftText
+	writetext PartyFullGiftText
 	waitbutton
 	closetext
 	end
@@ -145,12 +129,12 @@ GiftPokemonDudeScript:
 +	closetext
 +	end
 
-BoxFullGiftText:
+PartyFullGiftText:
 	text "I was going to"
 	line "give you something"
 
-	para "but your party and"
-	line "box are full."
+	para "but your party"
+	line "seems to be full."
 	done
 
 GiftPokemonDudeGiftText:
