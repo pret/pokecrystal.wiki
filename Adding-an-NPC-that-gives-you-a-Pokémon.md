@@ -60,8 +60,8 @@ Next, we need to provide contents for `GiftPokemonDudeScript`, which is the scri
 +	done
 
 +GiftPokemonDudeGiftText:
-+	text "I cought so"
-+	line "many #MON"
++	text "I caught so"
++	line "many #MON!"
 
 +	para "This guy seems"
 +	line "weak though,"
@@ -138,8 +138,8 @@ PartyFullGiftText:
 	done
 
 GiftPokemonDudeGiftText:
-	text "I cought so"
-	line "many #MON"
+	text "I caught so"
+	line "many #MON!"
 
 	para "This guy seems"
 	line "weak though,"
@@ -159,7 +159,7 @@ ReceivedGiftText:
 
 +AlreadyGotGiftText:
 +	text "Take good care of"
-+	line "that gift #MON"
++	line "that gift #MON!"
 +	done
 
 ...
