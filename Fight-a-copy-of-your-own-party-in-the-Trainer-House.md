@@ -570,14 +570,14 @@ InitializeEventsScript:
 +.mystery_gift_flag
 +	ld a, BANK(sMysteryGiftTrainerHouseFlag)
 +	call OpenSRAM
-+	ld a, FALSE
++	xor a
 +	ld [sMysteryGiftTrainerHouseFlag], a
 +	jp CloseSRAM
 
 ...
 ```
 
-`InitializeEventsScript` is called once at the beginning of the game. By setting `sMysteryGiftTrainerHouseFlag` to `FALSE` here, we now know that our function will work correctly even before a new game has ever been saved. There is one quirk to doing this: if you have an existing save file, start a new game but don't save it, and then return to your old save file, `sMysteryGiftTrainerHouseFlag` will have been set back to `FALSE`, and you'll face Cal again instead of yourself. This will be fixed the next time that you save, so it isn't a big deal—at least, it's better than the alternative, which is to let the flag be read as `TRUE` when we don't know what data exists in `sMysteryGiftTrainer`. That will most likely result in the game crashing when attempting to load invalid party data.
+`InitializeEventsScript` is called once at the beginning of the game. By using `xor a` to set `sMysteryGiftTrainerHouseFlag` to 0 here, we now know that our function will work correctly even before a new game has ever been saved. There is one quirk to doing this: if you have an existing save file, start a new game but don't save it, and then return to your old save file, `sMysteryGiftTrainerHouseFlag` will have been set back to 0, and you'll face Cal again instead of yourself. This will be fixed the next time that you save, so it isn't a big deal—at least, it's better than the alternative, which is to let the flag be read as `TRUE` when we don't know what data exists in `sMysteryGiftTrainer`. That will most likely result in the game crashing when attempting to load invalid party data.
 
 If you've done the tutorial to [improve the event initialization system](../Improve-the-event-initialization-system), then instead of doing the above, you can edit the new `InitializeEvents` function like this:
 
@@ -586,7 +586,7 @@ InitializeEvents:
 +; zero out sMysteryGiftTrainerHouseFlag to prevent glitchy Cal
 +	ld a, BANK(sMysteryGiftTrainerHouseFlag)
 +	call OpenSRAM
-+	ld a, FALSE
++	xor a
 +	ld [sMysteryGiftTrainerHouseFlag], a
 +	call CloseSRAM
 +
