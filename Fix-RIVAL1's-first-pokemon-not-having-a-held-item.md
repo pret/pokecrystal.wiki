@@ -1,6 +1,6 @@
 # Fix RIVAL1's first pokemon not having a held item
 
-RIVAL1 in this generation is hardcoded so that his first pokemon never utilizes the held item it gets. Here's how to fix this;
+```RIVAL1``` in this generation is hardcoded so that his first pokemon never utilizes the held item it gets. Here's how to fix this;
 
 Go to ```engine/battle/core.asm``` and do this:
 
