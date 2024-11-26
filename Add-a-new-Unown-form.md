@@ -33,9 +33,10 @@ Edit [constants/pokemon_constants.asm](../blob/master/constants/pokemon_constant
  	const UNOWN_A ;  1
  	...
  	const UNOWN_Z ; 26
-+	const UNOWN_EXCLAMATION
-+	const UNOWN_QUESTION
- NUM_UNOWN EQU const_value + -1 ; 26
++	const UNOWN_EXCLAMATION ; 27
++	const UNOWN_QUESTION    ; 28
+- NUM_UNOWN EQU const_value + -1 ; 26
++ NUM_UNOWN EQU const_value + -1 ; 28
 ```
 
 
