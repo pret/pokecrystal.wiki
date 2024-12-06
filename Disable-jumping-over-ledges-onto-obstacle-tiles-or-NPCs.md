@@ -19,7 +19,7 @@ Edit `DoPlayerMovement` in [engine/overworld/player_movement.asm](../blob/master
 +	ld e, a
 +; make sure the tile across the ledge is walkable
 +	push de
-+	call GetCoordTile
++	call GetCoordTileCollision
 +	call .CheckWalkable
 +	pop de
 +	jr c, .DontJump
