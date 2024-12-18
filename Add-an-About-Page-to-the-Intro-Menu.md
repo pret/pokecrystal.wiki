@@ -174,6 +174,19 @@ If you want multiple text segments, with a changing pokemon sprite between them,
 	ret
 ```
 
+Next, we need to create references for the text that will be displayed. After the above function, add the following:
+```diff
++
++AboutText1:
++	text_far _AboutText1
++	text_end
++
++; for multiple pages:
++AboutText2:
++	text_far _AboutText2
++	text_end
+```
+
 This code is adapted from the OakSpeech: function in intro_menu.asm. If you want to display a different kind of sprite, like professor oak, use that function for reference.
 
 ## 3. Writing the text itself
