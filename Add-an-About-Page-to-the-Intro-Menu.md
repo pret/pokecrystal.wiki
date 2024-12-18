@@ -1,5 +1,10 @@
 This tutorial shows how to add a custom "About" page to the intro menu (i.e. alongside CONTINUE, NEW GAME, OPTIONS). You can use this to describe the changes in your romhack, list credits, etc.
 
+![pokecrystal11-5](https://github.com/user-attachments/assets/1ef1954b-c74c-4252-8aaf-28b2e06ea970)
+
+![pokecrystal11-3](https://github.com/user-attachments/assets/a572c291-234f-46e0-9745-d955c2e4e399)
+
+
 This is a relatively simple edit, mostly reusing the code from Oak's speech in the beginning of the game. Because of this, text will be limited to the standard dialog box format. 
 
 ## Contents
@@ -68,6 +73,10 @@ endc
 The next step is actually adding this entry to the different menu item lists, and updating their item count. 
 
 The game stores multiple possible lists of menu items, to account for the availability of the mystery gift or mobile menu items, so you will need to update each possible list you want the About page to show up in. For the purposes of this tutorial, only the edits to the standard two menu lists (with and without CONTINUE) will be shown. 
+![pokecrystal11-0](https://github.com/user-attachments/assets/490857ad-d588-4e20-80af-14a3f7ae753c)
+![pokecrystal11-5](https://github.com/user-attachments/assets/a3306675-804e-441e-bd11-5dbd19bbc35c)
+
+
 
 Still in [engine/menus/main_menu.asm](../blob/master/engine/menus/main_menu.asm), edit:
 
@@ -227,4 +236,8 @@ If you want multiple text segments, with a changing pokemon sprite between them,
 +
 +       prompt
 ```
+![pokecrystal11-1](https://github.com/user-attachments/assets/f42002fa-fdb3-4c74-8c35-fc80a3dd9007)
+
+![pokecrystal11-4](https://github.com/user-attachments/assets/9fd1728c-a7d4-4774-82a6-a4b75445d719)
+
 
