@@ -1,7 +1,7 @@
 
-In generations 1 and 2, the equivalent of Individual Values (IVs) are Determinant values (DVs), and only four DVs are stored for each Pokémon: Attack, Defense, Speed, and Special (used for both Sp.Atk and Sp.Def); the HP DV is determined from the DVs stored for the other four. Unlike IVs, DVs range from 0-15.
+In generations 1 and 2, the equivalent of Individual Values (IVs) are Determinant values (DVs), and only four DVs are stored for each Pokémon: Attack, Defense, Speed, and Special (used for both Sp.Atk and Sp.Def); the HP DV is determined from the other four DVs. Unlike IVs, DVs range from 0-15.
 
-If you want to make it so that the player can only get Pokémon with 0 DVs, this tutorial will teach you how do to it.
+If you want to make it so that the player can only get Pokémon with 0 DVs, this tutorial will teach you how to do it.
 
 
 ## Contents
