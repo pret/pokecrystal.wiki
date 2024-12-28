@@ -47,7 +47,6 @@ GetMaxLevel:
 
   ; no badges
   ld a, 5
-  jr .exit
 
 .exit
   ld b, a
@@ -66,7 +65,6 @@ GetMaxLevel:
 
   ; no badges
   ld a, 5
-  jr .exit
 
 .exit
   ld b, a
