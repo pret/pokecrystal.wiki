@@ -8,7 +8,7 @@ When starting your Pokémon journey and selecting a starter Pokémon, you must'v
 
 ## 1. Create function to load Pokémon colors into a background palette
 
-First of all, we need a way to load the Pokémon's colors into one of the eight background palettes used by the game. For this purpose, we can use the palette slot used by texts to load our Pokémon's palette (don't worry, the correct text palette will be loaded the next time you speak to an NPC or object). For this, let's go to [engine/gfx/color.asm](../blob/master/engine/gfx/color.asm) and create a new function called `LoadPokemonPalette`. You can place it at the end of the file. DO NOT copy this code directly into your project as it is from an older version of pokecrystal and may cause your project to break.
+First of all, we need a way to load the Pokémon's colors into one of the eight background palettes used by the game. For this purpose, we can use the palette slot used by texts to load our Pokémon's palette (don't worry, the correct text palette will be loaded the next time you speak to an NPC or object). For this, let's go to [engine/gfx/color.asm](../blob/master/engine/gfx/color.asm) and create a new function called `LoadPokemonPalette`. You can place it at the end of the file.
 
 ```asm
  LoadPokemonPalette:
