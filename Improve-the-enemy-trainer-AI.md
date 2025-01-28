@@ -289,6 +289,59 @@ AI_Basic:
 
 We can see that the AI already knows not to use status moves if the player has Safeguard up. We've used similar logic to handle Substitute.
 
+That covers moves in the `StatusOnlyEffects` list, which inflict status problems, but what about stat-lowering moves like Growl and Leer? Those don't work through a Substitute either. Come to think of it, there's an entire move designed to block them, Mist, that the AI doesn't seem to account for either. Let's make a couple more small edits.
+
+```diff
+...
+
+AI_Setup:
+; Use stat-modifying moves on turn 1.
+
+; 50% chance to greatly encourage stat-up moves during the first turn of enemy's Pokemon.
+; 50% chance to greatly encourage stat-down moves during the first turn of player's Pokemon.
+; 100% chance to greatly encourage stat-up moves if the player is flying or underground, and the enemy is faster.
++; 100% chance to greatly discourage stat-down moves if the player has Mist or a Substitute up.
+; Almost 90% chance to greatly discourage stat-modifying moves otherwise.
+
+...
+
+.statdown
++	ld a, [wPlayerSubStatus4]
++	bit SUBSTATUS_MIST, a
++	jr nz, .do_discourage
++
++	ld a, [wPlayerSubStatus4]
++	bit SUBSTATUS_SUBSTITUTE, a
++	jr nz, .do_discourage
++
+	ld a, [wPlayerTurnsTaken]
+	and a
+	jr nz, .discourage
+
+.encourage
+	call AI_50_50
+	jr c, .checkmove
+
+.do_encourage
+	dec [hl]
+	dec [hl]
+	jr .checkmove
+
+.discourage
+	call Random
+	cp 12 percent
+	jr c, .checkmove
++
++.do_discourage
+	inc [hl]
+	inc [hl]
+	jr .checkmove
+
+...
+```
+
+There's also an item called Guard Spec. that has the same effect as Mist. Luckily, in the code it just sets the same exact bit that Mist does, so we don't need to make a separate check for it.
+
 ## 6. Strategically encourage stat-up moves
 
 Many great philosophers of old have posed the question, "If the opposing Pokémon is currently in the air with Fly or underground with Dig, and the Pokémon that you have on the field has a higher Speed stat than the opponent, how do you avoid wasting your turn?" Well, if you have a stat-boosting move like Swords Dance, you could always use that!
