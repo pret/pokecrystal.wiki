@@ -6,8 +6,8 @@ The AI, or the behavior of computer-controlled trainers, is much better in Gen I
 2. [Fix bugs](#2-fix-bugs)
 3. [Fix nonsensical move lists](#3-fix-nonsensical-move-lists)
 4. [Improve AI item use](#4-improve-ai-item-use)
-5. [Dismiss status moves if the player has a Substitute](#5-dismiss-status-moves-if-the-player-has-a-substitute)
-6. [Strategically encourage stat-up moves](#6-strategically-encourage-stat-up-moves)
+5. [Strategically encourage stat-up moves](#5-strategically-encourage-stat-up-moves)
+6. [Dismiss status moves if the player has a Substitute](#6-dismiss-status-moves-if-the-player-has-a-substitute)
 7. [Only sometimes favor reckless moves](#7-only-sometimes-favor-reckless-moves)
 8. [Encourage moves based on weather](#8-encourage-moves-based-on-weather)
 9. [Delve into Smart AI routines](#9-delve-into-smart-ai-routines)
@@ -258,91 +258,7 @@ Here we've made use of a previously-unused label, `.no`, to achieve our goals. S
 
 By putting the check inside of `.IsHighestLevel`, the AI may still use items on a Perish-Songed Pokémon if that Pokémon is its last one alive. At that point, it can no longer switch out to cure the Perish count anyway, so an item heal might just stall long enough to let the AI win, as unlikely as that is.
 
-## 5. Dismiss status moves if the player has a Substitute
-
-Unlike in Gen I, where almost any Pokémon can learn Substitute via TM, it's an extremely rare move in Gen II. Nevertheless, we want the AI to know what to do if the player uses it. Currently, the AI does not understand that status moves won't work through a Substitute. We can make a very simple edit to fix this.
-
-Go to [engine/battle/ai/scoring.asm](../blob/master/engine/battle/ai/scoring.asm) and find `AI_Basic` (it should be right at the beginning):
-
-```diff
-...
-
-AI_Basic:
-...
-
-+; Dismiss status moves if the player has a Substitute.
-+	ld a, [wPlayerSubStatus4]
-+	bit SUBSTATUS_SUBSTITUTE, a
-+	jr nz, .discourage
-+
-; Dismiss status moves if the player is Safeguarded.
-	ld a, [wPlayerScreens]
-	bit SCREENS_SAFEGUARD, a
-	jr z, .checkmove
-
-.discourage
-	call AIDiscourageMove
-	jr .checkmove
-
-...
-```
-
-We can see that the AI already knows not to use status moves if the player has Safeguard up. We've used similar logic to handle Substitute.
-
-That covers moves in the `StatusOnlyEffects` list, which inflict status problems, but what about stat-lowering moves like Growl and Leer? Those don't work through a Substitute either. Come to think of it, there's an entire move designed to block them, Mist, that the AI doesn't seem to account for either. Let's make a couple more small edits.
-
-```diff
-...
-
-AI_Setup:
-; Use stat-modifying moves on turn 1.
-
-; 50% chance to greatly encourage stat-up moves during the first turn of enemy's Pokemon.
-; 50% chance to greatly encourage stat-down moves during the first turn of player's Pokemon.
-; 100% chance to greatly encourage stat-up moves if the player is flying or underground, and the enemy is faster.
-+; 100% chance to greatly discourage stat-down moves if the player has Mist or a Substitute up.
-; Almost 90% chance to greatly discourage stat-modifying moves otherwise.
-
-...
-
-.statdown
-+	ld a, [wPlayerSubStatus4]
-+	bit SUBSTATUS_MIST, a
-+	jr nz, .do_discourage
-+
-+	ld a, [wPlayerSubStatus4]
-+	bit SUBSTATUS_SUBSTITUTE, a
-+	jr nz, .do_discourage
-+
-	ld a, [wPlayerTurnsTaken]
-	and a
-	jr nz, .discourage
-
-.encourage
-	call AI_50_50
-	jr c, .checkmove
-
-.do_encourage
-	dec [hl]
-	dec [hl]
-	jr .checkmove
-
-.discourage
-	call Random
-	cp 12 percent
-	jr c, .checkmove
-+
-+.do_discourage
-	inc [hl]
-	inc [hl]
-	jr .checkmove
-
-...
-```
-
-There's also an item called Guard Spec. that has the same effect as Mist. Luckily, in the code it just sets the same exact bit that Mist does, so we don't need to make a separate check for it.
-
-## 6. Strategically encourage stat-up moves
+## 5. Strategically encourage stat-up moves
 
 Many great philosophers of old have posed the question, "If the opposing Pokémon is currently in the air with Fly or underground with Dig, and the Pokémon that you have on the field has a higher Speed stat than the opponent, how do you avoid wasting your turn?" Well, if you have a stat-boosting move like Swords Dance, you could always use that!
 
@@ -402,6 +318,90 @@ AI_Setup:
 ```
 
 This trick will only apply to trainer classes who have the `AI_SETUP` layer. Since that layer was already about when to use stat-up and stat-down moves, it seemed like a fitting place to put this.
+
+## 6. Dismiss status moves if the player has a Substitute
+
+Unlike in Gen I, where almost any Pokémon can learn Substitute via TM, it's an extremely rare move in Gen II. Nevertheless, we want the AI to know what to do if the player uses it. Currently, the AI does not understand that status moves won't work through a Substitute. We can make a very simple edit to fix this.
+
+Edit `AI_Basic` in [engine/battle/ai/scoring.asm](../blob/master/engine/battle/ai/scoring.asm):
+
+```diff
+...
+
+AI_Basic:
+...
+
++; Dismiss status moves if the player has a Substitute.
++	ld a, [wPlayerSubStatus4]
++	bit SUBSTATUS_SUBSTITUTE, a
++	jr nz, .discourage
++
+; Dismiss status moves if the player is Safeguarded.
+	ld a, [wPlayerScreens]
+	bit SCREENS_SAFEGUARD, a
+	jr z, .checkmove
+
+.discourage
+	call AIDiscourageMove
+	jr .checkmove
+
+...
+```
+
+We can see that the AI already knows not to use status moves if the player has Safeguard up. We've used similar logic to handle Substitute.
+
+That covers moves in the `StatusOnlyEffects` list, which inflict status problems, but what about stat-lowering moves like Growl and Leer? Those don't work through a Substitute either. Come to think of it, there's an entire move designed to block them, Mist, that the AI doesn't seem to account for either. Let's make a couple more small edits, this time in `AI_Setup` again:
+
+```diff
+...
+
+AI_Setup:
+; Use stat-modifying moves on turn 1.
+
+; 50% chance to greatly encourage stat-up moves during the first turn of enemy's Pokemon.
+; 50% chance to greatly encourage stat-down moves during the first turn of player's Pokemon.
+; 100% chance to greatly encourage stat-up moves if the player is flying or underground, and the enemy is faster.
++; 100% chance to greatly discourage stat-down moves if the player has Mist or a Substitute up.
+; Almost 90% chance to greatly discourage stat-modifying moves otherwise.
+
+...
+
+.statdown
++	ld a, [wPlayerSubStatus4]
++	bit SUBSTATUS_MIST, a
++	jr nz, .do_discourage
++
++	ld a, [wPlayerSubStatus4]
++	bit SUBSTATUS_SUBSTITUTE, a
++	jr nz, .do_discourage
++
+	ld a, [wPlayerTurnsTaken]
+	and a
+	jr nz, .discourage
+
+.encourage
+	call AI_50_50
+	jr c, .checkmove
+
+.do_encourage
+	dec [hl]
+	dec [hl]
+	jr .checkmove
+
+.discourage
+	call Random
+	cp 12 percent
+	jr c, .checkmove
++
++.do_discourage
+	inc [hl]
+	inc [hl]
+	jr .checkmove
+
+...
+```
+
+There's also an item called Guard Spec. that has the same effect as Mist. Luckily, in the code it just sets the same exact bit that Mist does, so we don't need to make a separate check for it.
 
 ## 7. Only sometimes favor reckless moves
 
