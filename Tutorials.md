@@ -112,9 +112,10 @@ Tutorials may use diff syntax to show edits:
 - [Harvest multiple items from fruit trees](Harvest-multiple-items-from-fruit-trees)
 - [Make the field move Headbutt work with Kanto trees](Make-the-field-move-Headbutt-work-with-Kanto-trees)
 - [Prevent Steel types from being poisoned by Twineedle](Prevent-Steel%E2%80%90types-from-being-poisoned-by-Twineedle)
-- [Evolve while holding an item](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item)
-- [Display more information on the move screen](https://github.com/pret/pokecrystal/wiki/Display-more-information-on-the-move-screen)
-- [Fix RIVAL1's lead Pokémon not having a working held item](https://github.com/pret/pokecrystal/wiki/Fix-RIVAL1's-first-pokemon-not-having-a-held-item)
+- [Evolve while holding an item](Evolve-while-holding-an-item)
+- [Display more information on the move screen](Display-more-information-on-the-move-screen)
+- [Fix RIVAL1's lead Pokémon not having a working held item](Fix-RIVAL1's-first-pokemon-not-having-a-held-item)
+- [Improve the enemy trainer AI](Improve-the-enemy-trainer-AI)
 
 ## Removing features
 
@@ -189,9 +190,9 @@ Tutorials may use diff syntax to show edits:
 - [Password system](Password-system)
 - [Replace Menu Account with a small clock in the corner of the screen](Replace-Menu-Account-with-a-small-clock-in-the-corner-of-the-screen)
 - [Fight a copy of your own party in the Trainer House](Fight-a-copy-of-your-own-party-in-the-Trainer-House)
-- [Badge-dependent Level Caps](https://github.com/pret/pokecrystal/wiki/Badge-Level-Caps)
+- [Badge-dependent Level Caps](Badge-Level-Caps)
 
-Some features might have a [Feature branch](https://github.com/pret/pokecrystal/wiki/Branches#feature-branches) instead.
+Some features might have a [Feature branch](Branches#feature-branches) instead.
 
 
 ## Legacy Compatibility
