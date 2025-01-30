@@ -159,7 +159,7 @@ Let's see what else we've got... Ah, [Encore moves](../blob/master/data/battle/a
 
 An enemy trainer's usable items are determined by their trainer class. However, the logic for when the trainer should use the item is the same regardless of class or what the item is (with exceptions for only using healing items when necessary). Part of that logic tells them to only use items on their highest-leveled Pokémon. You may have never noticed this or seen it as a problem, since most prominent trainers tend to send out their highest-leveled Pokémon last. However, Red sends out his Pikachu first, and as a result, if the Pikachu is quickly knocked out, Red will never use his two Full Restores on any of his other Pokémon, giving him an unnecessary disadvantage.
 
-One way to fix this would be to check if the highest-level Pokémon has already fainted, and if so, let the AI use items on other Pokémon. Here's the solution I came up with, but keep in mind that there are other ways to do it.
+There are a number of different permutations of a solution here, the simplest being to use items on any old party member. But since the highest-leveled Pokémon *is* usually the strongest and/or most important, it does make sense to prioritize that one. The following solution makes it so that this Pokémon will be favored for item use, but if the AI is down to its last Pokémon, then it will use items regardless of levels.
 
 Edit `AI_TryItem` in [engine/battle/ai/items.asm](../blob/master/engine/battle/ai/items.asm):
 
