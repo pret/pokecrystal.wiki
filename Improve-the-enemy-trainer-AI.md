@@ -10,7 +10,8 @@ The AI, or the behavior of computer-controlled trainers, is much better in Gen I
 6. [Dismiss status moves if the player has a Substitute](#6-dismiss-status-moves-if-the-player-has-a-substitute)
 7. [Only sometimes favor reckless moves](#7-only-sometimes-favor-reckless-moves)
 8. [Encourage moves based on weather](#8-encourage-moves-based-on-weather)
-9. [Delve into Smart AI routines](#9-delve-into-smart-ai-routines)
+9. [Replace Sleep check with Leech Seed check in AI_Status](#9-replace-sleep-check-with-leech-seed-check-in-ai_status)
+10. [Delve into Smart AI routines](#10-delve-into-smart-ai-routines)
 
 ## 1. Gen II AI For Dummies
 
@@ -598,7 +599,62 @@ AI_Types:
 
 This makes use of the same rain and sun move lists we saw in [data/battle/ai](../blob/master/data/battle/ai). Using a list, especially a long one, for more than one purpose is a great way to save space, at least compared to writing out two identical or near-identical lists. Consider what else you could do with lists like the "useful" and "stall" moves. You could really change up AI behavior under different circumstances if you get creative like that!
 
-## 9. Delve into Smart AI routines
+## 9. Replace Sleep check with Leech Seed check in AI_Status
+
+Pokémon has a bit of a problem with making up exceptions to its own rules. Have you ever noticed that Ground types are immune to Thunder Wave, but Ghost types aren't immune to Sing? Well, apparently the AI hasn't noticed, because `AI_Status` contains code to check Sleep-inflicting moves for type immunities. At the same time, it fails to recognize that Grass types are immune to Leech Seed. We can fix both of these issues at once by replacing the one with the other.
+
+Edit `AI_Status` in 
+
+```diff
+AI_Status:
+	...
+
+	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
+	cp EFFECT_TOXIC
+	jr z, .poisonimmunity
+	cp EFFECT_POISON
+	jr z, .poisonimmunity
+-	cp EFFECT_SLEEP
+-	jr z, .typeimmunity
++	cp EFFECT_LEECH_SEED
++	jr z, .leechseedimmunity
+	cp EFFECT_PARALYZE
+	jr z, .typeimmunity
+
+	ld a, [wEnemyMoveStruct + MOVE_POWER]
+	and a
+	jr z, .checkmove
+
+	jr .typeimmunity
+
+.poisonimmunity
+	ld a, [wBattleMonType1]
+	cp POISON
+	jr z, .immune
+	cp STEEL
+	jr z, .immune
+	ld a, [wBattleMonType2]
+	cp POISON
+	jr z, .immune
+	cp STEEL
+	jr z, .immune
++	jr .typeimmunity
++
++.leechseedimmunity
++	ld a, [wBattleMonType1]
++	cp GRASS
++	jr z, .immune
++	ld a, [wBattleMonType2]
++	cp GRASS
++	jr z, .immune
+
+.typeimmunity
+	...
+```
+
+It's important to understand that, because the AI's Pokémon will always be on the enemy side of the battlefield, it can always assume that the enemy Pokémon is the "user" of a move and the player's Pokémon is the "target." Functions outside the context of the AI can't make the same assumption, so they have to check whose turn it is to see who should be the "user" and the "target." The player's Pokémon's types are stored in `wBattleMonType1` and `wBattleMonType2`, while the AI's are in `wEnemyMonType1` and `wEnemyMonType2`. And there are plenty of other bytes that store the rest of their characteristics.
+
+## 10. Delve into Smart AI routines
 
 The `AI_SMART` layer is the most complex one because it's composed of a bunch of sub-layers. First, you'll notice this:
 
@@ -614,7 +670,7 @@ AI_Smart_EffectHandlers:
 	db -1 ; end
 ```
 
-Each sub-layer, or subroutine, or whatever you want to call it, is designed to tell the AI how to intelligently use a specific move effect. A move effect may apply to multiple moves, like we've seen with Rampage and Multi-Hit, or just a single move. Let's look at one as an example.
+Each sub-layer, or subroutine, or whatever you want to call it, is designed to tell the AI how to intelligently use a specific move effect. A move effect may apply to multiple moves, like we've seen with Rampage and Multi-Hit, or just a single move. This table tells the AI which routine goes with which move effect. Let's look at one routine as an example.
 
 ```
 AI_Smart_Sleep:
