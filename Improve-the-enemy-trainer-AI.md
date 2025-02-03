@@ -406,6 +406,43 @@ AI_Setup:
 
 There's also an item called Guard Spec. that has the same effect as Mist. Luckily, in the code it just sets the same exact bit that Mist does, so we don't need to make a separate check for it.
 
+We're actually *still* not done. `StatusOnlyEffects` includes Sleep, Poison/Toxic, and Paralysis (remember, Will-O-Wisp hasn't been invented yet in Gen II, so Burn isn't on the list, and there's never been a move that causes Freezing without also dealing damage), but there are a couple other effects not included on there that also won't work through a Substitute, namely Confusion and Leech Seed. There are different ways to account for these, but we'll do it through `AI_Redundant`.
+
+Edit [engine/battle/ai/redundant.asm](../blob/master/engine/battle/ai/redundant.asm):
+
+```diff
+AI_Redundant:
+; Check if move effect c will fail because it's already been used.
+; Return z if the move is a good choice.
+; Return nz if the move is a bad choice.
+	...
+
+.Confuse:
+	ld a, [wPlayerSubStatus3]
+	bit SUBSTATUS_CONFUSED, a
+	ret nz
+	ld a, [wPlayerScreens]
+	bit SCREENS_SAFEGUARD, a
++	ret nz
++	ld a, [wPlayerSubStatus4]
++	bit SUBSTATUS_SUBSTITUTE, a
+	ret
+
+...
+
+.LeechSeed:
+	ld a, [wPlayerSubStatus4]
+	bit SUBSTATUS_LEECH_SEED, a
++	ret nz
++	ld a, [wPlayerSubStatus4]
++	bit SUBSTATUS_SUBSTITUTE, a
+	ret
+
+...
+```
+
+Unless I missed one, all the other effects in `AI_Redundant` will work through a Substitute.
+
 ## 7. Only sometimes favor reckless moves
 
 Remember the "reckless" move effects? Doubleslap and all that? Well, we may have corrected that list to no longer include Selfdestruct or Rampage moves, but let's face it, most multi-hit moves just suck. Gambling for 5 hits isn't worth it when the move has 15 base power and might just miss. As it stands, `AI_AGGRESSIVE` effectively favors reckless moves by leaving them out of its damage check. We can put something in to make it only do that sometimes.
@@ -739,7 +776,7 @@ AI_Smart_DreamEater:
 	ret
 ```
 
-Most Smart routines don't need to account for certain levels of redundancy due to `AI_Baisc` running `AI_Redundant`. Hence the note here that Dream Eater doesn't need special treatment to make the AI only use it on Sleeping targets. Or, rather, it does get 3x encouraged here, but this will only apply when the player is asleep thanks to `AI_Redundant`. So if you have to write any brand-new Smart routines for new moves, keep in mind what's already covered by `AI_Redundant`, and that you could add other stuff to it instead of putting it in the Smart routine.
+Most Smart routines don't need to account for certain levels of redundancy due to `AI_Baisc` running `AI_Redundant`. Hence the note here that Dream Eater doesn't need special treatment to make the AI only use it on Sleeping targets. Or, rather, it does get 3x encouraged here, but this will only apply when the player is asleep thanks to `AI_Redundant`. So if you have to write any brand-new Smart routines for new moves, keep in mind what's already covered by `AI_Redundant`, and that you could add other stuff to it instead of putting it in the Smart routine, like we did with Leech Seed and Confusion moves.
 
 Alright, how about something else.
 
