@@ -603,7 +603,7 @@ This makes use of the same rain and sun move lists we saw in [data/battle/ai](..
 
 Pokémon has a bit of a problem with making up exceptions to its own rules. Have you ever noticed that Ground types are immune to Thunder Wave, but Ghost types aren't immune to Sing? Well, apparently the AI hasn't noticed, because `AI_Status` contains code to check Sleep-inflicting moves for type immunities. At the same time, it fails to recognize that Grass types are immune to Leech Seed. We can fix both of these issues at once by replacing the one with the other.
 
-Edit `AI_Status` in 
+Edit `AI_Status` in [engine/battle/ai/scoring.asm](../blob/master/engine/battle/ai/scoring.asm):
 
 ```diff
 AI_Status:
