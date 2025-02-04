@@ -6,8 +6,8 @@ This one is a simple upgrade.
 1. [Define the colors](#1-define-the-colors)
 2. [Load the colors](#2-load-the-colors)
 3. [Apply the colors to the badges](#3-apply-the-colors-to-the-badges)
-4. [Redesign some badge graphics](#4-redesign-some-badge-graphics)
-
+4. [Per tile palette assignment](#4-per-tile-palette-assignment)
+5. [Redesign some badge graphics](#5-redesign-some-badge-graphics)
 
 ## 1. Define the colors
 
@@ -104,7 +104,144 @@ Edit [engine/menus/trainer_card.asm](../blob/master/engine/menus/trainer_card.as
 ```
 
 
-## 4. Redesign some badge graphics
+## 4. Per-tile palette assignment
+
+This optional step allows for each tile of a given badge to load one of the eight loaded palette slots. This is perfect for the Rainbow badge if one chooses to add [a third trainer card page](../wiki/Add-a-third-trainer-card-page-for-Kanto-badges) for the Kanto badges. The code for this section was adapted from Polished Crystal.
+
+Edit [ram/wram.asm](../blob/master/ram/wram.asm):
+
+```diff
+	NEXTU
+	; trainer card badges
+	wTrainerCardBadgeFrameCounter:: db
+	wTrainerCardBadgeTileID:: db
+-	wTrainerCardBadgeAttributes:: db
++	wTrainerCardBadgePaletteAddr:: dw
+```
+
+Then go back to [engine/menus/trainer_card.asm](../blob/master/engine/menus/trainer_card.asm):
+```diff
+.InitRAM:
+	...
+	ld [hli], a ; wJumptableIndex
+	ld [hli], a ; wTrainerCardBadgeFrameCounter
+	ld [hli], a ; wTrainerCardBadgeTileID
+-	ld [hl], a  ; wTrainerCardBadgeAttributes
++	ld [hl], a  ; wTrainerCardBadgePaletteAddr
+	ret
+
+	...	
+
+TrainerCard_Page2_3_OAMUpdate:
+	...
+	ld a, [hli] ; x
+	ld c, a
+-	ld a, [hli] ; pal
+-	ld [wTrainerCardBadgeAttributes], a
++
++	ld a, h
++	ld [wTrainerCardBadgePaletteAddr], a
++	ld a, l
++	ld [wTrainerCardBadgePaletteAddr + 1], a
++rept 4
++	inc hl
++endr
++
+	ld a, [wTrainerCardBadgeFrameCounter]
+	add l
+
+	...
+
+.skip_badge
+-	ld bc, $b ; 3 + 2 * 4
++	ld bc, $e ; 6 + 2 * 4
+	add hl, bc
+	pop bc
+	dec b
+	jr nz, .loop
+	ret
+
+	...
+
+-	ld a, [wTrainerCardBadgeAttributes]
++	push hl
++	push bc
++	ld a, [wTrainerCardBadgePaletteAddr]
++	ld h, a
++	ld a, [wTrainerCardBadgePaletteAddr + 1]
++	ld l, a
++	ld a, [hli]
++	ld b, a
++	ld a, h
++	ld [wTrainerCardBadgePaletteAddr], a
++	ld a, l
++	ld [wTrainerCardBadgePaletteAddr + 1], a
++	ld a, b
++	pop bc
++	pop hl
+
+	add [hl]
+	ld [de], a ; attributes
+	inc hl
+	inc de
+	jr .loop2
+
+	...
+
+TrainerCard_JohtoBadgesOAM:
+; Template OAM data for each badge on the trainer card.
+; Format:
+-	; y, x, palette
++	; y, x, palette1, palette2, palette3, palette4
+	; cycle 1: face tile, in1 tile, in2 tile, in3 tile
+	; cycle 2: face tile, in1 tile, in2 tile, in3 tile
+
+	dw wJohtoBadges
+
+	; Zephyrbadge
+-	db $68, $18, 0
+-	db $68, $18, 0, 0, 0, 0
+	...
+
+	; Hivebadge
+-	db $68, $38, 0
++	db $68, $18, 1, 1, 1, 1
+	...
+
+	; Plainbadge
+-	db $68, $58, 2
++	db $68, $58, 2, 2, 2, 2
+	...
+
+	; Fogbadge
+-	db $68, $78, 3
++	db $68, $78, 3, 3, 3, 3
+	...
+
+	; Mineralbadge
+-	db $80, $38, 5
++	db $80, $38, 5, 5, 5, 5
+	...
+
+	; Stormbadge
+-	db $80, $18, 4
++	db $80, $18, 4, 4, 4, 4
+	...
+
+	; Glacierbadge
+-	db $80, $58, 6
++	db $80, $58, 6, 6, 6, 6
+	...
+
+	; Risingbadge
+	; X-flips on alternate cycles.
+-	db $80, $78, 7
++	db $80, $78, 7, 7, 7, 7
+	...
+```
+
+
+## 5. Redesign some badge graphics
 
 Edit [gfx/trainer_card/badges.png](../blob/master/gfx/trainer_card/badges.png):
 
