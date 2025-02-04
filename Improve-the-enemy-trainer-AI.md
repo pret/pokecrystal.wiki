@@ -776,7 +776,7 @@ AI_Smart_DreamEater:
 	ret
 ```
 
-Most Smart routines don't need to account for certain levels of redundancy due to `AI_Baisc` running `AI_Redundant`. Hence the note here that Dream Eater doesn't need special treatment to make the AI only use it on Sleeping targets. Or, rather, it does get 3x encouraged here, but this will only matter when the player is asleep thanks to `AI_Redundant`. So if you have to write any brand-new Smart routines for new moves, keep in mind what's already covered by `AI_Redundant`, and that you could add other stuff to it instead of putting it in the Smart routine, like we did with Leech Seed and Confusion moves.
+Most Smart routines don't need to account for certain levels of redundancy due to `AI_Basic` running `AI_Redundant`. Hence the note here that Dream Eater doesn't need special treatment to make the AI only use it on Sleeping targets. Or, rather, it does get 3x encouraged here, but this will only matter when the player is asleep thanks to `AI_Redundant`. So if you have to write any brand-new Smart routines for new moves, keep in mind what's already covered by `AI_Redundant`, and that you could add other stuff to it instead of putting it in the Smart routine, like we did with Leech Seed and Confusion moves.
 
 Alright, how about something else.
 
