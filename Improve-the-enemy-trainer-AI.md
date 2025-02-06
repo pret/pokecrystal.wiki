@@ -918,3 +918,13 @@ AI_Smart_EffectHandlers:
 If you're going to be adding a lot of new moves into your hack, then you'll *have* to get into making new Smart AI routines for them, at least if they have new effects. And if you change the effects of existing moves, make sure you update the AI's treatment of them.
 
 That's as far as this tutorial is going to carry you. Take some time to go through all of those Smart routines and see what clever tricks you can come up with. Or don't—obviously, the game mostly works fine with Game Freak's original AI preferences. And even if you do add new moves without giving them specific Smart AI routines, it just means that the AI will use them when all of its other moves receive a higher score, so they won't go completely unused. But putting your own unique touches onto AI behavior can give your hack its own flavor in a subtle yet important way.
+
+***
+
+See also:
+
+[Add a new move effect](Add-a-new-move-effect)
+
+[Remove the 25% failure chance for AI status moves](Remove-the-25%25-failure-chance-for-AI-status-moves)
+
+And step 6 of the [Physical/Special split](Physical-Special-split#6-update-the-ai-to-understand-categories) tutorial for another example of a custom Smart AI routine
