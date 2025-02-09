@@ -120,7 +120,7 @@ AI_Risky:
 
 By removing that last line starting with `INCLUDE`, we are no longer including the file `data/battle/ai/risky_effects.asm` when we build the ROM. Therefore, if you're doing this simplification, you don't actually need to edit the list in that file, as it's now unused. You can even delete the entire file if you want to.
 
-`AI_Risky` is one of the layers that trainer classes may have. It heavily encourages them to use any move that will deal enough damage to knock the player out this turn. It's because of this layer that you might see the AI go for strong moves even if other layers are encouraging different moves. This is an example of how layers work together: Risky prioritizes easy KOs, but if they're not available, other layers will have more of a say in what the AI does.
+`AI_RISKY` is one of the layers that trainer classes may have. It heavily encourages them to use any move that will deal enough damage to knock the player out this turn. It's because of this layer that you might see the AI go for strong moves even if other layers are encouraging different moves. This is an example of how layers work together: `AI_RISKY` prioritizes easy KOs, but if they're not available, other layers will have more of a say in what the AI does.
 
 ***
 
