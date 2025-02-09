@@ -80,11 +80,51 @@ RiskyEffects:
 	db -1 ; end
 ```
 
-This leaves only one entry in the list, which makes the list an inefficient way to check for a single move effect, but there's a chance that you may want to add other effects in here if you're adding new moves to the game, so we'll leave this structure in place for now.
+This leaves only one entry in the list, which makes the list an inefficient way to check for a single move effect. There's a chance that you may want to add other effects in here if you're adding new moves to the game, but if you're sure that Selfdestruct is the only effect that you want here, then you can save space by no longer treating this as a list and just checking for a single move effect. To do that, edit `AI_Risky` in [engine/battle/ai/scoring.asm](../blob/master/engine/battle/ai/scoring.asm):
+
+```diff
+...
+
+AI_Risky:
+; Use any move that will KO the target.
+-; Risky moves will often be an exception (see below).
++; Selfdestructing moves will often be an exception (see below).
+
+	...
+
+-; Don't use risky moves at max hp.
++; Don't use selfdestructing moves at max hp.
+	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
+-	ld de, 1
+-	ld hl, RiskyEffects
+-	call IsInArray
+-	jr nc, .checkko
++	cp EFFECT_SELFDESTRUCT
++	jr nz, .checkko
+
+	call AICheckEnemyMaxHP
+	jr c, .nextmove
+
+	...
+
+.nextmove
+	pop hl
+	pop bc
+	pop de
+	jr .checkmove
+
+-INCLUDE "data/battle/ai/risky_effects.asm"
+
+...
+```
+
+By removing that last line starting with `INCLUDE`, we are no longer including the file `data/battle/ai/risky_effects.asm` when we build the ROM. Therefore, if you're doing this simplification, you don't actually need to edit the list in that file, as it's now unused. You can even delete the entire file if you want to.
+
+`AI_Risky` is one of the layers that trainer classes may have. It heavily encourages them to use any move that will deal enough damage to knock the player out this turn. It's because of this layer that you might see the AI go for strong moves even if other layers are encouraging different moves. This is an example of how layers work together: Risky prioritizes easy KOs, but if they're not available, other layers will have more of a say in what the AI does.
 
 ***
 
-Similarly, [data/battle/ai/reckless_moves.asm](../blob/master/data/battle/ai/reckless_moves.asm):
+Now, look at [data/battle/ai/reckless_moves.asm](../blob/master/data/battle/ai/reckless_moves.asm):
 
 ```
 ; AI_AGGRESSIVE does not discourage these moves
