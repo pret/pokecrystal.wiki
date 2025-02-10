@@ -112,7 +112,7 @@ AI_Risky:
 	pop bc
 	pop de
 	jr .checkmove
-
+-
 -INCLUDE "data/battle/ai/risky_effects.asm"
 
 ...
