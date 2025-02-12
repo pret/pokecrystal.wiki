@@ -200,7 +200,7 @@ TrainerCard_JohtoBadgesOAM:
 
 	; Zephyrbadge
 -	db $68, $18, 0
--	db $68, $18, 0, 0, 0, 0
++	db $68, $18, 0, 0, 0, 0
 	...
 
 	; Hivebadge
