@@ -17,7 +17,7 @@ This tutorial will show how to make a pokémon evolve by level up while holding 
 
 Create the constant that will call the evolution method.
 
-Edit: [`constants\pokemon_data_constants.asm`](../blob/master/constants\pokemon_data_constants.asm)
+Edit: [`constants/pokemon_data_constants.asm`](../blob/master/constants/pokemon_data_constants.asm)
 
 ```diff
 ; evolution types (used in data/pokemon/evos_attacks.asm)
@@ -33,7 +33,7 @@ Edit: [`constants\pokemon_data_constants.asm`](../blob/master/constants\pokemon_
 
 ## 2. Read the method from the pokémon
 
-Edit: [`engine\pokemon\evolve.asm`](../blob/master/engine\pokemon\evolve.asm)
+Edit: [`engine/pokemon/evolve.asm`](../blob/master/engine/pokemon/evolve.asm)
 
 ```diff
 EvolveAfterBattle_MasterLoop:
@@ -125,7 +125,7 @@ GetPreEvolution:
 
 ## 5. Add the evolution method to a pokémon
 
-Edit: [`data\pokemon\evos_attacks.asm`](../blob/master/data\pokemon\evos_attacks.asm)
+Edit: [`data/pokemon/evos_attacks.asm`](../blob/master/data/pokemon/evos_attacks.asm)
 
 For last just make the pokémon evolve to whatever pokémon you want by adding the following to the pokémon in the `evos_attacks.asm`
 
@@ -147,7 +147,7 @@ CaterpieEvosAttacks:
 
 If you want to remove the level requirement, go back and edit `.held` from `evolve.asm` and add `jp .proceed` to evolve without checking for the level.
 
-Edit: [`engine\pokemon\evolve.asm`](../blob/master/engine\pokemon\evolve.asm)
+Edit: [`engine/pokemon/evolve.asm`](../blob/master/engine/pokemon/evolve.asm)
 
 ```diff
 .held
