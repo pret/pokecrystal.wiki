@@ -3,12 +3,12 @@ This tutorial will show how to make a pokémon evolve by level up while holding 
 
 
 ## Contents
-1. [Create the constant that will call the evolution method](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item#1-create-the-constant-that-will-call-the-evolution-method)
-2. [Read the method from the pokémon](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item#2-read-the-method-from-the-pok%C3%A9mon)
-3. [Create the conditions](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item#3-create-the-conditions)
-4. [Held item parameter](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item#4-held-item-parameter)
-5. [Add the evolution method to a pokémon](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item#5-add-the-evolution-method-to-a-pok%C3%A9mon)
-6. [Extra: Removing the level requirement](https://github.com/pret/pokecrystal/wiki/Evolve-while-holding-an-item#extra-removing-the-level-requirement)
+1. [Create the constant that will call the evolution method](Evolve-while-holding-an-item#1-create-the-constant-that-will-call-the-evolution-method)
+2. [Read the method from the pokémon](Evolve-while-holding-an-item#2-read-the-method-from-the-pok%C3%A9mon)
+3. [Create the conditions](Evolve-while-holding-an-item#3-create-the-conditions)
+4. [Held item parameter](Evolve-while-holding-an-item#4-held-item-parameter)
+5. [Add the evolution method to a pokémon](Evolve-while-holding-an-item#5-add-the-evolution-method-to-a-pok%C3%A9mon)
+6. [Extra: Removing the level requirement](Evolve-while-holding-an-item#extra-removing-the-level-requirement)
 
 
 
@@ -17,7 +17,7 @@ This tutorial will show how to make a pokémon evolve by level up while holding 
 
 Create the constant that will call the evolution method.
 
-Edit: `\constants\pokemon_data_constants.asm`
+Edit: [`constants\pokemon_data_constants.asm`](../blob/master/constants\pokemon_data_constants.asm)
 
 ```diff
 ; evolution types (used in data/pokemon/evos_attacks.asm)
@@ -33,7 +33,7 @@ Edit: `\constants\pokemon_data_constants.asm`
 
 ## 2. Read the method from the pokémon
 
-Edit: `\engine\pokemon\evolve.asm`
+Edit: [`engine\pokemon\evolve.asm`](../blob/master/engine\pokemon\evolve.asm)
 
 ```diff
 EvolveAfterBattle_MasterLoop:
@@ -98,7 +98,7 @@ EvolveAfterBattle_MasterLoop:
 
 ## 4. Held item parameter
 
-This evolution type needs an extra parameter because we are looking for the held item.
+This evolution type needs an extra parameter because we are looking for the held item. This is still in `evolve.asm`.
 
 ```diff
 GetPreEvolution:
@@ -125,7 +125,7 @@ GetPreEvolution:
 
 ## 5. Add the evolution method to a pokémon
 
-Edit: `\data\pokemon\evos_attacks.asm`
+Edit: [`data\pokemon\evos_attacks.asm`](../blob/master/data\pokemon\evos_attacks.asm)
 
 For last just make the pokémon evolve to whatever pokémon you want by adding the following to the pokémon in the `evos_attacks.asm`
 
@@ -147,7 +147,7 @@ CaterpieEvosAttacks:
 
 If you want to remove the level requirement, go back and edit `.held` from `evolve.asm` and add `jp .proceed` to evolve without checking for the level.
 
-Edit: `\engine\pokemon\evolve.asm`
+Edit: [`engine\pokemon\evolve.asm`](../blob/master/engine\pokemon\evolve.asm)
 
 ```diff
 .held
