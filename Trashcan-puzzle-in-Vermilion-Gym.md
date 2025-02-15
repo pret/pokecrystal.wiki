@@ -8,7 +8,7 @@ In Generation 2, the gym in Vermilion City no longer has its iconic trashcan puz
 1. [Add the door block](#1-add-the-door-block)
 2. [Define new switch flags](#2-define-new-switch-flags)
 3. [Implement puzzle behavior](#3-implement-puzzle-behavior)
-4. [Edit Gym Guide dialogue](#4-edit-gym-guide-dialogue)
+4. [Edit outdated dialogue](#4-edit-outdated-dialogue)
 
 
 ## 1. Add the door block
@@ -298,13 +298,30 @@ Next, in the ``def_bg_events`` section, you will want to replace every instance 
 And here it is. The puzzle is now working as it should, though we still have one little thing to take care of.
 
 
-## 4. Edit Gym Guide dialogue
+## 4. Edit outdated dialogue
 
-Turns out, there is a mention of the trashcan puzzle not being activated. We can't let that one slip through.
+Turns out, there are two mentions of the trashcan puzzle not being activated. We can't let them slip through.
 
 Edit [maps/VermilionGym.asm](../blob/master/maps/VermilionGym.asm) once more:
 
 ```diff
+GuitaristVincentAfterBattleText:
+-	text "If the GYM's traps"
+-	line "were working, you"
+-
+-	para "would have been"
+-	line "toast…"
+
++	text "LT.SURGE is no"
++	line "coward! It takes"
++	cont "brawn AND brain"
++
++	para "to solve the traps"
++	line "and get to him!"
+	done
+
+...
+
 VermilionGymGuideText:
 	text "Yo! CHAMP in"
 	line "making!"
