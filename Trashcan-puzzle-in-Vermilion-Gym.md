@@ -15,11 +15,11 @@ In Generation 2, the gym in Vermilion City no longer has its iconic trashcan puz
 
 First, we'll start by actually creating the door that will prevent the player from reaching Lt.Surge until the puzzle has been solved. For the sake of simplicity, we'll reuse the door tiles from the [``gate`` tileset](../blob/master/gfx/tilesets/gate.png). Edit [gfx/tilesets/game_corner.png](../blob/master/gfx/tilesets/game_corner.png):
 
-![game_corner](https://cdn.discordapp.com/attachments/963912784523972648/1183529817459675157/game_corner.png)
+![game_corner](https://github.com/user-attachments/assets/592d5e9d-2978-4573-b641-3377c16674e6)
 
 Now, in the ``game_corner`` blockset, create a new block with two doors along its horizontal axis. Edit [maps/VermilionGym.blk](../blob/master/maps/VermilionGym.blk):
 
-![VermilionGym](https://cdn.discordapp.com/attachments/963912784523972648/1183529817665179729/VermilionGym.png)
+![vermilion-gym](https://github.com/user-attachments/assets/74b74abf-bbef-4246-856a-2fae67f09201)
 
 
 ## 2. Define new switch flags
@@ -293,7 +293,9 @@ VermilionGymTrashCanText:
 ```
 </details>
 
-The puzzle is now working as it should, though we still have one little thing to take care of.
+Next, in the ``def_bg_events`` section, you will want to replace every instance of ``VermilionGymTrashCan`` to ``VermilionGymTrashCanScript``.
+
+And here it is. The puzzle is now working as it should, though we still have one little thing to take care of.
 
 
 ## 4. Edit Gym Guide dialogue
@@ -338,4 +340,4 @@ VermilionGymGuideText:
 
 Now we're done. Vermilion's gym is back to having a proper puzzle!
 
-![Vermilion puzzle in-game](https://cdn.discordapp.com/attachments/963912784523972648/1183529817887490180/Vermilion_puzzle_in-game.png)
+![vermilion-puzzle-in-game](https://github.com/user-attachments/assets/75a6e737-c93a-4455-986e-556f2db5f21a)
