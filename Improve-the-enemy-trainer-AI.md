@@ -921,7 +921,7 @@ AI_Smart_Reflect:
 	ret
 ```
 
-Pick either 8% or 10%, whichever you like. (Or 9%!) This kind of code sharing is often called "optimization."
+Pick either 8% or 10%, whichever you like. (Or 9%!) This kind of code sharing is often called "optimization." Additional forms of optimization are listed [here](Optimizing-assembly-code).
 
 You can also make room by just deleting stuff that's unused:
 
