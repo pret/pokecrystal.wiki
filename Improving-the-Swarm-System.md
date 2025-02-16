@@ -148,6 +148,24 @@ Edit [engine/overworld/time.asm](../blob/master/engine/overworld/time.asm):
 Edit [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmons.asm):
 
 ```diff
+
+ _GrassWildmonLookup:
++       ld hl, wDailyFlags1 ; check if the flag is set
++       bit DAILYFLAGS1_SWARM_F, [hl]
++       jr z, .no_swarm ; if not, then skip generating a swarm
+	ld hl, SwarmGrassWildMons
+	ld bc, GRASS_WILDDATA_LENGTH
+	call _SwarmWildmonCheck
+	ret c
++.no_swarm
+	ld hl, JohtoGrassWildMons
+	ld de, KantoGrassWildMons
+	call _JohtoWildmonCheck
+	ld bc, GRASS_WILDDATA_LENGTH
+	jr _NormalWildmonOK
+
+(...)
+
  _SwarmWildmonCheck:
 	call CopyCurrMapDE
 -	push hl
@@ -781,17 +799,26 @@ Edit [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmons.as
 
 ```diff
  _GrassWildmonLookup:
-+	ld hl, SwarmGrassWildMonsAlt
-+	push hl
-+	ld hl, wSwarmFlags
++	ld hl, wSwarmFlags ; check if the alt flag is set
 +	bit SWARMFLAGS_ALT_SWARM_F, [hl]
-+	pop hl
-+	jr nz, .nextgrass
-        ld hl, SwarmGrassWildMons
-+.nextgrass
-        ld bc, GRASS_WILDDATA_LENGTH
-        call _SwarmWildmonCheck
-        ret c
++	jr z, .check_normal_flag ; if not, then check for the normal swarm flag too
++	ld hl, SwarmGrassWildMonsAlt
++	jp .cont 
++.check_normal_flag
+	ld hl, wDailyFlags1 ; check if the flag is set
+	bit DAILYFLAGS1_SWARM_F, [hl]
+	jr z, .no_swarm ; if not, then skip generating a swarm
+	ld hl, SwarmGrassWildMons
++.cont
+	ld bc, GRASS_WILDDATA_LENGTH
+	call _SwarmWildmonCheck
+	ret c
+.no_swarm
+	ld hl, JohtoGrassWildMons
+	ld de, KantoGrassWildMons
+	call _JohtoWildmonCheck
+	ld bc, GRASS_WILDDATA_LENGTH
+	jr _NormalWildmonOK
 
 (...)
 
