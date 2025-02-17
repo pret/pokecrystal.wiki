@@ -482,16 +482,15 @@ Add these files to the [/gfx/trainer_card directory](../tree/master/gfx/trainer_
 
 **kanto_leaders.png**
 
-![kanto_leaders](https://user-images.githubusercontent.com/9028176/173718925-f35f2b30-aef5-452f-8b9a-1ebecbc8684a.png)
+![kanto_leaders](https://github.com/user-attachments/assets/9f92091a-19e7-45b9-a23a-314e8adc5b49)
+
 
 **kanto_badges.png**
 
-![kanto_badges](https://github.com/pret/pokecrystal/assets/147844433/a3b61155-5f0d-4591-95e6-dc4451d39409)
+![kanto_badges](https://github.com/user-attachments/assets/5e1a80a9-2517-4e8e-b262-a3524c633f7d)
 
 
 ### 4.3) Load per-page palette and OAM data
-![kanto_badges](https://github.com/pret/pokecrystal/assets/147844433/a01bb86e-3113-45d1-bd5f-4193f75ba0b0)
-
 
 Here under `TrainerCard_Page1_LoadGFX`:
 
@@ -602,14 +601,64 @@ If you want to follow the tutorial to display colored trainer card badges, here 
 Create **gfx/trainer_card/kanto_badges.pal**:
 
 ```diff
-+	RGB 31,31,31, 23,22,22, 14,13,13, 00,00,00 ; Boulder Badge
-+	RGB 31,31,31, 19,31,30, 00,23,30, 00,00,00 ; Cascade Badge
-+	RGB 31,31,31, 31,26,05, 31,11,00, 00,00,00 ; Thunder Badge
-+	RGB 31,31,31, 31,31,14, 00,29,07, 00,00,00 ; Rainbow Badge
-+	RGB 31,31,31, 31,19,30, 31,09,30, 00,00,00 ; Marsh Badge
-+	RGB 31,31,31, 31,22,04, 19,13,01, 00,00,00 ; Soul Badge
-+	RGB 31,31,31, 31,17,23, 31,00,06, 00,00,00 ; Volcano Badge
-+	RGB 31,31,31, 19,30,12, 00,16,06, 00,00,00 ; Earth Badge
++	RGB 31,31,31, 23,22,22, 14,13,13, 00,00,00 ; BOULDERBADGE
++	RGB 31,31,31, 08,20,25, 01,11,19, 00,00,00 ; CASCADEBADGE
++	RGB 31,31,31, 31,26,05, 31,11,00, 00,00,00 ; THUNDERBADGE
++	RGB 31,31,31, 31,26,05, 00,16,06, 00,00,00 ; RAINBOWBADGE
++	RGB 31,31,31, 28,12,18, 25,05,10, 00,00,00 ; SOULBADGE
++	RGB 31,31,31, 31,22,04, 19,13,01, 00,00,00 ; MARSHBADGE
++	RGB 31,31,31, 29,11,05, 22,01,01, 00,00,00 ; VOLCANOBADGE
++	RGB 31,31,31, 19,30,12, 00,16,06, 00,00,00 ; EARTHBADGE
+```
+
+Then edit [engine/menus/trainer_card.asm](../blob/master/engine/menus/trainer_card.asm): (this assumes you have implemented the "Per-tile palette assignment" step)
+```diff
+TrainerCard_KantoBadgesOAM:
+
+	...
+
+	dw wKantoBadges
+
+	; Boulderbadge
+-	db $68, $18, 0
++	db $68, $18, 0, 0, 0, 0
+	...
+
+	; Cascadebadge
+-	db $68, $38, 0
++	db $68, $38, 1, 1, 1, 1
+	...
+
+	; Thunderbadge
+-	db $68, $58, 0
++	db $68, $58, 2, 2, 2, 2
+	...
+
+	; Rainbowbadge
+-	db $68, $78, 0
++	db $68, $78, 4, 6, 1, 3
+	...
+
+	; Soulbadge
+-	db $80, $18, 0
++	db $80, $18, 4, 4, 4, 4
+	...
+
+	; Marshbadge
+-	db $80, $38, 0
++	db $80, $38, 5, 5, 5, 5
+	...
+
+	; Volcanobadge
+-	db $80, $58, 0
++	db $80, $58, 6, 6, 6, 6
+	...
+
+	; Earthbadge
+	; X-flips on alternate cycles.
+-	db $80, $78, 0
++	db $80, $78, 7, 7, 7, 7
+	...
 ```
 
 ### [Show the tops of leader's heads](../wiki/Show-the-tops-of-leaders-heads-on-the-trainer-card)
@@ -618,4 +667,9 @@ If you want to follow the tutorial to show the tops of leaders heads, here is an
 
 **kanto_leaders.png**
 
-![kanto_leaders](https://user-images.githubusercontent.com/9028176/173707206-b42e5415-8bcf-4400-8c71-f2bc3942dc1e.png)
+![kanto_leaders_heads](https://github.com/user-attachments/assets/af2ce10b-bc55-4fa1-9a95-188d37141593)
+
+
+And there you have it, a revamped trainer card!
+
+![colored_kanto_badges](https://github.com/user-attachments/assets/6f4c430e-274c-4b53-8636-5f5db275417b)
