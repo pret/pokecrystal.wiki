@@ -14,14 +14,14 @@ This one is a simple upgrade.
 Create **gfx/trainer_card/badges.pal**:
 
 ```diff
-+	RGB 31,31,31, 21,21,24, 13,13,16, 00,00,00 ; ZEPHYRBADGE
-+	RGB 31,31,31, 31,12,12, 29,00,00, 00,00,00 ; HIVEBADGE
++	RGB 31,31,31, 23,26,29, 15,19,23, 00,00,00 ; ZEPHYRBADGE
++	RGB 31,31,31, 28,05,04, 18,03,02, 00,00,00 ; HIVEBADGE
 +	RGB 31,31,31, 29,29,29, 27,24,00, 00,00,00 ; PLAINBADGE
 +	RGB 31,31,31, 23,22,26, 11,10,23, 00,00,00 ; FOGBADGE
 +	RGB 31,31,31, 27,16,08, 12,07,04, 00,00,00 ; STORMBADGE
-+	RGB 31,31,31, 23,26,29, 15,19,23, 00,00,00 ; MINERALBADGE
-+	RGB 31,31,31, 19,27,30, 00,22,26, 00,00,00 ; GLACIERBADGE
-+	RGB 31,31,31, 30,09,05, 05,05,06, 00,00,00 ; RISINGBADGE
++	RGB 31,31,31, 19,21,26, 13,13,21, 00,00,00 ; MINERALBADGE
++	RGB 31,31,31, 22,28,31, 00,22,26, 00,00,00 ; GLACIERBADGE
++	RGB 31,31,31, 28,05,04, 04,03,06, 00,00,00 ; RISINGBADGE
 ```
 
 
@@ -245,10 +245,11 @@ TrainerCard_JohtoBadgesOAM:
 
 Edit [gfx/trainer_card/badges.png](../blob/master/gfx/trainer_card/badges.png):
 
-![gfx/trainer_card/badges.png](screenshots/gfx-trainer_card-badges.png)
+![johto_badges](https://github.com/user-attachments/assets/6529ac8c-739b-4cdb-9c7a-8c6e4376607c)
 
-This changes the Hive Badge, Plain Badge, Fog Badge, and Rising Badge to look better with their new color palettes.
+This changes the Hive Badge, Plain Badge, and Fog Badge to look better with their new color palettes.
 
 That's it!
 
-![Screenshot](screenshots/badge-colors.png)
+![colored_badges](https://github.com/user-attachments/assets/4db4e380-76d8-43e0-99b0-0d1cb5245ca7)
+
