@@ -798,7 +798,7 @@ AI_Smart_Sleep:
 	ret
 ```
 
-*Anyway*, now that we've cleaned up Game Freak's mess, we can consider whether this is the effect we actually want from the function. It makes sense to favor Sleep if you know Dream Eater or Nightmare, and even if you don't, no Pokémon is immune to Sleep in Gen II, so it's a powerful effect, and thus worth ranking rather high, or rather low as it were when it comes to the move's score. But remember that this routine will apply to all Sleep moves, from highly inaccurate ones like Sing to the holy grail of Spore. You might also want to consider this from the player's perspective: it could be very annoying if the AI does nothing but spam Sleep moves just because it knows Dream Eater.
+*Anyway*, now that we've cleaned up Game Freak's mess, we can consider whether this is the effect we actually want from the function. It makes sense to favor Sleep if you know Dream Eater or Nightmare, and even if you don't, no Pokémon is immune to Sleep in Gen II, so it's a powerful effect, and thus worth ranking rather high, or rather low as it were when it comes to the move's score. But remember that this routine will apply to all Sleep moves, from highly inaccurate ones like Sing to the holy grail of Spore. You might also want to consider this from the player's perspective: it could be very annoying if the AI does nothing but spam Sleep moves just because it knows Dream Eater. Maybe keeping it at 50/50 wasn't such a bad idea after all.
 
 While we're talking about Sleep stuff, here's the routine for Dream Eater:
 
