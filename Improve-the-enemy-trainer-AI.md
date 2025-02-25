@@ -790,7 +790,7 @@ AI_Smart_Sleep:
 	ld b, EFFECT_NIGHTMARE
 	call AIHasMoveEffect
 -	ret nc
-+	jr nc, .encourage
++	jr c, .encourage
 
 -.encourage
 	call AI_50_50
