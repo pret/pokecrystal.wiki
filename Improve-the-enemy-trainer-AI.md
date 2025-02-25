@@ -774,7 +774,9 @@ The most important thing to understand about Smart AI routines is that they typi
 
 According to the comments here, the AI's treatment of Sleep-inducing moves is to always encourage them if its Pokémon also knows Dream Eater or Nightmare, and otherwise encourage them 50% of the time. Since there are two instances of `dec [hl]`, it's considered to be "greatly encouraging" instead of just encouraging. Subtracting 2 points from the move's score instead of just one.
 
-But... does anything look off here? We check for Dream Eater, and then we jump to `.encourage`... but then *after* `.encourage`, we run `AI_50_50`. Sooo... doesn't that mean there's only a 50% chance to encourage the move even if we do know Dream Eater or Nightmare? As it turns out, yes. Game Freak screwed up here. So, we can move `.encourage` to fix that.
+But... does anything look off here? We check for Dream Eater, and then we jump to `.encourage`... but then *after* `.encourage`, we run `AI_50_50`. Sooo... doesn't that mean there's only a 50% chance to encourage the move even if we do know Dream Eater or Nightmare? Not only that, but because we `ret nc` after checking for Nightmare, at that point we never reach the "encouragement" at all. So, what this routine is *actually* doing is giving a 50% chance to encourage if we know Dream Eater or Nightmare, and no chance to encourage if we don't.
+
+If we wanted to make this routine function more like the comments suggest that it does, we could alter it like this:
 
 ```diff
 AI_Smart_Sleep:
@@ -787,7 +789,8 @@ AI_Smart_Sleep:
 
 	ld b, EFFECT_NIGHTMARE
 	call AIHasMoveEffect
-	ret nc
+-	ret nc
++	jr nc, .encourage
 
 -.encourage
 	call AI_50_50
@@ -798,9 +801,9 @@ AI_Smart_Sleep:
 	ret
 ```
 
-*Anyway*, now that we've cleaned up Game Freak's mess, we can consider whether this is the effect we actually want from the function. It makes sense to favor Sleep if you know Dream Eater or Nightmare, and even if you don't, no Pokémon is immune to Sleep in Gen II, so it's a powerful effect, and thus worth ranking rather high, or rather low as it were when it comes to the move's score. But remember that this routine will apply to all Sleep moves, from highly inaccurate ones like Sing to the holy grail of Spore. You might also want to consider this from the player's perspective: it could be very annoying if the AI does nothing but spam Sleep moves just because it knows Dream Eater. Maybe keeping it at 50/50 wasn't such a bad idea after all.
+But we need to consider whether we actually want to do that. It makes sense to favor Sleep if you know Dream Eater or Nightmare, and even if you don't, no Pokémon is immune to Sleep in Gen II, so it's a powerful effect, and thus worth ranking rather high, or rather low as it were when it comes to the move's score. But remember that this routine will apply to all Sleep moves, from highly inaccurate ones like Sing to the holy grail of Spore. You might also want to consider this from the player's perspective: it could be very annoying if the AI does nothing but spam Sleep moves just because it knows Dream Eater.
 
-While we're talking about Sleep stuff, here's the routine for Dream Eater:
+Speaking of, here's the routine for Dream Eater:
 
 ```
 AI_Smart_DreamEater:
