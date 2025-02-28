@@ -164,6 +164,27 @@ Anyway, that's all:
 
 ![Screenshot](screenshots/tm51-aeroblast-hm08-softboiled.png)
 
+## 5a. Adding to a Mart'
+Now you have the TM added and Pokemon can use it, how do you add it to a mart to sell? It's surprisingly easy. Head to [data/items/marts.asm] and find the mart you want. Then simply add the constant name from before 
+```
+AEROBLAST
+```
+With the prefix
+```
+TM_
+```
+For example,
+
+```
+MartGoldenrod5F1:
+	db 3 ; # items
+	db TM_THUNDERPUNCH
+	db TM_FIRE_PUNCH
+	db TM_ICE_PUNCH
+	db TM_AEROBLAST
+	db -1 ; end
+```
+This will add the TM to that mart's list, at the cost assigned earlier (3000).
 
 ## 6. Adding up to 120 new TMs or HMs
 
