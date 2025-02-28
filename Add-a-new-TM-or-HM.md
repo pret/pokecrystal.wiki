@@ -164,8 +164,8 @@ Anyway, that's all:
 
 ![Screenshot](screenshots/tm51-aeroblast-hm08-softboiled.png)
 
-## 5a. Adding to a Mart'
-Now you have the TM added and Pokemon can use it, how do you add it to a mart to sell? It's surprisingly easy. Head to [data/items/marts.asm] and find the mart you want. Then simply add the constant name from before 
+## 5a. Adding to a Mart
+Now you have the TM added and Pokemon can use it, how do you add it to a mart to sell? It's surprisingly easy. Head to [data/items/marts.asm](../blob/master/data/items/marts.asm) and find the mart you want. Then simply add the constant name from before 
 ```
 AEROBLAST
 ```
