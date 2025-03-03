@@ -10,6 +10,7 @@ Special thanks to [Victoria Lacroix](https://github.com/VictoriaLacroix/pokecrys
 2. [Adding a new player state](#2-adding-a-new-player-state)
 3. [Create new logic for walking and running state transitions](#3-create-new-logic-for-walking-and-running-state-transitions)
 4. [Reset player's state during events](#4-reset-players-state-during-events)
+5. [Increase encounter rate while running]($5-increase-encounter-rate-while-running)
 
 
 ## 1. Implement new overworld sprites
@@ -220,5 +221,40 @@ There's still a small detail. If the player happens to run towards an event tile
 ```
 
 
+## 5. Increase encounter rate while running
+
+In some games, random encounters will happen more frequently when the player is running instead of walking. You might find this annoying and therefore undesirable, but if you do want to add it, edit `TryWildEncounter` in [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmons.asm):
+
+```diff
+...
+
+TryWildEncounter::
+; Try to trigger a wild encounter.
+	...
+
+.EncounterRate:
+	call GetMapEncounterRate
++	call ApplyRunningEffectOnEncounterRate
+	call ApplyMusicEffectOnEncounterRate
+	call ApplyCleanseTagEffectOnEncounterRate
+	call Random
+	cp b
+	ret
+
++ApplyRunningEffectOnEncounterRate::
++; Running doubles encounter rate.
++	ld a, [wPlayerState]
++	cp PLAYER_RUN
++	ret nz
++	sla b
++	ret
+
+...
+```
+
+The encounter rate at this point is stored in `b`, so `sla b` will double it. If you want something other than double, perform a different operation on `b`.
+
+
+***
 
 That's it! If you want Running Shoes to have a speed in-between walking and biking... that's more complicated. I'll update this tutorial if I ever figure out how to do that.
