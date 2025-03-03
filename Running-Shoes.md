@@ -10,7 +10,7 @@ Special thanks to [Victoria Lacroix](https://github.com/VictoriaLacroix/pokecrys
 2. [Adding a new player state](#2-adding-a-new-player-state)
 3. [Create new logic for walking and running state transitions](#3-create-new-logic-for-walking-and-running-state-transitions)
 4. [Reset player's state during events](#4-reset-players-state-during-events)
-5. [Increase encounter rate while running]($5-increase-encounter-rate-while-running)
+5. [Increase encounter rate while running](#5-increase-encounter-rate-while-running)
 
 
 ## 1. Implement new overworld sprites
