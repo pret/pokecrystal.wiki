@@ -156,3 +156,25 @@ AideTextSuccess:
 ![headback](https://github.com/pret/pokecrystal/assets/78283874/29cbde36-483b-4623-8757-ef62bc869b35)
 
 Now we are set! The NPC will check if the event flag has been set or not. If not, it will check your Pokédex, and if you have enough to satisfy the condition (in this case 20 Pokémon) you will be given the item. The NPC will then change their message when you speak with them, and disappear from the gatehouse once the area is reloaded.
+
+You may notice you simply get the item - it appears in your bag, however nothing is said or shown on the screen to indicate you have received it. For that, you need to change the script every so slightly.
+
+Edit: `maps/Route42EcruteakGate.asm`.
+
+```diff
+
+... 
+Route42EcruteakAideDexCheckScript:
+        ...
+
+.Aide20Caught
+	writetext AideTextSuccess
+-	giveitem PRZCUREBERRY
++	promptbutton
++	verbosegiveitem PRZCUREBERRY
+	iffalse .NoRoom
+	setevent EVENT_ECRUTEAK_GATE_AIDE
+	waitbutton
+	closetext
+	end
+...
