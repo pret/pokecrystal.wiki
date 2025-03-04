@@ -173,11 +173,17 @@ With the prefix
 ```
 TM_
 ```
+And increase the number of items in the mart
+```
+-    db 4
++    db4
+````
+
 For example,
 
 ```
 MartGoldenrod5F1:
-	db 3 ; # items
+	db 4 ; # items 
 	db TM_THUNDERPUNCH
 	db TM_FIRE_PUNCH
 	db TM_ICE_PUNCH
