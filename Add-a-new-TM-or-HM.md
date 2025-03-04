@@ -175,8 +175,8 @@ TM_
 ```
 And increase the number of items in the mart
 ```
--    db 4
-+    db4
+-    db 3
++    db 4
 ````
 
 For example,
