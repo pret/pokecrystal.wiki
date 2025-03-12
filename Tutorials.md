@@ -214,7 +214,6 @@ Feel free to contribute one of these!
 - Add new...
     - Decoration for your room
     - Mail item
-    - Wild data
     - Roaming Pokémon
     - Animated tiles
     - Object facing
