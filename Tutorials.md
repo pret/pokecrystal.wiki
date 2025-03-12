@@ -53,6 +53,7 @@ Tutorials may use diff syntax to show edits:
 - [Pack pocket](Add-a-new-Pack-pocket)
 - [Radio channel](Add-a-new-radio-channel)
 - [Wild Pokémon slot](Add-a-new-wild-Pokémon-slot)
+- [Wild Pokemon Encounter Data](https://github.com/pret/pokecrystal/wiki/Wild-Pokemon-Encounter-Data)
 - [Unown form](Add-a-new-Unown-form)
 - [Unown puzzle chamber](Add-a-new-Unown-puzzle-chamber)
 - [Fishing rod](Add-a-new-fishing-rod)
