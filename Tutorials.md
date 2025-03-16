@@ -115,7 +115,6 @@ Tutorials may use diff syntax to show edits:
 - [Prevent Steel types from being poisoned by Twineedle](Prevent-Steel%E2%80%90types-from-being-poisoned-by-Twineedle)
 - [Evolve while holding an item](Evolve-while-holding-an-item)
 - [Display more information on the move screen](Display-more-information-on-the-move-screen)
-- [Fix RIVAL1's lead Pokémon not having a working held item](Fix-RIVAL1's-first-pokemon-not-having-a-held-item)
 - [Improve the enemy trainer AI](Improve-the-enemy-trainer-AI)
 
 ## Removing features
