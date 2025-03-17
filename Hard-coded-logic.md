@@ -14,6 +14,7 @@ Much of the game logic can be changed via the files in [data/](../blob/master/da
 - [`RIVAL1` and `RIVAL2` don't print their trainer class in battle](#rival1-and-rival2-dont-print-their-trainer-class-in-battle)
 - [Vital Throw always goes last](#vital-throw-always-goes-last)
 - [Flame Wheel and Sacred Fire always defrost the user](#flame-wheel-and-sacred-fire-always-defrost-the-user)
+- [Rest uses the same move effect as other healing moves](#rest-uses-the-same-move-effect-as-other-healing-moves)
 
 
 ## Tilesets that have per-mapgroup roofs
@@ -249,4 +250,64 @@ These two moves allow the user to attack and defrost if they were frozen. While 
  
  	call CantMove
  	jp EndTurn
+```
+
+
+## Rest uses the same move effect as other healing moves
+
+`BattleCommand_Heal` checks specifically if the move being used is Rest, and then heals full HP and status instead of just healing half HP as it does for other healing moves. This is in contrast to Synthesis, Morning Sun, and Moonlight, which have their own separate move effects.
+
+In [engine/battle/effect_commands.asm (BattleCommand_Heal)](../blob/master/engine/battle/effect_commands.asm):
+
+```
+BattleCommand_Heal:
+	...
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	ld b, a
+	push hl
+	push de
+	push bc
+	ld c, 2
+	call CompareBytes
+	pop bc
+	pop de
+	pop hl
+	jp z, .hp_full
+	ld a, b
+	cp REST
+	jr nz, .not_rest
+
+	push hl
+	push de
+	push af
+	call BattleCommand_MoveDelay
+	ld a, BATTLE_VARS_SUBSTATUS5
+	call GetBattleVarAddr
+	res SUBSTATUS_TOXIC, [hl]
+	ld a, BATTLE_VARS_STATUS
+	call GetBattleVarAddr
+	ld a, [hl]
+	and a
+	ld [hl], REST_SLEEP_TURNS + 1
+	ld hl, WentToSleepText
+	jr z, .no_status_to_heal
+	ld hl, RestedText
+.no_status_to_heal
+	call StdBattleTextbox
+	ldh a, [hBattleTurn]
+	and a
+	jr nz, .calc_enemy_stats
+	call CalcPlayerStats
+	jr .got_stats
+
+.calc_enemy_stats
+	call CalcEnemyStats
+.got_stats
+	pop af
+	pop de
+	pop hl
+
+.not_rest
+	...
 ```
