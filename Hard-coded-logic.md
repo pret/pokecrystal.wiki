@@ -15,6 +15,7 @@ Much of the game logic can be changed via the files in [data/](../blob/master/da
 - [Vital Throw always goes last](#vital-throw-always-goes-last)
 - [Flame Wheel and Sacred Fire always defrost the user](#flame-wheel-and-sacred-fire-always-defrost-the-user)
 - [Rest uses the same move effect as other healing moves](#rest-uses-the-same-move-effect-as-other-healing-moves)
+- [TREEMON_SET_CITY won't spawn encounters](#treemon_set_city-wont-spawn-encounters)
 
 
 ## Tilesets that have per-mapgroup roofs
@@ -311,3 +312,40 @@ BattleCommand_Heal:
 .not_rest
 	...
 ```
+
+
+## TREEMON_SET_CITY won't spawn encounters
+
+This is caused by `GetTreeMons` in engine/events/treemons.asm:
+
+```
+GetTreeMons:
+; Return the address of TreeMon table a in hl.
+; Return nc if table a doesn't exist.
+
+	cp NUM_TREEMON_SETS
+	jr nc, .quit
+
+	assert TREEMON_SET_CITY == 0
+	and a
+	jr z, .quit
+
+	ld e, a
+	ld d, 0
+	ld hl, TreeMons
+	add hl, de
+	add hl, de
+
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+
+	scf
+	ret
+
+.quit
+	xor a
+	ret
+```
+
+Delete the block starting with `assert` to make these encounters function normally.
