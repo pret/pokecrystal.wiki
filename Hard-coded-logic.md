@@ -258,7 +258,7 @@ These two moves allow the user to attack and defrost if they were frozen. While 
 
 `BattleCommand_Heal` checks specifically if the move being used is Rest, and then heals full HP and status instead of just healing half HP as it does for other healing moves. This is in contrast to Synthesis, Morning Sun, and Moonlight, which have their own separate move effects.
 
-In [engine/battle/effect_commands.asm (BattleCommand_Heal)](../blob/master/engine/battle/effect_commands.asm):
+In [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm):
 
 ```
 BattleCommand_Heal:
@@ -316,7 +316,7 @@ BattleCommand_Heal:
 
 ## TREEMON_SET_CITY won't spawn encounters
 
-This is caused by `GetTreeMons` in engine/events/treemons.asm:
+This is caused by `GetTreeMons` in [engine/events/treemons.asm](../blob/master/engine/events/treemons.asm):
 
 ```
 GetTreeMons:
