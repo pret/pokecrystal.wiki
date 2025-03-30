@@ -16,6 +16,7 @@ This page is for small hints about how to edit pokecrystal that don't need an en
 - [Prevent NPCs' heads from flipping when they walk down](#prevent-NPCs-heads-from-flipping-when-they-walk-down)
 - [Use original Cycling Road behavior](#use-original-cycling-road-behavior)
 - [Use HG/SS behavior for fainting without saving on the S.S. Aqua](#use-hgss-behavior-for-fainting-without-saving-on-the-s.s.-aqua)
+- [Make Hidden Power always have 60 base power](#make-hidden-power-always-have-60-base-power)
 - [Use more space in the home bank](#use-more-space-in-the-home-bank)
 
 
@@ -329,6 +330,135 @@ To restore the "brake" behavior, edit [engine/overworld/player_movement.asm](../
 You may have noticed how when you get on the S.S. Aqua or go to either port without saving, then white out, that you're taken to either your cabin or the Vermilion/Olivine Pokémon Center instead of the Pokémon Center you last used.
 
 To go to the last Pokémon Center, like HG/SS does, remove the `blackoutmod` script commands from [maps/OlivinePort.asm](../blob/master/maps/OlivinePort.asm), [maps/VermilionPort.asm](../blob/master/maps/VermilionPort.asm), and [maps/FastShip1F.asm](../blob/master/maps/FastShip1F.asm).
+
+
+## Make Hidden Power always have 60 base power
+
+In [engine/battle/hidden_power.asm](../blob/master/engine/battle/hidden_power.asm):
+
+```diff
+HiddenPowerDamage:
+-; Override Hidden Power's type and power based on the user's DVs.
++; Override Hidden Power's type based on the user's DVs.
+
+	ld hl, wBattleMonDVs
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_dvs
+	ld hl, wEnemyMonDVs
+.got_dvs
+
+-; Power:
+-
+-; Take the top bit from each stat
+-
+-	; Attack
+-	ld a, [hl]
+-	swap a
+-	and %1000
+-
+-	; Defense
+-	ld b, a
+-	ld a, [hli]
+-	and %1000
+-	srl a
+-	or b
+-
+-	; Speed
+-	ld b, a
+-	ld a, [hl]
+-	swap a
+-	and %1000
+-	srl a
+-	srl a
+-	or b
+-
+-	; Special
+-	ld b, a
+-	ld a, [hl]
+-	and %1000
+-	srl a
+-	srl a
+-	srl a
+-	or b
+-
+-; Multiply by 5
+-	ld b, a
+-	add a
+-	add a
+-	add b
+-
+-; Add Special & 3
+-	ld b, a
+-	ld a, [hld]
+-	and %0011
+-	add b
+-
+-; Divide by 2 and add 30 + 1
+-	srl a
+-	add 30
+-	inc a
+-
+-	ld d, a
+-
+-; Type:
+-
+	; Def & 3
+	ld a, [hl]
+	and %0011
+	ld b, a
+
+	; + (Atk & 3) << 2
+	ld a, [hl]
+	and %0011 << 4
+	swap a
+	add a
+	add a
+	or b
+
+; Skip Normal
+	inc a
+
+; Skip Bird
+	cp BIRD
+	jr c, .done
+	inc a
+
+; Skip unused types
+	cp UNUSED_TYPES
+	jr c, .done
+	add UNUSED_TYPES_END - UNUSED_TYPES
+
+.done
+
+; Overwrite the current move type.
+	push af
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVarAddr
+	pop af
+	ld [hl], a
+
+; Get the rest of the damage formula variables
+-; based on the new type, but keep base power.
++; based on the new type.
+-	ld a, d
+-	push af
+	farcall BattleCommand_DamageStats ; damagestats
+-	pop af
+-	ld d, a
+	ret
+```
+
+And in [data/moves/moves.asm](../blob/master/data/moves/moves.asm):
+
+```diff
+...
+	move MOONLIGHT,    EFFECT_MOONLIGHT,           0, NORMAL,       100,  5,   0
+-	move HIDDEN_POWER, EFFECT_HIDDEN_POWER,        1, NORMAL,       100, 15,   0
++	move HIDDEN_POWER, EFFECT_HIDDEN_POWER,       60, NORMAL,       100, 15,   0
+	move CROSS_CHOP,   EFFECT_NORMAL_HIT,        100, FIGHTING,      80,  5,   0
+...
+```
 
 
 ## Use more space in the home bank
