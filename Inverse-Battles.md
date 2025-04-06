@@ -1,12 +1,13 @@
-Inverse battles are a mechanic introduced in Generation 6, they are battles where the type matchup chart is inverted and immunities are absent.
+Inverse battles are a mechanic introduced in Generation 6. They are battles where the type matchup chart is inverted and immunities are absent.
 
-Adding inverse battles is a fairly straightforward process which can be replicated for any battle type that modifies type effectiveness.
+Adding inverse battles is a fairly straightforward process which can be replicated for any battle type that modifies type effectiveness. See the addendum for an example of another such battle type.
 
 ## Contents
 
 1. [Create the inverse type matchup chart](#1-create-the-inverse-type-matchup-chart)
 2. [Add a new battle type constant](#2-add-a-new-battle-type-constant)
 3. [Move type matchups to a different bank](#3-move-type-matchups-to-a-different-bank)
+4. [Addendum: neutral battles](#addendum-neutral-battles)
 
 ## 1. Create the inverse type matchup chart
 
@@ -133,7 +134,7 @@ Edit [data/types/type_matchups.asm](../blob/master/data/types/type_matchups.asm)
 
 This is simply a copy of the normal type chart with inverted effectiveness.
 
-Since there are no immunities we can remove the -2 that is used by Foresight.
+Since there are no immunities, we can remove the -2 that is used by Foresight.
 
 ## 2. Add a new battle type constant
 
@@ -410,3 +411,19 @@ Edit [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_com
 Inverse battles should now be fully functional.
 
 You can check the rival encounter script in [maps/CherrygroveCity.asm](../blob/master/maps/CherrygroveCity.asm) or the red Gyarados one in [maps/LakeOfRage.asm](../blob/master/maps/LakeOfRage.asm) for examples on how to apply a battle type to your encounters.
+
+## Addendum: neutral battles
+
+Here's a funny little trick. If you add an extra label at the end of either the normal type matchups or the inverse type matchups, right before the `db -1` end marker...
+
+```diff
+InverseTypeMatchups:
+   ;  attacker,     defender,     *=
+   db NORMAL,       ROCK,         SUPER_EFFECTIVE
+   ...
+   db FIGHTING,     GHOST,        SUPER_EFFECTIVE
++NoTypeMatchups:
+   db -1 ; end
+```
+
+...and then repeat all the steps to create another battle type... you've now created what are probably best called "neutral battles" or "typeless battles," where all types are simply normally effective (x1.0) against each other. This works because neutral effectiveness is the default assumption (notice how the normal and inverse type matchup lists don't define any neutral relationships), so a list asking for all the type matchups of a "neutral battle" would essentially be an empty list, only containing the `db -1` to tell the game that the list ends immediately. You could technically make this a separate list with its own `db -1`, but sharing one from the other lists saves space... exactly 1 byte of space, but still.
