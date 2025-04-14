@@ -9,9 +9,9 @@ This tutorial details how to add an additional text speed option to the options 
 4. [Fix `<SCROLL>` command](#4-fix-scroll-command)
 
 
-## 1. Define wram constant
+## 1. Define ram constant
 
-Edit [constants/wram_constants.asm](../blob/master/constants/wram_constants.asm):
+Edit [constants/ram_constants.asm](../blob/master/constants/ram_constants.asm):
 
 ```diff
 ; wOptions1::
