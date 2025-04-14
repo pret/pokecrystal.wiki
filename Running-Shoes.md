@@ -241,7 +241,7 @@ TryWildEncounter::
 	cp b
 	ret
 
-+ApplyRunningEffectOnEncounterRate::
++ApplyRunningEffectOnEncounterRate:
 +; Running doubles encounter rate.
 +	ld a, [wPlayerState]
 +	cp PLAYER_RUN
