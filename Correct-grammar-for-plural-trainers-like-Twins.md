@@ -126,8 +126,8 @@ Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm) again:
  	...
 	farcall Battle_GetTrainerName
 
-+	ld hl, WantToBattlePluralText
 +	call IsPluralTrainer
++	ld hl, WantToBattlePluralText
 +	jr z, .PrintBattleStartText
  	ld hl, WantsToBattleText
  	jr .PrintBattleStartText
@@ -145,8 +145,8 @@ Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm) again:
  WinTrainerBattle:
  	...
  	callfar Battle_GetTrainerName
-+	ld hl, BattleText_PluralEnemyWereDefeated
 +	call IsPluralTrainer
++	ld hl, BattleText_PluralEnemyWereDefeated
 +	jr z, .got_defeat_phrase
  	ld hl, BattleText_EnemyWasDefeated
 +.got_defeat_phrase:
@@ -163,8 +163,8 @@ Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm) again:
  	ld a, [wCurPartyMon]
  	push af
  	callfar Battle_GetTrainerName
-+	ld hl, BattleText_PluralEnemyAreAboutToUseWillPlayerChangeMon
 +	call IsPluralTrainer
++	ld hl, BattleText_PluralEnemyAreAboutToUseWillPlayerChangeMon
 +	jr z, .got_switch_phrase
 	ld hl, BattleText_EnemyIsAboutToUseWillPlayerChangeMon
 +.got_switch_phrase:
