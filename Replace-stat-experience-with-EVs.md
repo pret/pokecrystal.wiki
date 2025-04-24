@@ -790,9 +790,53 @@ At this point all stats use EVs instead of Stat Exp, but the total EV limit form
 +DEF MAX_TOTAL_EV EQU 510
 ```
 
+We'll have to edit [ram/wram.asm](../blob/master/ram/wram.asm) again, as we'll need a buffer wram byte to save Pokérus status to:
+
+```diff
+wTiffanyFightCount:: db
+wVanceFightCount::   db
+wWiltonFightCount::  db
+wKenjiFightCount::   db ; unreferenced
+wParryFightCount::   db
+wErinFightCount::    db
+
+-	ds 100
++	ds 99
+
++wPokerusBuffer::    db
+```
+
+Simply replace any unused byte with our new buffer.
+
 Next edit `GiveExperiencePoints` in [engine/battle/core.asm](../blob/master/engine/battle/core.asm) again:
 
 ```diff
+;Give EVs
+; e = 0 for no Pokérus, 1 for Pokérus
+-	ld e, 0
+	ld hl, MON_POKERUS
+	add hl, bc
+	ld a, [hl]
+	and a
++	; if z, then a == 0 already
++	jr z, .got_pokerus
++	ld a, 1
++.got_pokerus
++	ld [wPokerusBuffer], a
+-	jr z, .no_pokerus
+-	inc e
+-.no_pokerus
+	ld hl, MON_EVS
+
+...
+
+.ev_loop
++	ld a, [wPokerusBuffer]
++	ld e, a
+	rlc b
+
+...
+
 	jr z, .no_pokerus_boost
 	add a
  .no_pokerus_boost 
