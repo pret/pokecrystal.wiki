@@ -17,6 +17,7 @@ Gen 3 replaced stat experience with EVs, which are different in a number of ways
 10. [Add Zinc to boost Special Defense EVs](#10-add-zinc-to-boost-special-defense-evs)
 11. [Limit total EVs to 510](#11-limit-total-evs-to-510)
 12. [Replace stat experience with EVs in the Debug Room](#12-replace-stat-experience-with-evs-in-the-debug-room)
+13. [Add Macho Brace](#13-add-macho-brace)
 
 
 ## 1. Replace stat experience with EVs in the Pokémon data structure
@@ -1026,4 +1027,127 @@ Edit [engine/debug/debug_room.asm](../blob/master/engine/debug/debug_room.asm):
  ...
 ```
 
-TODO: add Macho Brace.
+## 13. Add Macho Brace
+
+Macho Brace is an item added in Generation 3 that doubles EV gain while lowering Speed. Follow [this tutorial](Add-a-new-item) to add Macho Brace
+as an item, and make its held effect `EFFECT_MACHO_BRACE`, adding it to [constants/item_data_constants.asm](../blob/master/constants/item_data_constants.asm):
+
+```diff
+ 	const_next 40
+ 	const_skip
+ 	const_skip
+ 	const HELD_METAL_POWDER
++	const HELD_MACHO_BRACE
+```
+We'll have to edit [ram/wram.asm](../blob/master/ram/wram.asm) one final time:
+
+```diff
+ wTiffanyFightCount:: db
+ wVanceFightCount::   db
+ wWiltonFightCount::  db
+ wKenjiFightCount::   db ; unreferenced
+ wParryFightCount::   db
+ wErinFightCount::    db
+
+-	ds 99
++	ds 98
+
+ wPokerusBuffer::    db
++wMachoBraceBuffer:: db
+```
+
+We'll have to edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm) in two places. The first will be `ApplyStatusEffectOnStats`:
+
+```diff
+	ldh [hBattleTurn], a
+	call ApplyPrzEffectOnSpeed
++	farcall MachoBraceEffectOnSpeed
+	jp ApplyBrnEffectOnAttack
+```
+
+We'll be using a `farcall` to use `MachoBraceEffectOnSpeed` in order to get the Speed reduction. Next is `GiveExperiencePoints` once more:
+
+```diff
+
+.got_pokerus
+	ld [wPokerusBuffer], a
++	ld a, MON_ITEM
++	call GetPartyParamLocation
++	ld a, [hl]
++	cp MACHO_BRACE
++	jr nz, .no_macho_brace
++	ld a, 1
++	jr .got_macho_brace
++.no_macho_brace
++	ld a, 0
++.got_macho_brace
++	ld [wMachoBraceBuffer], a
+	ld hl, MON_EVS
+
+...
+
+ .ev_loop
+	ld a, [wPokerusBuffer]
+	ld e, a
++	ld a, [wMachoBraceBuffer]
++	ld d, a
+	rlc b
+
+...
+
+ .no_pokerus_boost
++	bit 0, d
++	jr z, .no_macho_brace_boost
++	add a
++.no_macho_brace_boost
+ ; Make sure total EVs never surpass 510
+```
+
+With this, a Pokémon with a Macho Brace will earn double the EVs, but we still need to do the Speed reduction. Edit [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm) and add this anywhere:
+
+```diff
++MachoBraceEffectOnSpeed::
++	call GetOpponentItem
++	ld a, b
++	cp HELD_MACHO_BRACE
++	ret nz
++	ldh a, [hBattleTurn]
++	and a
++	jr z, .enemy
++	ld hl, wBattleMonSpeed + 1
++	ld a, [hld]
++	ld b, a
++	ld a, [hl]
++	srl a
++	rr b
++	srl a
++	rr b
++	ld [hli], a
++	or b
++	jr nz, .player_ok
++	ld b, $1 ; min speed
++
++.player_ok
++	ld [hl], b
++	ret
++
++.enemy
++	ld hl, wEnemyMonSpeed + 1
++	ld a, [hld]
++	ld b, a
++	ld a, [hl]
++	srl a
++	rr b
++	srl a
++	rr b
++	ld [hli], a
++	or b
++	jr nz, .enemy_ok
++	ld b, $1 ; min speed
++
++.enemy_ok
++	ld [hl], b
++	ret
+```
+
+Since we need to call `GetOpponentItem`, we need to have it in this file, and use `farcall` in [engine/battle/core.asm](../blob/master/engine/battle/core.asm). With this, Macho Brace works as it does in Generation 3.
