@@ -20,7 +20,7 @@ In Generation II, the color palette of the overworld changes depending on the ti
 
 10. [Apply Palette Fix for Trainer Card screen, Pokemon PC, and Pokedex](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day-and-Environments#10-apply-palette-fix-for-trainer-card-screen-pokemon-pc-and-pokedex)
 
-
+11. [Move some wRAM Pack labels around](https://github.com/pret/pokecrystal/wiki/Create-Battle-Palettes-for-Different-Times-of-Day-and-Environments#11-move-some-wram-pack-labels-around)
 
 
 ## 1. Create some new wRAM Labels
