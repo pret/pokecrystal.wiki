@@ -855,7 +855,7 @@ If you've built your ROM already, you may have noticed that exiting the Pack Men
 
 So, we just move those three labels to a different location outside of that UNION. Depending on how much you've added to your hack, you might need to do some experimenting with the best location to move them to, lest you overflow WRAM0, but I don't see any issue so far of just moving those three labels to WRAM1 instead.
 
-Go to [ram/wram.asm](https://github.com/pret/pokecrystal/blob/master/ram/wram.asm), find `SECTION "WRAM 1", WRAMX`, and just add your three labels below it.
+Go to [ram/wram.asm](https://github.com/pret/pokecrystal/blob/master/ram/wram.asm), find `SECTION "WRAM 1", WRAMX`, and just add your three labels below it, making sure to remove them from their original UNION.
 
 ```diff
 SECTION "WRAM 1", WRAMX
