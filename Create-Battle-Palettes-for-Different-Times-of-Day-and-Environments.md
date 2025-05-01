@@ -183,8 +183,6 @@ StatsScreenInit:
 +        xor a
 +        ld [wBattleTimeOfDay], a
 +        ld [wBattleWeather], a 
-+        ld a, 0
-+  	 ld [wBattleTimeOfDay], a
 +	farcall _CGB_BattleColors
 	ld hl, StatsScreenMain
 	jr StatsScreenInit_gotaddress
@@ -850,6 +848,24 @@ NewPokedexEntry:
 	call LowVolume
         ...
 ```
+
+## 11. Move some wRAM Pack labels around:
+
+If you've built your ROM already, you may have noticed that exiting the Pack Menu in battle on certain pages will seemingly fail the Battle Palette check, while exiting on other pages will correctly restore it. This is a side effect of `wStatsScreenFlags` being in the same UNION in WRAM0 as `wPackJumptableIndex`, `wCurPocket`, and `wPackUsedItem`, meaning it shares the same initial address as other labels, so the game misreads the value and sets the palette to the white Day palette as if you were on the Stats Screen.
+
+So, we just move those three labels to a different location outside of that UNION. Depending on how much you've added to your hack, you might need to do some experimenting with the best location to move them to, lest you overflow WRAM0, but I don't see any issue so far of just moving those three labels to WRAM1 instead.
+
+Go to [ram/wram.asm]((https://github.com/pret/pokecrystal/blob/master/ram/wram.asm), find `SECTION "WRAM 1", WRAMX`, and just add your three labels below it.
+
+```diff
+SECTION "WRAM 1", WRAMX
++ ; pack
++ wPackJumptableIndex:: db
++ wCurPocket:: db
++ wPackUsedItem:: db
+```
+
+
 There! Now you should have a functional and modular battle palette system which doesn't impact displaying correct palettes elsewhere.
 
 
