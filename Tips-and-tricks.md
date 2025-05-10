@@ -17,6 +17,7 @@ This page is for small hints about how to edit pokecrystal that don't need an en
 - [Use original Cycling Road behavior](#use-original-cycling-road-behavior)
 - [Use HG/SS behavior for fainting without saving on the S.S. Aqua](#use-hgss-behavior-for-fainting-without-saving-on-the-s.s.-aqua)
 - [Make Hidden Power always have 60 base power](#make-hidden-power-always-have-60-base-power)
+- [Read HP heal amounts from item attributes](#read-hp-heal-amounts-from-item-attributes)
 - [Use more space in the home bank](#use-more-space-in-the-home-bank)
 
 
@@ -172,7 +173,7 @@ Edit [gfx/overworld/npc_sprites.pal](../blob/master/gfx/overworld/npc_sprites.pa
  	RGB 15,14,24, 08,13,19, 00,11,13, 00,00,00 ; tree
  	RGB 15,14,24, 12,09,15, 08,04,05, 00,00,00 ; rock
 ```
-This change will also affect Pokégear icons, cursor and character sprites will become darker at night.
+This change will also affect Pokégear icons: cursor and character sprites will become darker at night.
 
 
 ## Enemy trainers have maximum happiness for a powerful Return
@@ -459,6 +460,88 @@ Then simply set its base power like any other move in [data/moves/moves.asm](../
 	move CROSS_CHOP,   EFFECT_NORMAL_HIT,        100, FIGHTING,      80,  5,   0
 ...
 ```
+
+
+## Read HP heal amounts from item attributes
+
+If you look in [data/items/attributes.asm](../blob/master/data/items/attributes.asm), you'll see that healing items like Potions have a parameter equal to the amount of HP that they restore. However, it turns out that this parameter is never used, and instead the amount to heal comes from a separate table, [data/items/heal_hp.asm](../blob/master/data/items/heal_hp.asm). That approach is rather wasteful, and gets more so the more healing items you add to the game. To fix this, we can edit `GetHealingItemAmount` in [engine/items/item_effects.asm](..blob/master/engine/items/item_effects.asm):
+
+```diff
+GetHealingItemAmount:
+-	push hl
+	ld a, [wCurItem]
+-	ld hl, HealingHPAmounts
+-	ld d, a
+-.next
+-	ld a, [hli]
+-	cp -1
+-	jr z, .NotFound
+-	cp d
+-	jr z, .done
+-	inc hl
+-	inc hl
+-	jr .next
++	cp HYPER_POTION ; assumes Max Potion and Full Restore come before, and all others come after
++	jr c, .FullHP
++	push bc
++	ld b, a
++	farcall GetItemHeldEffect
++	ld e, c
++	ld d, 0
++	ld a, c
++	and a
++	jr nz, .no_carry
++	scf
++.no_carry
++	pop bc
++	ret
+
+-.NotFound:
+-	scf
+-.done
++.FullHP:
++	push hl
++	ld hl, .MaxStatValue
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	pop hl
+	ret
+
+-INCLUDE "data/items/heal_hp.asm"
++.MaxStatValue:
++	dw MAX_STAT_VALUE
+```
+
+And then you'll have to add a second colon to `GetItemHeldEffect` in [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm) in order to farcall it:
+
+```diff
+-GetItemHeldEffect:
++GetItemHeldEffect::
+; Return the effect of item b in bc.
+	...
+```
+
+Then you can delete `data/items/heal_hp.asm`.
+
+A couple things to note about this. The `cp HYPER_POTION` is using the carry flag to efficiently check for the two items that heal full HP, Max Potion and Full Restore. This works because their item ids come before those of any other healing items in [constants/item_constants.asm](../blob/master/constants/item_constants.asm). If you've rearranged your item constants, then you're better off going like this:
+
+```diff
+GetHealingItemAmount:
+	ld a, [wCurItem]
+-	cp HYPER_POTION ; assumes Max Potion and Full Restore come before, and all others come after
+-	jr c, .FullHP
++	cp MAX_POTION
++	jr z, .FullHP
++	cp FULL_RESTORE
++	jr z, .FullHP
+	push bc
+	...
+```
+
+And you'll have to add more `cp` checks for any additional items you add that heal to full HP instead of using a specific number.
+
+Also, this could probably be optimized further by setting the parameter of full-healing items to `-1` and looking for that instead of `MAX_STAT_VALUE`. If you figure out how to do that, feel free to edit this tip.
 
 
 ## Use more space in the home bank
