@@ -478,6 +478,7 @@ Next, copy the script in Goldenrod City [maps/GoldenrodCity.asm](../blob/master/
 +	writetext NewBarkTownStarterTutorFarewellKidText
 +	waitbutton
 +	closetext
++	end
 ```
 
 We need to change `TEXTBOX_Y` in `.MoveMenuHeader` to accommodate four moves (and the CANCEL option on-screen). Also, we need to change the menu data to reflect the moves we want the tutor to teach.
@@ -489,6 +490,7 @@ We need to change `TEXTBOX_Y` in `.MoveMenuHeader` to accommodate four moves (an
  	writetext NewBarkTownStarterTutorFarewellKidText
  	waitbutton
  	closetext
+	end
 
 +.MoveMenuHeader:
 +	db MENU_BACKUP_TILES ; flags
