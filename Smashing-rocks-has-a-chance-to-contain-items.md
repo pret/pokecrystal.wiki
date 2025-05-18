@@ -7,6 +7,9 @@ This tutorial will go over how to achieve that functionality in pokecrystal. (Th
 ## Contents
 1. [Modifying the overworld functionality](#1-modifying-the-overworld-functionality)
 2. [Adding the rock item code](#2-adding-the-rock-item-code)
+3. [Headbutting trees for items too!](#3-headbutting-trees-for-items-too!)
+   3.1. [Modifying the overworld functionality for Headbutting](#1-modifying-the-overworld-functionality-for-headbutting)
+   3.2. [Adding the tree item code](#2-adding-the-tree-item-code)
 
 
 ## 1. Modifying the overworld functionality
@@ -90,3 +93,87 @@ And there you have it, the player can now find items within smashed rocks! You c
 Note that the probabilities can only add up to 256 or less. (If they add up to 256 exactly, the final `db -1` is not needed, but it can be left in place just in case.) If they add up to more than 256, the last entries in the table will be inaccessible.
 
 ![Screenshot](https://i.imgur.com/E1CW3yK.png)
+
+
+
+
+## 3. Headbutting trees for items too!
+
+This may not be for everyone, but it is possible to do the same thing for Headbutting trees. It can be a fun way to distribute other items aside from smashing rocks. 
+
+
+## 3.1. Modifying the overworld functionality for Headbutting
+
+We're doing the same thing here as rock smash. Let's edit the HeadbuttScript in [engine/events/overworld.asm]
+
+```diff
+	callasm GetPartyNickname
+	writetext UseHeadbuttText
+
+	reloadmappart
+	callasm ShakeHeadbuttTree
+
+	callasm TreeMonEncounter
+-	iffalse .no_battle
++	iffalse .try_tree_item
+	closetext
+	randomwildmon
+	startbattle
+	reloadmapafterbattle
+	end
++
++.try_tree_item
++	callasm TreeItemEncounter
++	iffalse .no_battle
++	opentext
++	verbosegiveitem ITEM_FROM_MEM
++	closetext
++	end
++
+.no_battle
+	writetext HeadbuttNothingText
+	waitbutton
+	closetext
+	end
+```
+
+
+## 3.2. Adding the tree item code
+
+We're going to add this next part right under where we added `RockItemEncounter` in [engine/events/checkforhiddenitems.asm]. For the purposes of this tutorial our list will have all the apricorns, the silver leaf, and the gold leaf. This will make it possible to harvest more apricorns without having to wait 24hrs for the bushes to respawn. Of course you can use any items you want (such as berries), and you can decide how rare or common each item will be. 
+
+```diff
++TreeItemEncounter:
++	ld hl, .TreeItems
++	call Random
++.loop
++	sub [hl]
++	jr c, .ok
++	inc hl
++	inc hl
++	jr .loop
++
++.ok
++	ld a, [hli]
++	inc a
++	jr z, .done
++	ld a, [hli]
++.done
++	ld [wScriptVar], a
++	ret
++	
++.TreeItems:
++	db 1, BLK_APRICORN
++	db 2, PNK_APRICORN
++	db 4, YLW_APRICORN
++	db 6, WHT_APRICORN
++	db 12, RED_APRICORN
++	db 18, BLU_APRICORN
++	db 24, GRN_APRICORN
++	db 24, SILVER_LEAF
++	db 48, GOLD_LEAF
++	db 64, GOLD_LEAF
++	db -1
+```
+
+And that's it! Headbutting trees will have a chance to give the player an item from the list, just like smashing rocks. 
