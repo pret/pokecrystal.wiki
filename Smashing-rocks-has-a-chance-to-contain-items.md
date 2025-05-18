@@ -8,8 +8,8 @@ This tutorial will go over how to achieve that functionality in pokecrystal. (Th
 1. [Modifying the overworld functionality](#1-modifying-the-overworld-functionality)
 2. [Adding the rock item code](#2-adding-the-rock-item-code)
 3. [Headbutting trees for items too!](#3-headbutting-trees-for-items-too!)
-   3.1. [Modifying the overworld functionality for Headbutting](#1-modifying-the-overworld-functionality-for-headbutting)
-   3.2. [Adding the tree item code](#2-adding-the-tree-item-code)
+3.1. [Modifying the overworld functionality for Headbutting](#1-modifying-the-overworld-functionality-for-headbutting)   
+3.2. [Adding the tree item code](#2-adding-the-tree-item-code)
 
 
 ## 1. Modifying the overworld functionality
@@ -104,7 +104,7 @@ This may not be for everyone, but it is possible to do the same thing for Headbu
 
 ## 3.1. Modifying the overworld functionality for Headbutting
 
-We're doing the same thing here as rock smash. Let's edit the HeadbuttScript in [engine/events/overworld.asm]
+We're doing the same thing here as rock smash. Let's edit the HeadbuttScript in engine/events/overworld.asm
 
 ```diff
 	callasm GetPartyNickname
@@ -140,7 +140,7 @@ We're doing the same thing here as rock smash. Let's edit the HeadbuttScript in 
 
 ## 3.2. Adding the tree item code
 
-We're going to add this next part right under where we added `RockItemEncounter` in [engine/events/checkforhiddenitems.asm]. For the purposes of this tutorial our list will have all the apricorns, the silver leaf, and the gold leaf. This will make it possible to harvest more apricorns without having to wait 24hrs for the bushes to respawn. Of course you can use any items you want (such as berries), and you can decide how rare or common each item will be. 
+We're going to add this next part right under where we added `RockItemEncounter` in engine/events/checkforhiddenitems.asm. For the purposes of this tutorial our list will have all the apricorns, the silver leaf, and the gold leaf. This will make it possible to harvest more apricorns without having to wait 24hrs for the bushes to respawn. Of course you can use any items you want (such as berries), and you can decide how rare or common each item will be. 
 
 ```diff
 +TreeItemEncounter:
