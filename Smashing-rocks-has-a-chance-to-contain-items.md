@@ -8,6 +8,7 @@ This tutorial will go over how to achieve that functionality in pokecrystal. (Th
 1. [Modifying the overworld functionality](#1-modifying-the-overworld-functionality)
 2. [Adding the rock item code](#2-adding-the-rock-item-code)
 3. [Headbutting trees for items too!](#3-headbutting-trees-for-items-too!)
+
 3.1. [Modifying the overworld functionality for Headbutting](#1-modifying-the-overworld-functionality-for-headbutting)   
 3.2. [Adding the tree item code](#2-adding-the-tree-item-code)
 
