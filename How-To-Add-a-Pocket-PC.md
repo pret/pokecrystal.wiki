@@ -131,12 +131,10 @@ Next we need to add the two scripts that will run depending on the scenario:
 +Script_LoadPocketPC:
 +	reloadmappart
 +	special UpdateTimePals
-+	special PokemonCenterPC
-+	reloadmappart
-+	end
-+
 +Script_LoadPocketPC_Register:
++	opentext
 +	special PokemonCenterPC
++	closetext
 +	reloadmappart
 +	end
 	
