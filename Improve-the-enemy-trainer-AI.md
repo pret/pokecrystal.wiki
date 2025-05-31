@@ -1,4 +1,4 @@
-The AI, or the behavior of computer-controlled trainers, is much better in Gen II than it was in Gen I, but it's not flawless. There are many ways to improve it, but this tutorial covers a few relatively simple changes to get the ball rolling.
+The AI, or the behavior of computer-controlled trainers, is much better in Gen II than it was in Gen I, but it's not flawless. There are many ways to improve it, but this tutorial covers a few relatively simple changes that will help you develop an understanding of the different parts of the AI code.
 
 ## Contents
 
@@ -47,13 +47,13 @@ Without getting too far into the weeds here, the gist of how the AI works is tha
 ...
 ```
 
-Those things on the third line of each entry, like `AI_BASIC`, `AI_SETUP`, and so on, are what we call different "AI layers." Basically, each layer is a set of code that gets run, potentially modifying the scores of each of the four moves, before moving on to running the next layer. Each trainer class is given a certain set of layers, from the simplest like the Twins who just have `NO_AI` (which as you can guess, does nothing), to boss trainers like Falkner, who have quite a few layers. That's all you really need to know about it for the purposes of this tutorial, but there's more to be learned if you seek it out.
+Those things on the third line of each entry, like `AI_BASIC`, `AI_SETUP`, and so on, are what we call different "AI layers." Basically, each layer is a set of code that gets run, potentially modifying the scores of each of the four moves, before moving on to running the next layer. Each trainer class is given a certain set of layers, from the simplest like the Twins who just have `NO_AI` (which as you can guess, does nothing, resulting in all four moves having the same score and thus an equal chance to be randomly selected), to boss trainers like Falkner, who have quite a few layers. That's all you really need to know about it for the purposes of this tutorial, but there's more to be learned if you seek it out.
 
 ## 2. Fix bugs
 
 In some cases, people prefer to leave bugs and glitches in place, to be more authentic to the original game. But if you're looking at this tutorial, you'd probably want to fix them.
 
-At the time of writing, pokecrystal's [docs/bugs_and_glitches](../blob/master/docs/bugs_and_glitches.md#smart-ai-encourages-mean-look-if-its-own-pok%C3%A9mon-is-badly-poisoned) file lists at least eight bugs related to the AI, conveniently all one right after another in that long list. Might as well start by doing those fixes.
+At the time of writing, pokecrystal's [docs/bugs_and_glitches](../blob/master/docs/bugs_and_glitches.md#smart-ai-encourages-mean-look-if-its-own-pok%C3%A9mon-is-badly-poisoned) file lists at least nine bugs related to the AI, conveniently all one right after another in that long list. Might as well start by doing those fixes.
 
 ## 3. Fix nonsensical move lists
 
@@ -71,7 +71,7 @@ RiskyEffects:
 	db -1 ; end
 ```
 
-Competitive players dislike how luck-based OHKO (one-hit knock out) moves are, but assuming that they exist on AI movesets, they might as well be used logically. That being said, I've wracked my brain on why Game Freak told the AI not to use them when its own Pokémon's HP is full, and I can't come up with anything. Thus, we can simply remove them from this list.
+Competitive players dislike OHKO (one-hit knock out) moves for how luck-based they are, but assuming that they exist on AI movesets, they might as well be used logically. That being said, I've wracked my brain on why Game Freak told the AI not to use them when its own Pokémon's HP is full, and I can't come up with anything. Thus, we can simply remove them from this list.
 
 ```diff
 RiskyEffects:
@@ -272,7 +272,7 @@ AI_TryItem:
 
 This code first checks if the AI has only one Pokémon in its party, then checks if more than one of its Pokémon is still alive, and finally, if it does have more than one still alive, applies its normal logic to only use items on the highest-leveled Pokémon. Otherwise, it will skip the level check and just use the items.
 
-There's a second improvement we can make in this same function! Perish Song is a move that makes both the player and enemy Pokémon faint after 3 turns unless they're switched out. If a Pokémon is counting down to being killed by Perish Song, it wouldn't make sense to use healing or buffing items on it, since those effects will be nullified when it, well, dies. So we can install an exception to tell the AI not to use items on a Pokémon that has a Perish count.
+There's a second improvement we can make in this same function! Perish Song is a move that makes both the player and enemy Pokémon faint after 3 turns unless they're switched out. If a Pokémon is counting down to being killed by Perish Song, it wouldn't make sense to use healing or buffing items on it, since healing won't stop the death and stat buffs will be lost if the Pokémon switches out. So we can install an exception to tell the AI not to use items on a Pokémon that has a perish count.
 
 ```diff
 ...
@@ -678,7 +678,7 @@ This makes use of the same rain and sun move lists we saw in [data/battle/ai](..
 
 ## 9. Replace Sleep check with Leech Seed check in AI_Status
 
-Pokémon has a bit of a problem with making up exceptions to its own rules. Have you ever noticed that Ground types are immune to Thunder Wave, but Ghost types aren't immune to Sing? Well, apparently the AI hasn't noticed, because `AI_Status` contains code to check Sleep-inflicting moves for type immunities. At the same time, it fails to recognize that Grass types are immune to Leech Seed. We can fix both of these issues at once by replacing the one with the other.
+Pokémon has a bit of a problem with making up exceptions to its own rules. Have you ever noticed that Ground types are immune to Thunder Wave, but Ghost types aren't immune to Sing, and Dark types aren't immune to Hypnosis? Well, apparently the AI hasn't noticed, because `AI_Status` contains code to check Sleep-inflicting moves for type immunities. At the same time, it fails to recognize that Grass types are immune to Leech Seed. We can fix both of these issues at once by replacing the one with the other.
 
 Edit `AI_Status` in [engine/battle/ai/scoring.asm](../blob/master/engine/battle/ai/scoring.asm):
 
@@ -819,7 +819,17 @@ AI_Smart_DreamEater:
 	ret
 ```
 
-Most Smart routines don't need to account for certain levels of redundancy due to `AI_Basic` running `AI_Redundant`. Hence the note here that Dream Eater doesn't need special treatment to make the AI only use it on Sleeping targets. Or, rather, it does get 3x encouraged here, but this will only matter when the player is asleep thanks to `AI_Redundant`. So if you have to write any brand-new Smart routines for new moves, keep in mind what's already covered by `AI_Redundant`, and that you could add other stuff to it instead of putting it in the Smart routine, like we did with Leech Seed and Confusion moves.
+Most Smart routines don't need to account for certain levels of redundancy due to `AI_Basic` running `AI_Redundant`. Hence the note here that Dream Eater doesn't need special treatment to make the AI only use it on Sleeping targets. But how exactly is that working? Whenever the comments or local labels say that a move is being "dismissed," it means that the move's AI ends up at the following function:
+
+```
+AIDiscourageMove:
+	ld a, [hl]
+	add 10
+	ld [hl], a
+	ret
+```
+
+This adds a whole 10 points to the move's score, meaning that even though Dream Eater's individual routine subtracts 3 points, it still ends up at +7 if the target is not asleep, and therefore very unlikely to be picked. Every condition in `AI_Redundant` leads to `AIDiscourageMove`, so if you have to write any brand-new Smart routines for new moves, keep in mind what's already covered by `AI_Redundant`, and that you could add other stuff to it instead of putting it in the Smart routine, like we did with Leech Seed and Confusion moves.
 
 Alright, how about something else.
 
