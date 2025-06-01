@@ -2034,13 +2034,8 @@ You can define a `jmp` macro to use instead of `jp`, which will warn you when it
 
 ```
 MACRO jmp
-	if _NARG == 1
-		jp \1
-	else
-		jp \1, \2
-		shift
-	endc
-	assert warn, (\1) - @ > 127 || (\1) - @ < -129, "jp can be jr"
+	jp \#
+	assert warn, (\<_NARG>) - @ > 127 || (\<_NARG>) - @ < -129, "jp can be jr"
 ENDM
 ```
 
