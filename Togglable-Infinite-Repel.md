@@ -175,7 +175,7 @@ That's it! Its now togglable from the Items menu.
 
 As a fun extra, I also figured out how to simply add an infinite repel to the options menu. This will remove the often unused Printer function from the options menu. 
 
-First we'll add a new constant in [constants/wram_constants.asm](../blob/engine/events/repel.asm):
+First we'll add a new constant in [constants/ram_constants.asm](../blob/constants/ram_constants.asm):
 
 ```diff
  ; wOptions2::
