@@ -172,7 +172,7 @@ Here we're adding the color option to the cursor jumptable. You may notice that 
 +	dw .MenuAction_ColorOption
 	dw .MenuAction_UnownMode
  ...
-+.MenuAction_ColorOption:
++.MenuAction_ColorOption
 +	call Pokedex_BlackOutBG
 +	ld a, DEXSTATE_COLOR_OPTION
 +	ld [wJumptableIndex], a
