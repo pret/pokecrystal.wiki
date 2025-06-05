@@ -316,7 +316,7 @@ Now we can implement the `special` routine `CoverTilesWithCarpet`.
 
 ## 5. Process the pixel masks to place carpet over certain tiles
 
-Edit [data/special_pointers.asm](../blob/master/data/special_pointers.asm):
+Edit [data/events/special_pointers.asm](../blob/master/data/events/special_pointers.asm):
 
 ```diff
  SpecialsPointers::
