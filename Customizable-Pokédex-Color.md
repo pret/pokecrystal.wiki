@@ -34,7 +34,7 @@ To start we create a WRAM byte. `wLastDexMode` has room after it and is also use
 
 ## 2. Create color constants
 
-Now we need some constants that'll be used to figure out which color is selected. Edit [constants\wram_constants.asm](../blob/master/constants/wram_constants.asm):
+Now we need some constants that'll be used to figure out which color is selected. Edit [constants\ram_constants.asm](../blob/master/constants/ram_constants.asm):
 
 ```diff
  ; wCurDexMode::
