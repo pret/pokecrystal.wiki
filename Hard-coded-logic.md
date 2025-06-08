@@ -6,7 +6,6 @@ Much of the game logic can be changed via the files in [data/](../blob/master/da
 - [Tilesets that have per-mapgroup roofs](#tilesets-that-have-per-mapgroup-roofs)
 - [Maps that don't display a location sign](#maps-that-dont-display-a-location-sign)
 - [Outdoor maps within indoor maps don't confuse Dig or Escape Rope](#outdoor-maps-within-indoor-maps-dont-confuse-dig-or-escape-rope)
-- [Landmark limits when scrolling in the Town Map](#landmark-limits-when-scrolling-in-the-town-map)
 - [Spawn points when you start and finish the game](#spawn-points-when-you-start-and-finish-the-game)
 - [Trainer classes with different battle music](#trainer-classes-with-different-battle-music)
 - [Trainer classes with different victory music](#trainer-classes-with-different-victory-music)
@@ -87,38 +86,6 @@ There's no "outdoor-within-indoor" map environment, so the few maps in this situ
  	ret z
  .not_mt_moon_square_or_tin_tower_roof
 ```
-
-
-## Landmark limits when scrolling in the Town Map
-
-This is caused by `PokegearMap_KantoMap` and `PokegearMap_JohtoMap` in [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm):
-
-```asm
- PokegearMap_KantoMap:
- 	call TownMap_GetKantoLandmarkLimits
- 	jr PokegearMap_ContinueMap
- 
- PokegearMap_JohtoMap:
- 	ld d, LANDMARK_SILVER_CAVE
- 	ld e, LANDMARK_NEW_BARK_TOWN
- PokegearMap_ContinueMap:
- 	...
-
- TownMap_GetKantoLandmarkLimits:
- 	ld a, [wStatusFlags]
- 	bit STATUSFLAGS_HALL_OF_FAME_F, a
- 	jr z, .not_hof
- 	ld d, LANDMARK_ROUTE_28
- 	ld e, LANDMARK_PALLET_TOWN
- 	ret
- 
- .not_hof
- 	ld d, LANDMARK_ROUTE_28
- 	ld e, LANDMARK_VICTORY_ROAD
- 	ret
-```
-
-If you access a map that's outside the limits, then scrolling through the Town Map can underflow and go past the defined landmark data, displaying garbage. ([Video](https://www.youtube.com/watch?v=r32agevxdw4))
 
 
 ## Spawn points when you start and finish the game
