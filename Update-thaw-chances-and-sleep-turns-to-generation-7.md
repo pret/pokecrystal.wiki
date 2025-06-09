@@ -39,7 +39,7 @@ To update the sleep turns to generation 7, change the following:
 	ld [de], a
 	...
 ```
-This makes sleep in generation 2 much less annoying. 
+This makes sleep in generation 2 much less annoying by making the sleep duration 1-3 turns.
 
 Defrost turns are handled in `core.asm` under `handledefrost`. Each turn a pokemon is frozen there is a 10% chance to defrost. 
 ```diff
