@@ -171,6 +171,7 @@ Tutorials may use diff syntax to show edits:
 - [Inverse Battles](Inverse-Battles)
 - [Move Reminder (Variant 2)](Add-a-Move-Reminder)
 - [Allow fishing while surfing](Allow-fishing-while-surfing)
+- [Update defrost chances and sleep turns](Update-thaw-chances-and-sleep-turns-to-generation-7)
 
 
 ## Custom features
