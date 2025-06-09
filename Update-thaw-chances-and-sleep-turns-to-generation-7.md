@@ -62,6 +62,8 @@ To update it to later generations, change `10 percent` with `20 percent` for bot
 	ret nc
 	xor a
 	ld [wBattleMonStatus], a
+       
+        ...
 
 .do_enemy_turn
 
