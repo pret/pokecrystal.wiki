@@ -2019,10 +2019,10 @@ endr
 
 ; The icons are contiguous, in order and of the same
 ; size, so the pointer table is somewhat redundant.
-+	push hl
 	ld a, [wCurIcon]
 +	cp ICON_UNOWN
 +	jr nz, .not_unown
++	push hl
 +	ld l, e
 +	ld h, d
 +	predef GetUnownLetter
