@@ -49,6 +49,35 @@ Without getting too far into the weeds here, the gist of how the AI works is tha
 
 Those things on the third line of each entry, like `AI_BASIC`, `AI_SETUP`, and so on, are what we call different "AI layers." Basically, each layer is a set of code that gets run, potentially modifying the scores of each of the four moves, before moving on to running the next layer. Each trainer class is given a certain set of layers, from the simplest like the Twins who just have `NO_AI` (which as you can guess, does nothing, resulting in all four moves having the same score and thus an equal chance to be randomly selected), to boss trainers like Falkner, who have quite a few layers. That's all you really need to know about it for the purposes of this tutorial, but there's more to be learned if you seek it out.
 
+NOTE: In the Battle Tower, all trainer classes will use Falkner's AI layers instead of the ones they would normally use. This is by design (to make all Tower opponents challenging), and is accomplished via Falkner being the first trainer class listed in [constants/trainer_constants.asm](../blob/master/constants/trainer_constants.asm). The code responsble is in [engine/battle/ai/move.asm](../blob/master/engine/battle/move.asm):
+
+```
+AIChooseMove:
+...
+
+; Apply AI scoring layers depending on the trainer class.
+.ApplyLayers:
+	ld hl, TrainerClassAttributes + TRNATTR_AI_MOVE_WEIGHTS
+
+	; If we have a battle in Battle Tower, just load the attributes of the first
+	; trainer class in TrainerClassAttributes (Falkner), so we have always the
+	; same AI, regardless of the loaded class of trainer.
+	ld a, [wInBattleTowerBattle]
+	bit IN_BATTLE_TOWER_BATTLE_F, a
+	jr nz, .battle_tower_skip
+
+	ld a, [wTrainerClass]
+	dec a
+	ld bc, NUM_TRAINER_ATTRIBUTES
+	call AddNTimes
+
+.battle_tower_skip
+	lb bc, CHECK_FLAG, 0
+	...
+```
+
+This means that if you reorder your trainer constants or give Falkner weird AI, everyone in the Battle Tower will be affected too! You can change how the layers are loaded, but it's easiest to just make sure that the first trainer class in the list has the layers that you want for the Battle Tower.
+
 ## 2. Fix bugs
 
 In some cases, people prefer to leave bugs and glitches in place, to be more authentic to the original game. But if you're looking at this tutorial, you'd probably want to fix them.
