@@ -49,7 +49,7 @@ Without getting too far into the weeds here, the gist of how the AI works is tha
 
 Those things on the third line of each entry, like `AI_BASIC`, `AI_SETUP`, and so on, are what we call different "AI layers." Basically, each layer is a set of code that gets run, potentially modifying the scores of each of the four moves, before moving on to running the next layer. Each trainer class is given a certain set of layers, from the simplest like the Twins who just have `NO_AI` (which as you can guess, does nothing, resulting in all four moves having the same score and thus an equal chance to be randomly selected), to boss trainers like Falkner, who have quite a few layers. That's all you really need to know about it for the purposes of this tutorial, but there's more to be learned if you seek it out.
 
-NOTE: In the Battle Tower, all trainer classes will use Falkner's AI layers instead of the ones they would normally use. This is by design (to make all Tower opponents challenging), and is accomplished via Falkner being the first trainer class listed in [constants/trainer_constants.asm](../blob/master/constants/trainer_constants.asm). The code responsble is in [engine/battle/ai/move.asm](../blob/master/engine/battle/move.asm):
+NOTE: In the Battle Tower, all trainer classes will use Falkner's AI layers instead of the ones they would normally use. This is by design (to make all Tower opponents challenging), and is accomplished via Falkner being the first trainer class listed in [constants/trainer_constants.asm](../blob/master/constants/trainer_constants.asm). The code responsble is in [engine/battle/ai/move.asm](../blob/master/engine/battle/ai/move.asm):
 
 ```
 AIChooseMove:
