@@ -100,7 +100,7 @@ DoPlayerMovement::
 +	and a
 +	jr nz, .spin
  
- 	ld a, [wPlayerTile]
+ 	ld a, [wPlayerTileCollision]
  	call CheckIceTile
  
  ...
