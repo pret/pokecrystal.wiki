@@ -10,7 +10,7 @@ In Generation 3 onwards, most battle texts don't require the player to click A. 
 
 ## 1. Add new charmap constants
 
-We first need to edit [charmap.asm](../blob/master/charmap.asm) to make the autoprompts possible. Each control character is assigned to a 2 hex digit. There are a lot of unassigned hex digits, thus we can use some of them.
+We first need to edit [constants/charmap.asm](../../blob/master/constants/charmap.asm) to make the autoprompts possible. Each control character is assigned to a 2 hex digit. There are a lot of unassigned hex digits, thus we can use some of them.
 
 ```diff
 ...
