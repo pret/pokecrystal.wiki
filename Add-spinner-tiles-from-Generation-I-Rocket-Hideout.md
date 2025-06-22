@@ -15,17 +15,17 @@ In order to add new collision types to use on maps, we'll have to define constan
 Edit [constants/collision_constants.asm](../blob/master/constants/collision_constants.asm)
 
 ```diff
- COLL_DOOR_7D           EQU $7d ; unused
- COLL_WARP_CARPET_RIGHT EQU $7e
- COLL_WARP_7F           EQU $7f ; unused
-+COLL_STOP_SPIN         EQU $80
-+COLL_SPIN_UP           EQU $81
-+COLL_SPIN_DOWN         EQU $82
-+COLL_SPIN_LEFT         EQU $83
-+COLL_SPIN_RIGHT        EQU $84
- COLL_COUNTER           EQU $90
- COLL_BOOKSHELF         EQU $91
- COLL_PC                EQU $93
+ DEF COLL_DOOR_7D           EQU $7d ; unused
+ DEF COLL_WARP_CARPET_RIGHT EQU $7e
+ DEF COLL_WARP_7F           EQU $7f ; unused
++DEF COLL_STOP_SPIN         EQU $80
++DEF COLL_SPIN_UP           EQU $81
++DEF COLL_SPIN_DOWN         EQU $82
++DEF COLL_SPIN_LEFT         EQU $83
++DEF COLL_SPIN_RIGHT        EQU $84
+ DEF COLL_COUNTER           EQU $90
+ DEF COLL_BOOKSHELF         EQU $91
+ DEF COLL_PC                EQU $93
 ```
 
 Edit [constants/map_object_constants.asm](../blob/master/constants/map_object_constants.asm)
