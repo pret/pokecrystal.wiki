@@ -179,7 +179,7 @@ DoPlayerMovement::
  	ret
  
 +CheckSpinning::
-+	ld a, [wPlayerStandingTile]
++	ld a, [wPlayerTile]
 +	cp COLL_STOP_SPIN
 +	jr z, .stop_spin
 +	call CheckSpinTile
