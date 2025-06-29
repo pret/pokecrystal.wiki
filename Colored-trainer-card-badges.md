@@ -205,7 +205,7 @@ TrainerCard_JohtoBadgesOAM:
 
 	; Hivebadge
 -	db $68, $38, 0
-+	db $68, $18, 1, 1, 1, 1
++	db $68, $38, 1, 1, 1, 1
 	...
 
 	; Plainbadge
