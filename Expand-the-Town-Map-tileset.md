@@ -120,7 +120,7 @@ Two or three extra tiles isn't much of an advantage; we'd have to simplify the P
 
 ## 2. Move the "extra" font graphics and use their space
 
-Tiles $00–$2F are the original Town Map graphics, $30–5F are the Pokégear graphics, $60–7E are some "extra" font graphics, $7F is the space character, and $80–$FF are the standard font graphics. We can see how they're laid out in [BGB](http://bgb.bircd.org/)'s VRAM viewer:
+Tiles $00–$2F are the original Town Map graphics, $30–5F are the Pokégear graphics, $60–7E are some "extra" font graphics, $7F is the space character, and $80–$FF are the standard font graphics. We can see how they're laid out in [BGB](https://bgb.bircd.org/)'s VRAM viewer:
 
 ![Screenshot](screenshots/town-map-vram.png)
 

@@ -16,7 +16,7 @@ Like everything else on the GameBoy, the Town Map is composed of 8x8-pixel tiles
 
 ![gfx/pokegear/town_map.png](screenshots/gfx-pokegear-town_map.png)
 
-You can freely edit this image to change the tiles, but you can't make it larger. That's because all the available tileset space is taken up by Pokégear and font graphics. You can see this in [BGB](http://bgb.bircd.org/)'s VRAM viewer:
+You can freely edit this image to change the tiles, but you can't make it larger. That's because all the available tileset space is taken up by Pokégear and font graphics. You can see this in [BGB](https://bgb.bircd.org/)'s VRAM viewer:
 
 ![Screenshot](screenshots/town-map-vram.png)
 
@@ -109,7 +109,7 @@ ENDM
 
 This means that older versions of pokecrystal have their landmark X coordinates increased by 8 and their Y coordinates by 16. For example, New Bark Town used to be at (148, 116).
 
-If you're wondering why those offsets exist, it's because of how the GameBoy hardware works. From the [Pan Docs](http://bgb.bircd.org/pandocs.htm#vramspriteattributetableoam):
+If you're wondering why those offsets exist, it's because of how the GameBoy hardware works. From the [Pan Docs](https://gbdev.io/pandocs/OAM.html):
 
 > **Byte0 - Y Position**
 > Specifies the sprites vertical position on the screen (minus 16).

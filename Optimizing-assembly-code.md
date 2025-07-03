@@ -1,6 +1,6 @@
 Sometimes the simplest way to write something in assembly code isn't the best. All of your resources are limited: CPU speed, ROM size, RAM space, register use. You can rewrite code to use those resources more efficiently (sometimes by trading one for another).
 
-Most of these tricks come from [Jeff's GB Assembly Code Tips v1.0](http://www.devrs.com/gb/files/asmtips.txt), [WikiTI's Z80 Optimization page](http://wikiti.brandonw.net/index.php?title=Z80_Optimization), [z80 Heaven's optimization tutorial](http://z80-heaven.wikidot.com/optimization), and [GBDev Wiki's ASM Snippets](https://gbdev.gg8.se/wiki/articles/ASM_Snippets). (Note that the Game Boy CPU's assembly is called SM83, or colloquially GBZ80. It is *not* the same as Z80 assembly; the Z80 CPU has more registers and some different instructions.)
+Most of these tricks come from [Jeff's GB Assembly Code Tips v1.0](https://www.devrs.com/gb/files/asmtips.txt), [WikiTI's Z80 Optimization page](https://wikiti.brandonw.net/index.php?title=Z80_Optimization), [z80 Heaven's optimization tutorial](http://z80-heaven.wikidot.com/optimization), and [GBDev Wiki's ASM Snippets](https://gbdev.gg8.se/wiki/articles/ASM_Snippets). (Note that the Game Boy CPU's assembly is called SM83, or colloquially GBZ80. It is *not* the same as Z80 assembly; the Z80 CPU has more registers and some different instructions.)
 
 WikiTI's advice fully applies here:
 
@@ -944,7 +944,7 @@ Or if you really want to optimize for speed over total size, then do this:
 SECTION "ReversedBitTable", ROM0, ALIGN[8]
 ReversedBitTable::
 for x, 256
-	; http://graphics.stanford.edu/~seander/bithacks.html#ReverseByteWith32Bits
+	; https://graphics.stanford.edu/~seander/bithacks.html#ReverseByteWith32Bits
 	db LOW(((((x * $802) & $22110) | ((x * $8020) & $88440)) * $10101) >> 16)
 endr
 ```

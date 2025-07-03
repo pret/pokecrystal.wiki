@@ -1,4 +1,4 @@
-By default, tilesets in Gen 2 are limited to 192 tiles. But we can see with [BGB](http://bgb.bircd.org/)'s VRAM viewer that there's room for more:
+By default, tilesets in Gen 2 are limited to 192 tiles. But we can see with [BGB](https://bgb.bircd.org/)'s VRAM viewer that there's room for more:
 
 ![Screenshot](screenshots/192-tiles-vram.png)
 

@@ -48,7 +48,7 @@ However, this tileset system doesn't use the full potential of the GBC hardware.
 
 For example, the attribute byte $A9 = $80 + $20 + $08 + $01. It has the priority bit, X flip bit, and tile bank bit set, and its color is 1 (`RED`).
 
-Let's take a closer look at the tile bank bit. We can understand it better by looking at [BGB](http://bgb.bircd.org/)'s VRAM viewer:
+Let's take a closer look at the tile bank bit. We can understand it better by looking at [BGB](https://bgb.bircd.org/)'s VRAM viewer:
 
 ![VRAM](screenshots/255-tiles-vram.png)
 

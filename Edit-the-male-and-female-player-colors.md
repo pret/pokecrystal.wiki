@@ -698,7 +698,7 @@ Anyway, it's time for the last colors to change: the trainer card.
 
 ## 10. Edit the trainer card colors
 
-The trainer card "cheats" a little bit. The Game Boy Color hardware only allows eight palettes at a time for BG tiles, as we can see with [BGB](http://bgb.bircd.org/)'s VRAM viewer:
+The trainer card "cheats" a little bit. The Game Boy Color hardware only allows eight palettes at a time for BG tiles, as we can see with [BGB](https://bgb.bircd.org/)'s VRAM viewer:
 
 ![Screenshot](screenshots/trainer-card-palettes-vram.png)
 

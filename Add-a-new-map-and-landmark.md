@@ -258,7 +258,7 @@ In general you can use this template for defining new sprite sets:
 	db SPRITE_FRUIT_TREE
 ```
 
-A sprite set has 23 sprites, but only nine of them can have walking frames. (Replace those nine with whichever ones your particular maps need.) Examining the VRAM in [BGB](http://bgb.bircd.org/) reveals why they're like this:
+A sprite set has 23 sprites, but only nine of them can have walking frames. (Replace those nine with whichever ones your particular maps need.) Examining the VRAM in [BGB](https://bgb.bircd.org/) reveals why they're like this:
 
 ![VRAM](screenshots/192-tiles-vram.png)
 

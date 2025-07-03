@@ -15,7 +15,7 @@
 [rgbasm-features]: https://rgbds.gbdev.io/rgbasm.5
 [rgblink-features]: https://rgbds.gbdev.io/rgblink.5
 [gbz80-instructions]: https://rgbds.gbdev.io/gbz80.7
-[gb-asm-tutorial]: https://eldred.fr/gb-asm-tutorial/
+[gb-asm-tutorial]: https://gbdev.io/gb-asm-tutorial/
 [pan-docs]: https://gbdev.io/pandocs/
 [gb-manual]: https://ia801906.us.archive.org/19/items/GameBoyProgManVer1.1/GameBoyProgManVer1.1.pdf
 [optable]: https://gbdev.io/gb-opcodes/optables/classic

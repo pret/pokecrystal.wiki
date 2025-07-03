@@ -29,7 +29,7 @@ The outdoor sprite sets are defined in [data/maps/outdoor_sprites.asm](../blob/m
 	db SPRITE_ROCK
 ```
 
-We can see how those get loaded with [BGB](http://bgb.bircd.org/)'s VRAM viewer:
+We can see how those get loaded with [BGB](https://bgb.bircd.org/)'s VRAM viewer:
 
 ![Screenshot](screenshots/outdoor-sprites-vram.png)
 

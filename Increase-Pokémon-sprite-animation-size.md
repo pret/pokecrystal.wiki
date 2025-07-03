@@ -1,6 +1,6 @@
 By default, Pokémon sprite animations have maximum sizes that limit how creative you can be with them. It's possible to overcome these limits and have animations use up to 255 tiles.
 
-(The code for this feature was adapted from [Pokémon Prism](http://pokemonprism.com/).)
+(The code for this feature was adapted from [Pokémon Prism](https://rainbowdevs.com/title/prism/).)
 
 
 ## Contents
@@ -41,7 +41,7 @@ That takes up 56 tiles: 36 for the first frame, and 20 for the animation tiles, 
 
 That's 78 tiles. The last 6 don't even get loaded, so they show up incorrectly when the animation plays, which is why the earlier screenshot shows white tiles where Haunter's hand is.
 
-To see how this might be solved, let's look at [BGB](http://bgb.bircd.org/)'s VRAM viewer:
+To see how this might be solved, let's look at [BGB](https://bgb.bircd.org/)'s VRAM viewer:
 
 ![Screenshot](screenshots/battle-vram.png)
 
