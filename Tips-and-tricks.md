@@ -335,7 +335,7 @@ To go to the last Pokémon Center, like HG/SS does, remove the `blackoutmod` scr
 
 ## Make Hidden Power always have 60 base power
 
-Prior to Generation VI, Hidden Power had a variable base power as well as a variable type. However, the possible values are pretty underwhelming, all being below 60. To make like later gens and just give it a single set base power, you can delete a bunch of code in [engine/battle/hidden_power.asm](../blob/master/engine/battle/hidden_power.asm):
+Prior to Generation VI, Hidden Power had a variable base power as well as a variable type. To make like later gens and just give it a single set base power, you can delete a bunch of code in [engine/battle/hidden_power.asm](../blob/master/engine/battle/hidden_power.asm):
 
 ```diff
 HiddenPowerDamage:
