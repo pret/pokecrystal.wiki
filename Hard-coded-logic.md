@@ -316,3 +316,33 @@ GetTreeMons:
 ```
 
 Delete the block starting with `assert` to make these encounters function normally.
+
+## Pokemon encountered by surfing always vary in level. 
+
+in [engine/overworld/wildmons.asm], under `.watermon`, the game will generate a random number and increase the level of the wild pokemon based on the number.  
+
+```	ld b, a
+; If the Pokemon is encountered by surfing, we need to give the levels some variety.
+	call CheckOnWater
+	jr nz, .ok
+; Check if we buff the wild mon, and by how much.
+	call Random
+	cp 35 percent
+	jr c, .ok
+	inc b
+	cp 65 percent
+	jr c, .ok
+	inc b
+	cp 85 percent
+	jr c, .ok
+	inc b
+	cp 95 percent
+	jr c, .ok
+	inc b
+; Store the level
+.ok
+; BUG: ChooseWildEncounter doesn't really validate the wild Pokemon species (see docs/bugs_and_glitches.md)
+	ld a, b
+```
+
+To remove this logic, you can remove all of these lines excluding the [BUG] comment unless you fixed the ChooseWildEncounter bug. 
