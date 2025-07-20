@@ -319,7 +319,7 @@ Delete the block starting with `assert` to make these encounters function normal
 
 ## Pokemon encountered by surfing always vary in level. 
 
-in [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmons.asm):, under `.watermon`, the game will generate a random number and increase the level of the wild pokemon based on the number.  
+in [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmons.asm), under `.watermon`, the game will generate a random number and increase the level of the wild pokemon based on the number.  
 
 ```	ld b, a
 ; If the Pokemon is encountered by surfing, we need to give the levels some variety.
