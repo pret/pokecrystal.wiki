@@ -15,7 +15,6 @@ Much of the game logic can be changed via the files in [data/](../blob/master/da
 - [Flame Wheel and Sacred Fire always defrost the user](#flame-wheel-and-sacred-fire-always-defrost-the-user)
 - [Rest uses the same move effect as other healing moves](#rest-uses-the-same-move-effect-as-other-healing-moves)
 - [TREEMON_SET_CITY won't spawn encounters](#treemon_set_city-wont-spawn-encounters)
-- [TREEMON_SET_CITY won't spawn encounters](#treemon_set_city-wont-spawn-encounters)
 - [Pokemon encountered by surfing always vary in level] (#Pokemon-encountered-by-surfing-always-vary-in-level)
 
 
