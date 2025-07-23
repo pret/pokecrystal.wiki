@@ -15,6 +15,8 @@ Much of the game logic can be changed via the files in [data/](../blob/master/da
 - [Flame Wheel and Sacred Fire always defrost the user](#flame-wheel-and-sacred-fire-always-defrost-the-user)
 - [Rest uses the same move effect as other healing moves](#rest-uses-the-same-move-effect-as-other-healing-moves)
 - [TREEMON_SET_CITY won't spawn encounters](#treemon_set_city-wont-spawn-encounters)
+- [TREEMON_SET_CITY won't spawn encounters](#treemon_set_city-wont-spawn-encounters)
+- [Pokemon encountered by surfing always vary in level] (#Pokemon-encountered-by-surfing-always-vary-in-level)
 
 
 ## Tilesets that have per-mapgroup roofs
@@ -317,7 +319,7 @@ GetTreeMons:
 
 Delete the block starting with `assert` to make these encounters function normally.
 
-## Pokemon encountered by surfing always vary in level. 
+## Pokemon encountered by surfing always vary in level
 
 in [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmons.asm), under `.watermon`, the game will generate a random number and increase the level of the wild pokemon based on the number.  
 ```
