@@ -458,7 +458,7 @@ Edit [engine/pokegear/pokegear.asm](../blob/master/engine/pokegear/pokegear.asm)
  	ld a, [wPlayerGender]
  	bit PLAYERGENDER_FEMALE_F, a
  	jr z, .male
--	inc c ; PAL_OW_BLUE
+-       assert PAL_OW_RED + 1 == PAL_OW_BLUE
 +	ld c, PAL_OW_GREEN
  .male
  	ld a, c
