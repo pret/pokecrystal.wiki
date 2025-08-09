@@ -204,7 +204,7 @@ Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
 
 If you simply lowercase all the names in [data/pokemon/names.asm](../blob/master/data/pokemon/names.asm) and rebuild the ROM, the first letter of their names may be missing. The cause is changing `"FARFETCH'D"` to `"Farfetch'd"`, because `'d` is actually a single character. The fix is to pad its name to the same length as all the rest with an `@`, so that it becomes `"Farfetch'd@"`.
 
-Note: if you're looking for all the instances of UPPERCASE text to fix, this command will help find them (even unusual ones like "FLYing" and "SPLASHing"):
+Note: if you're looking for all the instances of UPPERCASE text to fix, this command will help find them (even unusual ones like `"FLYing"` and `"SPLASHing"`):
 
 ```sh
 git grep -nP '^[^"]+"[^"]*\b(?<![<])([A-Z]{3,})[a-z]*\b' '*.asm'
