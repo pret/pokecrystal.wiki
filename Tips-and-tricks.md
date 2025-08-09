@@ -207,7 +207,7 @@ If you simply lowercase all the names in [data/pokemon/names.asm](../blob/master
 Note: if you're looking for all the instances of UPPERCASE text to fix, this command will help find them (even unusual ones like `"FLYing"` and `"SPLASHing"`):
 
 ```sh
-git grep -nP '^[^"]+"[^"]*\b(?<![<])([A-Z]{3,})[a-z]*\b' '*.asm'
+git grep -nP '^[^";]+"[^"]*\b(?<![<])([A-Z]{3,})[a-z]*\b' '*.asm'
 ```
 
 
