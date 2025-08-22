@@ -116,7 +116,7 @@ Tutorials may use diff syntax to show edits:
 - [Evolve while holding an item](Evolve-while-holding-an-item)
 - [Display more information on the move screen](Display-more-information-on-the-move-screen)
 - [Improve the enemy trainer AI](Improve-the-enemy-trainer-AI)
-
+- [Trainers switch their Pokémon out in a consecutive order instead of AI determining it](Trainers-switch-their-Pokemon-out-in-a-consecutive-order-instead-of-AI-determining-it)
 ## Removing features
 
 - [Remove Pokémon sprite animations](Remove-Pokémon-sprite-animations)
