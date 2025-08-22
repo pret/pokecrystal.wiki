@@ -143,6 +143,12 @@ EnemyPartyMonEntrance:
 +    and a
 +    jr z, .linear_done
 +
++;;  -- The next two lines will ensure that when you've Whirlwinded a Pokemon away and defeated the next one,
++;;  -- it will still go onto the next Pokemon in the list.
++
++     ld a, b                     ; b = chosen mon slot (already set earlier)
++    ld [wEnemyLinearIndex], a   ; update linear pointer to match actual entry
++
 +    ; start from the slot AFTER the current one
 +    ld a, [wCurOTMon]
 +    inc a                         ; candidate = current + 1
@@ -259,6 +265,17 @@ Still in [engine/battle/core.asm](../blob/master/engine/battle/core.asm), now fi
 	or [hl]
 	call nz, UpdatePlayerHUD
 
+        ...
+```
+And still in [engine/battle/core.asm](../blob/master/engine/battle/core.asm), just find `CleanUpBattleRAM` and make sure it clears
+these two values. They're cleared elsewhere in the code, but again, good practice to always be *sure*.
+
+```diff
+CleanUpBattleRAM:
+	call BattleEnd_HandleRoamMons
+	xor a
++	ld [wEnemyMonLinearFlag], a
++	ld [wEnemyLinearIndex], a
         ...
 ```
 
