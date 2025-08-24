@@ -61,7 +61,7 @@ PryceGroup:
 
 You battle Jasmine for her gym bade in Olivine Gym, so let’s update that map script.
 
-Edit [maps/OlivineGym.asm](https://github.com/pret/pokecrystal/blob/master/maps/OlivineGym.asm)
+Edit [maps/MahoganyGym.asm](https://github.com/pret/pokecrystal/blob/master/maps/MahoganyGym.asm)
 
 ```diff
 MahoganyGymPryceScript:
