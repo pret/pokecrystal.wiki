@@ -192,6 +192,7 @@ Tutorials may use diff syntax to show edits:
 - [Replace Menu Account with a small clock in the corner of the screen](Replace-Menu-Account-with-a-small-clock-in-the-corner-of-the-screen)
 - [Fight a copy of your own party in the Trainer House](Fight-a-copy-of-your-own-party-in-the-Trainer-House)
 - [Badge-dependent Level Caps](Badge-Level-Caps)
+- [Scale Gym Leader Teams Based on Number of Badges](Scale-Gym-Leader-Teams-Based-on-Number-of-Badges)
 
 Some features might have a [Feature branch](Branches#feature-branches) instead.
 
@@ -238,7 +239,6 @@ Feel free to contribute one of these!
     - Challenge mode (forced set mode battles, no items can be used in battle by either the player or the AI, badge-dependent level caps)
     - Show metric units
 - Code tweaks
-    - Dynamic level scaling of Gym Leaders (like in the romhack Crystal Legacy) 
     - Move standing+walking sprites to VRAM0, standing-only sprites to VRAM1; allocate 1:E0-FF for the map name sign; allocate 1:80-DF for more map tiles; add Polished Map support
     - Show more than two Pokédex pages
 - Tutorials
