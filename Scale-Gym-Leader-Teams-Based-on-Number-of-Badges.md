@@ -59,7 +59,7 @@ PryceGroup:
 
 ## 3. Update the Map Script
 
-You battle Jasmine for her gym bade in Olivine Gym, so let’s update that map script.
+You battle Pryce for his gym badge in Mahogony Gym, so let’s update that map script.
 
 Edit [maps/MahoganyGym.asm](https://github.com/pret/pokecrystal/blob/master/maps/MahoganyGym.asm)
 
