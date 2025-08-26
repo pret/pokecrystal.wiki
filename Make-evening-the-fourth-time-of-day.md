@@ -42,7 +42,7 @@ The new times of day will be:
 - Evening: 3 hours, 5:00 PM–7:59 PM
 - Night: 8 hours, 8:00 PM–3:59 AM
 
-Edit [constants/wram_constants.asm](../blob/master/constants/wram_constants.asm):
+Edit [constants/ram_constants.asm](../blob/master/constants/ram_constants.asm):
 
 ```diff
  ; wTimeOfDay::
@@ -391,7 +391,7 @@ Then edit [data/maps/maps.asm](../blob/master/data/maps/maps.asm): replace *all 
 - `DarkCaveVioletEntrance` and `DarkCaveBlackthornEntrance`
 - `RockTunnel1F` and `RockTunnelB1F`
 
-Next, edit [constants/wram_constants.asm](../blob/master/constants/wram_constants.asm) again:
+Next, edit [constants/ram_constants.asm](../blob/master/constants/ram_constants.asm) again:
 
 ```diff
 ; wTimeOfDayPalset::
@@ -715,7 +715,7 @@ We'll just have to call `LoadSpecialNPCPalette` in the right place to load the n
 
 We *could* define unique evening wild encounters, but defining four sets of wild data for every map would take up extra space and be mostly redundant. For now evening will have the same encounters as night.
 
-Edit [wram.asm](../blob/master/wram.asm):
+Edit [ram.asm](../blob/master/ram.asm):
 
 ```diff
 -	ds 2
