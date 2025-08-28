@@ -162,13 +162,13 @@ Instead of three constants from 1 to 3, we'll use four constants from 0 to 3. We
 -; ???
 -	ld [wStatsScreenFlags], a
 -	ld a, [wStatsScreenFlags]
--	and ~STAT_PAGE_MASK
+-	and $ff ^ STAT_PAGE_MASK
 -	or PINK_PAGE ; first_page
 -	ld [wStatsScreenFlags], a
 +	ld [wStatsScreenFlags], a ; PINK_PAGE
  .loop
  	ld a, [wJumptableIndex]
- 	and ~(1 << 7)
+ 	and $ff ^ (1 << 7)
  	ld hl, StatsScreenPointerTable
  	rst JumpTable
  	call StatsScreen_WaitAnim ; check for keys?
@@ -183,14 +183,14 @@ Instead of three constants from 1 to 3, we'll use four constants from 0 to 3. We
 - ???
 -	ld [wStatsScreenFlags], a
 -	ld a, [wStatsScreenFlags]
--	and ~STAT_PAGE_MASK
+-	and $ff ^ STAT_PAGE_MASK
 -	or PINK_PAGE ; first_page
 -	ld [wStatsScreenFlags], a
 +	ld [wStatsScreenFlags], a ; PINK_PAGE
  .loop
  	farcall Mobile_SetOverworldDelay
  	ld a, [wJumptableIndex]
- 	and ~(1 << 7)
+ 	and $ff ^ (1 << 7)
  	ld hl, StatsScreenPointerTable
  	rst JumpTable
  	call StatsScreen_WaitAnim
