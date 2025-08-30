@@ -805,7 +805,7 @@ According to the comments here, the AI's treatment of Sleep-inducing moves is to
 
 But... does anything look off here? We check for Dream Eater, and then we jump to `.encourage`... but then *after* `.encourage`, we run `AI_50_50`. Sooo... doesn't that mean there's only a 50% chance to encourage the move even if we do know Dream Eater or Nightmare? Not only that, but because we `ret nc` after checking for Nightmare, at that point we never reach the "encouragement" at all. So, what this routine is *actually* doing is giving a 50% chance to encourage if we know Dream Eater or Nightmare, and no chance to encourage if we don't.
 
-The proper thing to do if you find an incorrect comment like this would be to [submit a pull request](../blob/master/pulls) to fix it, but for now I'll continue with the example. If we wanted to make this routine function more like the comments suggest that it does, we could alter it like this:
+The proper thing to do if you find an incorrect comment like this would be to [submit a pull request](../pulls) to fix it, but for now I'll continue with the example. If we wanted to make this routine function more like the comments suggest that it does, we could alter it like this:
 
 ```diff
 AI_Smart_Sleep:
