@@ -46,7 +46,6 @@ Next, we're going to modify `CheckIfTargetIsPoisonType` so that it can check for
 ```diff
 -CheckIfTargetIsPoisonType:
 +CheckIfTargetIsGivenType:
-+	ld b, a
 	ld de, wEnemyMonType1
 	ldh a, [hBattleTurn]
 	and a
@@ -64,7 +63,7 @@ Next, we're going to modify `CheckIfTargetIsPoisonType` so that it can check for
 	ret
 ```
 
-Now instead of `cp POISON`, the function uses `cp b`, and since it now starts by loading `a` into `b`, it will now check the target's type against whatever type we load into `a`. Thus, we can check for any type that we specify instead of just for Poison. In order for it to work, though, we'll need to make sure to load the appropriate type into `a` before calling the function.
+Now instead of `cp POISON`, the function uses `cp b`. We can load any value we want into `b`, including the constants for types, so now we can use this one function to check for any type we want. In order for it to work, though, we'll have to load the right type into `b` before calling the function.
 
 So let's go fix all those function calls. We start with `BattleCommand_PoisonTarget` and `BattleCommand_Poison`:
 
@@ -80,10 +79,10 @@ BattleCommand_PoisonTarget:
 	and $7f
 	ret z
 -	call CheckIfTargetIsPoisonType
-+	ld a, POISON ; Don't poison a Poison-type
++	ld b, POISON ; Don't poison a Poison-type
 +	call CheckIfTargetIsGivenType
 +	ret z
-+	ld a, STEEL ; Don't poison a Steel-type
++	ld b, STEEL ; Don't poison a Steel-type
 +	call CheckIfTargetIsGivenType
 	ret z
 	...
@@ -96,18 +95,18 @@ BattleCommand_Poison:
 	jp z, .failed
 
 -	call CheckIfTargetIsPoisonType
-+	ld a, POISON
++	ld b, POISON
 +	call CheckIfTargetIsGivenType
 +	jp z, .failed
 +
-+	ld a, STEEL
++	ld b, STEEL
 +	call CheckIfTargetIsGivenType
 	jp z, .failed
 
 	...
 ```
 
-We can call our modified function twice in a row to check for two different types, so long as we separately load each of those types into `a` before each call. Now, both Poison-types and Steel-types are immune to being poisoned, regardless of what type of move is doing the poisoning.
+We can call our modified function twice in a row to check for two different types, so long as we separately load each of those types into `b` before each call. Now, both Poison-types and Steel-types are immune to being poisoned, regardless of what type of move is doing the poisoning.
 
 All that's left is to clean up the results of getting rid of `CheckMoveTypeMatchesTarget` by editing `BattleCommand_BurnTarget`...
 
@@ -125,7 +124,7 @@ BattleCommand_BurnTarget:
 	and $7f
 	ret z
 -	call CheckMoveTypeMatchesTarget ; Don't burn a Fire-type
-+	ld a, FIRE ; Don't burn a Fire-type
++	ld b, FIRE ; Don't burn a Fire-type
 +	call CheckIfTargetIsGivenType
 	ret z
 	...
@@ -150,7 +149,7 @@ BattleCommand_FreezeTarget:
 	cp WEATHER_SUN
 	ret z
 -	call CheckMoveTypeMatchesTarget ; Don't freeze an Ice-type
-+	ld a, ICE ; Don't freeze an Ice-type
++	ld b, ICE ; Don't freeze an Ice-type
 +	call CheckIfTargetIsGivenType
 	ret z
 	...
