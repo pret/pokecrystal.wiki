@@ -1,4 +1,4 @@
-This tutorial is for how to add more variety for wild Pokémon. As an example, we'll add an eighth slot for wild Pokémon in tall grass, and a fourth for wild Pokémon in water.
+This tutorial is for how to add more variety for wild Pokémon via adding more slots to each set of encounters. As an example, we'll add an eighth slot for wild Pokémon in tall grass, and a fourth for wild Pokémon in water.
 
 
 ## Contents
@@ -19,7 +19,7 @@ Edit [constants/pokemon_data_constants.asm](../blob/master/constants/pokemon_dat
 +DEF NUM_WATERMON EQU 4 ; data/wild/*_water.asm table size
 ```
 
-If you've seen the [data/wild/\*.asm](../tree/master/data/wild/) files before, it should be obvious that `NUM_GRASSMON` is the number of slots for Pokémon in tall grass at a particular time of day, and `NUM_WATERMON` is for Pokémon in water at any time.
+If you've seen the [data/wild/\*.asm](../tree/master/data/wild/) files before, it should be obvious that `NUM_GRASSMON` is the number of slots for Pokémon in tall grass at a particular time of day, and `NUM_WATERMON` is for Pokémon in water at any time. Less obvious is that grassmons also cover those that appear in caves, Ilex Forest, etc.
 
 
 ## 2. Add more probability slots
@@ -53,7 +53,7 @@ Edit [data/wild/probabilities.asm](../blob/master/data/wild/probabilities.asm):
  	assert_table_length NUM_WATERMON
 ```
 
-These are just the cumulative probabilities for each possible slot.
+Here you define the cumulative probabilities for each possible slot. Cumulative meaning that after the first one, you add on to the total number instead of simply inserting the next number, hence the final number always being 100, for 100%. Within the range of 100%, you can change these to whatever you like. Game Freak had them in descending order, so common monsters first and rare ones last.
 
 
 ## 3. Add more wild data
