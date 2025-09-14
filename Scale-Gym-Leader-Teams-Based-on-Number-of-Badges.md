@@ -1,12 +1,15 @@
 ## Intro
 
-The code for this feature is based on [Pokémon Crystal Legacy](https://github.com/cRz-Shadows/Pokemon_Crystal_Legacy). 
+The code for this feature is based on [Pokémon Crystal Legacy](https://github.com/cRz-Shadows/Pokemon_Crystal_Legacy).
 
 This tutorial will show you how to scale a gym leader's team based on the player’s number of badges. This is handy when you have a set of leaders that can be tackled in any order and you want the challenge to scale based on the player’s progress.
 
 A great example of where this could be applied to in vanilla Gen 2 is Chuck, Jasmine, and Pryce. Their teams are all around the same level, meaning the second and third leader are easily steamrolled, while the gym leader that comes after them jumps in level significantly.
 
 This tutorial will teach you how to scale Pryce’s team as an example.
+
+>[!NOTE]
+> If you're building something that requires teams to be defined for each gym badge, from 0 badges - to 16 badges (like an open world game where gyms can be tackled in any order), you can achieve that using this tutorial. However, a cleaner implementation for that specific solution is outlined in [this tutorial](https://github.com/pret/pokecrystal/wiki/Allow-more-trainer-parties,-with-individual-DVs,-stat-experience,-nicknames,-variable-teams,-etc). Specifically, follow the refactor section and the variable team section of that tutorial.
 
 ## Overview of Code Changes We’ll Make
 
