@@ -86,7 +86,7 @@ This file contains a table with two constants on each row: the first column has 
 
 On its own, this table doesn't do anything. We need the code to *actually* change the music when it's night. For that, we'll create a new function.
 
-Edit [home/map.asm](../blob/master/home/map.asm), adding this code at the end (thanks to [ISSOtm](https://github.com/ISSOtm) for helping with this code):
+Edit [home/map.asm](../blob/master/home/map.asm), adding this code at the end (thanks to [ISSOtm](https://codeberg.org/ISSOtm) for helping with this code):
 
 ```diff
 +ChangeMusicIfNight::
