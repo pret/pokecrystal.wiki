@@ -175,25 +175,15 @@ While not strictly a requirement, there's some additional code here for some aud
 +	jp Pokedex_GetSGBLayout
 ```
 
-Before we finish, we need to clear the toggle before exiting the Pokédex or else it'll show a Shiny entry whenever we get a new Pokémon (whether it's Shiny or not). In the same file, go and edit `Pokedex`:
+Before we finish, we need to clear the toggle or else it'll show a Shiny entry whenever we get a new Pokémon (whether it's Shiny or not). Head over to [engine/pokedex/new_pokedex_entry.asm](../blob/master/engine/pokedex/new_pokedex_entry.asm):
 
 ```diff
- Pokedex:
-	...
-
- .exit
-	ld de, SFX_READ_TEXT_2
-	call PlaySFX
-	call WaitSFX
-	call ClearSprites
-	ld a, [wCurDexMode]
-	ld [wLastDexMode], a
- 
-+	xor a
+NewPokedexEntry:
+	ldh a, [hMapAnims]
+	push af
+	xor a
 +	ld [wPokedexShinyToggle], a
- 
- 	pop af
- 	ldh [hInMenu], a
+	ldh [hMapAnims], a
 	...
 ```
 
