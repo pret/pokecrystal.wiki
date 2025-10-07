@@ -219,6 +219,13 @@ If you want to skip the ball placement animation entirely so all balls are immed
 ```diff
 HealMachineAnim:
 ...
+.LoadBallsOntoMachine:
+	ld a, [wPartyCount]
+	ld b, a
++	push de
++	ld de, SFX_SECOND_PART_OF_ITEMFINDER
++	call PlaySFX
++	pop de
 .party_loop
 	call .PlaceHealingMachineTile
 -	push de
@@ -229,10 +236,6 @@ HealMachineAnim:
 -	call DelayFrames
 	dec b
 	jr nz, .party_loop
-+	push de
-+	ld de, SFX_SECOND_PART_OF_ITEMFINDER
-+	call PlaySFX
-+	pop de
 +	ld c, 30
 +	call DelayFrames
 	ret
