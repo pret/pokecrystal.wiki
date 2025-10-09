@@ -5,7 +5,6 @@ This page is for small hints about how to edit pokecrystal that don't need an en
 
 - [Fix RIVAL1's first Pokémon not having a held item](#fix-rival1s-first-pokémon-not-having-a-held-item)
 - [Change the odds of encountering a shiny Pokémon](#change-the-odds-of-encountering-a-shiny-pokémon)
-- [Change the speed of healing at a Pokémon Center](#change-the-speed-of-healing-at-a-pokémon-center)
 - [Stop the blue palette from animating its white hue](#stop-the-blue-palette-from-animating-its-white-hue)
 - [Animate tiles even when textboxes are open](#animate-tiles-even-when-textboxes-are-open)
 - [Make overworld sprites darker at night](#make-overworld-sprites-darker-at-night)
@@ -63,65 +62,6 @@ Since all four DVs are random from 0 to 15, some multiplication shows that 1 in 
 The routine that checks those specific values is `CheckShininess` in [engine/gfx/color.asm](../blob/master/engine/gfx/color.asm). If you want different odds, just change which DVs count as shiny. (The `Unused_CheckShininess` routine right below it would just make a Pokémon shiny if all its DVs are 10 or higher, which gives odds of about 1 in 50.)
 
 Also, the red Gyarados has hard-coded values for its DVs of 14/10/10/10; they're defined as `ATKDEFDV_SHINY` and `SPDSPCDV_SHINY` in [constants/battle_constants.asm](../blob/master/constants/battle_constants.asm).
-
-## Change the speed of healing at a Pokémon Center
-
-When healing at a Pokémon Center (or at Prof. Elm's healing machine), the following process occurs when the placement of Poké Balls is called:
-1. The amount of Pokémon in the player's party is first loaded into the a register and then into the b register (this is where a loop begins).
-2. A Poké Ball tile is placed.
-3. A sound effect plays between each placement.
-4. A delay is called.
-5. The b register decreases by 1.
-6. If the b register is not yet 0, then loop again. Otherwise return and the placement concludes.
-
-It takes roughly three seconds to place six Poké Balls on the machine. The delay can be decreased by modifying the value of the c register (which is what the `DelayFrame` label uses to determine the length of the delay).
-
-Edit [engine/events/heal_machine_anim.asm](../blob/master/engine/events/heal_machine_anim.asm):
-
-```diff
-.LoadBallsOntoMachine:
-	ld a, [wPartyCount]
-	ld b, a
-.party_loop
-	call .PlaceHealingMachineTile
-	push de
-	ld de, SFX_SECOND_PART_OF_ITEMFINDER
-	call PlaySFX
-	pop de
--	ld c, 30
-+	ld c, 15
-	call DelayFrames
-	dec b
-	jr nz, .party_loop
-	ret
-```
-In this example, the time placing the Poké Balls is reduced by half.
-
-It is also possible to make the placement of the Poké Balls instant by removing the delay entirely:
-
-```diff
-.LoadBallsOntoMachine:
-	ld a, [wPartyCount]
-	ld b, a
-+	push de
-+	ld de, SFX_SECOND_PART_OF_ITEMFINDER
-+	call PlaySFX
-+	pop de
-.party_loop
-	call .PlaceHealingMachineTile
--	push de
--	ld de, SFX_SECOND_PART_OF_ITEMFINDER
--	call PlaySFX
--	pop de
--	ld c, 30
--	call DelayFrames
-	dec b
-	jr nz, .party_loop
-	ret
-```
-Notice that not only has the delay been removed, but the location of the sound effect has been moved to before the `.party_loop` local jump. This is to make the code more efficient as it only needs to be executed once, not each time the `.party_loop` local jump is executed, which can be six times if the player has six Pokémon.
-
-Note: Along with the healing machine at the Pokémon Center and Prof. Elm's lab, this modification will also affect the speed that Poké Balls are placed in the hall of fame's Pokémon registration machine. So that needs to be taken into consideration.
 
 ## Stop the blue palette from animating its white hue
 
