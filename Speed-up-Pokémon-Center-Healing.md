@@ -19,7 +19,7 @@ Clearly, there are a lot of steps here which can be sped up or skipped entirely.
 
 1. [Shorten the Nurse's Text](#1-shorten-the-Nurses-Text)
 2. [Speed up Pokéball Animation](#2-speed-up-pokéball-animation)
-3. [Use an Instant Text Scrolling Speed](#3-use-an-instant-text-scrolling-speed)
+3. [Increase Text Speed](#3-increase-text-speed)
 
 
 ## 1) Shorten the Nurse's Text
@@ -186,7 +186,7 @@ We've basically just removed all the PokéCom center text references, and skippe
 
 ## 2) Speed up Pokéball Animation
 
-By default, the "ball placement" animation involves waiting as up to six balls are placed on the machine with a delay of 30 frames (half a second) between each one. There are a couple different ways to speed up this process, you may speed up the animation or simply skip it altogether.
+By default, the "ball placement" animation involves waiting as up to six balls are placed on the machine with a delay of 30 frames (half a second) between each one. There are a couple different ways to speed up this process; you may speed up the animation or simply skip it altogether.
 
 
 ### Option 1: Speed up the animation
@@ -210,7 +210,7 @@ HealMachineAnim:
 	ret
 ```
 
-You may replace `30` with any number you desire, it is simply the number of frames between each Poké Ball. Here it has been replaced with `5`.
+You may replace `30` with any number you desire; it is simply the number of frames between each Poké Ball. Here it has been replaced with `5`.
 
 ### Option 2: Skip the animation and immediately place all balls at once
 
@@ -243,7 +243,11 @@ HealMachineAnim:
 
 In this code, the call to `DelayFramces` has been moved outside the loop, so there is still a delay between ball placement and the healing animation. The delay is set to 30 frames, but can be replaced with any number, or those two lines can be removed entirely to give no delay. The code for playing the "ball placement" sound has also been moved outside the loop so it is only played once.
 
+Note: Along with the healing machine at the Pokémon Center and Prof. Elm's lab, these modifications will also affect the speed that Poké Balls are placed in the hall of fame's Pokémon registration machine. So that needs to be taken into consideration.
 
-## 3) Use an Instant Text Scrolling Speed
 
-Follow the tutorial [Add a new text scrolling speed](https://github.com/pret/pokecrystal/wiki/Add-a-new-text-scrolling-speed) and use the new "NONE" setting for Text Speed. This just speeds things up in general.
+## 3) Increase Text Speed
+
+This tutorial adds an "instant" text speed option so that text doesn't scroll but is just printed all at once: [Add a new text scrolling speed](https://github.com/pret/pokecrystal/wiki/Add-a-new-text-scrolling-speed)
+
+And this tutorial allows you to selectively apply autoscrolling to textboxes so that the player no longer needs to press A to advance them: [Battle Autoprompts](https://github.com/pret/pokecrystal/wiki/Battle-Autoprompts) (The tutorial itself uses it for battle text, but it can be used for other text too!)
