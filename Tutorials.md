@@ -117,6 +117,7 @@ Tutorials may use diff syntax to show edits:
 - [Display more information on the move screen](Display-more-information-on-the-move-screen)
 - [Improve the enemy trainer AI](Improve-the-enemy-trainer-AI)
 - [Trainers switch their Pokémon out in a consecutive order instead of AI determining it](Trainers-switch-their-Pokemon-out-in-a-consecutive-order-instead-of-AI-determining-it)
+- [Speed up Pokémon Center healing](Speed-up-Pok%C3%A9mon-Center-Healing)
 ## Removing features
 
 - [Remove Pokémon sprite animations](Remove-Pokémon-sprite-animations)
