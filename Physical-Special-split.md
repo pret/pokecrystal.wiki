@@ -86,7 +86,7 @@ Edit [data/moves/moves.asm](../blob/master/data/moves/moves.asm):
 
  Moves:
  ; entries correspond to move ids (see constants/move_constants.asm)
- 	table_width MOVE_LENGTH, Moves
+ 	table_width MOVE_LENGTH
 -	move POUND,        EFFECT_NORMAL_HIT,         40, NORMAL,   100, 35,   0
 -	...
 -	move BEAT_UP,      EFFECT_BEAT_UP,            10, DARK,     100, 10,   0
@@ -295,7 +295,7 @@ Just masking out the category again.
 
  	ld a, [wBattleMonType1]
  	cp GHOST
- 	jr z, .greatly_encourage
+ 	jr z, .greatly_discourage
 -	cp SPECIAL
 -	ret nc
 -	ld a, [wBattleMonType2]
@@ -442,7 +442,7 @@ Edit [engine/pokemon/mon_menu.asm](../blob/master/engine/pokemon/mon_menu.asm) (
  	...
 
  String_MoveType_Top:
--	db "┌─────┐@
+-	db "┌─────┐@"
 +	db "┌────────┐@"
  String_MoveType_Bottom:
 -	db "│TYPE/└@"
