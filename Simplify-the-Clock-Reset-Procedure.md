@@ -48,8 +48,8 @@ Edit [engine/menus/intro_menu.asm](../blob/master/engine/menus/intro_menu.asm):
 +	jr z, .reset_clock
 
 	ld a, [hl]
-	and D_DOWN + B_BUTTON + SELECT
-	cp  D_DOWN + B_BUTTON + SELECT
+	and PAD_DOWN + PAD_B + PAD_SELECT
+	cp  PAD_DOWN + PAD_B + PAD_SELECT
 	jr nz, .check_start
 
 	ld a, $34
@@ -59,15 +59,15 @@ Edit [engine/menus/intro_menu.asm](../blob/master/engine/menus/intro_menu.asm):
 -; Keep Select pressed, and hold Left + Up.
 -; Then let go of Select.
 -.check_clock_reset
--	bit SELECT_F, [hl]
+-	bit B_PAD_SELECT, [hl]
 -	jr nz, .check_start
 -
 -	xor a
 -	ldh [hClockResetTrigger], a
 -
 -	ld a, [hl]
--	and D_LEFT + D_UP
--	cp  D_LEFT + D_UP
+-	and PAD_LEFT + PAD_UP
+-	cp  PAD_LEFT + PAD_UP
 -	jr z, .reset_clock
 ```
 
@@ -108,28 +108,26 @@ _ResetClock:
 -	jr c, .wrongpassword
 	ld a, BANK(sRTCStatusFlags)
 	call OpenSRAM
-	ld a, $80
+	ld a, RTC_RESET
 	ld [sRTCStatusFlags], a
 	call CloseSRAM
 	ld hl, .PasswordAskResetText
 	call PrintText
 	ret
-
+-
 -.wrongpassword
 -	ld hl, .PasswordWrongText
 -	call PrintText
 -	ret
--
--
+
 .PasswordAskResetText:
 	text_far _PasswordAskResetText
 	text_end
-	
+-
 -.PasswordWrongText:
 -	text_far _PasswordWrongText
 -	text_end
--
--
+
 .PasswordAskResetClockText:
 	text_far _PasswordAskResetClockText
 	text_end
@@ -145,7 +143,7 @@ _ResetClock:
 	db 2 ; items
 	db "NO@"
 	db "YES@"
-
+-
 -ClockResetPassword:
 -	call .CalculatePassword
 -	push de
@@ -163,10 +161,10 @@ _ResetClock:
 -	call JoyTextDelay
 -	ldh a, [hJoyLast]
 -	ld b, a
--	and A_BUTTON
+-	and PAD_A
 -	jr nz, .confirm
 -	ld a, b
--	and D_PAD
+-	and PAD_CTRL_PAD
 -	jr z, .loop2
 -	call .dpadinput
 -	ld c, 3
@@ -218,16 +216,16 @@ _ResetClock:
 -
 -.dpadinput
 -	ld a, b
--	and D_LEFT
+-	and PAD_LEFT
 -	jr nz, .left
 -	ld a, b
--	and D_RIGHT
+-	and PAD_RIGHT
 -	jr nz, .right
 -	ld a, b
--	and D_UP
+-	and PAD_UP
 -	jr nz, .up
 -	ld a, b
--	and D_DOWN
+-	and PAD_DOWN
 -	jr nz, .down
 -	ret
 -
@@ -344,7 +342,6 @@ _ResetClock:
 -	dec c
 -	jr nz, .ComponentFromString
 -	ret
--
 
 ```
 
@@ -360,7 +357,7 @@ In this section we will accomplish the following:
 * Remove the message that appears when the game requests the password.
 * Remove the message that appears upon entering an incorrect password.
 
-Edit [data/text/common_3.asm](../blob/master/[data/text/common_3.asm):
+Edit [data/text/common_3.asm](../blob/master/data/text/common_3.asm):
 
 ```diff
 _SpaceSpaceColonText:: ; unreferenced
@@ -374,20 +371,19 @@ _PasswordAskResetText::
 +	line "reset settings."
 -	cont "reset settings."
 	prompt
-
+-
 -_PasswordWrongText::
 -	text "Wrong password!"
 -	prompt
--
+
 _PasswordAskResetClockText::
 	text "Reset the clock?"
 	done
-
+-
 -_PasswordAskEnterText::
 -	text "Please enter the"
 -	line "password."
 -	done
--
 ```
 
 That's it. Now the clock reset procedure is as follows:
@@ -420,10 +416,10 @@ Edit [engine/menus/intro_menu.asm](../blob/master/engine/menus/intro_menu.asm):
 	jr z, .reset_clock
 
 	ld a, [hl]
--	and D_DOWN + B_BUTTON + SELECT
-+	and D_DOWN + B_BUTTON
--	cp  D_DOWN + B_BUTTON + SELECT
-+	cp  D_DOWN + B_BUTTON
+-	and PAD_DOWN + PAD_B + PAD_SELECT
++	and PAD_DOWN + PAD_B
+-	cp  PAD_DOWN + PAD_B + PAD_SELECT
++	cp  PAD_DOWN + PAD_B
 	jr nz, .check_start
 
 	ld a, $34
