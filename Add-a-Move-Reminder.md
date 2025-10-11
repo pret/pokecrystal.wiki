@@ -1818,7 +1818,7 @@ Edit [data/moves/effects_pointers.asm](../blob/master/data/moves/effects_pointer
 ```diff
 MoveEffectsPointers:
 ; entries correspond to EFFECT_* constants
-	table_width 2, MoveEffectsPointers
+	table_width 2
 	dw NormalHit
 	dw DoSleep
 	dw PoisonHit
