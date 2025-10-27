@@ -173,6 +173,7 @@ Tutorials may use diff syntax to show edits:
 - [Move Reminder (Variant 2)](Add-a-Move-Reminder)
 - [Allow fishing while surfing](Allow-fishing-while-surfing)
 - [Update defrost chances and sleep turns](Update-thaw-chances-and-sleep-turns-to-generation-7)
+- [Adding a Pocket Move Reminder and Pocket Move Deleter](How-to-add-a-Pocket-Move-Reminder-and-Pocket-Move-Deleter)
 
 
 ## Custom features
