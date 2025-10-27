@@ -42,7 +42,7 @@ Much like any other item, add the item `PCKT_REMIND` with the appropriate name a
 Also make sure that whenever you add an item, that you remove it from `catch_rate_items.asm`. 
 
 ## Step 3: Add the Pocket Reminder Effect.
-Next, in the same file, add:
+Next, in [engine/events/overworld.asm](https://github.com/pret/pokecrystal/blob/master/engine/events/overworld.asm), add:
 ```diff
 +PocketReminderFunction:
 +	call .LoadPocketReminder
@@ -199,7 +199,9 @@ Script_LoadPocketReminder_Register:
 	closetext
 	reloadmappart
 	end
-+
+```
+Next, in [engine/events/overworld.asm](https://github.com/pret/pokecrystal/blob/master/engine/events/overworld.asm), add:
+```diff
 +PocketDeleterFunction:
 +	call .LoadPocketDeleter
 +	and $7f
