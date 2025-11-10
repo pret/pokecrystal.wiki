@@ -67,6 +67,7 @@ Tutorials may use diff syntax to show edits:
 - [NPC that gives you a Pokémon](Adding-an-NPC-that-gives-you-a-Pokémon)
 - [Move Relearner/Reminder (Variant 1)](Add-a-Move-Relearner)
 - [About page to the Main Menu](Add-an-About-Page-to-the-Intro-Menu)
+- [Enemy trainer AI layer](Add-a-new-AI-layer)
 
 
 ## How to edit the…
