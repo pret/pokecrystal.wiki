@@ -1005,6 +1005,8 @@ That's as far as this tutorial is going to carry you. Take some time to go throu
 
 See also:
 
+[Add a new AI layer](Add-a-new-AI-layer)
+
 [Add a new move effect](Add-a-new-move-effect)
 
 [Remove the 25% failure chance for AI status moves](Remove-the-25%25-failure-chance-for-AI-status-moves)
