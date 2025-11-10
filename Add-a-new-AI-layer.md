@@ -214,14 +214,14 @@ AI_Types:
 +	ret z
 +
 +	inc de
-+	call AIGetMoveAttributes
++	call AIGetEnemyMove
 +
 +	push hl
 +	push bc
 +	push de
 +	ld a, 1
 +	ldh [hBattleTurn], a
-+	call _BattleCheckTypeMatchup
++	callfar BattleCheckTypeMatchup
 +	pop de
 +	pop bc
 +	pop hl
@@ -232,7 +232,7 @@ AI_Types:
 +	jr .checkmove
 +
 +.immune
-+	call AIDismissMove
++	call AIDiscourageMove
 +	jr .checkmove
 
 ...
