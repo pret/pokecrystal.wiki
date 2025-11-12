@@ -98,7 +98,7 @@ wOTClassName:: ds TRAINER_CLASS_NAME_LENGTH
 ...
 ```
 
-...you'll see that 3 bytes are actually reserved for it (`ds 3`). So you could actually have up to 24 layers if you really need them, but that's unlikely.
+...you'll see that 3 bytes are actually reserved for it (`ds 3`). However, the third is used for flags pertaining to the computer using items or switching out Pokémon, so it's not necessarily free to use for more layers. The item and switch flags do only use 6 out of 8 bits, one of which is garbage data, so if you're clever you might be able to squeeze out 3 more layers, but that'll be on you to figure out.
 
 ## 3. Write the code for the new layer
 
@@ -238,7 +238,7 @@ AI_Types:
 ...
 ```
 
-You may notice that this particular approach has caused us to repeat a lot of code. The pointer table limits us to 16 or 24 layers, but the true limiting factor is that `engine/battle/ai/scoring.asm` needs to fit within a single bank. There are many ways to optimize its contents, and/or it can be split across multiple banks, but such factors are outside the scope of this tutorial, as it is possible to fit in some new code without overflowing.
+You may notice that this particular approach has caused us to repeat a lot of code. The pointer table limits us to 16 layers, but the true limiting factor is that `engine/battle/ai/scoring.asm` needs to fit within a single bank. There are many ways to optimize its contents, and/or it can be split across multiple banks, but such factors are outside the scope of this tutorial, as it is possible to fit in some new code without overflowing.
 
 ## 4. Apply the new layer to trainer classes
 
