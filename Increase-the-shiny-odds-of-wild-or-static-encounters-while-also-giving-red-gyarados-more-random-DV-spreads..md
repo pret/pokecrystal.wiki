@@ -1,13 +1,13 @@
 Ever wanted to change the shiny odds in your project without changing how the game determines that a Pokemon is shiny? well read more below to learn how to do it for yourself.
 
-# 1. open core.asm
+# 1. Open core.asm
 located in /engine/battle/core.asm
 
-once opened you want to look for the function .notroaming: (around line 6109)
+Once opened you want to look for the function .NotRoaming: (around line 6109)
 
 <img width="551" height="493" alt="Screenshot 2025-11-14 052608" src="https://github.com/user-attachments/assets/b9bc5270-da8d-413b-aaff-c1f130cbadf8" />
 
-# 2. Replace .notroaming with our new code
+# 2. Replace .NotRoaming with our new code
 
 <img width="871" height="1177" alt="Screenshot 2025-11-14 052909" src="https://github.com/user-attachments/assets/661342c0-5286-414a-976c-7efdfea529b2" />
 
@@ -152,7 +152,7 @@ And that's it. This also ensures that the red gyarados or other forced shiny enc
 
 Changing the shiny odds is fairly simple.
 
-you want to find the .TryShinyRolls: function from our code and look for where it says cp 255, all you have to do is lower this value from 0-255 and your odds of getting a shiny encounter will increase.
+You want to find the .TryShinyRolls: function from our code and look for where it says cp 255, all you have to do is lower this value from 0-255 and your odds of getting a shiny encounter will increase.
 
 
 <img width="776" height="394" alt="Screenshot 2025-11-14 054837" src="https://github.com/user-attachments/assets/8f4cc5fe-d1dc-4b28-af8d-65d9259050fc" />
