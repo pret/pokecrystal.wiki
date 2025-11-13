@@ -119,6 +119,7 @@ Tutorials may use diff syntax to show edits:
 - [Improve the enemy trainer AI](Improve-the-enemy-trainer-AI)
 - [Trainers switch their Pokémon out in a consecutive order instead of AI determining it](Trainers-switch-their-Pokemon-out-in-a-consecutive-order-instead-of-AI-determining-it)
 - [Speed up Pokémon Center healing](Speed-up-Pok%C3%A9mon-Center-Healing)
+- [Increase the shiny odds of wild or static encounters while also giving red gyarados more random DV spreads.](Increase-the-shiny-odds-of-wild-or-static-encounters-while-also-giving-red-gyarados-more-random-DV-spreads.)
 ## Removing features
 
 - [Remove Pokémon sprite animations](Remove-Pokémon-sprite-animations)
