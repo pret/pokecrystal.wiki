@@ -215,6 +215,9 @@ AI_Types:
 +
 +	inc de
 +	call AIGetEnemyMove
++	ld a, [wEnemyMoveStruct + MOVE_POWER]
++	and a
++	jr z, .checkmove
 +
 +	push hl
 +	push bc
@@ -237,6 +240,8 @@ AI_Types:
 
 ...
 ```
+
+I've added a check so that this new layer only dismisses damaging moves, because there are a lot of cases where a non-damaging move ignores type immunities. `AI_Types` does do a check for non-damaging moves, but not until after checking for immunities. This is probably because `AI_Types` is meant to create a less intelligent trainer, but since we're going to use `AI_Immunities` together with `AI_Aggressive` as well as `AI_Types`, we'll err on the smarter side. Some other layers contain handling for non-damaging type immunities, so it should work out.
 
 You may notice that this particular approach has caused us to repeat a lot of code. The pointer table limits us to 16 layers, but the true limiting factor is that `engine/battle/ai/scoring.asm` needs to fit within a single bank. There are many ways to optimize its contents, and/or it can be split across multiple banks, but such factors are outside the scope of this tutorial, as it is possible to fit in some new code without overflowing.
 
