@@ -667,6 +667,8 @@ TrainerClassAttributes:
 	assert_table_length NUM_TRAINER_CLASSES
 ```
 
+It would also be possible to give `AI_IMMUNITIES` to a class that has neither `AI_TYPES` nor `AI_AGGRESSIVE`, creating a behavior type that's aware of immunities but otherwise ignorant of type matchups. That's the fun of layers: they can be mixed and matched for new results.
+
 Since these constants are setting bit flags, the order they're listed in here doesn't actually matter; we're just maintaining the same order for the sake of organization. And also since they're setting bit flags, we're not adding any data space when we give trainer classes more layers than they had before, so we don't have to worry about this file overflowing a bank.
 
-That's the gist of adding a new layer, but obviously you can do just about anything *with* that layer. Maybe check out other open-source hacks for ideas!
+That's the gist of adding a new layer, but obviously you can do just about anything *with* that layer. You may have seen here that "boss" trainers all tend to have the same set of layers, which when combined will more or less result in the smartest behavior. But it would also be possible to create a layer that only gets used by one trainer class, which would be a way to make that class stand out, and thus differentiate special trainers not only from the masses but also from each other. In this way, you could craft a very specific strategy based on one trainer's party, and use a unique layer to make sure that they pull off that strategy properly. For more ideas, you can always check out any open-source hacks that you come across!
