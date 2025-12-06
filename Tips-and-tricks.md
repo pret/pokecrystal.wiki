@@ -3,6 +3,7 @@ This page is for small hints about how to edit pokecrystal that don't need an en
 
 ## Contents
 
+- [Make HM moves forgettable](#make-hm-moves-forgettable)
 - [Fix RIVAL1's first Pokémon not having a held item](#fix-rival1s-first-pokémon-not-having-a-held-item)
 - [Change the odds of encountering a shiny Pokémon](#change-the-odds-of-encountering-a-shiny-pokémon)
 - [Stop the blue palette from animating its white hue](#stop-the-blue-palette-from-animating-its-white-hue)
@@ -19,6 +20,69 @@ This page is for small hints about how to edit pokecrystal that don't need an en
 - [Read HP heal amounts from item attributes](#read-hp-heal-amounts-from-item-attributes)
 - [Use more space in the home bank](#use-more-space-in-the-home-bank)
 
+
+## Make HM moves forgettable
+
+In [engine/pokemon/learn.asm](../blob/master/engine/pokemon/learn.asm):
+
+```diff
+ForgetMove:
+	...
+	ld a, [hl]
+-	push af
+-	push bc
+-	call IsHMMove
+-	pop bc
+-	pop de
+-	ld a, d
+-	jr c, .hmmove
+	pop hl
+	add hl, bc
+	and a
+	ret
+
+-.hmmove
+-	ld hl, MoveCantForgetHMText
+-	call PrintText
+-	pop hl
+-	jr .loop
+
+.cancel
+	scf
+	ret
+```
+
+And in [home/hm_moves.asm](../blob/master/home/hm_moves.asm):
+
+```diff
+-; HM moves can't be forgotten
+-
+IsHM::
+	cp HM01
+	jr c, .NotHM
+	scf
+	ret
+.NotHM:
+	and a
+	ret
+-
+-IsHMMove::
+-	ld hl, .HMMoves
+-	ld de, 1
+-	jp IsInArray
+-
+-.HMMoves:
+-	db CUT
+-	db FLY
+-	db SURF
+-	db STRENGTH
+-	db FLASH
+-	db WATERFALL
+-	db WHIRLPOOL
+-	db -1 ; end
+```
+
+Now HM moves can be forgotten like any other moves. Note that this makes the Move Deleter fairly pointless, and may lead to field effect softlocks.
 
 ## Fix RIVAL1's first Pokémon not having a held item
 
