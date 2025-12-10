@@ -16,6 +16,7 @@ This page is for small hints about how to edit pokecrystal that don't need an en
 - [Prevent NPCs' heads from flipping when they walk down](#prevent-NPCs-heads-from-flipping-when-they-walk-down)
 - [Use original Cycling Road behavior](#use-original-cycling-road-behavior)
 - [Use HG/SS behavior for fainting without saving on the S.S. Aqua](#use-hgss-behavior-for-fainting-without-saving-on-the-s.s.-aqua)
+- [Play encounter music for phone contact rematches](#play-encounter-music-for-phone-contact-rematches)
 - [Make Hidden Power always have 60 base power](#make-hidden-power-always-have-60-base-power)
 - [Read HP heal amounts from item attributes](#read-hp-heal-amounts-from-item-attributes)
 - [Use more space in the home bank](#use-more-space-in-the-home-bank)
@@ -84,6 +85,7 @@ IsHM::
 
 Now HM moves can be forgotten like any other moves. Note that this makes the Move Deleter fairly pointless, and may lead to field effect softlocks.
 
+
 ## Fix RIVAL1's first Pokémon not having a held item
 
 `RIVAL1` in this generation is hardcoded so that his first Pokémon never utilizes the held item it gets. This can easily confound new hackers, but is simple to fix.
@@ -113,6 +115,7 @@ InitEnemyTrainer:
 ```
 
 This block checks if the opposing trainer is `RIVAL1`, and if so, changes the value of their first Pokémon's held item to 0, meaning no item. Why exactly Game Freak did this when `RIVAL1`'s parties don't actually have any held items is unclear, but we can just delete the code to let him use held items like any other trainer.
+
 
 ## Change the odds of encountering a shiny Pokémon
 
@@ -310,6 +313,7 @@ To disable this flipping for all overworld sprites, edit [data/sprites/facings.a
 
 Note that the player sprite in the naming screen and the Town Map are unaffected by this. Also, this prevents the bicycling player sprite from moving side to side.
 
+
 ## Use original Cycling Road behavior
 The Cycling Road works a little differently in Generation II when compared to RB/FRLG. It's no longer possible to stop riding downhill by holding down the A or B button (or only the latter in FRLG).
 
@@ -341,6 +345,37 @@ To restore the "brake" behavior, edit [engine/overworld/player_movement.asm](../
 You may have noticed how when you get on the S.S. Aqua or go to either port without saving, then white out, that you're taken to either your cabin or the Vermilion/Olivine Pokémon Center instead of the Pokémon Center you last used.
 
 To go to the last Pokémon Center, like HG/SS does, remove the `blackoutmod` script commands from [maps/OlivinePort.asm](../blob/master/maps/OlivinePort.asm), [maps/VermilionPort.asm](../blob/master/maps/VermilionPort.asm), and [maps/FastShip1F.asm](../blob/master/maps/FastShip1F.asm).
+
+
+## Play encounter music for phone contact rematches
+
+This refers to the music that plays when a trainer sees you before initiating a battle, which differs depending on trainer class. Phone contacts don't play these encounter themes when you talk to them to initiate a rematch, but it turns out to be very easy to make this happen.
+
+In [engine/events/std_scripts.asm](../blob/master/engine/events/std_scripts.asm):
+
+```diff
+...
+
+RematchMScript:
++	loadtemptrainer
++	encountermusic
+	readvar VAR_CALLERID
+	ifequal PHONE_SCHOOLBOY_JACK, .Jack
+	ifequal PHONE_SAILOR_HUEY, .Huey
+	...
+
+...
+
+RematchFScript:
++	loadtemptrainer
++	encountermusic
+	readvar VAR_CALLERID
+	ifequal PHONE_COOLTRAINERF_BETH, .Beth
+	ifequal PHONE_COOLTRAINERF_REENA, .Reena
+	...
+
+...
+```
 
 
 ## Make Hidden Power always have 60 base power
