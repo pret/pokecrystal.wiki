@@ -10,9 +10,9 @@ WikiTI's advice fully applies here:
 >
 > Be warned that some tricks are not exactly equivalent to the normal way and may have exceptions on their use; comments warn about them. Some tricks apply to other cases, but again you have to be careful.
 >
-> There are some tricks that are nothing more than the correct use of the available instructions on the Z80. Keeping an [instruction set summary](https://rednex.github.io/rgbds/gbz80.7.html) helps to visualize what you can do during coding.
+> There are some tricks that are nothing more than the correct use of the available instructions on the Z80. Keeping an [instruction set summary](https://rgbds.gbdev.io/docs/gbz80.7) helps to visualize what you can do during coding.
 
-(There's also a "cheat sheet" [table of instructions](https://gbdev.io/gb-opcodes//optables/classic) summarizing their bytes, cycles, and affected flags, if you don't need a long listing of what each one does.)
+(There's also a "cheat sheet" [table of instructions](https://gbdev.io/gb-opcodes/optables/classic) summarizing their bytes, cycles, and affected flags, if you don't need a long listing of what each one does.)
 
 
 ## Contents

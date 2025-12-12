@@ -420,7 +420,7 @@ With all the stuff we changed/deleted, some WRAM labels became unused and can sa
  wEnemyFutureSightDamage:: dw
 ```
 
-By allocating empty space in memory we know there are empty unused bytes we can replace in the future for new WRAM labels. Also we avoid accidentally shifting memory addresses, probably rendering our save file useless. (If you don't know how `ds`, `db` or `dw` work, please refer to [the RGBDS's assembly syntax documentation](https://rgbds.gbdev.io/docs/v0.6.1/rgbasm.5#DEFINING_DATA)).
+By allocating empty space in memory we know there are empty unused bytes we can replace in the future for new WRAM labels. Also we avoid accidentally shifting memory addresses, probably rendering our save file useless. (If you don't know how `ds`, `db` or `dw` work, please refer to [the RGBDS's assembly syntax documentation](https://rgbds.gbdev.io/docs/rgbasm.5#DEFINING_DATA)).
 
 And that's it! It's been a long tutorial, but we're finally done reworking the experience system along with the Exp. Share item to work like in generation 6. Remember to balance your romhack appropriately!
 
