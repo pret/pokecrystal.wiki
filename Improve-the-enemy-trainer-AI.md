@@ -82,7 +82,7 @@ This means that if you reorder your trainer constants or give Falkner weird AI, 
 
 In some cases, people prefer to leave bugs and glitches in place, to be more authentic to the original game. But if you're looking at this tutorial, you'd probably want to fix them.
 
-At the time of writing, pokecrystal's [docs/bugs_and_glitches](../blob/master/docs/bugs_and_glitches.md#smart-ai-encourages-mean-look-if-its-own-pok%C3%A9mon-is-badly-poisoned) file lists at least nine bugs related to the AI, conveniently all one right after another in that long list. Might as well start by doing those fixes.
+At the time of writing, pokecrystal's [docs/bugs_and_glitches](../blob/master/docs/bugs_and_glitches.md#smart-ai-encourages-mean-look-if-its-own-pok%C3%A9mon-is-badly-poisoned) file lists at least ten bugs related to the AI, conveniently all one right after another in that long list. Might as well start by doing those fixes.
 
 ## 3. Fix nonsensical move lists
 
@@ -1006,7 +1006,7 @@ See also:
 
 [Add a new AI layer](Add-a-new-AI-layer)
 
-[Add a new move effect](Add-a-new-move-effect)
+[Add a new move effect](Add-a-new-move-effect) (includes adding a new Smart AI routine)
 
 [Remove the 25% failure chance for AI status moves](Remove-the-25%25-failure-chance-for-AI-status-moves)
 
