@@ -775,7 +775,7 @@ AI_Smart_EffectHandlers:
 	db -1 ; end
 ```
 
-Each sub-layer, or subroutine, or whatever you want to call it, is designed to tell the AI how to intelligently use a specific move effect. A move effect may apply to multiple moves, like we've seen with Rampage and Multi-Hit, or just a single move. This table tells the AI which routine goes with which move effect. Let's look at one routine as an example.
+Each sub-layer, or subroutine, or whatever you want to call it, is designed to tell the AI how to intelligently use a specific move effect. A move effect may apply to multiple moves, like we've seen with Rampage and Multi-Hit, or just a single move. This table tells the AI which routine goes with which move effect. (Note that not all effects appear here; some effects are simple enough, or random enough, that they don't need individual consideration.) Let's look at one routine as an example.
 
 ```
 AI_Smart_Sleep:
