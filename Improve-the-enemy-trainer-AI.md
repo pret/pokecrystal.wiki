@@ -510,7 +510,7 @@ AI_Redundant:
 ...
 ```
 
-Unless I missed one, all the other effects in `AI_Redundant` will work through a Substitute. You can put any conditions you want in there, but it's meant to only cover cases that render the move in question completely useless.
+Unless I missed one, all the other effects in `AI_Redundant` will work through a Substitute. `AI_Redundant` is run as part of the `AI_BASIC` layer, so almost every trainer class uses it, and it's meant to help them avoid the kinds of particularly stupid plays that could be made by Gen I's AI, like using Dream Eater when the player isn't asleep. You could technically put anything you want in there, but the idea is to reserve it for cases that render the move in question 100% useless, or "redundant."
 
 ## 7. Only sometimes favor reckless moves
 
@@ -761,7 +761,7 @@ It's important to understand that, because the AI's Pokémon will always be on t
 
 ## 10. Delve into Smart AI routines
 
-The `AI_SMART` layer is the most complex one because it's composed of a bunch of sub-layers. First, you'll notice this:
+The `AI_SMART` layer is the most complex one because it's composed of a bunch of sub-layers. First, you'll notice this table:
 
 ```
 AI_Smart_EffectHandlers:
