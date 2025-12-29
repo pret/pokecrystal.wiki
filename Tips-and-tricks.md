@@ -4,6 +4,7 @@ This page is for small hints about how to edit pokecrystal that don't need an en
 ## Contents
 
 - [Make HM moves forgettable](#make-hm-moves-forgettable)
+- [Make TMs tossable](#make-tms-tossable)
 - [Fix RIVAL1's first Pokémon not having a held item](#fix-rival1s-first-pokémon-not-having-a-held-item)
 - [Change the odds of encountering a shiny Pokémon](#change-the-odds-of-encountering-a-shiny-pokémon)
 - [Stop the blue palette from animating its white hue](#stop-the-blue-palette-from-animating-its-white-hue)
@@ -84,6 +85,39 @@ IsHM::
 ```
 
 Now HM moves can be forgotten like any other moves. Note that this makes the Move Deleter fairly pointless, and may lead to field effect softlocks.
+
+
+## Make TMs tossable
+
+Even though HMs have the `CANT_TOSS` flag set in their item attributes, Game Freak left out the "toss" option from the entire TM/HM pocket. This can be fixed by editing `Pack` in [engine/items/pack.asm](../blob/master/engine/items/pack.asm):
+
+```diff
+...
+
+.MenuHeader2:
+	db MENU_BACKUP_TILES ; flags
+-	menu_coords 13, 5, SCREEN_WIDTH - 1, TEXTBOX_Y - 1
++	menu_coords 13, 3, SCREEN_WIDTH - 1, TEXTBOX_Y - 1
+	dw .MenuData_2
+	db 1 ; default option
+
+.MenuData_2:
+	db STATICMENU_CURSOR | STATICMENU_NO_TOP_SPACING ; flags
+-	db 3 ; items
++	db 4 ; items
+	db "USE@"
+	db "GIVE@"
++	db "TOSS@"
+	db "QUIT@"
+
+.Jumptable2:
+	dw .UseItem
+	dw GiveItem
++	dw TossMenu
+	dw QuitItemSubmenu
+
+...
+```
 
 
 ## Fix RIVAL1's first Pokémon not having a held item
