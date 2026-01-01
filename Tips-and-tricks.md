@@ -308,7 +308,7 @@ Sprites such as NPCs, itemballs, Berry trees, etc are shifted 4 pixels higher th
  	ld hl, OBJECT_SPRITE_X_OFFSET
  	add hl, bc
  	add [hl]
- 	add 8
+ 	add OAM_X_OFS
  	ld e, a
  	ld a, [wPlayerBGMapOffsetX]
  	add e
@@ -319,8 +319,8 @@ Sprites such as NPCs, itemballs, Berry trees, etc are shifted 4 pixels higher th
  	ld hl, OBJECT_SPRITE_Y_OFFSET
  	add hl, bc
  	add [hl]
--	add 12
-+	add 16
+-	add OAM_Y_OFS - 4
++	add OAM_Y_OFS
  	ld e, a
  	ld a, [wPlayerBGMapOffsetY]
  	add e
