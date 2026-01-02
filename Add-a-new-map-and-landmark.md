@@ -21,6 +21,7 @@ This tutorial is for how to add a new map and a new landmark. As an example, we'
     - [Understanding the different warp types](#understanding-the-different-warp-types)
     - [Some maps have "missing" .blk files](#some-maps-have-missing-blk-files)
     - [Cave entrance/exit warp doesn't work](#cave-entranceexit-warp-doesnt-work)
+    - [Cut/Whirlpool doesn't work](#cutwhirlpool-doesnt-work)
 
 
 ## 1. Plan the map's role in the game
@@ -582,7 +583,6 @@ CeladonCafe_Blocks:
 	INCBIN "maps/CeladonCafe.blk"
 ```
 
-
 This skips the map creation part of things, though obviously this will only copy the actual look of the map, and not the data that comes with it (dimensions, tileset, music, etc.) To edit the script of a map with a shared .blk, simply open the "base" map file (a common list of which is found below) in PolishedMap, and from there Select `Data` and `Load Event Script`, also accessed through the `Ctrl+A` shortcut.
 
 * ``House1.blk``: The standard NPC house that's used across the entire game.
@@ -598,3 +598,46 @@ This skips the map creation part of things, though obviously this will only copy
 The glowing yellow cave mouth *looks* like what warps you in and out, but it's not. The actual `warp_event` is placed right above it, on block $24 of the `cave` or `dark_cave` tilesets. This block looks just like block $02, the regular floor block, but it has the `WARP_CARPET_DOWN` collision in the bottom-right corner above where the cave mouth would be.
 
 ![Screenshot](screenshots/cave-warp.png)
+
+
+## Cut/Whirlpool doesn't work
+
+Strength boulders and Rock Smash rocks are map objects, Flash darkness is a map palette, and Fly depends on the map environment. Surf and Waterfall look for map tile collision types. So do Cut and Whirlpool, but you'll find that they won't work just by giving a tile the right collision. That's because these field effects work by temporarily replacing one map block with another, and which blocks should be swapped need to be defined for each tileset. This is done in [data/collision/field_move_blocks.asm](../blob/master/data/collision/field_move_blocks.asm):
+
+```
+; these blocks all use COLL_CUT_TREE in one quadrant
+CutTreeBlockPointers:
+; tileset, block list pointer
+	dbw TILESET_JOHTO,        .johto
+	dbw TILESET_JOHTO_MODERN, .johto_modern
+	dbw TILESET_KANTO,        .kanto
+	dbw TILESET_PARK,         .park
+	dbw TILESET_FOREST,       .forest
+	db -1 ; end
+
+.johto:
+; facing block, replacement block, animation
+	db $03, $02, 1 ; grass
+	db $5b, $3c, 0 ; tree
+	db $5f, $3d, 0 ; tree
+	db $63, $3f, 0 ; tree
+	db $67, $3e, 0 ; tree
+	db -1 ; end
+
+...
+
+
+; these blocks all use COLL_WHIRLPOOL in one quadrant
+WhirlpoolBlockPointers:
+	dbw TILESET_JOHTO, .johto
+	db -1 ; end
+
+.johto:
+; facing block, replacement block, animation
+	db $07, $36, 0
+	db -1 ; end
+```
+
+The comments explain the data structure: first create a `dbw` pointer table entry for the new tileset and the label for it to jump to; then under that label, create `db` sets defining the block ID (in hexadecimal) of the block that should be replaced, the block that should replace it, and the animation to use while swapping them (and end the label with a `db -1 ; end` terminator). Whirlpools always use 0 for the animation; Cut can be used to mow down tall grass as well as to remove trees, so use 0 for the tree-slicing animation and 1 for the grass-mowing animation. Also note that the graphics for the tree-cutting animation are only loaded on maps with outdoor environments, so don't put a Cut tree on an indoor map.
+
+Use Polished Map to find the hex IDs of the blocks that have Cut trees or Whirlpools, and suitable blocks to change them into after using the HM move. If you look at the existing tilesets, you'll see how there's always a green-floor block to replace the tall grass block, and any block that contains a Cut tree or Whirlpool will have an identical block, only without that tree or whirlpool, for it to change into. You can't have more than one tree or whirlpool within the same block, since the entire block gets replaced when using the field move once.
