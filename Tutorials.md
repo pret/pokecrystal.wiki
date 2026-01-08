@@ -65,7 +65,6 @@ Tutorials may use diff syntax to show edits:
 - [Phone contact](Add-a-new-phone-contact)
 - [NPC that gives you an item](Adding-an-NPC-that-gives-you-an-item)
 - [NPC that gives you a Pokémon](Adding-an-NPC-that-gives-you-a-Pokémon)
-- [Move Relearner/Reminder (Variant 1)](Add-a-Move-Relearner)
 - [About page to the Main Menu](Add-an-About-Page-to-the-Intro-Menu)
 - [Enemy trainer AI layer](Add-a-new-AI-layer)
 
@@ -172,6 +171,7 @@ Tutorials may use diff syntax to show edits:
 - [Splash a Pokédex Entry from an Overworld Event (Generation I)](Splash-a-Pokédex-Entry-from-an-Overworld-Event-(Generation-I))
 - [Reviving Pokémon from Fossils (Gen I)](Reviving-Pokémon-from-Fossils-(Gen-I))
 - [Inverse Battles](Inverse-Battles)
+- [Move Relearner/Reminder (Variant 1)](Add-a-Move-Relearner)
 - [Move Reminder (Variant 2)](Add-a-Move-Reminder)
 - [Allow fishing while surfing](Allow-fishing-while-surfing)
 - [Update defrost chances and sleep turns](Update-thaw-chances-and-sleep-turns-to-generation-7)
