@@ -197,6 +197,10 @@ Tutorials may use diff syntax to show edits:
 - [Fight a copy of your own party in the Trainer House](Fight-a-copy-of-your-own-party-in-the-Trainer-House)
 - [Badge-dependent Level Caps](Badge-Level-Caps)
 - [Scale Gym Leader Teams Based on Number of Badges](Scale-Gym-Leader-Teams-Based-on-Number-of-Badges)
+- [Essential Debug Tools](https://github.com/pret/pokecrystal/wiki/Essential-Debug-Tools)
+- [Choosing RUN in a trainer battle makes you win on DEBUG mode](https://github.com/pret/pokecrystal/wiki/Choosing-RUN-in-a-trainer-battle-makes-you-win-on-DEBUG-mode)
+- [Wild Pokémon Catch Cheat in DEBUG mode](https://github.com/pret/pokecrystal/wiki/Wild-Pok%C3%A9mon-Catch-Cheat-in-DEBUG-mode)
+- [Make Debug Room accessible without button combination](https://github.com/pret/pokecrystal/wiki/Make-Debug-Room-accessible-without-button-combination)
 
 Some features might have a [Feature branch](Branches#feature-branches) instead.
 
