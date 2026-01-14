@@ -7,6 +7,7 @@ Gen 2 introduced the weather moves Sunny Day, Rain Dance, and Sandstorm; but Gen
 
 1. [Define new constants and data tables](#1-define-new-constants-and-data-tables)
 2. [Start weather based on the data tables](#2-start-weather-based-on-the-data-tables)
+3. [Optional: Animate weather between turns](#3-optional-animate-weather-between-turns)
 
 
 ## 1. Define new constants and data tables
@@ -152,3 +153,49 @@ Now we have automatic sun in Ho-Oh's domain, the roof of Tin Tower; rain around 
 By implementing this feature with abstract data tables, instead of hard-coding everything, it's easy to update. You can add automatic rain in `WHIRL_ISLAND_LUGIA_CHAMBER` just by adding one line to `AutomaticWeatherMaps`, without having to rewrite any assembly code.
 
 The techniques used here can be applied to many different features. If you want to take similar but different actions depending on certain game state, then make tables that associate the state values with the corresponding action parameters; then implement the action in an abstract way so that it can get its parameters from the table.
+
+## 3. Optional: Animate weather between turns
+There's automatic weather now, but sandstorm is the only one that animates between turns. We can implement this for rain and sun too, it's just a simple edit of [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
+
+```diff
+HandleWeather:
+	ld a, [wBattleWeather]
+	cp WEATHER_NONE
+	ret z
+
++	cp WEATHER_RAIN
++	jp z, .rain_anim
++
++	cp WEATHER_SUN
++	jp z, .sun_anim
+
+	...
+
+.ended
+	ld hl, .WeatherEndedMessages
+	call .PrintWeatherMessage
+	xor a
+	ld [wBattleWeather], a
+	ret
+
++.rain_anim
++	call SwitchTurnCore
++	xor a
++	ld [wBattleAfterAnim], a
++	ld de, RAIN_DANCE
++	call Call_PlayBattleAnim
++	call SwitchTurnCore
++	ld hl, .WeatherMessages
++	jr .PrintWeatherMessage
++.sun_anim
++	call SwitchTurnCore
++	xor a
++	ld [wBattleAfterAnim], a
++	ld de, SUNNY_DAY
++	call Call_PlayBattleAnim
++	call SwitchTurnCore
++	ld hl, .WeatherMessages
+.PrintWeatherMessage:
+	...
+```
+With that, weather now animates between turns, like it does in later generations.
