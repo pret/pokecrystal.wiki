@@ -115,25 +115,28 @@ Again edit [engine/games/memory_game.asm](../blob/master/engine/games/memory_gam
 ```diff
 ...
 .CheckTriesRemaining:
-	ld a, [wMemoryGameNumberTriesRemaining]
+-	ld a, [wMemoryGameNumberTriesRemaining]
 -	hlcoord 17, 0
-+	hlcoord 19, 0
-	add '0'
-	ld [hl], a
+-	add '0'
+-	ld [hl], a
+	ld hl, wMemoryGameNumberTriesRemaining
+	ld a, [hl]
+	and a
+	jr nz, .next_try
 ...
-
+.next_try
++	push hl
++	ld hl, CardFlipChooseACardText
++	call PrintText
++	call MemoryGame_PrintTries
++	pop hl
+	dec [hl]
+...
 MemoryGame_CheckMatch:
 ...
 .find_empty_slot
 	ld a, [hli]
-	and a
-	jr nz, .find_empty_slot
-	dec hl
-	ld a, [wMemoryGameCard1]
-	ld [hl], a
-	ld [wMemoryGameLastCardPicked], a
-	ld hl, wMemoryGameNumCardsMatched
-	ld e, [hl]
+	...
 	inc [hl]
 	inc [hl]
 	ld d, 0
@@ -141,6 +144,20 @@ MemoryGame_CheckMatch:
 +	hlcoord 0, 0
 	add hl, de
 	call MemoryGame_PlaceCard
+	ld hl, .VictoryText
+	call PrintText
++	call MemoryGame_PrintTries
++	call WaitPressAorB_BlinkCursor
+	ret
+
+.no_match
+	xor a
+	...
+	ld hl, MemoryGameDarnText
+	call PrintText
++	call MemoryGame_PrintTries
++	call WaitPressAorB_BlinkCursor
+	ret
 ...
 
 MemoryGame_InitStrings:
@@ -153,12 +170,9 @@ MemoryGame_InitStrings:
 -	call PlaceString
 -	hlcoord 15, 0
 -	ld de, .japstr2
-+	hlcoord 13, 0
-+	ld de, .turns_text
-	call PlaceString
+-	call PlaceString
 -	ld hl, .dummy_text
-+	ld hl, .CardFlipChooseACardText
-	call PrintText
+-	call PrintText
 	ret
 
 -.dummy_text
@@ -167,17 +181,30 @@ MemoryGame_InitStrings:
 -	db "とったもの@"
 -.japstr2
 -	db "あと　かい@"
-+.CardFlipChooseACardText
++CardFlipChooseACardText:
 +	text_far _CardFlipChooseACardText
 +	text_end
 +
++MemoryGame_PrintTries:
++	hlcoord 9, 15
++	lb bc, 1, 9
++	call Textbox
++	hlcoord 10, 16
++	ld de, .turns_text
++	call PlaceString
++	hlcoord 17, 16
++	ld de, wMemoryGameNumberTriesRemaining
++	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
++	call PrintNum
++	ret
++
 +.turns_text:
-+	db "Tries:@"
++	db "TRIES@"
 ...
 ```
-<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/3c1313bc-3205-416f-b986-fae921708f8d" />
+<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/0eec19ed-29a9-4c0f-8e5f-b860bd58b211" />
 
-Much better.
+Much better. `MemoryGame_PrintTries` is intended to look like the "COIN" indicator box from the card flip game.
 
 ***
 ### 2.2. Fixing the cursor
@@ -205,7 +232,7 @@ INCBIN "gfx/memory_game/memory_game.2bpp.lz"
 +MemoryGameCursorLZ:
 +INCBIN "gfx/pokegear/pokegear_sprites.2bpp.lz"
 ```
-<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/6d27ace8-fb32-4366-98dc-33033ee96906" />
+<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/8094e0f5-64d0-4700-b80f-3d8dec4c150d" />
 
 Now we've got a nice pretty arrow.
 
