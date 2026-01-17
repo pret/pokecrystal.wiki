@@ -730,4 +730,4 @@ It's easy to do; just make sure that the various tables have their entries in th
 
 Unfortunately, you can't have more than 253 Pokémon. IDs are one byte each, so they have 256 possible values. Of those values, $00 indicates a lack of a Pokémon; $FF (−1) is an end-of-list marker; and $FD is `EGG` (though you can change this to $FE, as discussed above). If you value having a 254th Pokémon more than allowing breeding, you could replace `EGG`, but you would also have to carefully remove a lot of code that treats `EGG` specially.
 
-To add more than 256 Pokémon—potentially hundreds, if not thousands—see the [16-bit extension project](https://github.com/aaaaaa123456789/pokecrystal16/wiki) by [ax6](https://github.com/aaaaaa123456789).
+To add more than 256 Pokémon—potentially hundreds, if not thousands—see the [16-bit extension project](https://github.com/aaaaaa123456789/pokecrystal16/wiki) by [ax6](https://github.com/aaaaaa123456789). See also [vulcandth's fork](https://github.com/vulcandth/pokecrystal16/wiki).
