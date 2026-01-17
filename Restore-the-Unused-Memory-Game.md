@@ -11,6 +11,9 @@ Crystal Version had hidden within its code an unused memory card game that wasn'
   * [2.1. Fixing the cursor](#22-fixing-the-cursor)
 * [3. Improving the Gameplay](#3-improving-the-gameplay)
   * [3.1. Player can move the cursor at the wrong times](#31-player-can-move-the-cursor-at-the-wrong-times)
+  * [3.2. Don't Hide Cards After a Try](#32-Dont-hide-cards-after-a-try)
+  * [3.3. Don't Deduct a Try For a Match](#33-dont-deduct-a-try-for-a-match)
+  * [3.4. Add a "Game Over" Message](#34-add-a-game-over-message)
 
 
 ***
