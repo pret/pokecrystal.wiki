@@ -9,6 +9,8 @@ Crystal Version had hidden within its code an unused memory card game that wasn'
 * [2. Cleaning things up](#2-cleaning-things-up)
   * [2.1. Untranslated text](#21-untranslated-text)
   * [2.1. Fixing the cursor](#22-fixing-the-cursor)
+* [3. Improving the Gameplay](#3-improving-the-gameplay)
+  * [3.1. Player can move the cursor at the wrong times](#31-player-can-move-the-cursor-at-the-wrong-times)
 
 
 ***
@@ -98,17 +100,17 @@ Edit [engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm)
 +	text_end
 ...
 ```
-And now the player can exit after they run out of turns! Technically the minigame is ready to be added to your game without causing any issues. But it looks terrible and doesn't play very well.
+And now the player can exit after they run out of tries! Technically the minigame is ready to be added to your game without causing any issues. But it looks terrible and doesn't play very well.
 
 <img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/3c6e2223-1b2c-4b0f-8fbc-7633b456ff8b" />
 
 ***
 ## 2. Cleaning things up
-Now we have a working game, let's smooth out some of the rough parts.
+Now we have a working game, let's make it look pretty.
 
 ***
 ### 2.1. Untranslated text
-The most obvious thing upon opening the game is the glitched text in the top corners. The text in the top left indicates that any cards that appear next to it are matches you've made. This is pretty obvious and probably doesn't need a label. The text in the top right is a counter for how many turns you have left. There's also that awkward empty text box at the bottom. Let's fix this up.
+The most obvious thing upon opening the game is the glitched text in the top corners. The text in the top left indicates that any cards that appear next to it are matches you've made. This is pretty obvious and probably doesn't need a label. The text in the top right is a counter for how many tries you have left. There's also that awkward empty text box at the bottom. Let's fix this up.
 
 
 Again edit [engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
@@ -190,7 +192,7 @@ MemoryGame_InitStrings:
 +	lb bc, 1, 9
 +	call Textbox
 +	hlcoord 10, 16
-+	ld de, .turns_text
++	ld de, .tries_text
 +	call PlaceString
 +	hlcoord 17, 16
 +	ld de, wMemoryGameNumberTriesRemaining
@@ -198,7 +200,7 @@ MemoryGame_InitStrings:
 +	call PrintNum
 +	ret
 +
-+.turns_text:
++.tries_text:
 +	db "TRIES@"
 ...
 ```
@@ -237,3 +239,154 @@ INCBIN "gfx/memory_game/memory_game.2bpp.lz"
 Now we've got a nice pretty arrow.
 
 TODO: Polishing up gameplay and setting up rewards for winning
+
+***
+## 3. Improving the Gameplay
+We've taken care of the problems with untranslated strings and cleaned up the interface. Now it's time for some quality of life improvements.
+
+Unless otherwise noted, anything in this list is totally optional and it is up to you as a developer if you want to implement it.
+
+***
+### 3.1. Player can move the cursor at the wrong times
+The player moves the cursor to select a card, but there are times when the player shouldn't be able to move it (like after two cards are selected). There is only one time when the player should be able to move it, when they're selecting a card. Luckily, we can deal with this by disallowing cursor movement based on what phase the game is in, which is determined by the jumptable value. The cursor movement logic already partially handles this, but it is incomplete. Let's fix it.
+
+[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
+```diff
+...
+MemoryGame_InterpretJoypad_AnimateCursor:
+	ld a, [wJumptableIndex]
++	cp $3
++	jr c, .quit
++	cp $6
++	ret z
+	cp $7
+	jr nc, .quit
+	call JoyTextDelay
+...
+```
+This will ensure the cursor does not move if we're in a state when they player cannot select a card.
+
+***
+### 3.2. Don't Hide Cards After a Try
+This is a minor complaint, but after you fail to find a match, the game hides the two cards and prints "Darn". We can make the game show the cards until the player presses "A" to proceed to the next try instead.
+
+[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
+```diff
+...
+.no_match
++	ld hl, MemoryGameDarnText
++	call PrintText
++	call MemoryGame_PrintTries
++	call WaitPressAorB_BlinkCursor
++
+	xor a
+	ld [wMemoryGameLastCardPicked], a
+
+	ld a, [wMemoryGameCard1Location]
+	call MemoryGame_Card2Coord
+	call MemoryGame_PlaceCard
+
+	ld a, [wMemoryGameCard2Location]
+	call MemoryGame_Card2Coord
+	call MemoryGame_PlaceCard
+-
+-	ld hl, MemoryGameDarnText
+-	call PrintText
+-	call MemoryGame_PrintTries
+-	call WaitPressAorB_BlinkCursor
+	ret
+...
+```
+<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/3dcddccf-7325-4888-8277-db7c8cd25d02" />
+
+Now we see a bit longer what the cards are. They will be hidden again after the player proceeds.
+
+***
+### 3.3. Don't Deduct a Try For a Match
+Five tries isn't a lot, and there are 45 cards on the board. Let's give the player more time to clear some cards! We'll do this by rewarding good gameplay and not using up a try when a match is found.
+
+[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
+```diff
+...
+MemoryGame_CheckMatch:
+	ld hl, wMemoryGameCard1
+	ld a, [hli]
+	cp [hl]
+	jr nz, .no_match
++
++	ld hl, wMemoryGameNumberTriesRemaining
++	inc [hl]
+
+	ld a, [wMemoryGameCard1Location]
+...
+MemoryGame_CheckMatch:
+...
+.find_empty_slot
+	ld a, [hli]
+	...
+	inc [hl]
+-	inc [hl]
+	ld d, 0
+	hlcoord 0, 0
+...
+```
+Since the player might now be able to make more than five matches (or in fact 10 matches), we'll increase the space at the top of the screen from 10 matches to 19. This is fine because it looks like the cards are simply lying on top of each other.
+
+<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/745d63d6-576e-4cc0-8158-a97254c6f51f" />
+
+
+***
+### 3.4. Add a "Game Over" Message
+Let's let the player know specifically when the game has finished. This will also remove an unnecessary "A press" required before revealing all the cards.
+
+[data/text/common_2.asm](../blob/master/data/text/common_2.asm):
+```diff
+...
+_MemoryGameDarnText::
+	text "Darn…"
+	done
+
++_MemoryGameGameOverText::
++	text "Game over!"
++	done
++
+_StartMenuContestEndText::
+...
+```
+
+[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
+```diff
+...
+.CheckTriesRemaining:
+	ld hl, wMemoryGameNumberTriesRemaining
+	ld a, [hl]
+	and a
+	jr nz, .next_try
++	ld hl, MemoryGameGameOverText
++	call PrintText
+	ld a, $7
+	ld [wJumptableIndex], a
+	ret
+...
+.RevealAll:
+-	ldh a, [hJoypadPressed]
+-	and PAD_A
+-	ret z
+	xor a
+	ld [wMemoryGameCounter], a
+.RevelationLoop:
+...
+MemoryGameDarnText:
+	text_far _MemoryGameDarnText
+	text_end
+
++MemoryGameGameOverText:
++	text_far _MemoryGameGameOverText
++	text_end
++
+MemoryGame_InitBoard:
+...
+```
+<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/1e48ed84-0511-4e03-a1f9-0f2f25bcf96f" />
+
+TODO: Set up rewards
