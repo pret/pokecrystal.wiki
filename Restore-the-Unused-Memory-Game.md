@@ -14,6 +14,13 @@ Crystal Version had hidden within its code an unused memory card game that wasn'
   * [3.2. Don't Hide Cards After a Try](#32-Dont-hide-cards-after-a-try)
   * [3.3. Don't Deduct a Try For a Match](#33-dont-deduct-a-try-for-a-match)
   * [3.4. Add a "Game Over" Message](#34-add-a-game-over-message)
+  * [3.5. Make Text Print Instantly](#35-make-text-print-instantly)
+  * [3.6. Add Sounds](#36-add-sounds)
+    * [3.6.1 Beginning Game, Board Set-Up](#361-beginning-game-board-set-up)
+    * [3.6.2 Moving Cursor](#362-moving-cursor)
+    * [3.6.3 Selecting a Card](#363-selecting-a-card)
+    * [3.6.4 Match or No Match](#364-match-or-no-match)
+    * [3.6.5 Leaving the Game](#365-leaving-the-game)
 
 
 ***
@@ -97,7 +104,7 @@ Edit [engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm)
 	xor a
 	ld [wJumptableIndex], a
 	ret
-
++
 +.SlotsPlayAgainText
 +	text_far _SlotsPlayAgainText
 +	text_end
@@ -136,9 +143,18 @@ Again edit [engine/games/memory_game.asm](../blob/master/engine/games/memory_gam
 +	call MemoryGame_PrintTries
 +	pop hl
 	dec [hl]
-...
+	...
 MemoryGame_CheckMatch:
-...
+	ld hl, wMemoryGameCard1
+	ld a, [hli]
+	cp [hl]
+	jr nz, .no_match
+
++	ld hl, .VictoryText
++	call PrintText
++	call MemoryGame_PrintTries
++	call WaitPressAorB_BlinkCursor
+	...
 .find_empty_slot
 	ld a, [hli]
 	...
@@ -149,10 +165,8 @@ MemoryGame_CheckMatch:
 +	hlcoord 0, 0
 	add hl, de
 	call MemoryGame_PlaceCard
-	ld hl, .VictoryText
-	call PrintText
-+	call MemoryGame_PrintTries
-+	call WaitPressAorB_BlinkCursor
+-	ld hl, .VictoryText
+-	call PrintText
 	ret
 
 .no_match
@@ -205,6 +219,8 @@ MemoryGame_InitStrings:
 +
 +.tries_text:
 +	db "TRIES@"
+
+MemoryGame_Card2Coord:
 ...
 ```
 <img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/0eec19ed-29a9-4c0f-8e5f-b860bd58b211" />
@@ -241,13 +257,12 @@ INCBIN "gfx/memory_game/memory_game.2bpp.lz"
 
 Now we've got a nice pretty arrow.
 
-TODO: Polishing up gameplay and setting up rewards for winning
 
 ***
 ## 3. Improving the Gameplay
 We've taken care of the problems with untranslated strings and cleaned up the interface. Now it's time for some quality of life improvements.
 
-Unless otherwise noted, anything in this list is totally optional and it is up to you as a developer if you want to implement it.
+Anything in this list is totally optional and it is up to you as a developer if you want to implement it.
 
 ***
 ### 3.1. Player can move the cursor at the wrong times
@@ -316,14 +331,12 @@ MemoryGame_CheckMatch:
 	ld a, [hli]
 	cp [hl]
 	jr nz, .no_match
-+
+
 +	ld hl, wMemoryGameNumberTriesRemaining
 +	inc [hl]
-
-	ld a, [wMemoryGameCard1Location]
-...
-MemoryGame_CheckMatch:
-...
+	ld hl, .VictoryText
+	call PrintText
+	...
 .find_empty_slot
 	ld a, [hli]
 	...
@@ -333,14 +346,14 @@ MemoryGame_CheckMatch:
 	hlcoord 0, 0
 ...
 ```
-Since the player might now be able to make more than five matches (or in fact 10 matches), we'll increase the space at the top of the screen from 10 matches to 19. This is fine because it looks like the cards are simply lying on top of each other.
+Since the player might now be able to make more than five matches (or in fact 10 matches), we'll make it so matched cards layer on top of each other, increasing the space at the top of the screen from 10 matches to 19. This is fine because it looks like the cards are simply lying on top of each other, with the bonus that it makes the matched cards more visually distinct from the board itself.
 
 <img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/745d63d6-576e-4cc0-8158-a97254c6f51f" />
 
 
 ***
 ### 3.4. Add a "Game Over" Message
-Let's let the player know specifically when the game has finished. This will also remove an unnecessary "A press" required before revealing all the cards.
+Let's let the player know specifically when the game has finished. Let's also remove an unnecessary "A press" required before revealing all the cards.
 
 [data/text/common_2.asm](../blob/master/data/text/common_2.asm):
 ```diff
@@ -392,4 +405,175 @@ MemoryGame_InitBoard:
 ```
 <img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/1e48ed84-0511-4e03-a1f9-0f2f25bcf96f" />
 
+
+***
+### 3.5. Make Text Print Instantly
+The other game corner games turn off text scrolling to keep the arcade-y feeling of the games. Let's do the same here.
+```diff
+_MemoryGame:
++	ld hl, wOptions
++	set NO_TEXT_SCROLL, [hl]
+	call .LoadGFXAndPals
+	call DelayFrame
+.loop
+	call .JumptableLoop
+	jr nc, .loop
++	ld hl, wOptions
++	res NO_TEXT_SCROLL, [hl]
+	ret
+```
+
+***
+### 3.6. Add Sounds
+Cool, the game works now, but it's so incredibly quiet. The other Game Corner games have all kinds of neat noises and things that they make. Let's add some of our own here! These are completely independent from each other, so you can skip any of them.
+
+***
+
+#### 3.6.1 Beginning Game, Board Set-Up
+First, let's set up a sound for when the board gets constructed. We'll also take out a bit of unnecessary code while we're here.
+
+```diff
+...
+.ResetBoard:
+-	call UnusedCursor_InterpretJoypad_AnimateCursor
+-	jr nc, .proceed
+-	ld hl, wJumptableIndex
+-	set JUMPTABLE_EXIT_F, [hl]
+-	ret
+-
+-.proceed
++	ld de, SFX_SLOT_MACHINE_START
++	call PlaySFX
+	call MemoryGame_InitBoard
+	ld hl, wJumptableIndex
+	inc [hl]
+...
+```
+
+***
+
+#### 3.6.2 Moving Cursor
+Next we'll set up a little sound for moving the cursor from card to card.
+```diff
+...
+MemoryGame_InterpretJoypad_AnimateCursor:
+...
+.pressed_left
+	...
+	add hl, bc
+	dec [hl]
+-	ret
++	jr .play_movement_sound
+
+.pressed_right
+	...
+	add hl, bc
+	inc [hl]
+-	ret
++	jr .play_movement_sound
+
+.pressed_up
+	...
+	add hl, bc
+	ld a, [hl]
+	sub 9
+	ld [hl], a
+-	ret
++	jr .play_movement_sound
+
+.pressed_down
+	...
+	add hl, bc
+	ld a, [hl]
+	add 9
+	ld [hl], a
+-	ret
++	; fallthrough
++
++.play_movement_sound
++	ld de, SFX_POKEBALLS_PLACED_ON_TABLE
++	call PlaySFX
++	ret
+
+MemoryGameLZ:
+...
+```
+
+***
+
+#### 3.6.3 Selecting a Card
+Basically a sound for "clicking" on a card.
+
+```diff
+...
+.PickCard1:
+	...
+	ld [wMemoryGameCardChoice], a
++	ld de, SFX_STOP_SLOT
++	call PlaySFX
+	ld hl, wJumptableIndex
+	inc [hl]
+	ret
+
+.PickCard2:
+	...
+	ld [wMemoryGameCounter], a
++	ld de, SFX_STOP_SLOT
++	call PlaySFX
+	ld hl, wJumptableIndex
+	inc [hl]
+.DelayPickAgain:
+...
+```
+
+***
+
+#### 3.6.4 Match or No Match
+Play a sound when a match was made, or when a match wasn't made.
+```diff
+MemoryGame_CheckMatch:
+	ld hl, wMemoryGameCard1
+	ld a, [hli]
+	cp [hl]
+	jr nz, .no_match
+
+	ld hl, wMemoryGameNumberTriesRemaining ; These two lines will only be here if you implemented
+	inc [hl]                               ; "Don't Deduct a Try For a Match"
+	ld hl, .VictoryText
+	call PrintText
+	call MemoryGame_PrintTries
++	ld de, SFX_3RD_PLACE
++	call PlaySFX
++	call WaitSFX
+	call WaitPressAorB_BlinkCursor
+
+	ld a, [wMemoryGameCard1Location]	
+...
+.no_match
++	ld de, SFX_WRONG
++	call PlaySFX
+	ld hl, MemoryGameDarnText
+	call PrintText
+...
+```
+
+***
+
+#### 3.6.5 Leaving the Game
+The slot machines and card flip games both play a sad little tune when you quit. Let's add that here as well.
+```diff
+	and a
+	ret
+
+.quit
++	ld de, SFX_QUIT_SLOTS
++	call PlaySFX
++	call WaitSFX
+	scf
+	ret
+
+.ExecuteJumptable:
+```
+
+***
 TODO: Set up rewards
