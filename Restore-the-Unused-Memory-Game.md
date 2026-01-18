@@ -238,27 +238,28 @@ Save this image as `gfx/battle_anims/pointer.png`
 Again edit [engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
 ```diff
 ...
-.LoadGFXAndPals:
-	...
-	call Decompress
--	ld hl, MemoryGameGFX
-+	ld hl, PointerGFX
-	ld de, vTiles0 tile $00
-	ld bc, 4 tiles
--	ld a, BANK(MemoryGameGFX)
-+	ld a, BANK(PointerGFX)
-	call FarCopyBytes
-	ld a, SPRITE_ANIM_DICT_ARROW_CURSOR
-...
 MemoryGameLZ:
 INCBIN "gfx/memory_game/memory_game.2bpp.lz"
 +
-+PointerGFX:
-+INCBIN "gfx/pokegear/pokegear_sprites.2bpp.lz"
++MemoryGameGFX:
++INCBIN "gfx/battle_anims/pointer.2bpp"
 ```
-<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/8094e0f5-64d0-4700-b80f-3d8dec4c150d" />
+Edit [engine/games/memory_game.asm](../blob/master/engine/games/card_flip.asm):
+```diff
+DEF CARDFLIP_LIGHT_OFF EQU '♂' ; $ef
+DEF CARDFLIP_LIGHT_ON  EQU '♀' ; $f5
 
-Now we've got a nice pretty arrow.
+-MemoryGameGFX:
+-; Graphics for an unused Game Corner
+-; game were meant to be here.
+-
+UnusedCursor_InterpretJoypad_AnimateCursor:
+	ret
+
+```
+<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/291e3543-b3d5-4ded-89f9-494a2806e997" />
+
+Now we've got a nice pretty pointer.
 
 
 ***
@@ -318,7 +319,7 @@ This is a minor complaint, but after you fail to find a match, the game hides th
 	ret
 ...
 ```
-<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/3dcddccf-7325-4888-8277-db7c8cd25d02" />
+<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/d3b3733d-6d11-4159-887a-50fb3e0fdf38" />
 
 Now we see a bit longer what the cards are. They will be hidden again after the player proceeds.
 
@@ -351,7 +352,7 @@ MemoryGame_CheckMatch:
 ```
 Since the player might now be able to make more than five matches (or in fact 10 matches), we'll make it so matched cards layer on top of each other, increasing the space at the top of the screen from 10 matches to 19. This is fine because it looks like the cards are simply lying on top of each other, with the bonus that it makes the matched cards more visually distinct from the board itself.
 
-<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/745d63d6-576e-4cc0-8158-a97254c6f51f" />
+<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/1e68d251-ae8a-4c20-bf2c-225319e37405" />
 
 
 ***
@@ -406,7 +407,7 @@ MemoryGameDarnText:
 MemoryGame_InitBoard:
 ...
 ```
-<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/1e48ed84-0511-4e03-a1f9-0f2f25bcf96f" />
+<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/863b2dee-1450-4760-a9f5-b86cade09cc3" />
 
 
 ***
