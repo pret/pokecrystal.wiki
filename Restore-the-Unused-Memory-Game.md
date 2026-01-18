@@ -253,7 +253,7 @@ Again edit [engine/games/memory_game.asm](../blob/master/engine/games/memory_gam
 MemoryGameLZ:
 INCBIN "gfx/memory_game/memory_game.2bpp.lz"
 +
-+MemoryGameCursorLZ:
++PointerGFX:
 +INCBIN "gfx/pokegear/pokegear_sprites.2bpp.lz"
 ```
 <img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/8094e0f5-64d0-4700-b80f-3d8dec4c150d" />
