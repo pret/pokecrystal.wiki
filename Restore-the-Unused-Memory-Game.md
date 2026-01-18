@@ -434,7 +434,7 @@ Cool, the game works now, but it's so incredibly quiet. The other Game Corner ga
 ***
 
 #### 3.6.1 Beginning Game, Board Set-Up
-First, let's set up a sound for when the board gets constructed. We'll also take out a bit of unnecessary code while we're here.
+First, let's set up a sound for when the board gets constructed. We'll also take out a bit of unnecessary code while we're here (you can remove this whether you're adding the sound or not).
 
 ```diff
 ...
