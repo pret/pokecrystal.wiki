@@ -229,7 +229,11 @@ Much better. `MemoryGame_PrintTries` is intended to look like the "COIN" indicat
 
 ***
 ### 2.2. Fixing the cursor
-Now it's time to fix that glitchy blob that's supposed to be a cursor. The problem is the memory being used for the graphic isn't graphical data, it's reading the card flip game's code and interpreting it as a graphic, so it's a glitchy mess. We'll borrow the arrow graphic from the PokéGear.
+Now it's time to fix that glitchy blob that's supposed to be a cursor. The problem is the memory being used for the graphic isn't graphical data, it's reading the card flip game's code and interpreting it as a graphic, so it's a glitchy mess. We'll bring back the graphic that was used for the game in the Spaceworld demo.
+
+Save this image as `gfx/battle_anims/pointer.png`
+
+<img width="16" height="16" alt="pointer" src="https://github.com/user-attachments/assets/89d27353-f03b-4efb-a4b9-646e6adb1b7c" />
 
 Again edit [engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
 ```diff
@@ -238,13 +242,12 @@ Again edit [engine/games/memory_game.asm](../blob/master/engine/games/memory_gam
 	...
 	call Decompress
 -	ld hl, MemoryGameGFX
-+	ld hl, MemoryGameCursorLZ
++	ld hl, PointerGFX
 	ld de, vTiles0 tile $00
 	ld bc, 4 tiles
 -	ld a, BANK(MemoryGameGFX)
--	call FarCopyBytes
-+	ld a, BANK(MemoryGameCursorLZ)
-+	call Decompress
++	ld a, BANK(PointerGFX)
+	call FarCopyBytes
 	ld a, SPRITE_ANIM_DICT_ARROW_CURSOR
 ...
 MemoryGameLZ:
