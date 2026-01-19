@@ -21,6 +21,12 @@ Crystal Version had hidden within its code an unused memory card game that wasn'
     * [3.6.3 Selecting a Card](#363-selecting-a-card)
     * [3.6.4 Match or No Match](#364-match-or-no-match)
     * [3.6.5 Leaving the Game](#365-leaving-the-game)
+* [4. Setting Up Actions](#4-setting-up-actions)
+  * [4.1. Take Action for a Match](#41-take-action-for-a-match)
+    * [4.1.1. Option 1: Rewarding Extra Tries](#411-option-1-rewarding-extra-tries)
+    * [4.1.2. Option 2: Rewarding Game Corner Coins](#412-option-2-rewarding-game-corner-coins)
+    * [4.1.3 Reward Nothing](#413-reward-nothing)
+  * [4.2. Take Immediate Action for a Card](#42-take-immediate-action-for-a-card)
 
 
 ***
@@ -413,6 +419,8 @@ MemoryGame_InitBoard:
 ***
 ### 3.5. Make Text Print Instantly
 The other game corner games turn off text scrolling to keep the arcade-y feeling of the games. Let's do the same here.
+
+[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
 ```diff
 _MemoryGame:
 +	ld hl, wOptions
@@ -436,6 +444,7 @@ Cool, the game works now, but it's so incredibly quiet. The other Game Corner ga
 #### 3.6.1 Beginning Game, Board Set-Up
 First, let's set up a sound for when the board gets constructed. We'll also take out a bit of unnecessary code while we're here (you can remove this whether you're adding the sound or not).
 
+[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
 ```diff
 ...
 .ResetBoard:
@@ -458,6 +467,8 @@ First, let's set up a sound for when the board gets constructed. We'll also take
 
 #### 3.6.2 Moving Cursor
 Next we'll set up a little sound for moving the cursor from card to card.
+
+[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
 ```diff
 ...
 MemoryGame_InterpretJoypad_AnimateCursor:
@@ -508,6 +519,7 @@ MemoryGameLZ:
 #### 3.6.3 Selecting a Card
 Basically a sound for "clicking" on a card.
 
+[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
 ```diff
 ...
 .PickCard1:
@@ -534,6 +546,8 @@ Basically a sound for "clicking" on a card.
 
 #### 3.6.4 Match or No Match
 Play a sound when a match was made, or when a match wasn't made.
+
+[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
 ```diff
 MemoryGame_CheckMatch:
 	ld hl, wMemoryGameCard1
@@ -565,6 +579,8 @@ MemoryGame_CheckMatch:
 
 #### 3.6.5 Leaving the Game
 The slot machines and card flip games both play a sad little tune when you quit. Let's add that here as well.
+
+[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
 ```diff
 	and a
 	ret
@@ -580,4 +596,415 @@ The slot machines and card flip games both play a sad little tune when you quit.
 ```
 
 ***
-TODO: Set up rewards
+
+## 4. Setting Up Actions
+Now that the game is working, let's make it do something. There are several symbols that can appear on the cards, and there is a consistent amount of them that can appear on any given board. The number of any given card that appear on a board can be changed but that won't be covered here.
+1. <img width="32" height="32" alt="image" src="https://github.com/user-attachments/assets/31831875-4388-42b8-a374-0d25284312bf" />  7
+2. <img width="32" height="32" alt="image" src="https://github.com/user-attachments/assets/be5d9b65-3429-47f1-ae5f-8c45856e2bdc" />  6
+3. <img width="32" height="32" alt="image" src="https://github.com/user-attachments/assets/2dec4f6e-c63a-4d2e-a1aa-66600e985783" />  5
+4. <img width="32" height="32" alt="image" src="https://github.com/user-attachments/assets/5c07793b-2bb9-42c2-ae99-d42b520383f8" />  4
+5. <img width="32" height="32" alt="image" src="https://github.com/user-attachments/assets/ed8583c3-0953-4dda-8efa-4c54340719c3" />  17
+6. <img width="32" height="32" alt="image" src="https://github.com/user-attachments/assets/fd26e468-afb3-4ef5-a640-e4f4e124c790" />  3
+7. <img width="32" height="32" alt="image" src="https://github.com/user-attachments/assets/bc255369-74bf-49f4-96a2-698ec60555bc" />  2
+8. <img width="32" height="32" alt="image" src="https://github.com/user-attachments/assets/f1d4a441-e7d5-44e4-b06c-e69aa9454997" />  1
+
+### 4.1. Take Action for a Match
+Let's set up some code that will allow us to hook up some sort of reward system. We'll take out the generic "Yeah!" match text here because we'll be replacing it with more specific text later on.
+
+[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
+```diff
+...
+MemoryGame_CheckMatch:
+	ld hl, wMemoryGameCard1
+	ld a, [hli]
+	cp [hl]
+	jr nz, .no_match
+
+	ld hl, wMemoryGameNumberTriesRemaining  ; These lines are only here if you implemented
+	inc [hl]                                ; "Don't Deduct a Try For a Match" above
+-	ld hl, .VictoryText
+-	call PrintText
+-	call MemoryGame_PrintTries
+-	ld de, SFX_3RD_PLACE
+-	call PlaySFX             ; These lines are only here if
+-	call WaitSFX             ; you implemented the sounds above
+-	call WaitPressAorB_BlinkCursor
+
+	ld a, [wMemoryGameCard1Location]
+...
+...
+.find_empty_slot
+	...
+	add hl, de
+	call MemoryGame_PlaceCard
++	call .RewardMatch
+	ret
+
+.no_match
+...
+	call MemoryGame_Card2Coord
+	call MemoryGame_PlaceCard
+
+	ret
+
++; Take action based on what was matched
++.RewardMatch
++	ld a, [wMemoryGameLastCardPicked]
++	cp 1 ; "Medkit"
++	jr nz, .not_medkit
++	; Fill in action here
++	ret
++.not_medkit
++	cp 2 ; "Candy"
++	jr nz, .not_candy
++	; Fill in action here
++	ret
++.not_candy
++	cp 3 ; "Clefairy doll"
++	jr nz, .not_pokedoll
++	; Fill in action here
++	ret
++.not_pokedoll
++	cp 4 ; "Star"
++	jr nz, .not_star
++	; Fill in action here
++	ret
++.not_star
++	cp 5 ; "Potion/Bottle"
++	jr nz, .not_potion
++	; Fill in action here
++	ret
++.not_potion
++	cp 6 ; "Pokeball"
++	jr nz, .not_pokeball
++	; Fill in action here
++	ret
++.not_pokeball
++	cp 7 ; "Superball"
++	ret nz ; The last icon only occurs once so we can't reward a match for it
++	; Fill in action here
++	ret
+
+.VictoryText:
+...
+```
+Ok, now we've got our skeleton for what we're going to do. So let's make some stuff happen! Any one of these can be used or combined for different matches. For example, I like to reward extra tries when medkits are matched, nothing for potions, and coins for everything else.
+
+***
+
+#### 4.1.1. Option 1: Rewarding Extra Tries
+Pretty simple, we just increase wMemoryGameNumberTriesRemaining and print a message, and we can play a sound as well. Or, if you're feeling really mean, you can set number of tries to 0 to give an instant game over! Just make sure to use a different string.
+
+[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
+```diff
+...
+.HandleMatch
+	ld a, [wMemoryGameLastCardPicked]
+	cp 1 ; Medkit
+	jr nz, .not_medkit
+-	; Fill in action here
++	; Add an extra try
++	ld hl, wMemoryGameNumberTriesRemaining
++	inc [hl]
++	ld hl, .ExtraTryText
++	call PrintText
++	ld de, SFX_2ND_PLACE
++	call PlaySFX
++	call WaitSFX
++	call WaitPressAorB_BlinkCursor
+	ret
+.not_medkit
+...
+
+.VictoryText:
+	...
+	ret
+
++.ExtraTryText:
++	text_asm
++	push bc
++	hlcoord 2, 13
++	call MemoryGame_PlaceCard
++	ld hl, MemoryGameExtraTryText
++	pop bc
++	inc bc
++	inc bc
++	inc bc
++	ret
++
++MemoryGameExtraTryText:
++	text_far _MemoryGameExtraTryText
++	text_end
+
+MemoryGameYeahText:
+...
+```
+
+
+[data/text/common_2.asm](../blob/master/data/text/common_2.asm):
+```diff
+...
++_MemoryGameExtraTryText::
++	text " ! An extra"
++	line "try!"
++	done
+...
+```
+<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/1addf313-141f-4a7f-a242-f1bb2896fb50" />
+
+***
+
+#### 4.1.2. Option 2: Rewarding Game Corner Coins
+For this, we'll borrow some code from the Card Flip minigame. We'll use our own new string to indicate coins earned.
+
+[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
+```diff
+...
+.not_pokeball
+...
+	ret
+
++.Payout:
++	ld a, c
++	push bc
++	ld [wStringBuffer2], a
++	ld hl, .VictoryText
++	call PrintText
++	call CardFlip_PrintCoinBalance
++	ld de, SFX_3RD_PLACE
++	call PlaySFX
++	call WaitSFX
++	pop bc
++
++.loop
++	push bc
++	call .IsCoinCaseFull
++	jr c, .full
++	call .AddCoinPlaySFX
++
++.full
++	call CardFlip_PrintCoinBalance
++	ld c, 2
++	call DelayFrames
++	pop bc
++	dec c
++	jr nz, .loop
++	call WaitPressAorB_BlinkCursor
++	ret
++
++.AddCoinPlaySFX:
++	ld a, [wCoins]
++	ld h, a
++	ld a, [wCoins + 1]
++	ld l, a
++	inc hl
++	ld a, h
++	ld [wCoins], a
++	ld a, l
++	ld [wCoins + 1], a
++	ld de, SFX_PAY_DAY
++	call PlaySFX
++	ret
++
++.IsCoinCaseFull:
++	ld a, [wCoins]
++	cp HIGH(MAX_COINS)
++	jr c, .less
++	jr z, .check_low
++	jr .more
++
++.check_low
++	ld a, [wCoins + 1]
++	cp LOW(MAX_COINS)
++	jr c, .less
++
++.more
++	scf
++	ret
++
++.less
++	and a
++	ret
+
+.VictoryText:
+	text_asm
+	...
+```
+
+[data/text/common_2.asm](../blob/master/data/text/common_2.asm):
+```diff
+...
+_MemoryGameYeahText::
+-	text " , yeah!"
++	text " ! @"
++	text_decimal wStringBuffer2, 1, 2
++	text " Coin(s)!"
+	done
+...
+```
+Then, for any one of the `; Fill in action here` above, you can insert a piece of code like this.
+
+[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
+```diff
+.not_pokedoll
+	cp 4 ; "Star"
+	jr nz, .not_star
+-	; Fill in action here
+-	ret
++	; Reward 3 coins
++	ld c, 3
++	jr .Payout
+.not_star
+```
+<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/623e4baf-3d79-4e6d-921c-298554dfcbbc" />
+
+
+***
+
+#### 4.1.3 Reward Nothing
+You may want to have a case where you reward nothing, but if you implemented "Don't Deduct a Try For a Match" above then a the match still won't cost a try.
+
+For rewarding nothing, **the code we already have will work fine** and no additional work is necessary. But you may also want to print a message to the player.
+
+[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
+```diff
+...
+.not_star
+	cp 5 ; Bottle
+	jr nz, .not_potion
+-	; Fill in action here
++	ld hl, .NoPrizeText
++	call PrintText
++	ld de, SFX_BUMP
++	call PlaySFX
++	call WaitSFX
++	call WaitPressAorB_BlinkCursor
+	ret
+.not_potion
+...
+.VictoryText:
+...
+	ret
+
++.NoPrizeText:
++	text_asm
++	push bc
++	hlcoord 2, 13
++	call MemoryGame_PlaceCard
++	ld hl, MemoryGameNoPrizeText
++	pop bc
++	inc bc
++	inc bc
++	inc bc
++	ret
++
+MemoryGameExtraTryText:
+	text_far _MemoryGameExtraTryText
+	text_end
+
++MemoryGameNoPrizeText:
++	text_far _MemoryGameNoPrizeText
++	text_end
+
+```
+
+
+[data/text/common_2.asm](../blob/master/data/text/common_2.asm):
+```diff
+...
++_MemoryGameNoPrizeText::
++	text " ! No prize…"
++	done
+...
+```
+<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/4efe0319-6730-4bc3-ba05-7c5f0a0f098c" />
+
+***
+
+### 4.2. Take Immediate Action for a Card
+You may want to take immediate action when a player turns over a card, before even determining if a match has been made. For example, the <img width="32" height="32" alt="image" src="https://github.com/user-attachments/assets/f1d4a441-e7d5-44e4-b06c-e69aa9454997" /> only appears once on the board. If you wanted to do something with it aside from wasting a turn, you may do that as well.
+
+In this example, I'm giving an instant game over. But you can do whatever you want, you can even jump to `.Payout` like above if you want to give coins instead.
+
+[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
+```diff
+...
+.PickCard1:
+	ld a, [wMemoryGameCardChoice]
+	...
+	call MemoryGame_Card2Coord
+	call MemoryGame_PlaceCard
++	ld a, [wMemoryGameLastCardPicked]
++	cp 8
++	jr z, .GameOverCard
+	xor a
+	ld [wMemoryGameCardChoice], a
+...
+.PickCard2:
+	ld a, [wMemoryGameCardChoice]
+	...
+	call MemoryGame_Card2Coord
+	call MemoryGame_PlaceCard
++	ld a, [wMemoryGameLastCardPicked]
++	cp $8
++	jr z, .GameOverCard
+	ld a, 30
+	ld [wMemoryGameCounter], a
+...
+.PickAgain:
+	call MemoryGame_CheckMatch
+	ld a, $3
+	ld [wJumptableIndex], a
+	ret
+
++.GameOverCard:
++	ld de, SFX_WRONG
++	call PlaySFX
++	ld a, 0
++	ld [wMemoryGameNumberTriesRemaining], a
++	ld a, $7
++	ld [wJumptableIndex], a
++	ld hl, GameOverCardText
++	call PrintText
++	ret
+
+.RevealAll:
+...
+.NoPrizeText:
+	...
+	inc bc
+	inc bc
+	ret
++
++GameOverCardText:
++	text_asm
++	push bc
++	hlcoord 2, 13
++	call MemoryGame_PlaceCard
++	ld hl, MemoryGameGameOverCardText
++	pop bc
++	inc bc
++	inc bc
++	inc bc
++	ret
+...
+MemoryGameGameOverText:
+	text_far _MemoryGameGameOverText
+	text_end
+
++MemoryGameGameOverCardText:
++	text_far _MemoryGameGameOverCardText
++	text_end
+...
+```
+
+[data/text/common_2.asm](../blob/master/data/text/common_2.asm):
+```diff
+...
++_MemoryGameGameOverCardText::
++	text " ! Game"
++	line "over…"
++	prompt
+...
+```
+<img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/18266e9b-236e-4455-8cfc-02c3d42134c8" />
