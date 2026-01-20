@@ -16,6 +16,7 @@ Tutorials may use diff syntax to show edits:
 - [Removing features](#removing-features)
 - [Features from different generations](#features-from-different-generations)
 - [Custom features](#custom-features)
+- [Debug features](#debug-features)
 - [Legacy Compatibility](#legacy-compatibility)
 - [Assembly programming](#assembly-programming)
 - [To do](#to-do)
