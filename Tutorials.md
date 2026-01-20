@@ -102,6 +102,7 @@ Tutorials may use diff syntax to show edits:
 - [Remove the artificial save delay](Remove-the-artificial-save-delay)
 - [Option to show shiny colors in Pokédex](Option-to-show-shiny-colors-in-Pokédex)
 - [Restore the GS Ball Celebi Event](Restore-the-GS-Ball-Celebi-Event)
+- [Restore the Unused Memory Game](Restore-the-Unused-Memory-Game)
 - [Improve the trainer rematch system](Improve-the-trainer-rematch-system)
 - [Make wild encounters vary](Make-wild-Pokémon-encounter-levels-vary)
 - [Make the Lottery Corner generate a lucky number daily instead of weekly](Make-the-Lottery-Corner-generate-a-lucky-number-daily-instead-of-weekly)
