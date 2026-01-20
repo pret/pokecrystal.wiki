@@ -7,9 +7,9 @@ Crystal Version had hidden within its code an unused memory card game that wasn'
   * [1.2. Make the Game Work](#12-make-the-game-work)
   * [1.3. Make the Game Quittable](#13-make-the-game-quittable)
   * [1.4. (OPTIONAL) Make the Game Cost Coins](#14-optional-make-the-game-cost-coins)
-* [2. Cleaning things up](#2-cleaning-things-up)
-  * [2.1. Untranslated text](#21-untranslated-text)
-  * [2.1. Fixing the cursor](#22-fixing-the-cursor)
+* [2. Cleaning Things Up](#2-cleaning-things-up)
+  * [2.1. Untranslated Text](#21-untranslated-text)
+  * [2.1. Fixing the Cursor](#22-fixing-the-cursor)
 * [3. Improving the Gameplay](#3-improving-the-gameplay)
   * [3.1. Player can move the cursor at the wrong times](#31-player-can-move-the-cursor-at-the-wrong-times)
   * [3.2. Don't Hide Cards After a Try](#32-Dont-hide-cards-after-a-try)
@@ -134,7 +134,6 @@ You might want to charge the player Game Corner coins to play the game. We'll bo
 +	call CardFlip_PrintCoinBalance
 +	call YesNoBox
 +	jr c, .NotPlaying
-+	xor a
 +	call .DeductCoins
 +	jr c, .NotPlaying
 	call MemoryGame_InitStrings
@@ -181,7 +180,7 @@ You might want to charge the player Game Corner coins to play the game. We'll bo
 +	xor a
 +	ret
 +
-.CardFlipNotEnoughCoinsText:
++.CardFlipNotEnoughCoinsText:
 +	text_far _CardFlipNotEnoughCoinsText
 +	text_end
 
@@ -212,11 +211,11 @@ You might want to charge the player Game Corner coins to play the game. We'll bo
 ```
 
 ***
-## 2. Cleaning things up
+## 2. Cleaning Things Up
 Now we have a working game, let's make it look pretty.
 
 ***
-### 2.1. Untranslated text
+### 2.1. Untranslated Text
 The most obvious thing upon opening the game is the glitched text in the top corners. The text in the top left indicates that any cards that appear next to it are matches you've made. This is pretty obvious and probably doesn't need a label. The text in the top right is a counter for how many tries you have left. There's also that awkward empty text box at the bottom. Let's fix this up.
 
 
@@ -325,7 +324,7 @@ MemoryGame_Card2Coord:
 Much better. `MemoryGame_PrintTries` is intended to look like the "COIN" indicator box from the card flip game.
 
 ***
-### 2.2. Fixing the cursor
+### 2.2. Fixing the Cursor
 Now it's time to fix that glitchy blob that's supposed to be a cursor. The problem is the memory being used for the graphic isn't graphical data, it's reading the card flip game's code and interpreting it as a graphic, so it's a glitchy mess. We'll bring back the graphic that was used for the game in the Spaceworld demo.
 
 Save this image as `gfx/battle_anims/pointer.png`
