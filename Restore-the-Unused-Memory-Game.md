@@ -1036,7 +1036,7 @@ In this example, I'm giving an instant game over. But you can do whatever you wa
 	call MemoryGame_Card2Coord
 	call MemoryGame_PlaceCard
 +	ld a, [wMemoryGameLastCardPicked]
-+	cp $8
++	cp 8
 +	jr z, .GameOverCard
 	ld a, 30
 	ld [wMemoryGameCounter], a
