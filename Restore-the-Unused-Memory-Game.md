@@ -2,10 +2,11 @@ Crystal Version had hidden within its code an unused memory card game that wasn'
 
 ## Contents
 
-* [1. Make the game playable](#1-Make-the-game-playable)
-  * [1.1. Make the game accessible](#11-make-the-game-accessible)
-  * [1.2. Make the game work](#12-make-the-game-work)
-  * [1.3. Make the game quittable](#13-make-the-game-quittable)
+* [1. Make the Game Playable](#1-Make-the-game-playable)
+  * [1.1. Make the Game Accessible](#11-make-the-game-accessible)
+  * [1.2. Make the Game Work](#12-make-the-game-work)
+  * [1.3. Make the Game Quittable](#13-make-the-game-quittable)
+  * [1.4. (OPTIONAL) Make the Game Cost Coins](#14-optional-make-the-game-cost-coins)
 * [2. Cleaning things up](#2-cleaning-things-up)
   * [2.1. Untranslated text](#21-untranslated-text)
   * [2.1. Fixing the cursor](#22-fixing-the-cursor)
@@ -31,8 +32,8 @@ Crystal Version had hidden within its code an unused memory card game that wasn'
 
 ***
 
-## 1. Make the game playable
-### 1.1. Make the game accessible
+## 1. Make the Game Playable
+### 1.1. Make the Game Accessible
 The first step is to give the developer (and eventually the player) a way to access the game. Let's add it into the Goldenrod Game Corner for now.
 
 Edit [maps/GoldenrodGameCorner.asm](../blob/master/maps/GoldenrodGameCorner.asm):
@@ -67,7 +68,7 @@ Now you can access the minigame by interacting with this plant here! Aweso- ... 
 <img width="320" height="144" alt="image" src="https://github.com/user-attachments/assets/354d5720-3897-4bc0-b2a2-1be96ac86b63" />
 
 ***
-### 1.2. Make the game work
+### 1.2. Make the Game Work
 Well, it looks like we have more work to do. There's a mistake in the routine responsible for setting up the game.
 
 Edit [engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
@@ -90,7 +91,7 @@ MemoryGame_SampleTilePlacement:
 Ah, that's better. The game is now playable.
 
 ***
-### 1.3. Make the game quittable
+### 1.3. Make the Game Quittable
 But there's no way to exit. The player is stuck playing forever. A routine exists to ask the player if they'd like to continue, but the code for it is missing and just restarts the game instead. Let's fix that. We can make use of some of the strings from the other Game Corner games to help us.
 
 Edit [engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
@@ -119,6 +120,96 @@ Edit [engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm)
 And now the player can exit after they run out of tries! Technically the minigame is ready to be added to your game without causing any issues. But it looks terrible and doesn't play very well.
 
 <img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/3c6e2223-1b2c-4b0f-8fbc-7633b456ff8b" />
+
+***
+### 1.4. (OPTIONAL) Make the Game Cost Coins
+You might want to charge the player Game Corner coins to play the game. We'll borrow some code from the Card Flip game to do this.
+
+[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
+```diff
+...
+.RestartGame:
++	ld hl, .CardFlipPlayWithThreeCoinsText
++	call PrintText
++	call CardFlip_PrintCoinBalance
++	call YesNoBox
++	jr c, .NotPlaying
++	xor a
++	call .DeductCoins
++	jr c, .NotPlaying
+	call MemoryGame_InitStrings
+	ld hl, wJumptableIndex
+	inc [hl]
+	ret
++
++.NotPlaying:
++	ld hl, wJumptableIndex
++	set JUMPTABLE_EXIT_F, [hl]
++	ret
++
++.CardFlipPlayWithThreeCoinsText:
++	text_far _CardFlipPlayWithThreeCoinsText
++	text_end
++
++.DeductCoins:
++	ld a, [wCoins]
++	ld h, a
++	ld a, [wCoins + 1]
++	ld l, a
++	ld a, h
++	and a
++	jr nz, .deduct ; You have at least 256 coins.
++	ld a, l
++	cp 3
++	jr nc, .deduct ; You have at least 3 coins.
++	ld hl, .CardFlipNotEnoughCoinsText
++	call PrintText
++	scf
++	ret
++
++.deduct
++	ld de, -3
++	add hl, de
++	ld a, h
++	ld [wCoins], a
++	ld a, l
++	ld [wCoins + 1], a
++	ld de, SFX_TRANSACTION
++	call PlaySFX
++	call CardFlip_PrintCoinBalance
++	call WaitSFX
++	xor a
++	ret
++
+.CardFlipNotEnoughCoinsText:
++	text_far _CardFlipNotEnoughCoinsText
++	text_end
+
+.ResetBoard
+...
+.finish_round
+	call WaitPressAorB_BlinkCursor
+-	ld hl, wJumptableIndex
+-	inc [hl]
+.AskPlayAgain:
+-	ld hl, .SlotsPlayAgainText ; These lines are only here if you did the Make the game quittable step
+-	call PrintText             ; The important thing is just to have nothing but the
+-	call YesNoBox              ; lines below
+-	jr nc, .restart
+-	ld hl, wJumptableIndex
+-	set JUMPTABLE_EXIT_F, [hl]
+-	ret
+-
+-.restart
+	xor a
+	ld [wJumptableIndex], a
+	ret
+-
+-.SlotsPlayAgainText
+-	text_far _SlotsPlayAgainText
+-	text_end
+...
+```
 
 ***
 ## 2. Cleaning things up
@@ -862,7 +953,7 @@ Then, for any one of the `; Fill in action here` above, you can insert a piece o
 ***
 
 #### 4.1.3 Reward Nothing
-You may want to have a case where you reward nothing, but if you implemented "Don't Deduct a Try For a Match" above then a the match still won't cost a try.
+You may want to have a case where you reward nothing, but if you implemented "Don't Deduct a Try For a Match" above then the match still won't cost a try.
 
 For rewarding nothing, **the code we already have will work fine** and no additional work is necessary. But you may also want to print a message to the player.
 
@@ -922,7 +1013,7 @@ MemoryGameExtraTryText:
 ***
 
 ### 4.2. Take Immediate Action for a Card
-You may want to take immediate action when a player turns over a card, before even determining if a match has been made. For example, the <img width="32" height="32" alt="image" src="https://github.com/user-attachments/assets/f1d4a441-e7d5-44e4-b06c-e69aa9454997" /> only appears once on the board. If you wanted to do something with it aside from wasting a turn, you may do that as well.
+You may want to take immediate action when a player turns over a card, before even determining if a match has been made. For example, the <img width="32" height="32" alt="image" src="https://github.com/user-attachments/assets/f1d4a441-e7d5-44e4-b06c-e69aa9454997" /> only appears once on the board. If you wanted to do something with it aside from wasting a try, you may do that as well.
 
 In this example, I'm giving an instant game over. But you can do whatever you want, you can even jump to `.Payout` like above if you want to give coins instead.
 
