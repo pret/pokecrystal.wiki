@@ -120,6 +120,8 @@ Tutorials may use diff syntax to show edits:
 - [Trainers switch their Pokémon out in a consecutive order instead of AI determining it](Trainers-switch-their-Pokemon-out-in-a-consecutive-order-instead-of-AI-determining-it)
 - [Speed up Pokémon Center healing](Speed-up-Pok%C3%A9mon-Center-Healing)
 - [Increase the shiny odds of wild or static encounters while also giving red gyarados more random DV spreads.](Increase-the-shiny-odds-of-wild-or-static-encounters-while-also-giving-red-gyarados-more-random-DV-spreads.)
+
+
 ## Removing features
 
 - [Remove Pokémon sprite animations](Remove-Pokémon-sprite-animations)
@@ -198,6 +200,10 @@ Tutorials may use diff syntax to show edits:
 - [Fight a copy of your own party in the Trainer House](Fight-a-copy-of-your-own-party-in-the-Trainer-House)
 - [Badge-dependent Level Caps](Badge-Level-Caps)
 - [Scale Gym Leader Teams Based on Number of Badges](Scale-Gym-Leader-Teams-Based-on-Number-of-Badges)
+
+
+## Debug features
+
 - [Essential Debug Tools](https://github.com/pret/pokecrystal/wiki/Essential-Debug-Tools)
 - [Choosing RUN in a trainer battle makes you win on DEBUG mode](https://github.com/pret/pokecrystal/wiki/Choosing-RUN-in-a-trainer-battle-makes-you-win-on-DEBUG-mode)
 - [Wild Pokémon Catch Cheat in DEBUG mode](https://github.com/pret/pokecrystal/wiki/Wild-Pok%C3%A9mon-Catch-Cheat-in-DEBUG-mode)
