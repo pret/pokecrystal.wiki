@@ -12,9 +12,9 @@
 - [awesome-gbdev][awesome-gbdev]: A curated list of Game Boy development resources such as tools, docs, emulators, related projects and open-source ROMs.
 
 [rgbds-doc]: https://rgbds.gbdev.io/docs/
-[rgbasm-features]: https://rgbds.gbdev.io/rgbasm.5
-[rgblink-features]: https://rgbds.gbdev.io/rgblink.5
-[gbz80-instructions]: https://rgbds.gbdev.io/gbz80.7
+[rgbasm-features]: https://rgbds.gbdev.io/docs/v1.0.1/rgbasm.1
+[rgblink-features]: https://rgbds.gbdev.io/docs/v1.0.1/rgblink.1
+[gbz80-instructions]: https://rgbds.gbdev.io/docs/v1.0.1/gbz80.7
 [gb-asm-tutorial]: https://gbdev.io/gb-asm-tutorial/
 [pan-docs]: https://gbdev.io/pandocs/
 [gb-manual]: https://ia801906.us.archive.org/19/items/GameBoyProgManVer1.1/GameBoyProgManVer1.1.pdf
