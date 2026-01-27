@@ -577,10 +577,9 @@ ChooseMoveToLearn:
 	and a
 	ret
 
-; Sets the carry flag and returns from
-; this subroutine. Setting the carry
-; flag being set will cause the
-; menu to exit after returning.
+; Sets the carry flag and returns from this
+; subroutine. Setting the carry flag will
+; cause the menu to exit after returning.
 .carry
 	scf
 	ret
