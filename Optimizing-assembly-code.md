@@ -168,11 +168,31 @@ Instead, do this:
 
 ### Rotate the bits of `a`
 
+#### Rotate left through carry
+
 Don't do this:
 
 ```asm
 	rl a ; 2 bytes, 2 cycles; updates Z and C flags
 ```
+
+Instead, do this:
+
+```asm
+	adc a ; 1 byte, 1 cycle; updates Z and C flags
+```
+
+Or, if you don't care about Z, do this:
+
+```asm
+	rla ; 1 byte, 1 cycle; updates C flag, clears Z flag
+```
+
+For the left _shift_, see [multiply `a` by 2](#multiply-a-by-2).
+
+#### Other rotations
+
+Don't do this:
 
 ```asm
 	rlc a ; 2 bytes, 2 cycles; updates Z and C flags
@@ -189,23 +209,18 @@ Don't do this:
 Instead, do this:
 
 ```asm
-	rla ; 1 byte, 1 cycle; updates C flag
+	rlca ; 1 byte, 1 cycle; updates C flag, clears Z flag
 ```
 
 ```asm
-	rlca ; 1 byte, 1 cycle; updates C flag
+	rra ; 1 byte, 1 cycle; updates C flag, clears Z flag
 ```
 
 ```asm
-	rra ; 1 byte, 1 cycle; updates C flag
+	rrca ; 1 byte, 1 cycle; updates C flag, clears Z flag
 ```
 
-```asm
-	rrca ; 1 byte, 1 cycle; updates C flag
-```
-
-The exception is if you need to set the zero flag when the operation results in 0 for `a`; the two-byte operations can set `z`, the one-byte operations cannot.
-
+The exception is if you need to set the zero flag when the operation results in 0 for `a`; the two-byte operations can set `z`, the one-byte operations will always clear it.
 
 ### Load from HRAM to `a` or from `a` to HRAM
 
