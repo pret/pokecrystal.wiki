@@ -164,6 +164,15 @@ Edit this PNG file to replace the imperial unit glyphs with metric ones:
 | $5e | ft or ′″ | m (meter) |
 | $5f | lb | kg (kilogram) |
 
+Imperial
+
+<img width="128" height="32" alt="pokedex orig" src="https://github.com/user-attachments/assets/3181a2d5-1ca1-4411-8e49-41db8a334ac6" />
+
+Metric
+
+<img width="128" height="32" alt="pokedex new" src="https://github.com/user-attachments/assets/1e5aff7a-4c20-4682-8157-1d89d1311b61" />
+
+
 ---
 
 ### 5. Heavy Ball Weight Thresholds (Optional)
@@ -191,7 +200,7 @@ HeavyBallMultiplier:
 	db HIGH(65280), 40
 ```
 
-**Note:** The actual threshold values don't change—only the comments. The code operates on the raw hectogram values stored in the dex entries.
+Note: The actual threshold values don't change—only the comments. The code operates on the raw hectogram values stored in the dex entries.
 ---
 ### Summary
 | File | Change |
