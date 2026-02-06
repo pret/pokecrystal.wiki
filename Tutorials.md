@@ -202,6 +202,8 @@ Tutorials may use diff syntax to show edits:
 - [Badge-dependent Level Caps](Badge-Level-Caps)
 - [Scale Gym Leader Teams Based on Number of Badges](Scale-Gym-Leader-Teams-Based-on-Number-of-Badges)
 
+## Gameplay tweaks
+- [Show metric units](https://github.com/pret/pokecrystal/wiki/Show-Metrics-Units)
 
 ## Debug features
 
@@ -253,7 +255,6 @@ Feel free to contribute one of these!
     - Bill calls to switch boxes when one is full
     - Nuzlocke mode (an in-game enforced [Nuzlocke Challenge](https://bulbapedia.bulbagarden.net/wiki/Nuzlocke_Challenge))
     - Challenge mode (forced set mode battles, no items can be used in battle by either the player or the AI, badge-dependent level caps)
-    - Show metric units
 - Code tweaks
     - Move standing+walking sprites to VRAM0, standing-only sprites to VRAM1; allocate 1:E0-FF for the map name sign; allocate 1:80-DF for more map tiles; add Polished Map support
     - Show more than two Pokédex pages
