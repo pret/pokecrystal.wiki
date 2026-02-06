@@ -1460,15 +1460,17 @@ HeavyBallMultiplier:
 	db HIGH(65280), 40
 ```
 
-Note: The actual threshold values don't change—only the comments. The code operates on the raw hectogram values stored in the dex entries.
+> Note: The actual threshold values don't change—only the comments. The code operates on the raw hectogram values stored in the dex entries.
+
 ---
+
 ### Summary
 | File | Change |
 |------|--------|
-| data/pokemon/dex_entries/*.asm | Convert height/weight values to decimeters/hectograms |
-| engine/pokedex/pokedex.asm | Update label strings with metric format |
-| engine/pokedex/pokedex_2.asm | Update PrintNum format for decimal display |
-| gfx/pokedex/pokedex.png | Replace ft/lb glyphs with m/kg |
+| `data/pokemon/dex_entries/*.asm` | Convert height/weight values to decimeters/hectograms |
+| `engine/pokedex/pokedex.asm` | Update label strings with metric format |
+| `engine/pokedex/pokedex_2.asm` | Update PrintNum format for decimal display |
+| `gfx/pokedex/pokedex.png` | Replace ft/lb glyphs with m/kg |
 ---
 ### Testing
 After making changes, build the ROM and verify:
