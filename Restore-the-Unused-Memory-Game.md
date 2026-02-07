@@ -9,7 +9,7 @@ Crystal Version had hidden within its code an unused memory card game that wasn'
   * [1.4. (OPTIONAL) Make the Game Cost Coins](#14-optional-make-the-game-cost-coins)
 * [2. Cleaning Things Up](#2-cleaning-things-up)
   * [2.1. Untranslated Text](#21-untranslated-text)
-  * [2.1. Fixing the Cursor](#22-fixing-the-cursor)
+  * [2.2. Fixing the Cursor](#22-fixing-the-cursor)
 * [3. Improving the Gameplay](#3-improving-the-gameplay)
   * [3.1. Player can move the cursor at the wrong times](#31-player-can-move-the-cursor-at-the-wrong-times)
   * [3.2. Don't Hide Cards After a Try](#32-Dont-hide-cards-after-a-try)
@@ -340,7 +340,7 @@ INCBIN "gfx/memory_game/memory_game.2bpp.lz"
 +MemoryGameGFX:
 +INCBIN "gfx/battle_anims/pointer.2bpp"
 ```
-Edit [engine/games/memory_game.asm](../blob/master/engine/games/card_flip.asm):
+Edit [engine/games/card_flip.asm](../blob/master/engine/games/card_flip.asm):
 ```diff
 DEF CARDFLIP_LIGHT_OFF EQU '♂' ; $ef
 DEF CARDFLIP_LIGHT_ON  EQU '♀' ; $f5
