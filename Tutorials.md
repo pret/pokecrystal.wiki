@@ -30,6 +30,7 @@ Tutorials may use diff syntax to show edits:
 - [Simplify the Clock Reset Procedure](Simplify-the-Clock-Reset-Procedure)
 - [Set DVs to 0 for all your Pokémon](Set-DVs-to-0-for-all-your-Pokemon)
 - [How to find ROM offsets](How-to-find-ROM-offsets)
+- [Show metric units](https://github.com/pret/pokecrystal/wiki/Show-Metrics-Units)
 
 
 ## How to add a new…
@@ -201,9 +202,6 @@ Tutorials may use diff syntax to show edits:
 - [Fight a copy of your own party in the Trainer House](Fight-a-copy-of-your-own-party-in-the-Trainer-House)
 - [Badge-dependent Level Caps](Badge-Level-Caps)
 - [Scale Gym Leader Teams Based on Number of Badges](Scale-Gym-Leader-Teams-Based-on-Number-of-Badges)
-
-## Gameplay tweaks
-- [Show metric units](https://github.com/pret/pokecrystal/wiki/Show-Metrics-Units)
 
 ## Debug features
 
