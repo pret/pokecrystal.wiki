@@ -382,7 +382,7 @@ MemoryGame_InterpretJoypad_AnimateCursor:
 	call JoyTextDelay
 ...
 ```
-This will ensure the cursor does not move if we're in a state when they player cannot select a card.
+This will ensure the cursor does not move if we're in a state when the player cannot select a card.
 
 ***
 ### 3.2. Don't Hide Cards After a Try
