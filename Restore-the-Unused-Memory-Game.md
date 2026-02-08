@@ -727,7 +727,7 @@ MemoryGame_CheckMatch:
 	...
 	add hl, de
 	call MemoryGame_PlaceCard
-+	call .RewardMatch
++	call .HandleMatch
 	ret
 
 .no_match
@@ -738,7 +738,7 @@ MemoryGame_CheckMatch:
 	ret
 
 +; Take action based on what was matched
-+.RewardMatch
++.HandleMatch
 +	ld a, [wMemoryGameLastCardPicked]
 +	cp 1 ; "Medkit"
 +	jr nz, .not_medkit
