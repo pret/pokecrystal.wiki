@@ -10,18 +10,18 @@ Crystal Version had hidden within its code an unused memory card game that wasn'
 * [2. Cleaning Things Up](#2-cleaning-things-up)
   * [2.1. Untranslated Text](#21-untranslated-text)
   * [2.2. Fixing the Cursor](#22-fixing-the-cursor)
-  * [2.3. Player can move the cursor at the wrong times](#31-player-can-move-the-cursor-at-the-wrong-times)
+  * [2.3. Player can move the cursor at the wrong times](#23-player-can-move-the-cursor-at-the-wrong-times)
+  * [2.4. Make Text Print Instantly](#24-make-text-print-instantly)
 * [3. Improving the Gameplay](#3-improving-the-gameplay)
   * [3.1. Don't Hide Cards Until the Next Try](#31-dont-hide-cards-until-the-next-try)
   * [3.2. Don't Deduct a Try For a Match](#32-dont-deduct-a-try-for-a-match)
   * [3.3. Add a "Game Over" Message](#33-add-a-game-over-message)
-  * [3.4. Make Text Print Instantly](#34-make-text-print-instantly)
-  * [3.5. Add Sounds](#35-add-sounds)
-    * [3.5.1 Beginning Game, Board Set-Up](#351-beginning-game-board-set-up)
-    * [3.5.2 Moving Cursor](#352-moving-cursor)
-    * [3.5.3 Selecting a Card](#353-selecting-a-card)
-    * [3.5.4 Match or No Match](#354-match-or-no-match)
-    * [3.5.5 Leaving the Game](#355-leaving-the-game)
+  * [3.4. Add Sounds](#34-add-sounds)
+    * [3.4.1 Beginning Game, Board Set-Up](#341-beginning-game-board-set-up)
+    * [3.4.2 Moving Cursor](#342-moving-cursor)
+    * [3.4.3 Selecting a Card](#343-selecting-a-card)
+    * [3.4.4 Match or No Match](#344-match-or-no-match)
+    * [3.4.5 Leaving the Game](#345-leaving-the-game)
 * [4. Setting Up Actions](#4-setting-up-actions)
   * [4.1. Take Action for a Match](#41-take-action-for-a-match)
     * [4.1.1. Option 1: Rewarding Extra Tries](#411-option-1-rewarding-extra-tries)
@@ -378,6 +378,25 @@ MemoryGame_InterpretJoypad_AnimateCursor:
 This will ensure the cursor does not move if we're in a state when the player cannot select a card.
 
 ***
+### 2.4. Make Text Print Instantly
+The other game corner games turn off text scrolling to keep the arcade-y feeling of the games. Let's do the same here.
+
+[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
+```diff
+_MemoryGame:
++	ld hl, wOptions
++	set NO_TEXT_SCROLL, [hl]
+	call .LoadGFXAndPals
+	call DelayFrame
+.loop
+	call .JumptableLoop
+	jr nc, .loop
++	ld hl, wOptions
++	res NO_TEXT_SCROLL, [hl]
+	ret
+```
+
+***
 ## 3. Improving the Gameplay
 We've taken care of the problems with untranslated strings and cleaned up the interface. Now it's time for some quality of life improvements.
 
@@ -504,33 +523,13 @@ MemoryGame_InitBoard:
 ```
 <img width="160" height="144" alt="image" src="https://github.com/user-attachments/assets/863b2dee-1450-4760-a9f5-b86cade09cc3" />
 
-
 ***
-### 3.4. Make Text Print Instantly
-The other game corner games turn off text scrolling to keep the arcade-y feeling of the games. Let's do the same here.
-
-[engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
-```diff
-_MemoryGame:
-+	ld hl, wOptions
-+	set NO_TEXT_SCROLL, [hl]
-	call .LoadGFXAndPals
-	call DelayFrame
-.loop
-	call .JumptableLoop
-	jr nc, .loop
-+	ld hl, wOptions
-+	res NO_TEXT_SCROLL, [hl]
-	ret
-```
-
-***
-### 3.5. Add Sounds
+### 3.4. Add Sounds
 Cool, the game works now, but it's so incredibly quiet. The other Game Corner games have all kinds of neat noises and things that they make. Let's add some of our own here! These are completely independent from each other, so you can skip any of them.
 
 ***
 
-#### 3.5.1 Beginning Game, Board Set-Up
+#### 3.4.1 Beginning Game, Board Set-Up
 First, let's set up a sound for when the board gets constructed. We'll also take out a bit of unnecessary code while we're here (you can remove this whether you're adding the sound or not).
 
 [engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
@@ -554,7 +553,7 @@ First, let's set up a sound for when the board gets constructed. We'll also take
 
 ***
 
-#### 3.5.2 Moving Cursor
+#### 3.4.2 Moving Cursor
 Next we'll set up a little sound for moving the cursor from card to card.
 
 [engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
@@ -605,7 +604,7 @@ MemoryGameLZ:
 
 ***
 
-#### 3.5.3 Selecting a Card
+#### 3.4.3 Selecting a Card
 Basically a sound for "clicking" on a card.
 
 [engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
@@ -633,7 +632,7 @@ Basically a sound for "clicking" on a card.
 
 ***
 
-#### 3.5.4 Match or No Match
+#### 3.4.4 Match or No Match
 Play a sound when a match was made, or when a match wasn't made.
 
 [engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
@@ -666,7 +665,7 @@ MemoryGame_CheckMatch:
 
 ***
 
-#### 3.5.5 Leaving the Game
+#### 3.4.5 Leaving the Game
 The slot machines and card flip games both play a sad little tune when you quit. Let's add that here as well.
 
 [engine/games/memory_game.asm](../blob/master/engine/games/memory_game.asm):
