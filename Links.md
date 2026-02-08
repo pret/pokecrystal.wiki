@@ -21,3 +21,5 @@ This page contains links to user-created content that could be useful for people
 ## Documents
 
 - [Trainer AI in GSC](https://pastebin.com/EjAW76cx) - Details the behavior of the AI in human-readable form.
+- [Link-Cable-Protocol](https://github.com/pret/pokecrystal/wiki/Link-Cable-Protocol) - Technical reference for the serial link cable protocol used in Pokemon Gold, Silver, and Crystal
+
