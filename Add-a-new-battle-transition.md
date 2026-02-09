@@ -486,7 +486,7 @@ StartTrainerBattle_Flash:
 .DoFlashAnimation:
 . . .
 ```
-With those changes made, it should loop "NUM_BATTLETRANSITION_FLASHES" times and flash the screen in each iteration through the loop. We now also able to modify how many times the flashes occur so if you feel like 3 is too many or too less, change the definition of "NUM_BATTLETRANSITION_FLASHES" that was added to the top of the file.
+With those changes made, it should loop 3 times and flash the screen in each iteration through the loop. We can also modify how many times the flashes occur so if you feel like 3 is too many or too less, change the definition of `NUM_BATTLETRANSITION_FLASHES` that was added to the top of the file.
 
 Due to the changed order in the jumptable, there's a few extra changes we can make:
 ```diff
@@ -494,27 +494,7 @@ StartTrainerBattle_DetermineWhichAnimation:
 ; The screen flashes a different number of times depending on the level of
 ; your lead Pokemon relative to the opponent's.
 ; BUG: Battle transitions fail to account for enemy's level (see docs/bugs_and_glitches.md)
-	ld de, 0
-	ld a, [wBattleMonLevel]
-	add 3
-	ld hl, wEnemyMonLevel
-	cp [hl]
-	jr nc, .not_stronger
-	set TRANS_STRONGER_F, e
-.not_stronger
-	ld a, [wEnvironment]
-	cp CAVE
-	jr z, .cave
-	cp ENVIRONMENT_5
-	jr z, .cave
-	cp DUNGEON
-	jr z, .cave
-	set TRANS_NO_CAVE_F, e
-.cave
-	ld hl, .StartingPoints
-	add hl, de
-	ld a, [hl]
-	ld [wJumptableIndex], a
+. . .
 +	; Due to the changed order of operations, the overall set up like the screen flashing occurs before this instead of after.
 +	; So there's no need to use the vc hook and despawn objects on each starting point.
 +	; Instead, it can be done just before the starting point executes and get the same result.
