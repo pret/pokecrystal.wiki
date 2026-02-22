@@ -1331,6 +1331,60 @@ Finally, edit [main.asm](../blob/master/main.asm):
 
 Since [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_trainer_party.asm) doesn't `INCLUDE` [data/trainers/parties.asm](../blob/master/data/trainers/parties.asm) any more, we have to do so here. And since [data/trainers/parties.asm](../blob/master/data/trainers/parties.asm) has its own `SECTION` headings, we don't need one before it in [main.asm](../blob/master/main.asm).
 
+One last consideration to make is whether you've implemented the bug fix for [battle transitions not accounting for the opponent's level](../blob/master/docs/bugs_and_glitches.md#battle-transitions-fail-to-account-for-the-enemys-level). As part of the fix, we create a new `SetTrainerBattleLevel` function in [engine/battle/read_trainer_party.asm](../blob/master/engine/battle/read_trainer_party.asm). This function will now need to be edited:
+
+```diff
+SetTrainerBattleLevel:
+	ld a, 255
+	ld [wCurPartyLevel], a
+
+	ld a, [wInBattleTowerBattle]
+	bit IN_BATTLE_TOWER_BATTLE_F, a
+	ret nz
+
+	ld a, [wLinkMode]
+	and a
+	ret nz
+
+	ld a, [wOtherTrainerClass]
+	dec a
+	ld c, a
+	ld b, 0
+	ld hl, TrainerGroups
+	add hl, bc
+	add hl, bc
++	add hl, bc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+
+	ld a, [wOtherTrainerID]
+	ld b, a
+.skip_trainer
+	dec b
+	jr z, .got_trainer
+.skip_party
+-	ld a, [hli]
++	call GetNextTrainerDataByte
+	cp $ff
+	jr nz, .skip_party
+	jr .skip_trainer
+.got_trainer
+
+.skip_name
+-	ld a, [hli]
++	call GetNextTrainerDataByte
+	cp "@"
+	jr nz, .skip_name
+
+-	inc hl
+-	ld a, [hl]
++	call GetNextTrainerDataByte
++	call GetNextTrainerDataByte
+	ld [wCurPartyLevel], a
+	ret
+```
+
 Anyway, we're done now. Just like [step 1](#1-refactor-trainer-types-to-use-bit-flags), the game doesn't do anything new, but the code has become more extensible.
 
 
