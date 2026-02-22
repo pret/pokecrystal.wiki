@@ -1354,6 +1354,8 @@ SetTrainerBattleLevel:
 	add hl, bc
 	add hl, bc
 +	add hl, bc
++	ld a, [hli]
++	ld [wTrainerGroupBank], a
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
