@@ -3,7 +3,7 @@
 Sleep turns in Crystal are determined in `BattleCommand_SleepTarget`:
 
 ```diff
-        ld b, SLP_MASK
+	ld b, SLP_MASK
 	ld a, [wInBattleTowerBattle]
 	and a
 	jr z, .random_loop
@@ -23,7 +23,7 @@ When determining how many turns to sleep, first it loads %0111 (`SLP_MASK`) as t
 
 To update the sleep turns to generation 7, change the following:
 ```diff
--       ld b, SLP_MASK
+-	ld b, SLP_MASK
 -	ld a, [wInBattleTowerBattle]
 -	and a
 -	jr z, .random_loop
@@ -43,7 +43,7 @@ This makes sleep in generation 2 much less annoying by making the sleep duration
 
 Defrost turns are handled in `core.asm` under `handledefrost`. Each turn a pokemon is frozen there is a 10% chance to defrost. 
 ```diff
-        call BattleRandom
+	call BattleRandom
 	cp 10 percent
 	ret nc
 	xor a
@@ -56,9 +56,9 @@ To update it to later generations, change `10 percent` with `20 percent` for bot
 
         ...
 
-        call BattleRandom
+	call BattleRandom
 -	cp 10 percent
-+       cp 20 percent
++	cp 20 percent
 	ret nc
 	xor a
 	ld [wBattleMonStatus], a
@@ -69,9 +69,9 @@ To update it to later generations, change `10 percent` with `20 percent` for bot
 
         ...
 
-        call BattleRandom
+	call BattleRandom
 -	cp 10 percent
-+       cp 20 percent
++	cp 20 percent
 	ret nc
 	xor a
 	ld [wEnemyMonStatus], a
