@@ -15,6 +15,7 @@ Much of the game logic can be changed via the files in [data/](../blob/master/da
 - [Flame Wheel and Sacred Fire always defrost the user](#flame-wheel-and-sacred-fire-always-defrost-the-user)
 - [Rest uses the same move effect as other healing moves](#rest-uses-the-same-move-effect-as-other-healing-moves)
 - [TREEMON_SET_CITY won't spawn encounters](#treemon_set_city-wont-spawn-encounters)
+- [Card flip's coin counter shifts digits up by one pixel](#card-flips-coin-counter-shifts-digits-up-by-one-pixel)
 
 
 ## Tilesets that have per-mapgroup roofs
@@ -345,4 +346,25 @@ in [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmons.asm)
 	ld a, b
 ```
 
-To remove this logic, you can remove all of these lines excluding the [BUG] comment unless you fixed the ChooseWildEncounter bug. 
+To remove this logic, you can remove all of these lines excluding the [BUG] comment unless you fixed the ChooseWildEncounter bug.
+
+## Card flip's coin counter shifts digits up by one pixel
+
+This is caused by `CardFlip_ShiftDigitsUpOnePixel` in [engine/games/card_flip.asm](../blob/master/engine/games/card_flip.asm):
+
+```
+CardFlip_ShiftDigitsUpOnePixel:
+; The top rows of digits 1-9 become the bottom rows of 0-8,
+; so this routine relies on the top rows being blank.
+	ld de, vTiles0 tile '0'
+	ld hl, vTiles0 tile '0' + 2
+	ld bc, 10 tiles - 2
+	call CopyBytes
+	ld hl, vTiles0 tile '9' + 1 tiles - 2
+	xor a
+	ld [hli], a
+	ld [hl], a
+	ret
+```
+
+This function and the single `call` to it in the same file can be safely removed if you don't like the look, if it interferes with altered font graphics, etc. 
