@@ -20,7 +20,7 @@ This page is for small hints about how to edit pokecrystal that don't need an en
 - [Play encounter music for phone contact rematches](#play-encounter-music-for-phone-contact-rematches)
 - [Make Hidden Power always have 60 base power](#make-hidden-power-always-have-60-base-power)
 - [Read HP heal amounts from item attributes](#read-hp-heal-amounts-from-item-attributes)
-- [Play a sound when booting TMs/HMs](#play-a-sound-when-booting-tms-hms)
+- [Play a sound when booting TMs/HMs](#play-a-sound-when-booting-tmshms)
 - [Use more space in the home bank](#use-more-space-in-the-home-bank)
 
 
