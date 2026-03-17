@@ -20,6 +20,7 @@ This page is for small hints about how to edit pokecrystal that don't need an en
 - [Play encounter music for phone contact rematches](#play-encounter-music-for-phone-contact-rematches)
 - [Make Hidden Power always have 60 base power](#make-hidden-power-always-have-60-base-power)
 - [Read HP heal amounts from item attributes](#read-hp-heal-amounts-from-item-attributes)
+- [Play a sound when booting TMs/HMs](#play-a-sound-when-booting-tms-hms)
 - [Use more space in the home bank](#use-more-space-in-the-home-bank)
 
 
@@ -621,6 +622,23 @@ GetHealingItemAmount:
 And you'll have to add more `cp` checks for any additional items you add that heal to full HP instead of using a specific number.
 
 Also, this could probably be optimized further by setting the parameter of full-healing items to `-1` and looking for that instead of `MAX_STAT_VALUE`. If you figure out how to do that, feel free to edit this tip.
+
+
+## Play a sound when booting TMs/HMs
+
+In later generations, booting up a TM plays a little sound cue. It's incredibly simple to implement here.
+
+Edit [engine/items/tmhm.asm](../blob/master/engine/items/tmhm.asm):
+```diff
+AskTeachTMHM:
++	ld de, SFX_CHOOSE_PC_OPTION
++	call WaitPlaySFX
+	ld hl, wOptions
+	ld a, [hl]
+	...
+```
+
+Done. Now the familiar sound of booting up a TM plays here, albeit slightly earlier than in later generations.
 
 
 ## Use more space in the home bank
