@@ -77,6 +77,8 @@ WikiTI's advice fully applies here:
 - [Jump and lookup tables](#jump-and-lookup-tables)
   - [Chain comparisons](#chain-comparisons)
   - [Off-by-one `AddNTimes`](#off-by-one-addntimes)
+- [Hardware details](#hardware-details)
+  - [Save and restore `rVBK` and `rWBK` with the stack](#save-and-restore-rvbk-and-rwbk-with-the-stack)
 
 
 ## 8-bit registers
@@ -2611,4 +2613,40 @@ Instead, as long as you don't need to add 255 times when a is 0, then do this:
 	ld hl, Foo - BAR
 	ld bc, BAR
 	call AddNTimes
+```
+
+
+## Hardware details
+
+
+### Save and restore `rVBK` and `rWBK` with the stack
+
+Don't do this:
+
+```asm
+	; 12 bytes, 26 cycles
+	ldh a, [rWBK]
+	push af
+	ldh a, [rVBK]
+	push af
+	...
+	pop af
+	ldh [rVBK], a
+	pop af
+	ldh [rWBK], a
+```
+
+Instead, do this:
+
+```asm
+	; 12 bytes, 21 cycles
+	ldh a, [rVBK]
+	rra ; stores rVBK in carry flag to be pushed
+	ldh a, [rWBK]
+	push af
+	...
+	pop af
+	ldh [rWBK], a
+	rla ; retrieves rVBK from popped carry flag
+	ldh [rVBK], a ; ignores the high bits of a
 ```
