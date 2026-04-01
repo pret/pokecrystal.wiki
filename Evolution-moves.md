@@ -47,7 +47,7 @@ Create **data/pokemon/evolution_moves.asm**:
 +	db NO_MOVE      ; NIDOQUEEN
 +	db NO_MOVE      ; NIDORANM 
 +	db NO_MOVE      ; NIDORINO
-+	db NO_MOVE      ; NIDOQUEEN
++	db NO_MOVE      ; NIDOKING
 +	db NO_MOVE      ; CLEFAIRY
 +	db NO_MOVE      ; CLEFABLE
 +	db NO_MOVE      ; VULPIX 
