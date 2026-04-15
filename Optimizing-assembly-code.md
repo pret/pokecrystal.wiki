@@ -836,14 +836,14 @@ And don't do this:
 Instead, do this:
 
 ```asm
-	; 3 bytes, 3 or 4 cycles
+	; 3 bytes, 3 cycles
 	jr nc, .no_carry
 	inc b
 .no_carry
 ```
 
 ```asm
-	; 3 bytes, 3 or 4 cycles
+	; 3 bytes, 3 cycles
 	jr nc, .no_carry
 	dec b
 .no_carry
