@@ -206,9 +206,11 @@ Tutorials may use diff syntax to show edits:
 ## Debug features
 
 - [Essential Debug Tools](https://github.com/pret/pokecrystal/wiki/Essential-Debug-Tools)
-- [Choosing RUN in a trainer battle makes you win on DEBUG mode](https://github.com/pret/pokecrystal/wiki/Choosing-RUN-in-a-trainer-battle-makes-you-win-on-DEBUG-mode)
-- [Wild Pokémon Catch Cheat in DEBUG mode](https://github.com/pret/pokecrystal/wiki/Wild-Pok%C3%A9mon-Catch-Cheat-in-DEBUG-mode)
-- [Make Debug Room accessible without button combination](https://github.com/pret/pokecrystal/wiki/Make-Debug-Room-accessible-without-button-combination)
+- [Choosing RUN in a trainer battle makes you win on DEBUG mode](Choosing-RUN-in-a-trainer-battle-makes-you-win-on-DEBUG-mode)
+- [Wild Pokémon Catch Cheat in DEBUG mode](Wild-Pok%C3%A9mon-Catch-Cheat-in-DEBUG-mode)
+- [Make Debug Room accessible without button combination](Make-Debug-Room-accessible-without-button-combination)
+- [Count all Pokémon as seen and caught](Count-all-Pokemon-as-seen-and-caught)
+
 
 Some features might have a [Feature branch](Branches#feature-branches) instead.
 
