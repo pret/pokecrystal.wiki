@@ -363,8 +363,10 @@ To disable this flipping for all overworld sprites, edit [data/sprites/facings.a
  	db  8,  0, RELATIVE_ATTRIBUTES | X_FLIP, $83
 ```
 
-Note that the player sprite in the naming screen and the Town Map are unaffected by this. Also, this prevents the bicycling player sprite from moving side to side.
-
+A couple notes:
+* The player sprite on the naming screen and the Town Map are unaffected by this fix.
+* The player's head will no longer sway left and right when on the bike.
+* The surfing Pikachu is "incompatible" with this fix. So is Sabrina's spriteset, though she never walks during regular gameplay.
 
 ## Use original Cycling Road behavior
 The Cycling Road works a little differently in Generation II when compared to RB/FRLG. It's no longer possible to stop riding downhill by holding down the A or B button (or only the latter in FRLG).
