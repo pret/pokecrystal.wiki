@@ -16,6 +16,7 @@ This page is for pointing out unused data or routines that were left over in the
 - [Emotes](#emotes)
 - [NPCs that trade for a male Pokémon](#npcs-that-trade-for-a-male-pokémon)
 - [Move effect to defrost opponent and raise Attack](#move-effect-to-defrost-opponent-and-raise-attack)
+- [Enemy trainer items](#enemy-trainer-items)
 - [`unused_johto` tileset for beta towns and cities](#unused_johto-tileset-for-beta-towns-and-cities)
 
 
@@ -133,6 +134,33 @@ From [constants/move_effect_constants.asm](../blob/master/constants/move_effect_
 - `EFFECT_DEFROST_OPPONENT`: Thaws a frozen opponent and raises the user's Attack one stage.
 
 Use it in [data/moves/moves.asm](../blob/master/data/moves/moves.asm).
+
+
+## Enemy trainer items
+
+From [engine/battle/ai/items.asm](../blob/master/engine/battle/ai/items.asm):
+
+```
+AI_Items:
+	dbw FULL_RESTORE, .FullRestore
+	dbw MAX_POTION,   .MaxPotion
+	dbw HYPER_POTION, .HyperPotion
+	dbw SUPER_POTION, .SuperPotion
+	dbw POTION,       .Potion
+	dbw X_ACCURACY,   .XAccuracy
+	dbw FULL_HEAL,    .FullHeal
+	dbw GUARD_SPEC,   .GuardSpec
+	dbw DIRE_HIT,     .DireHit
+	dbw X_ATTACK,     .XAttack
+	dbw X_DEFEND,     .XDefend
+	dbw X_SPEED,      .XSpeed
+	dbw X_SPECIAL,    .XSpecial
+	db -1 ; end
+```
+
+Things like the X items and Guard Spec., commonly used by trainers in Gen I, aren't given to any trainer classes in Gen II.
+
+Use them in [data/trainers/attributes.asm](../blob/master/data/trainers/attributes.asm).
 
 
 ## `unused_johto` tileset for beta towns and cities
