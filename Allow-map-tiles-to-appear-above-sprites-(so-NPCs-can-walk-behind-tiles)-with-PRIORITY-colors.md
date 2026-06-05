@@ -17,23 +17,20 @@ Is it possible to make *any* tile in a tileset appear above sprites? Yes.
 
 ## 1. Some background information
 
-We can extend the tileset palette system to enable tiles above sprites. The key is in [constants/hardware_constants.asm](../blob/master/constants/hardware_constants.asm):
+We can extend the tileset palette system to enable tiles above sprites. The key is in [constants/hardware_constants.asm](../blob/master/constants/hardware.inc):
 
 ```asm
- ; OAM attribute flags
- DEF OAM_TILE_BANK EQU 3
- DEF OAM_OBP_NUM   EQU 4 ; non CGB Mode Only
- DEF OAM_X_FLIP    EQU 5
- DEF OAM_Y_FLIP    EQU 6
- DEF OAM_PRIORITY  EQU 7 ; 0: OBJ above BG, 1: OBJ behind BG (colors 1-3)
- 
- ; BG Map attribute flags
- DEF PALETTE_MASK EQU %111
- DEF VRAM_BANK_1  EQU 1 << OAM_TILE_BANK ; $08
- DEF OBP_NUM      EQU 1 << OAM_OBP_NUM   ; $10
- DEF X_FLIP       EQU 1 << OAM_X_FLIP    ; $20
- DEF Y_FLIP       EQU 1 << OAM_Y_FLIP    ; $40
- DEF PRIORITY     EQU 1 << OAM_PRIORITY  ; $80
+; (CGB only) BG tile attribute fields
+def B_BG_PRIO  equ 7 ; whether the BG tile colors 1-3 are drawn above OBJs
+def B_BG_YFLIP equ 6 ; whether the whole BG tile is flipped vertically
+def B_BG_XFLIP equ 5 ; whether the whole BG tile is flipped horizontally
+def B_BG_BANK1 equ 3 ; which VRAM bank the BG tile is taken from
+def BG_PALETTE equ %00000_111 ; which palette the BG tile uses
+    def BG_PRIO  equ 1 << B_BG_PRIO
+    def BG_YFLIP equ 1 << B_BG_YFLIP
+    def BG_XFLIP equ 1 << B_BG_XFLIP
+    def BG_BANK0 equ 0 << B_BG_BANK1
+    def BG_BANK1 equ 1 << B_BG_BANK1
 ```
 
 Every tile on the screen has an **attribute** byte. The lowest three bits define the color, which is why there's only room for eight colors (from `PAL_BG_GRAY`, 0, to `PAL_BG_TEXT`, 7). The other bits control other properties. In particular, the high bit controls **tile priority**. So if the [gfx/tilesets/\*\_palette\_map.asm](../blob/master/gfx/tilesets/) files could define tiles' priority as well as color, you could make any tile have priority over sprites.
@@ -56,7 +53,7 @@ Edit [constants/tileset_constants.asm](../blob/master/constants/tileset_constant
   	const PAL_BG_ROOF   ; 6
   	const PAL_BG_TEXT   ; 7
  
-+	const_next $80
++	const_next BG_PRIO
 +	const PAL_BG_PRIORITY_GRAY   ; 80
 +	const PAL_BG_PRIORITY_RED    ; 81
 +	const PAL_BG_PRIORITY_GREEN  ; 82
