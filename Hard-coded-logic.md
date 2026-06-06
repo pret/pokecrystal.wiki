@@ -15,7 +15,8 @@ Much of the game logic can be changed via the files in [data/](../blob/master/da
 - [Flame Wheel and Sacred Fire always defrost the user](#flame-wheel-and-sacred-fire-always-defrost-the-user)
 - [Rest uses the same move effect as other healing moves](#rest-uses-the-same-move-effect-as-other-healing-moves)
 - [TREEMON_SET_CITY won't spawn encounters](#treemon_set_city-wont-spawn-encounters)
-- [Card flip's coin counter shifts digits up by one pixel](#card-flips-coin-counter-shifts-digits-up-by-one-pixel)
+- [Card Flip's coin counter shifts digits up by one pixel](#card-flips-coin-counter-shifts-digits-up-by-one-pixel)
+- [Battle Tower reward items](#battle-tower-reward-items)
 
 
 ## Tilesets that have per-mapgroup roofs
@@ -228,7 +229,7 @@ These two moves allow the user to attack and defrost if they were frozen. While 
 
 In [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm):
 
-```
+```asm
 BattleCommand_Heal:
 	...
 	ld a, BATTLE_VARS_MOVE_ANIM
@@ -286,7 +287,7 @@ BattleCommand_Heal:
 
 This is caused by `GetTreeMons` in [engine/events/treemons.asm](../blob/master/engine/events/treemons.asm):
 
-```
+```asm
 GetTreeMons:
 ; Return the address of TreeMon table a in hl.
 ; Return nc if table a doesn't exist.
@@ -320,8 +321,9 @@ Delete the block starting with `assert` to make these encounters function normal
 
 ## Pokemon encountered by surfing always vary in level
 
-in [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmons.asm), under `.watermon`, the game will generate a random number and increase the level of the wild pokemon based on the number.  
-```
+in [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmons.asm), under `.watermon`, the game will generate a random number and increase the level of the wild Pokémon based on the number.  
+
+```asm
 	ld b, a
 ; If the Pokemon is encountered by surfing, we need to give the levels some variety.
 	call CheckOnWater
@@ -348,11 +350,11 @@ in [engine/overworld/wildmons.asm](../blob/master/engine/overworld/wildmons.asm)
 
 To remove this logic, you can remove all of these lines excluding the [BUG] comment unless you fixed the ChooseWildEncounter bug.
 
-## Card flip's coin counter shifts digits up by one pixel
+## Card Flip's coin counter shifts digits up by one pixel
 
 This is caused by `CardFlip_ShiftDigitsUpOnePixel` in [engine/games/card_flip.asm](../blob/master/engine/games/card_flip.asm):
 
-```
+```asm
 CardFlip_ShiftDigitsUpOnePixel:
 ; The top rows of digits 1-9 become the bottom rows of 0-8,
 ; so this routine relies on the top rows being blank.
@@ -367,4 +369,68 @@ CardFlip_ShiftDigitsUpOnePixel:
 	ret
 ```
 
-This function and the single `call` to it in the same file can be safely removed if you don't like the look, if it interferes with altered font graphics, etc. 
+This function and the single `call` to it in the same file can be safely removed if you don't like the look, if it interferes with altered font graphics, etc.
+
+## Battle Tower reward items
+
+The kind of item is chosen by `BattleTower_RandomlyChooseReward` in [engine/events/battle_tower/battle_tower.asm](../blob/master/engine/events/battle_tower/battle_tower.asm):
+
+```asm
+BattleTower_RandomlyChooseReward:
+; Generate a random stat boosting item.
+.loop
+	call Random
+	ldh a, [hRandomAdd]
+	and $7
+	cp 6
+	jr c, .okay
+	sub 6
+.okay
+	add HP_UP
+	cp LUCKY_PUNCH
+	jr z, .loop
+	push af
+	ld a, BANK(sBattleTowerReward)
+	call OpenSRAM
+	pop af
+	ld [sBattleTowerReward], a
+	call CloseSRAM
+	ret
+```
+
+It assumes that `HP_UP` is the first of 6 stat-boosting item, with `LUCKY_PUNCH` being a non-stat-boosting item in-between the first and last one.
+
+The quantity of reward is assumed to be 5 by `Script_GivePlayerHisPrize` in [maps/BattleTower1F.asm](../blob/master/maps/BattleTower1F.asm):
+
+```asm
+Script_GivePlayerHisPrize:
+	setval BATTLETOWERACTION_1C
+	special BattleTowerAction
+	setval BATTLETOWERACTION_GIVEREWARD
+	special BattleTowerAction
+	ifequal POTION, Script_YourPackIsStuffedFull
+	getitemname STRING_BUFFER_4, USE_SCRIPT_VAR
+	giveitem ITEM_FROM_MEM, 5
+	writetext Text_PlayerGotFive
+	setval BATTLETOWERACTION_1D
+	special BattleTowerAction
+	closetext
+	end
+```
+
+It's also assumed to be 5 by `BattleTower_GiveReward` in [engine/events/battle_tower/battle_tower.asm](../blob/master/engine/events/battle_tower/battle_tower.asm), which checks that the player does not already have 95 or more, and just gives them a `POTION` if there's no room for the chosen reward:
+
+```asm
+BattleTower_GiveReward:
+	...
+	ld a, [hl]
+	cp 95
+	ret c
+.next
+	inc hl
+	dec b
+	jr nz, .loop
+	ld a, POTION
+	ld [wScriptVar], a
+	ret
+```
