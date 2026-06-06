@@ -373,20 +373,37 @@ This function and the single `call` to it in the same file can be safely removed
 
 ## Battle Tower reward items
 
-The kind of item is chosen by `BattleTower_RandomlyChooseReward` in [engine/events/battle_tower/battle_tower.asm](../blob/master/engine/events/battle_tower/battle_tower.asm):
+The items rewarded from Battle Tower are determined by `BattleTower_RandomlyChooseReward` and `BattleTower_GiveReward` in [engine/events/battle_tower/battle_tower.asm](../blob/master/engine/events/battle_tower/battle_tower.asm):
 
 ```asm
+BattleTower_GiveReward:
+	...
+	ld a, [hl]
+	cp MAX_ITEM_STACK - BATTLETOWER_REWARD_QUANTITY + 1
+	ret c
+.next
+	inc hl
+	dec b
+	jr nz, .loop
+	ld a, POTION
+	ld [wScriptVar], a
+	ret
+
+...
+
 BattleTower_RandomlyChooseReward:
 ; Generate a random stat boosting item.
 .loop
 	call Random
 	ldh a, [hRandomAdd]
-	and $7
-	cp 6
+	maskbits BATTLETOWER_MAX_REWARD - BATTLETOWER_MIN_REWARD + 1
+	cp BATTLETOWER_MAX_REWARD - BATTLETOWER_MIN_REWARD + 1
 	jr c, .okay
-	sub 6
+	sub BATTLETOWER_MAX_REWARD - BATTLETOWER_MIN_REWARD + 1
 .okay
-	add HP_UP
+	add BATTLETOWER_MIN_REWARD
+	; LUCKY_PUNCH is in-between the stat boosting items, but is not a valid reward
+	assert LUCKY_PUNCH >= BATTLETOWER_MIN_REWARD && LUCKY_PUNCH <= BATTLETOWER_MAX_REWARD
 	cp LUCKY_PUNCH
 	jr z, .loop
 	push af
@@ -398,39 +415,4 @@ BattleTower_RandomlyChooseReward:
 	ret
 ```
 
-It assumes that `HP_UP` is the first of 6 stat-boosting item, with `LUCKY_PUNCH` being a non-stat-boosting item in-between the first and last one.
-
-The quantity of reward is assumed to be 5 by `Script_GivePlayerHisPrize` in [maps/BattleTower1F.asm](../blob/master/maps/BattleTower1F.asm):
-
-```asm
-Script_GivePlayerHisPrize:
-	setval BATTLETOWERACTION_1C
-	special BattleTowerAction
-	setval BATTLETOWERACTION_GIVEREWARD
-	special BattleTowerAction
-	ifequal POTION, Script_YourPackIsStuffedFull
-	getitemname STRING_BUFFER_4, USE_SCRIPT_VAR
-	giveitem ITEM_FROM_MEM, 5
-	writetext Text_PlayerGotFive
-	setval BATTLETOWERACTION_1D
-	special BattleTowerAction
-	closetext
-	end
-```
-
-It's also assumed to be 5 by `BattleTower_GiveReward` in [engine/events/battle_tower/battle_tower.asm](../blob/master/engine/events/battle_tower/battle_tower.asm), which checks that the player does not already have 95 or more, and just gives them a `POTION` if there's no room for the chosen reward:
-
-```asm
-BattleTower_GiveReward:
-	...
-	ld a, [hl]
-	cp 95
-	ret c
-.next
-	inc hl
-	dec b
-	jr nz, .loop
-	ld a, POTION
-	ld [wScriptVar], a
-	ret
-```
+It rewards a random item between a contiguous range of constant values, and has to skip `LUCKY_PUNCH` because that value is between the range of stat-boosting item constants. (`HP_UP` is the lowest, `CALCIUM` is the highest, and in-between are `PROTEIN`, `IRON`, `CARBOS`, `CALCIUM`, ...and `LUCKY_PUNCH`.)
