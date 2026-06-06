@@ -415,4 +415,4 @@ BattleTower_RandomlyChooseReward:
 	ret
 ```
 
-It rewards a random item between a contiguous range of constant values, and has to skip `LUCKY_PUNCH` because that value is between the range of stat-boosting item constants. (`HP_UP` is the lowest, `CALCIUM` is the highest, and in-between are `PROTEIN`, `IRON`, `CARBOS`, `CALCIUM`, ...and `LUCKY_PUNCH`.)
+It rewards a random item between a contiguous range of constant values, and has to skip `LUCKY_PUNCH` because that value is between the range of stat-boosting item constants. (`HP_UP` is the lowest, `CALCIUM` is the highest, and in-between are `PROTEIN`, `IRON`, `CARBOS`, `CALCIUM`, ...and `LUCKY_PUNCH`.) If the player has no room for all of the chosen reward, they're given a `POTION` instead.
