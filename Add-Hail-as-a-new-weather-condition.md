@@ -26,10 +26,7 @@ Edit [constants/battle_constants.asm](../blob/master/constants/battle_constants.
 	const WEATHER_SUN
 	const WEATHER_SANDSTORM
 +	const WEATHER_HAIL
-	const WEATHER_RAIN_END
-	const WEATHER_SUN_END
-	const WEATHER_SANDSTORM_END
-+	const WEATHER_HAIL_END
+DEF NUM_WEATHERS EQU const_value - 1
 ```
 
 
@@ -105,7 +102,7 @@ Edit `HandleWeather` in [engine/battle/core.asm](../blob/master/engine/battle/co
 +; ended
 +	ld hl, .WeatherEndedMessages
 +	call .PrintWeatherMessage
-+	xor a
++	xor a ; WEATHER_NONE
 +	ld [wBattleWeather], a
 +	ret
 +
@@ -130,7 +127,7 @@ Edit `HandleWeather` in [engine/battle/core.asm](../blob/master/engine/battle/co
 -.ended
 -	ld hl, .WeatherEndedMessages
 -	call .PrintWeatherMessage
--	xor a
+-	xor a ; WEATHER_NONE
 -	ld [wBattleWeather], a
 -	ret
 +.check_hail
@@ -186,17 +183,21 @@ Edit `HandleWeather` in [engine/battle/core.asm](../blob/master/engine/battle/co
 
  .WeatherMessages:
  ; entries correspond to WEATHER_* constants
+	table_width 2
 	dw BattleText_RainContinuesToFall
 	dw BattleText_TheSunlightIsStrong
 	dw BattleText_TheSandstormRages
 +	dw BattleText_HailContinuesToFall
+	assert_table_length NUM_WEATHERS
 
  .WeatherEndedMessages:
  ; entries correspond to WEATHER_* constants
+	table_width 2
 	dw BattleText_TheRainStopped
 	dw BattleText_TheSunlightFaded
 	dw BattleText_TheSandstormSubsided
 +	dw BattleText_TheHailStopped
+	assert_table_length NUM_WEATHERS
  ...
 ```
 
