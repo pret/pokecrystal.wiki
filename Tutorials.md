@@ -206,6 +206,7 @@ Tutorials may use diff syntax to show edits:
 ## Debug features
 
 - [Essential Debug Tools](https://github.com/pret/pokecrystal/wiki/Essential-Debug-Tools)
+- [Quick Field Debug New Game](https://github.com/pret/pokecrystal/wiki/Quick-Field-Debug-New-Game)
 - [Choosing RUN in a trainer battle makes you win on DEBUG mode](Choosing-RUN-in-a-trainer-battle-makes-you-win-on-DEBUG-mode)
 - [Wild Pokémon Catch Cheat in DEBUG mode](Wild-Pok%C3%A9mon-Catch-Cheat-in-DEBUG-mode)
 - [Make Debug Room accessible without button combination](Make-Debug-Room-accessible-without-button-combination)
