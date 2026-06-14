@@ -135,7 +135,7 @@ InitRandomDebugName:
 ; pick a random name from the trainer list
 	call Random
 	cp NUM_TRAINER_CLASSES
-	jr nc, InitDebugName
+	jr nc, InitRandomDebugName
 	ld c, a
 	ld b, 0
 	ld hl, TrainerGroups
