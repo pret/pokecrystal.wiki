@@ -147,6 +147,9 @@ InitRandomDebugName:
 	ld bc, NAME_LENGTH
 	ld a, BANK(Trainers)
 	call FarCopyBytes
+	; trim names that are longer than PLAYER_NAME_LENGTH
+	ld hl, wPlayerName + PLAYER_NAME_LENGTH - 1
+	ld [hl], '@'
 	ld hl, .RivalName
 	ld de, wRivalName
 	ld bc, NAME_LENGTH
@@ -230,13 +233,7 @@ SetPokegearFlags:
 	set STATUSFLAGS_POKEDEX_F, [hl]
 
 	ld hl, wPokegearFlags
-	set POKEGEAR_OBTAINED_F, [hl]
-	ld hl, wPokegearFlags
-	set POKEGEAR_RADIO_CARD_F, [hl]
-	ld hl, wPokegearFlags
-	set POKEGEAR_PHONE_CARD_F, [hl]
-	ld hl, wPokegearFlags
-	set POKEGEAR_MAP_CARD_F, [hl]
+	ld [hl], (1 << POKEGEAR_OBTAINED_F) | (1 << POKEGEAR_RADIO_CARD_F) | (1 << POKEGEAR_PHONE_CARD_F) | (1 << POKEGEAR_MAP_CARD_F)
 	ret
 ```
 Edit [main.asm](../blob/master/main.asm) and include the new file:
