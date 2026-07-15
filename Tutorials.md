@@ -30,7 +30,8 @@ Tutorials may use diff syntax to show edits:
 - [Simplify the Clock Reset Procedure](Simplify-the-Clock-Reset-Procedure)
 - [Set DVs to 0 for all your Pokémon](Set-DVs-to-0-for-all-your-Pokemon)
 - [How to find ROM offsets](How-to-find-ROM-offsets)
-- [Show metric units](https://github.com/pret/pokecrystal/wiki/Show-Metrics-Units)
+- [Show metric units](Show-Metrics-Units)
+- [Remove the filler bytes from map scripts](Remove-the-filler-bytes-from-map-scripts)
 
 
 ## How to add a new…
