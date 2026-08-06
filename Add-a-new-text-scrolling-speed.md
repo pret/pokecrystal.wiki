@@ -7,6 +7,7 @@ This tutorial details how to add an additional text speed option to the options 
 2. [Add instant text to options](#2-add-instant-text-to-options)
 3. [Fix text speed while holding A or B](#3-fix-text-speed-while-holding-a-or-b)
 4. [Fix `<SCROLL>` command](#4-fix-scroll-command)
+5. [(pokegold Only) Fix Loading](#5-pokegold-only-fix-loading)
 
 
 ## 1. Define ram constant
@@ -163,3 +164,33 @@ _ContTextNoPause::
 ```
 
 And there you go.
+
+## 5. (pokegold Only) Fix Loading
+
+Gold and Silver have a safety check in the routine for loading options ensuring the text delay is one of the valid amounts, but it was removed in Crystal for some reason. You'll have to adjust or disable it for this to work in pokegold.
+
+Edit [engine/menus/save.asm](../blob/master/home/text.asm):
+
+```diff
+ CheckTextDelay:
+; Fix options if text delay is invalid
+	ld hl, wTextboxFlags
+	res TEXT_DELAY_F, [hl]
+	ld a, [wOptions]
+	and TEXT_DELAY_MASK
+	cp TEXT_DELAY_FAST
+	ret z
+	cp TEXT_DELAY_MED
+	ret z
+	cp TEXT_DELAY_SLOW
+	ret z
++	cp TEXT_DELAY_NONE
++	ret z
+	ld a, [wOptions]
+	and ~TEXT_DELAY_MASK
+	or (1 << FAST_TEXT_DELAY_F) | (1 << TEXT_DELAY_F)
+	ld [wOptions], a
+	ret
+```
+
+Or you can simply delete/comment out this routine and the calls to it in `CheckPrimarySaveFile` and `CheckBackupSaveFile`.
