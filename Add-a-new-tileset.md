@@ -336,3 +336,101 @@ Now the museum will appear differently:
 
 Note that you can do any sort of condition check in `LoadSpecialMapPalette`, not just for the value of `[wMapTileset]`. You can check for a particular map in `[wMapGroup]` and `[wMapNumber]`; or for the time of day in `[wTimeOfDayPal]`; or so on.
 
+## 9. Make a custom palette that changes depending on time of day.
+
+Custom palettes are not meant to just be used for interiors. You can also use them for the overworld and any other map outside. This can give the developer a huge amount of flexibility with regards to how the outside looks like. As an example, we will use the custom palettes made for a few desert maps in my hack (thanks to Sour Apple for the specific palette numbers that were used in their Gold/Silver Reforged).
+
+<img width="780" height="703" alt="cactus" src="https://github.com/user-attachments/assets/c39cb860-bb9c-4204-9184-b2761ead0a74" />
+
+This is how the desert looks like during the day. Below is how it will look like during the night:
+<img width="827" height="497" alt="desertnight" src="https://github.com/user-attachments/assets/435a6b9e-bffc-4621-9808-f1a8e5d6321e" />
+
+First, you must follow the same steps as above to add a custom palette, but this time we will use a desert one. First, you will have to create three different files for the three times of the day. Create **gfx/tilesets/johto_desert_morn.pal**:
+
+```dif
++; gray
++	RGB 28, 28, 14
++	RGB 19, 19, 19
++	RGB 11, 11, 11
++	RGB 07, 07, 07
++; red
++	RGB 28, 28, 14
++	RGB 31, 19, 24
++	RGB 30, 10, 06
++	RGB 07, 07, 07
++; green
++	RGB 28, 28, 14
++	RGB 18, 25, 00
++	RGB 05, 14, 00
++	RGB 07, 07, 07
++; water
++	RGB 31, 31, 31
++	RGB 08, 12, 31
++	RGB 01, 04, 31
++	RGB 07, 07, 07
++; yellow
++	RGB 28, 28, 14
++	RGB 31, 31, 07
++	RGB 31, 16, 01
++	RGB 07, 07, 07
++; brown
++	RGB 28, 28, 14
++	RGB 26, 20, 00
++	RGB 22, 10, 00
++	RGB 07, 07, 07
++; roof
++	RGB 28, 28, 14 
++	RGB 14, 18, 08
++	RGB 08, 12, 04
++	RGB 07, 07, 07
++; text
++	RGB 31, 31, 16
++	RGB 31, 31, 16
++	RGB 14, 09, 00
++	RGB 00, 00, 00
+```
+
+Next, create **gfx/tilesets/johto_desert_day.pal**:
+
+```dif
++; gray
++	RGB 30, 29, 18
++	RGB 19, 19, 19
++	RGB 11, 11, 11
++	RGB 07, 07, 07
++; red
++	RGB 30, 29, 18
++	RGB 31, 19, 24
++	RGB 30, 10, 06
++	RGB 07, 07, 07
++; green
++	RGB 30, 29, 18
++	RGB 18, 25, 00
++	RGB 05, 14, 00
++	RGB 07, 07, 07
++; water
++	RGB 31, 31, 31
++	RGB 08, 12, 31
++	RGB 01, 04, 31
++	RGB 07, 07, 07
++; yellow
++	RGB 30, 29, 18
++	RGB 31, 31, 07
++	RGB 31, 16, 01
++	RGB 07, 07, 07
++; brown
++	RGB 30, 29, 18
++	RGB 27, 22, 00
++	RGB 23, 12, 00
++	RGB 07, 07, 07
++; roof
++	RGB 30, 29, 18
++	RGB 16, 20, 08
++	RGB 09, 14, 05
++	RGB 07, 07, 07
++; text
++	RGB 31, 31, 16
++	RGB 31, 31, 16
++	RGB 14, 09, 00
++	RGB 00, 00, 00
+```
