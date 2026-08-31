@@ -11,7 +11,7 @@ This tutorial is for how to add a new tileset. As an example, we'll add Pewter M
 6. [Include the new files in the ROM](#6-include-the-new-files-in-the-rom)
 7. [Define its animated tiles](#7-define-its-animated-tiles)
 8. [Design a custom palette for it](#8-design-a-custom-palette-for-it)
-9. [Make a custom palette that changes depending on time of day](9#-make-a-custom-palette-that-changes-depending-on-time-of-day)
+9. [Make a custom palette that changes depending on time of day](#9-make-a-custom-palette-that-changes-depending-on-time-of-day)
 
 
 ## 1. Define a tileset constant
