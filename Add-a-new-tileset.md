@@ -479,7 +479,7 @@ Third, create **gfx/tilesets/johto_desert_nite.pal**:
 +	RGB 14, 09, 00
 +	RGB 00, 00, 00
 ```
-And with that, you have your three palette files for each time of the day. Note that if you also have evening as a time of day, you will have to create a fourth palette file for the evening. 
+And with that, you have your three palette files for each time of the day. Note that if you also have evening as a time of day, you will have to create a fourth palette file for the evening. Note also how in the images, you can see that the cacti in the desert look green, with the surrounding area looking sandy with a few green dots. Under a standard palette, if one makes the cacti green, you would have a green cactus with a green square. With custom palettes, you can make it so that, for example, the lightest color in green is the lightest color you use for your sand, enabling cactus tiles and the rest of the environment to blend in a more natural way.
 
 In the next step, you will edit [engine/tilesets/tileset_palettes.asm](../blob/master/engine/tilesets/tileset_palettes.asm):
 
