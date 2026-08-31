@@ -336,7 +336,7 @@ Now the museum will appear differently:
 
 Note that you can do any sort of condition check in `LoadSpecialMapPalette`, not just for the value of `[wMapTileset]`. You can check for a particular map in `[wMapGroup]` and `[wMapNumber]`; or for the time of day in `[wTimeOfDayPal]`; or so on.
 
-## 9. Make a custom palette that changes depending on time of day.
+## 9. Make a custom palette that changes depending on time of day
 
 Custom palettes are not meant to just be used for interiors. You can also use them for the overworld and any other map outside. This can give the developer a huge amount of flexibility with regards to how the outside looks like. As an example, we will use the custom palettes made for a few desert maps in my hack (thanks to Sour Apple for the specific palette numbers that were used in their Gold/Silver Reforged).
 
@@ -482,3 +482,58 @@ Third, create **gfx/tilesets/johto_desert_nite.pal**:
 And with that, you have your three palette files for each time of the day. Note that if you also have evening as a time of day, you will have to create a fourth palette file for the evening. 
 
 In the next step, you will edit [engine/tilesets/tileset_palettes.asm](../blob/master/engine/tilesets/tileset_palettes.asm):
+
+```dif
+LoadSpecialMapPalette:
+	ld a, [wMapTileset]
+	cp TILESET_POKECOM_CENTER
+	jr z, .pokecom_2f
+	cp TILESET_BATTLE_TOWER_INSIDE
+	jr z, .battle_tower_inside
+	cp TILESET_ICE_PATH
+	jr z, .ice_path
+	cp TILESET_HOUSE
+	jr z, .house
+	cp TILESET_RADIO_TOWER
+	jr z, .radio_tower
+	cp TILESET_MANSION
+	jr z, .mansion_mobile
++	cp TILESET_JOHTO_DESERT
++	jr z, .johto_desert
+	jr .do_nothing
+  ...
+
++.johto_desert
++	call LoadJohtoDesertPalette
++	scf
++	ret
+  ...
+
++LoadJohtoDesertPalette:
++	ld a, [wTimeOfDay]
++	maskbits NUM_DAYTIMES
++	; Each time group contains 8 palettes (8 * 8 bytes = 64 bytes)
++	ld bc, 8 palettes
++	ld hl, JohtoDesertPalette
++	call AddNTimes ; hl = JohtoDesertPalette + (wTimeOfDay * 64)
++
++	ld a, BANK(wBGPals1)
++	ld de, wBGPals1
++	ld bc, 8 palettes
++	call FarCopyWRAM
++	scf ; Set carry flag to signal a special palette was loaded
++	ret
++
++JohtoDesertPalette:
++; Morn (8 palettes)
++INCLUDE "gfx/tilesets/johto_desert_morn.pal"
++; Day (8 palettes)
++INCLUDE "gfx/tilesets/johto_desert_day.pal"
++; Nite (8 palettes)
++INCLUDE "gfx/tilesets/johto_desert_nite.pal"
+```
+
+
+
+
+
