@@ -345,7 +345,7 @@ Custom palettes are not meant to just be used for interiors. You can also use th
 This is how the desert looks like during the day. Below is how it will look like during the night:
 <img width="827" height="497" alt="desertnight" src="https://github.com/user-attachments/assets/435a6b9e-bffc-4621-9808-f1a8e5d6321e" />
 
-First, you must follow the same steps as above to add a custom palette, but this time we will use a desert one. First, you will have to create three different files for the three times of the day. Create **gfx/tilesets/johto_desert_morn.pal**:
+The steps to add these time of day custom palettes are very similar to those above. First, you will have to create three different palette files for the three times of the day. Create **gfx/tilesets/johto_desert_morn.pal**:
 
 ```dif
 +; gray
@@ -434,3 +434,51 @@ Next, create **gfx/tilesets/johto_desert_day.pal**:
 +	RGB 14, 09, 00
 +	RGB 00, 00, 00
 ```
+
+Third, create **gfx/tilesets/johto_desert_nite.pal**:
+
+```dif
++; gray
++	RGB 14, 11, 11
++	RGB 08, 08, 16
++	RGB 04, 04, 09
++	RGB 00, 00, 00
++; red
++	RGB 14, 11, 11
++	RGB 14, 07, 17
++	RGB 13, 00, 08
++	RGB 00, 00, 00
++; green
++	RGB 14, 11, 11
++	RGB 08, 10, 00
++	RGB 03, 05, 00
++	RGB 00, 00, 00
++; water
++	RGB 15, 14, 22
++	RGB 05, 05, 17
++	RGB 03, 03, 10
++	RGB 00, 00, 00
++; yellow
++	RGB 30, 30, 11
++	RGB 16, 14, 18
++	RGB 16, 14, 10
++	RGB 00, 00, 00
++; brown
++	RGB 14, 11, 11
++	RGB 11, 07, 00
++	RGB 07, 03, 00
++	RGB 00, 00, 00
++; roof
++	RGB 14, 11, 11
++	RGB 07, 10, 05
++	RGB 04, 06, 03
++	RGB 00, 00, 00
++; text
++	RGB 31, 31, 16
++	RGB 31, 31, 16
++	RGB 14, 09, 00
++	RGB 00, 00, 00
+```
+And with that, you have your three palette files for each time of the day. Note that if you also have evening as a time of day, you will have to create a fourth palette file for the evening. 
+
+In the next step, you will edit [engine/tilesets/tileset_palettes.asm](../blob/master/engine/tilesets/tileset_palettes.asm):
