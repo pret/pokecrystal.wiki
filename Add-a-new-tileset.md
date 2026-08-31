@@ -533,7 +533,11 @@ LoadSpecialMapPalette:
 +INCLUDE "gfx/tilesets/johto_desert_nite.pal"
 ```
 
+Now, when you go to Polishedmap, and open your .blk file, you may find your map has altered colors, and perhaps not the colors you want. To be able to see your map on Polishedmap with the custom palettes you made so that you can verify things, you must click on the "Load Palettes" button on the top menu:
 
+<img width="33" height="35" alt="image" src="https://github.com/user-attachments/assets/f7045012-e267-407d-9c00-c81eee7a1175" />
+
+When you click there, you will have to navigate to the folder where you see your custom palette files, and then you will select the one that you want to see, whether morning, day, or night. Once you verify that the palettes look like what you want, you can compile and play your game and enjoy your dynamic custom palettes!
 
 
 
