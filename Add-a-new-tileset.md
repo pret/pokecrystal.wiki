@@ -336,9 +336,3 @@ Now the museum will appear differently:
 
 Note that you can do any sort of condition check in `LoadSpecialMapPalette`, not just for the value of `[wMapTileset]`. You can check for a particular map in `[wMapGroup]` and `[wMapNumber]`; or for the time of day in `[wTimeOfDayPal]`; or so on.
 
-## 9. Make a custom palette that changes depending on time of day.
-
-Custom palettes are not meant to just be used for interiors. You can also use them for the overworld and any other map outside. This can give the developer a huge amount of flexibility with regards to how the outside looks like. As an example, we will use the custom palettes made for a few desert maps in my hack, Pokemon Mystic Crystal (thanks to Sour Apple for the specific palette numbers that were used in Gold/Silver Reforged).
-
-<img width="780" height="703" alt="cactus" src="https://github.com/user-attachments/assets/c39cb860-bb9c-4204-9184-b2761ead0a74" />
-
