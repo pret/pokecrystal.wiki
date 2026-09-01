@@ -37,7 +37,7 @@ Tutorials may use diff syntax to show edits:
 ## How to add a new…
 
 - [Map and landmark](Add-a-new-map-and-landmark)
-- [Tileset with custom palette and custom palettes that change with time of the day](Add-a-new-tileset)
+- [Tileset (with custom palette and custom palettes that change with time of the day)](Add-a-new-tileset)
 - [Pokémon species (up to 253)](Add-a-new-Pokémon)
 - [Trainer class](Add-a-new-trainer-class)
 - [Type (Fairy)](Add-a-new-type)
