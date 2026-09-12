@@ -404,7 +404,7 @@ LoadEnemyMon:
 +	jr z, .no_nickname
 +	ld a, [wOtherTrainerType]
 +	bit TRAINERTYPE_NICKNAME_F, a
-+	jr z, .no_nickname
++	jr nz, .no_nickname
 +	ld a, [wCurPartyMon]
 +	ld hl, wOTPartyMonNicknames
 +	ld bc, MON_NAME_LENGTH
