@@ -441,7 +441,7 @@ In the next case, you cannot flinch a target that's either frozen or sleeping, b
 	ld a, [hl]
 -	and 1 << FRZ | SLP_MASK
 -	jr nz, .fainted_frz_slp
-+	and SLP _MASK
++	and SLP_MASK
 +	jr nz, .fainted_slp
 	and a
 	ret
