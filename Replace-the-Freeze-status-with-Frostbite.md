@@ -9,9 +9,10 @@ Just like in Legends Arceus, this tutorial will teach you how to replace Freeze 
 3. [Halve Special Attack when frostbitten](#3-halve-special-attack-when-frostbitten)
 4. [Don't immobilize a Pokémon suffering from Frostbite](#4-dont-immobilize-a-pok%C3%A9mon-suffering-from-frostbite)
 5. [Change more Freeze behavior](#5-change-more-freeze-behavior)
-6. [Adjust the AI properly](#6-adjust-the-ai-properly)
-7. [Edit more miscellaneous text](#7-edit-more-miscellaneous-text)
-
+6. [Adjust Burn and Sunny Day interactions](#6-adjust-burn-and-sunny-day-interactions)
+7. [Adjust the AI properly](#7-adjust-the-ai-properly)
+8. [Edit more miscellaneous text](#8-edit-more-miscellaneous-text)
+9. [Appendix](#9-appendix)
 
 ## 1. Edit the battle text
 
@@ -452,8 +453,47 @@ In the next case, you cannot flinch a target that's either frozen or sleeping, b
 	ret
 ```
 
+## 6. Adjust Burn and Sunny Day interactions
 
-## 6. Adjust the AI properly
+By default, a Pokémon cannot be Frozen during the effects of Sunny Day. In addition, moves with a chance to Burn the target (such as Ember or Fire Punch) will cure the target of the Frozen status. Since we are recycling the code that handles how the Freeze status effect is inflicted for Frostbite, we will have to adjust both the Burn function to prevent Frostbite from being cured, and fix the Freeze function to allow for Frostbite to occur under the effects of Sunny Day. Both of these are handled under [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm), so let's go there:
+
+```diff
+BattleCommand_BurnTarget:
+    xor a
+    ld [wBattleAfterAnim], a
+    call CheckSubstituteOpp
+    ret nz
+    ld a, BATTLE_VARS_STATUS_OPP
+    call GetBattleVarAddr
+    and a
+-   jp nz, Defrost
++   ret nz
+```
+The above code handles how the Burn status effect is inflicted, where `jp nz, Defrost` jumps to the `Defrost` function within the same file to Defrost the opponent during battle should you land a move with a Burn chance against a Frozen opponent. We've changed that to a `ret nz` so now Burn will not cure the target of Frostbite or override any other status effects. 
+
+Now let's adjust how Sunny Day behaves with Frostbite. Still in [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm):
+
+```diff
+BattleCommand_FreezeTarget:
+	xor a
+	ld [wBattleAfterAnim], a
+	call CheckSubstituteOpp
+	ret nz
+	ld a, BATTLE_VARS_STATUS_OPP
+	call GetBattleVarAddr
+	and a
+	ret nz
+	ld a, [wTypeModifier]
+	and EFFECTIVENESS_MASK
+	ret z
+-	ld a, [wBattleWeather]
+-	cp WEATHER_SUN
+-	ret z
+```
+
+The three lines we removed from the function checked to see if the current weather during battle was Harsh Sunlight set up by Sunny Day and would prevent the Freeze status from happening. With these lines removed, Frostbite will now occur while Sunny Day is up. 
+
+## 7. Adjust the AI properly
 
 We've been working from the player's perspective, but now we need to modify the AI to act properly.
 
@@ -506,7 +546,7 @@ And also let's go to [engine/battle/ai/scoring.asm](../blob/master/engine/battle
  ...
 ```
 
-## 7. Edit more miscellaneous text
+## 8. Edit more miscellaneous text
 
 Now what's left is some text related to items/moves and other things to reflect the new status. Let's go step by step. First in [data/items/descriptions.asm](../blob/master/data/items/descriptions.asm):
 
@@ -648,5 +688,105 @@ And the second one is [maps/MahoganyGym.asm](../blob/master/maps/MahoganyGym.asm
 	done
 ```
 
+## 9: Appendix
+
+**The following steps are optional, but may be done at the reader's disgretion.** 
+
+_**Removing the Defrost Functions**_
+
+If the reader is inclined to do so, they may opt to delete the unused `BattleCommand_DefrostOpponent` battle command and the `Defrost` function within [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm) now that moves with a Burn chance don't remove Frostbite. If you go forward with this optional step however, make sure to also delete `command defrostopponent` in [macros/scripts/battle_commands.asm](../blob/master/macros/scripts/battle_commands.asm) and `dw BattleCommand_DefrostOpponent` in [data/battle/effect_command_pointers.asm](../blob/master/data/battle/effect_command_pointers.asm) as well.
+
+```diff
+-Defrost:
+-	ld a, [hl]
+-	and 1 << FRZ
+-	ret z
+
+-	xor a
+-	ld [hl], a
+
+-	ldh a, [hBattleTurn]
+-	and a
+-	ld a, [wCurOTMon]
+-	ld hl, wOTPartyMon1Status
+-	jr z, .ok
+-	ld hl, wPartyMon1Status
+-	ld a, [wCurBattleMon]
+- .ok
+
+-	call GetPartyLocation
+-	xor a
+-	ld [hl], a
+-	call UpdateOpponentInParty
+
+-	ld hl, DefrostedOpponentText
+-	jp StdBattleTextbox
+
+   ...
+
+-BattleCommand_DefrostOpponent:
+-; Thaw the opponent if frozen, and
+-; raise the user's Attack one stage.
+
+-	call AnimateCurrentMove
+
+-	ld a, BATTLE_VARS_STATUS_OPP
+-	call GetBattleVarAddr
+-	call Defrost
+
+-	ld a, BATTLE_VARS_MOVE_EFFECT
+-	call GetBattleVarAddr
+-	ld a, [hl]
+-	push hl
+-	push af
+
+-	ld a, EFFECT_ATTACK_UP
+-	ld [hl], a
+-	call BattleCommand_StatUp
+
+-	pop af
+-	pop hl
+-	ld [hl], a
+-	ret
+```
+
+_**Adjusting Flame Wheel and Sacred Fire Interactions**_
+
+In Pokémon: Legends Arceus, if a Pokémon inflicted with Frostbite were to use Flame Wheel or Flare Blitz, it would be cured from the Frostbite. This interaction is a carry over from the other mainline Pokémon games where these moves among other moves would cure the user from the Freeze status. If you wish to remove this interaction where Flame Wheel and Sacred Fire can cure Frostbite for balancing purposes, refer to the following steps.
+
+Once again in [engine/battle/effect_commands.asm](../blob/master/engine/battle/effect_commands.asm), we will need to delete the `BattleCommand_Defrost` function.
+
+```Diff
+- BattleCommand_Defrost:
+-; Thaw the user.
+-
+-	ld a, BATTLE_VARS_STATUS
+-	call GetBattleVarAddr
+-	bit FRZ, [hl]
+-	ret z
+-	res FRZ, [hl]
+-
+-; Don't update the enemy's party struct in a wild battle.
+-
+-	ldh a, [hBattleTurn]
+-	and a
+-	jr z, .party
+-
+-	ld a, [wBattleMode]
+-	dec a
+-	jr z, .done
+-
+- .party
+-	ld a, MON_STATUS
+-	call UserPartyAttr
+-	res FRZ, [hl]
+-
+- .done
+-	call RefreshBattleHuds
+-	ld hl, WasDefrostedText
+-	jp StdBattleTextbox
+```
+
+Then, delete `command defrost` in [macros/scripts/battle_commands.asm](../blob/master/macros/scripts/battle_commands.asm) and `dw BattleCommand_Defrost` in [data/battle/effect_command_pointers.asm](../blob/master/data/battle/effect_command_pointers.asm). 
 
 And with this we're finally done! Frostbite is completely implemented into the game!
