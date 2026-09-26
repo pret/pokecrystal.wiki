@@ -98,7 +98,7 @@ wOTClassName:: ds TRAINER_CLASS_NAME_LENGTH
 ...
 ```
 
-...you'll see that 3 bytes are actually reserved for it (`ds 3`). However, the third is used for flags pertaining to the computer using items or switching out Pokémon, so it's not necessarily free to use for more layers. The item and switch flags do only use 6 out of 8 bits, one of which is garbage data, so if you're clever you might be able to squeeze out 3 more layers, but that'll be on you to figure out.
+...you'll see that 3 bytes are actually reserved for it (`ds 3`). However, the third is used for flags pertaining to the computer using items or switching out Pokémon, so it's not necessarily free to use for more layers. The item and switch flags do only use 6 out of 8 bits, one of which is unused, so if you're clever you might be able to squeeze out 3 more layers, but that'll be on you to figure out.
 
 ## 3. Write the code for the new layer
 
