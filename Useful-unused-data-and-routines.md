@@ -76,7 +76,7 @@ From [constants/collision_constants.asm](../blob/master/constants/collision_cons
 - `COLL_WALK_*` and `COLL_BRAKE`: Force the player to walk `RIGHT`, `LEFT`, `UP`, or `DOWN`, or to stop forced walking. Similar to the spinner tiles in RBY's Rocket Hideout, but without the spinning.
 - `COLL_HOP_UP`, `COLL_HOP_UP_RIGHT`, and `COLL_HOP_UP_LEFT`: Counterparts to the other `COLL_HOP_*` constants. Useful for upward-facing ledges.
 - `COLL_DOWN_WALL` and other `COLL_*_WALL`: Counterparts to `COLL_RIGHT_WALL`, `COLL_LEFT_WALL`, and `COLL_UP_WALL`. Blocks only specific edges from being walked across. `COLL_DOWN_WALL` is useful for placing above cave entrances in case the player can walk on top of cliffs with caves.
-- `COLL_*_BUOY`: Like `COLL_*_WALL` but for water.
+- `COLL_*_BUOY`: Like `COLL_*_WALL` but for water, meaning you can fish in it.
 
 Use them in [data/tilesets/\*_collision.asm](../tree/master/data/tilesets/).
 
