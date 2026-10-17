@@ -686,4 +686,4 @@ VitaminEffect:
 
 	call GetStatExpRelativePointer
 ```
-Note that these changes don't conflict with anything in the tutorial for [Replace stat experience with EVs](https://github.com/pret/pokecrystal/wiki/Replace-stat-experience-with-EVs) and can be merged in seamlessly.
+Note that these changes are not compatible with the tutorial for [Replace stat experience with EVs](https://github.com/pret/pokecrystal/wiki/Replace-stat-experience-with-EVs).
