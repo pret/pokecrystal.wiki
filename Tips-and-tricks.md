@@ -22,6 +22,7 @@ This page is for small hints about how to edit pokecrystal that don't need an en
 - [Make Hidden Power always have 60 base power](#make-hidden-power-always-have-60-base-power)
 - [Read HP heal amounts from item attributes](#read-hp-heal-amounts-from-item-attributes)
 - [Use more space in the home bank](#use-more-space-in-the-home-bank)
+- [Allow vitamins to max out a stat](#allow-vitamins-to-max-out-a-stat)
 
 
 ## Make HM moves forgettable
@@ -650,3 +651,39 @@ The home bank, ROM0, is important because its code is accessible no matter which
 All the home code in pokecrystal is `INCLUDE`d in the "Home" `SECTION` in [home.asm](../blob/master/home.asm), [starting](../blob/master/pokecrystal.link) at address $0150. However, if you really need more space, you *can* put code in [home/header.asm](../blob/master/home/header.asm), as long as you're careful not to interfere with the interrupts or the cartridge header. In particular, between the joypad interrupt at $0060 and the cartridge header at $0150, there are 157 unused bytes ($0100 - $0060 = $00A0 = 160, three bytes of which are taken by `jp Joypad`).
 
 For very short pieces of code or data, you can even put them in the unused space of the `rst` and interrupt vectors. For example, `jp VBlank` only uses three of the eight bytes in the "vblank" `SECTION`.
+
+
+## Allow vitamins to max out a stat
+Vitamins such as Protein will add 2,560 Stat EXP to a stat, but cannot be used on a stat beyond 25,600. However, starting from Generation VIII, vitamins can be used to fully max out a stat's EVs. To replicate this in GSC, we need to first check to make sure the stat isn't currently maxed out, if not then add 10 to the high byte of the Stat EXP (for a total of 2,560), then reset the stat to maxed out if we've overflowed it.
+
+Edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.asm):
+```diff
+VitaminEffect:
+	...
+	call GetPartyParamLocation
+
+	add hl, bc
+	ld a, [hl]
+-	cp 100
+-	jr nc, NoEffectMessage
++	cp $ff
++	jr nz, .not_maxed
++	inc hl
++	ld a, [hld]
++	cp $ff
++	jr z, NoEffectMessage
++
++.not_maxed
+
+	add 10
++	jr nc, .no_overflow
++	ld a, $ff
++	inc hl
++	ld [hld], a
++.no_overflow
+	ld [hl], a
+	call UpdateStatsAfterItem
+
+	call GetStatExpRelativePointer
+```
+Note that these changes don't conflict with anything in the tutorial for [Replace stat experience with EVs](https://github.com/pret/pokecrystal/wiki/Replace-stat-experience-with-EVs) and can be merged in seamlessly.
