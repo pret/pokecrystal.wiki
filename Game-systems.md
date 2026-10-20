@@ -1,0 +1,3 @@
+- [Trainer AI in GSC](https://pastebin.com/EjAW76cx) — Details the behavior of the AI in human-readable form.
+- [Link-Cable-Protocol](Link-Cable-Protocol) — Technical reference for the serial link cable protocol used in Pokemon Gold, Silver, and Crystal
+- [Sprite animation](Sprite-animation-system) — How the sprite animation system works
