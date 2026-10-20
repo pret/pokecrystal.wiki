@@ -20,6 +20,8 @@ Here are links to various tools that help working with pokecrystal. Most of them
 - [MIDI2GSC](https://www.mediafire.com/file/je58y68i7us1ud6/GSCImport+Midi2GSC.rar) - Converts MIDI to ASM (one file per channel). Requires [gs2c.py](https://github.com/Rangi42/polishedcrystal/blob/master/utils/gs2c.py) post-processing for updated pokecrystal ASM format.
 - [Muse2Pokecrystal](https://github.com/nephitejnf/muse2pokecrystal) - Converts MusicXML to ASM (one file with three or four channels). Intended for use in conjunction with [Musescore](https://musescore.org).
 
+<!-- ensure that a new list starts here -->
+
 - [Siren](https://github.com/mauvesea/siren) - WAV to ASM cry converter for Windows or Linux.
 
 ## Misc
