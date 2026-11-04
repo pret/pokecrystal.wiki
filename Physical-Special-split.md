@@ -310,6 +310,44 @@ Just masking out the category again.
 
 This routine used to discourage the AI from using Curse if the player's Pokémon was of a Special type (since Curse raises the user's Defense, which is useless against special attacks). That's no longer meaningful, but it's not worth checking the player's base stats again.
 
+Lastly, move over to [engine/battle/ai/switch.asm](../blob/master/engine/battle/ai/switch.asm):
+
+```diff
+CheckPlayerMoveTypeMatchups:
+; Check how well the moves you've already used
+; fare against the enemy's Pokemon.  Used to
+; score a potential switch.
+	...
+
+.loop
+	ld a, [hli]
+	and a
+	jr z, .exit
+	push hl
+	dec a
+	ld hl, Moves + MOVE_POWER
+	call GetMoveAttr
+	and a
+	jr z, .next
+
+	inc hl
+	call GetMoveByte
++	and TYPE_MASK
+	ld hl, wEnemyMonType
+	call CheckTypeMatchup
+	ld a, [wTypeMatchup]
+	cp EFFECTIVE + 1 ; 1.0 + 0.1
+	jr nc, .super_effective
+	and a
+	jr z, .next
+	cp EFFECTIVE ; 1.0
+	jr nc, .neutral
+
+	...
+```
+
+This one's trickier to spot because the loop initially loads `Moves + MOVE_POWER` into `hl`, but then uses `inc hl` to move from power to type.
+
 
 ## 7. Support printing category names
 
