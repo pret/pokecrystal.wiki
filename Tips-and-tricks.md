@@ -581,14 +581,14 @@ GetHealingItemAmount:
 -	inc hl
 -	inc hl
 -	jr .next
-+	cp HYPER_POTION ; assumes Max Potion and Full Restore come before, and all others come after
-+	jr c, .FullHP
 +	push bc
 +	ld b, a
 +	farcall GetItemHeldEffect
++	ld a, c
++	cp -1 ; Used for full HP healing items like Max Potion
++	jr z, .FullHP
 +	ld e, c
 +	ld d, 0
-+	ld a, c
 +	and a
 +	jr nz, .no_carry
 +	scf
@@ -600,6 +600,7 @@ GetHealingItemAmount:
 -	scf
 -.done
 +.FullHP:
++	pop bc
 +	push hl
 +	ld hl, .MaxStatValue
 	ld e, [hl]
@@ -624,24 +625,7 @@ And then you'll have to add a second colon to `GetItemHeldEffect` in [engine/bat
 
 Then you can delete `data/items/heal_hp.asm`.
 
-A couple things to note about this. The `cp HYPER_POTION` is using the carry flag to efficiently check for the two items that heal full HP, Max Potion and Full Restore. This works because their item ids come before those of any other healing items in [constants/item_constants.asm](../blob/master/constants/item_constants.asm). If you've rearranged your item constants, then you're better off going like this:
-
-```diff
-GetHealingItemAmount:
-	ld a, [wCurItem]
--	cp HYPER_POTION ; assumes Max Potion and Full Restore come before, and all others come after
--	jr c, .FullHP
-+	cp MAX_POTION
-+	jr z, .FullHP
-+	cp FULL_RESTORE
-+	jr z, .FullHP
-	push bc
-	...
-```
-
-And you'll have to add more `cp` checks for any additional items you add that heal to full HP instead of using a specific number.
-
-Also, this could probably be optimized further by setting the parameter of full-healing items to `-1` and looking for that instead of `MAX_STAT_VALUE`. If you figure out how to do that, feel free to edit this tip.
+Even in vanilla GSC the parameter of full-healing items is `-1`, so if we find that value as a parameter we know to use `MAX_STAT_VALUE`.
 
 
 ## Use more space in the home bank
