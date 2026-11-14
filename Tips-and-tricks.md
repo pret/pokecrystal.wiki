@@ -264,6 +264,8 @@ Edit [engine/battle/core.asm](../blob/master/engine/battle/core.asm):
 
 If you simply lowercase all the names in [data/pokemon/names.asm](../blob/master/data/pokemon/names.asm) and rebuild the ROM, the first letter of their names may be missing. The cause is changing `"FARFETCH'D"` to `"Farfetch'd"`, because `'d` is actually a single character. The fix is to pad its name to the same length as all the rest with an `@`, so that it becomes `"Farfetch'd@"`.
 
+As of [86acbe5](https://github.com/pret/pokecrystal/commit/86acbe5b557020da39102d612c52fc4ea99e1f3e) (Aug 17, 2025) Pokémon names are automatically padded to 10 characters so this is no longer necessary.
+
 Note: if you're looking for all the instances of UPPERCASE text to fix, this command will help find them (even unusual ones like `"FLYing"` and `"SPLASHing"`):
 
 ```sh
