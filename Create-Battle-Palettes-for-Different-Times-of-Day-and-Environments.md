@@ -464,7 +464,9 @@ FillBoxCGB:
 	push hl
 ```
 
-Now, we are editing the function that loads the palettes. Add a check for our label, and if it does not pass the day check, it will fall through and begin to load our night, cave, forest color modifications. Now comes the tricky part; dissecting and modifying the middle colors.
+Now, we are editing the function that loads the palettes. Add a check for our label, and if it does not pass the day check, it will fall through and begin to load our night, cave, forest color modifications.
+
+ Now comes the tricky part; dissecting and modifying the middle colors.
 
 
 ## 7. Mask Out R, G, and B and Edit Colors
