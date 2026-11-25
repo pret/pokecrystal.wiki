@@ -359,6 +359,8 @@ Edit LoadPalette_White_Col1_Col2_Black in [engine/gfx/color.asm](https://github.
 +	
 +
 +;call sprite colors
++	call .CheckBarPalette
++	jr z, .OriginalColors
 +     call NightColors
 +	ld c, 2 * PAL_COLOR_SIZE
 +
@@ -378,6 +380,8 @@ Edit LoadPalette_White_Col1_Col2_Black in [engine/gfx/color.asm](https://github.
 +	
 +
 +;call sprite colors
++	call .CheckBarPalette
++	jr z, .OriginalColors
 +       call CaveColors
 +	ld c, 2 * PAL_COLOR_SIZE
 +
@@ -396,6 +400,8 @@ Edit LoadPalette_White_Col1_Col2_Black in [engine/gfx/color.asm](https://github.
 +	
 +
 +;call sprite colors
++	call .CheckBarPalette
++	jr z, .OriginalColors
 +       call ForestColors
 +	ld c, 2 * PAL_COLOR_SIZE
 +
@@ -414,6 +420,9 @@ Edit LoadPalette_White_Col1_Col2_Black in [engine/gfx/color.asm](https://github.
 +;call sprite colors    
 +	ld c, 2 * PAL_COLOR_SIZE
 + 
++.OriginalColors
++	ld c, 2 * PAL_COLOR_SIZE
++
 +.loop
 +	ld a, [hli]
 +	ld [de], a
@@ -430,6 +439,23 @@ Edit LoadPalette_White_Col1_Col2_Black in [engine/gfx/color.asm](https://github.
 +
 +	pop af
 +	ldh [rSVBK], a
++	ret
++
++.CheckBarPalette
++	ld a, d
++	cp HIGH(wBGPals1 palette PAL_BATTLE_BG_ENEMY_HP color 1)
++	jr nz, .not_bar
++
++	ld a, e
++	cp LOW(wBGPals1 palette PAL_BATTLE_BG_ENEMY_HP color 1)
++	ret z
++	cp LOW(wBGPals1 palette PAL_BATTLE_BG_PLAYER_HP color 1)
++	ret z
++	cp LOW(wBGPals1 palette PAL_BATTLE_BG_EXP color 1)
++	ret
+
++.not_bar
++	or 1
 +	ret
 
 FillBoxCGB:
