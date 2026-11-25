@@ -464,7 +464,7 @@ FillBoxCGB:
 	push hl
 ```
 
-Now, we are editing the function that loads the palettes. Add a check for our label, and if it does not pass the day check, it will fall through and begin to load our night, cave, forest color modifications.
+Now, we are editing the function that loads the palettes. Add a check for our label, and if it does not pass the day check, it will fall through and begin to load our night, cave, forest color modifications. We also add a function CheckBarPalette to make sure the HP/EXP Bar palettes aren't affected by the environment change.
 
  Now comes the tricky part; dissecting and modifying the middle colors.
 
