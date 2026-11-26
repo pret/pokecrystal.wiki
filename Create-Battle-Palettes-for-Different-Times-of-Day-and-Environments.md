@@ -956,19 +956,17 @@ When the menu is closed, `ExitMenu` restores the original tiles and palette assi
 
 #### Conserving Space in ROM0
 
-As `home/menu.asm` resides within ROM0, where space is particularly limited, it is preferable to use a shared routine rather than introduce separate battle mode checks and HDMA calls into both `VerticalMenu` and `CloseWindow`.
+As space in ROM0 is limited, we use a shared routine to avoid duplicating the battle mode check and HDMA call in both `VerticalMenu` and `CloseWindow`.
 
-Both routines already contain a call to `ApplyTilemap`. By replacing these with calls to `ApplyMenuTilemap`, neither of the existing routines increases in size, as a standard `call` instruction occupies three bytes regardless of its destination.
+Replacing the existing calls to `ApplyTilemap` with calls to `ApplyMenuTilemap` does not increase the size of either routine. The additional logic is stored only once, reducing the overall space required.
 
-The additional battle mode check and `farcall` are therefore stored only once, rather than duplicated across both routines.
-
-Furthermore, `ApplyMenuTilemap` uses `jp z, ApplyTilemap` rather than a conditional call followed by a return. This allows `ApplyTilemap` to return directly to the original caller when outside of battle, saving additional instructions.
-
-The original menu drawing, cursor handling, joypad input, window backup and restoration routines remain unchanged. `CloseWindow` also retains its existing preservation of the `af` register pair.
-
-This method reduces the additional ROM0 space required compared to implementing the same conditional logic separately in both routines, whilst requiring no additional WRAM variables.
+This preserves the original menu functionality outside of battle, whilst ensuring that both the tilemap and attribute map are updated during battle, without requiring any additional WRAM variables.
 
 You should now have environmental palettes throughout the battle screen whilst retaining the original white palette for the battle textboxes, Move Info textbox and YES/NO menus.
+
+<img width="402" height="400" alt="image" src="https://github.com/user-attachments/assets/ee7b6294-1e7b-48c4-bb83-b2bd8beb86c8" />
+
+
 
 ## 9. Alter the Weather Move code to farcall _CGB_BattleColors
 Go to [engine/battle/move_effects](https://github.com/pret/pokecrystal/blob/master/engine/battle/move_effects) and find 'sunny_day.asm', 'sandstorm.asm', and 'rain_dance.asm' (as well as the files for any custom weather effects you've added), and simply add `farcall _CGB_BattleColors` just before `call AnimateCurrentMove` as seen below in the example for Sunny Day:
