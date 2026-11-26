@@ -817,9 +817,9 @@ This assigns the player's battle palette to textboxes drawn during battle, whils
 
 ## 8b. Retain the White Palette for Battle Textboxes
 
-Now you have multiple battle palettes for night, day, and environments -- but what if you would rather retain the original white palette for the battle textboxes? The lower textboxes already use the normal white palette, however, the Move Info textbox and YES/NO menus appear on different lines of the screen and consequently take on the environmental palette of the player's Pokémon.
+Now you have multiple battle palettes for night, day, and environments -- but what if you would rather retain the original white palette for the battle textboxes? The lower textboxes already use the normal white palette, however, the Move Info textbox, YES/NO menus and level-up stats window appear on different areas of the screen and consequently take on the environmental palettes assigned to those areas.
 
-This can be resolved by temporarily assigning the white palette to these areas when the respective textboxes are displayed, and restoring the environmental palette when they are closed.
+This can be resolved by temporarily assigning the white palette to these areas when the respective windows are displayed, and restoring the environmental palettes when they are closed.
 
 This is an alternative to applying the environmental palette to the entire battle screen. You do not need to make the changes to `TextboxPalette` in `home/text.asm` described in that method. If you have already made those changes, revert them so that `TextboxPalette` simply loads `PAL_BG_TEXT`.
 
@@ -962,10 +962,74 @@ Replacing the existing calls to `ApplyTilemap` with calls to `ApplyMenuTilemap` 
 
 This preserves the original menu functionality outside of battle, whilst ensuring that both the tilemap and attribute map are updated during battle, without requiring any additional WRAM variables.
 
-You should now have environmental palettes throughout the battle screen whilst retaining the original white palette for the battle textboxes, Move Info textbox and YES/NO menus.
-
 <img width="402" height="400" alt="image" src="https://github.com/user-attachments/assets/ee7b6294-1e7b-48c4-bb83-b2bd8beb86c8" />
 
+### 5. Retain the White Palette for the Level-Up Stats Window
+
+The stats window displayed when a Pokémon levels up also occupies an area of the battle screen assigned to the environmental palettes.
+
+Much like the YES/NO menus, the `Textbox` routine already assigns the normal text palette to the area occupied by the window. However, we need to update both the tilemap and attribute map when displaying the window, and restore the original battle screen palette assignments when it is closed.
+
+As space within Battle Core is limited, we can relocate the existing code responsible for displaying the stats window into a separate routine, incorporating the necessary palette updates whilst freeing up additional space within Battle Core.
+
+In the file - [engine/gfx/cgb_layouts.asm](https://github.com/pret/pokecrystal/blob/master/engine/gfx/cgb_layouts.asm)
+
+Add the following routine immediately after `ApplyMoveInfoPalette`, following its `ret` instruction:
+
+```asm
+DisplayLevelUpStatsWindow:
+	xor a ; PARTYMON
+	ld [wMonType], a
+	predef CopyMonToTempMon
+	hlcoord 9, 0
+	ld b, 10
+	ld c, 9
+	call Textbox
+	hlcoord 11, 1
+	ld bc, 4
+	predef PrintTempMonStats
+	farcall HDMATransferAttrmapAndTilemapToWRAMBank3
+	ld c, 30
+	call DelayFrames
+	call WaitPressAorB_BlinkCursor
+	call SafeLoadTempTilemapToTilemap
+	jp _CGB_FinishBattleScreenLayout
+```
+
+Once the textbox and its contents have been drawn, `HDMATransferAttrmapAndTilemapToWRAMBank3` updates both maps, allowing the stats window to appear with the normal white palette.
+
+When the player dismisses the window, `SafeLoadTempTilemapToTilemap` restores the original battle graphics, whilst `_CGB_FinishBattleScreenLayout` restores the original battle screen palette assignments.
+
+Next, alter the file - [engine/battle/core.asm](https://github.com/pret/pokecrystal/blob/master/engine/battle/core.asm)
+
+Locate `.skip_exp_bar_animation` and make the following changes:
+
+```diff
+.skip_exp_bar_animation
+-	xor a ; PARTYMON
+-	ld [wMonType], a
+-	predef CopyMonToTempMon
+-	hlcoord 9, 0
+-	ld b, 10
+-	ld c, 9
+-	call Textbox
+-	hlcoord 11, 1
+-	ld bc, 4
+-	predef PrintTempMonStats
+-	ld c, 30
+-	call DelayFrames
+-	call WaitPressAorB_BlinkCursor
+-	call SafeLoadTempTilemapToTilemap
++	farcall DisplayLevelUpStatsWindow
+	xor a ; PARTYMON
+	ld [wMonType], a
+```
+
+By replacing the original sequence with a single `farcall`, we reduce the amount of space required within Battle Core, whilst incorporating the additional palette updates without consuming any additional space in ROM0 or requiring any new WRAM variables.
+
+You should now have environmental palettes throughout the battle screen whilst retaining the original white palette for the battle textboxes, Move Info textbox, YES/NO menus and level-up stats window.
+
+<img width="402" height="400" alt="image" src="https://github.com/user-attachments/assets/509d8bf7-cc5e-43c5-a2a2-747202ffaadd" />
 
 
 ## 9. Alter the Weather Move code to farcall _CGB_BattleColors
