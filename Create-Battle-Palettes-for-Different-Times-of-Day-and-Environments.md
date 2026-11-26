@@ -840,6 +840,16 @@ _CGB_FinishBattleScreenLayout:
        call ByteFill
 ```
 
+At the end of `_CGB_FinishBattleScreenLayout`, replace the call to `ApplyAttrmap` with the following:
+
+```diff
+-      call ApplyAttrmap
++      farcall HDMATransferAttrmapAndTilemapToWRAMBank3
+       ret
+```
+
+This allows both the tilemap and attribute map to be updated together, rather than applying the palette independently of the graphics.
+
 ### 2. Apply the White Palette to the Move Info Textbox
 
 In the same file, add the following routine immediately after `_CGB_FinishBattleScreenLayout`, following its `ret` instruction:
@@ -850,31 +860,45 @@ ApplyMoveInfoPalette:
 	lb bc, 5, 11
 	ld a, PAL_BATTLE_BG_TEXT
 	call FillBoxCGB
-	jp ApplyAttrmap
+	farcall HDMATransferAttrmapAndTilemapToWRAMBank3
+	ret
 ```
 
 Much like the palette assignment for the bottom six rows, this assigns the white palette to a specific portion of the battle screen. The Move Info textbox begins at coordinates (0, 8) and occupies a rectangle 5 tiles high and 11 tiles wide, including its borders.
 
-`FillBoxCGB` allows us to fill this rectangle without affecting the remainder of the screen, and `ApplyAttrmap` applies the updated palette assignments.
+`FillBoxCGB` allows us to fill this rectangle without affecting the remainder of the screen, whilst `HDMATransferAttrmapAndTilemapToWRAMBank3` updates both the textbox graphics and their palette assignments.
 
 ### 3. Apply and Restore the Palette When Selecting FIGHT
 
 Alter the file - [engine/battle/core.asm](https://github.com/pret/pokecrystal/blob/master/engine/battle/core.asm)
 
-Find the following call to `MoveSelectionScreen` in the player's battle action handling code:
+Within `MoveSelectionScreen`, locate `.battle_player_moves` and add the following:
 
 ```diff
-+	farcall ApplyMoveInfoPalette
- 	call MoveSelectionScreen
- 	push af
- 	call SafeLoadTempTilemapToTilemap
-+	farcall _CGB_FinishBattleScreenLayout
- 	call UpdateBattleHuds
+.battle_player_moves
+       call MoveInfoBox
++      farcall ApplyMoveInfoPalette
+       ld a, [wSwappingMove]
 ```
 
-The first `farcall` applies the white palette when entering the move selection menu. Once a move has been selected, or the B button has been pressed to return to the battle menu, the second `farcall` restores the original battle screen palette assignments.
+By applying the palette after `MoveInfoBox` has drawn the textbox, we avoid temporarily discolouring the player's Pokémon before the textbox appears.
 
-The Move Info textbox will now appear with the normal white palette whilst the FIGHT menu is open, without permanently altering the environmental palette of the player's Pokémon or the surrounding battle screen. 
+Next, find the following call to `MoveSelectionScreen` in the player's battle action handling code:
+
+```diff
+       call MoveSelectionScreen
+       push af
+       call SafeLoadTempTilemapToTilemap
++      farcall _CGB_FinishBattleScreenLayout
+       call UpdateBattleHuds
+```
+
+Once a move has been selected, or the B button has been pressed to return to the battle menu, `_CGB_FinishBattleScreenLayout` restores the original battle screen palette assignments alongside the restored tilemap.
+
+The Move Info textbox will now appear with the normal white palette whilst the FIGHT menu is open, without permanently altering the environmental palette of the player's Pokémon or the surrounding battle screen.
+
+<img width="402" height="400" alt="image" src="https://github.com/user-attachments/assets/91aac807-4a8c-462d-9483-1f037fcbe475" />
+
 
 ## 9. Alter the Weather Move code to farcall _CGB_BattleColors
 Go to [engine/battle/move_effects](https://github.com/pret/pokecrystal/blob/master/engine/battle/move_effects) and find 'sunny_day.asm', 'sandstorm.asm', and 'rain_dance.asm' (as well as the files for any custom weather effects you've added), and simply add `farcall _CGB_BattleColors` just before `call AnimateCurrentMove` as seen below in the example for Sunny Day:
