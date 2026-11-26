@@ -817,9 +817,9 @@ This assigns the player's battle palette to textboxes drawn during battle, whils
 
 ## 8b. Retain the White Palette for Battle Textboxes
 
-Now you have multiple battle palettes for night, day, and environments -- but what if you would rather retain the original white palette for the battle textboxes? The lower textboxes already use the normal white palette, however, the Move Info textbox appears on different lines of the screen and consequently takes on the environmental palette of the player's Pokémon.
+Now you have multiple battle palettes for night, day, and environments -- but what if you would rather retain the original white palette for the battle textboxes? The lower textboxes already use the normal white palette, however, the Move Info textbox and YES/NO menus appear on different lines of the screen and consequently take on the environmental palette of the player's Pokémon.
 
-This can be resolved by temporarily assigning the white palette to the area occupied by the Move Info textbox when selecting FIGHT, and restoring the environmental palette when leaving the move selection menu.
+This can be resolved by temporarily assigning the white palette to these areas when the respective textboxes are displayed, and restoring the environmental palette when they are closed.
 
 This is an alternative to applying the environmental palette to the entire battle screen. You do not need to make the changes to `TextboxPalette` in `home/text.asm` described in that method. If you have already made those changes, revert them so that `TextboxPalette` simply loads `PAL_BG_TEXT`.
 
@@ -899,6 +899,76 @@ The Move Info textbox will now appear with the normal white palette whilst the F
 
 <img width="402" height="400" alt="image" src="https://github.com/user-attachments/assets/91aac807-4a8c-462d-9483-1f037fcbe475" />
 
+### 4. Retain the White Palette for YES/NO Menus
+
+You may have noticed that the YES/NO menus displayed during battle, such as when prompted to change Pokémon after defeating an opponent's Pokémon, also take on the environmental palette.
+
+Unlike the Move Info textbox, these menus already utilise a window backup system which preserves both the tilemap and attribute map of the area occupied by the menu. As such, we do not need to specify any additional coordinates or manually restore the environmental palette.
+
+Alter the file - [home/menu.asm](https://github.com/pret/pokecrystal/blob/master/home/menu.asm)
+
+First, add the following routine:
+
+```asm
+ApplyMenuTilemap:
+	ld a, [wBattleMode]
+	and a
+	jp z, ApplyTilemap
+	farcall HDMATransferAttrmapAndTilemapToWRAMBank3
+	ret
+```
+
+This routine checks whether a battle is currently taking place by using the existing `wBattleMode` variable.
+
+Outside of battle, the routine jumps directly to `ApplyTilemap`, retaining the original behaviour of the menu system. During battle, it instead updates both the tilemap and attribute map, allowing the white palette to be displayed alongside the menu graphics.
+
+Next, locate `VerticalMenu` and make the following change:
+
+```diff
+VerticalMenu::
+	xor a
+	ldh [hBGMapMode], a
+	call MenuBox
+	call UpdateSprites
+	call PlaceVerticalMenuItems
+-	call ApplyTilemap
++	call ApplyMenuTilemap
+	call CopyMenuData
+	ld a, [wMenuDataFlags]
+```
+
+`MenuBox` already assigns the normal text palette to the area occupied by the menu. By updating both maps during battle, these palette assignments are reflected on the screen alongside the menu graphics.
+
+Next, locate `CloseWindow` in the same file and make the following change:
+
+```diff
+CloseWindow::
+	push af
+	call ExitMenu
+-	call ApplyTilemap
++	call ApplyMenuTilemap
+	call UpdateSprites
+	pop af
+	ret
+```
+
+When the menu is closed, `ExitMenu` restores the original tiles and palette assignments from the window backup. Calling `ApplyMenuTilemap` ensures that both are updated during battle, restoring the environmental palette alongside the original battle graphics.
+
+#### Conserving Space in ROM0
+
+As `home/menu.asm` resides within ROM0, where space is particularly limited, it is preferable to use a shared routine rather than introduce separate battle mode checks and HDMA calls into both `VerticalMenu` and `CloseWindow`.
+
+Both routines already contain a call to `ApplyTilemap`. By replacing these with calls to `ApplyMenuTilemap`, neither of the existing routines increases in size, as a standard `call` instruction occupies three bytes regardless of its destination.
+
+The additional battle mode check and `farcall` are therefore stored only once, rather than duplicated across both routines.
+
+Furthermore, `ApplyMenuTilemap` uses `jp z, ApplyTilemap` rather than a conditional call followed by a return. This allows `ApplyTilemap` to return directly to the original caller when outside of battle, saving additional instructions.
+
+The original menu drawing, cursor handling, joypad input, window backup and restoration routines remain unchanged. `CloseWindow` also retains its existing preservation of the `af` register pair.
+
+This method reduces the additional ROM0 space required compared to implementing the same conditional logic separately in both routines, whilst requiring no additional WRAM variables.
+
+You should now have environmental palettes throughout the battle screen whilst retaining the original white palette for the battle textboxes, Move Info textbox and YES/NO menus.
 
 ## 9. Alter the Weather Move code to farcall _CGB_BattleColors
 Go to [engine/battle/move_effects](https://github.com/pret/pokecrystal/blob/master/engine/battle/move_effects) and find 'sunny_day.asm', 'sandstorm.asm', and 'rain_dance.asm' (as well as the files for any custom weather effects you've added), and simply add `farcall _CGB_BattleColors` just before `call AnimateCurrentMove` as seen below in the example for Sunny Day:
@@ -990,6 +1060,8 @@ There! Now you should have a functional and modular battle palette system which 
 
 ![Screenshot from 2024-02-26 21-20-51](https://github.com/pret/pokecrystal/assets/86215864/5b7cf42f-89e7-490e-aec9-0b7f69571459)
 ![Screenshot from 2024-02-26 21-26-45](https://github.com/pret/pokecrystal/assets/86215864/a18b653d-f319-4c67-856d-d01c6b13d296)
+<img width="402" height="400" alt="image" src="https://github.com/user-attachments/assets/f2ecaae8-79c5-48af-a083-2f77d364a206" />
+<img width="402" height="400" alt="image" src="https://github.com/user-attachments/assets/45f7ed07-6115-49b4-b10b-e3669af55095" />
 
 
 
