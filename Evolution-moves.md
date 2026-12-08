@@ -14,6 +14,7 @@ Create **data/pokemon/evolution_moves.asm**:
 
 ```diff
 +EvolutionMoves::
++	table_width 1, EvolutionMoves
 +	db NO_MOVE      ; BULBASAUR
 +	db NO_MOVE      ; IVYSAUR
 +	db PETAL_DANCE  ; VENUSAUR
