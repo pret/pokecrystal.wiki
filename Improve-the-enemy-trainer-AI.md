@@ -12,6 +12,8 @@ The AI, or the behavior of computer-controlled trainers, is much better in Gen I
 8. [Encourage moves based on weather](#8-encourage-moves-based-on-weather)
 9. [Replace Sleep check with Leech Seed check in AI_Status](#9-replace-sleep-check-with-leech-seed-check-in-ai_status)
 10. [Delve into Smart AI routines](#10-delve-into-smart-ai-routines)
+11. [Summary of all AI layers](#11-summary-of-all-ai-layers)
+12. [See also](#12-see-also)
 
 ## 1. Gen II AI For Dummies
 
@@ -211,7 +213,7 @@ ResidualMoves:
 	db -1 ; end
 ```
 
-This is where things start getting a little subjective. Leech Seed is presumably on there because it will fail if used twice against the same Pokémon, but this list is discouraged after the *AI Pokémon's* first turn out, even after it scores KOs. What about Bide? It's probably on here because using it at low HP is a bad idea, but what if the AI hasn't lost any HP yet? You're going to have to make your own decisions instead of just blindly copying this tutorial.
+This is where things start getting a little subjective. Leech Seed is presumably on there because it will fail if used twice against the same Pokémon, but it does only have 90% accuracy... What about Bide? It's probably on here because using it at low HP is a bad idea, but what if the AI hasn't lost any HP yet? You're going to have to make your own decisions instead of just blindly copying this tutorial.
 
 ***
 
@@ -1000,9 +1002,29 @@ If you're going to be adding a lot of new moves into your hack, then you'll *hav
 
 That's as far as this tutorial is going to carry you. Take some time to go through all of those Smart routines and see what clever tricks you can come up with. Or don't—obviously, the game mostly works fine with Game Freak's original AI preferences. And even if you do add new moves without giving them specific Smart AI routines, it just means that the AI will use them when all of its other moves receive a higher score, so they won't go completely unused. But putting your own unique touches onto AI behavior can give your hack its own flavor in a subtle yet important way.
 
-***
+## 11. Summary of all AI layers
 
-See also:
+`AI_BASIC` - Avoid unambiguous mistakes.
+
+`AI_STATUS` - Use stat-up or stat-down moves as openers, but don't spam them afterward.
+
+`AI_TYPES` - Attack based on type effectiveness. Used instead of `AI_AGGRESSIVE` to create a simpler trainer.
+
+`AI_OFFENSIVE` - Avoid non-damaging moves. Used to give certain classes flavor, but not used on bosses.
+
+`AI_SMART` - Consider specific move effects. This is one of the cores of boss AI and gets closest to human player behavior, but only when combined with `BASIC`, `AGGRESSIVE`, and `RISKY`, if not more.
+
+`AI_OPPORTUNIST` - When the AI's HP gets low, avoid "stall" moves. Used to flavor non-boss trainers, but could work on bosses.
+
+`AI_AGGRESSIVE` - Roll damage for each of the AI's moves against the current target and prefer the one that did the most damage, if any. Test rolls can miss or crit, skewing damage prediction for that turn, although missing effectively acts as an accuracy prediction. Used together with `AI_RISKY` to find the overall best move.
+
+`AI_CAUTIOUS` - If the first turn has already passed, stop trying for status moves to focus on damage.
+
+`AI_STATUS` - Figure out if the player is immune to status moves.
+
+`AI_RISKY` - Hugely favor any move that will KO the player this turn, except for risky moves like Selfdestruct. Together with `AI_AGGRESSIVE`, this will find the best move to use this turn.
+
+## 12. See also
 
 [Add a new AI layer](Add-a-new-AI-layer)
 
