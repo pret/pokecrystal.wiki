@@ -1016,13 +1016,13 @@ That's as far as this tutorial is going to carry you. Take some time to go throu
 
 `AI_OPPORTUNIST` - When the AI's HP gets low, avoid "stall" moves. Used to flavor non-boss trainers, but could work on bosses.
 
-`AI_AGGRESSIVE` - Roll damage for each of the AI's moves against the current target and prefer the one that did the most damage, if any. Test rolls can miss or crit, skewing damage prediction for that turn, although missing effectively acts as an accuracy prediction. Used together with `AI_RISKY` to find the overall best move.
+`AI_AGGRESSIVE` - Roll damage for each of the AI's moves against the current target and prefer the one that did the most damage, if any. Test rolls can miss or crit, skewing damage prediction for that turn, although missing effectively acts as an accuracy prediction. Used together with `AI_RISKY` to find the overall best damaging move.
 
 `AI_CAUTIOUS` - If the first turn has already passed, stop trying for status moves to focus on damage.
 
-`AI_STATUS` - Figure out if the player is immune to status moves.
+`AI_STATUS` - Figure out if the player is immune to the AI's status moves.
 
-`AI_RISKY` - Hugely favor any move that will KO the player this turn, except for risky moves like Selfdestruct. Together with `AI_AGGRESSIVE`, this will find the best move to use this turn.
+`AI_RISKY` - Hugely favor any move that will KO the player this turn, except for risky moves like Selfdestruct. Together with `AI_AGGRESSIVE`, this will find the best damaging move to use this turn.
 
 ## 12. See also
 
