@@ -46,9 +46,9 @@ When it continues, the amount rolled is stored in de, which acts as a counter fo
 ## 2. What we need to change
 
 To change Triple Kick's effect, we need to do 3 things:
-1. Make it so that it always tries to hit 3 times
-2. Make each try pass an accuracy check
-3. Keep everything else working the same
+- Make it so that it always tries to hit 3 times
+- Make each try pass an accuracy check
+- Keep everything else working the same
 
 ## 3. Make Triple Kick always try to hit 3 times
 
@@ -201,6 +201,28 @@ Now, the first thing it does when looping Triple Kick is incrementing the hit co
 ```
 
 And that's it! Now, Triple Kick has a much better chance at hitting.
+
+```diff
+BattleCommand_FailureText:
+...
+	cp EFFECT_MULTI_HIT
+	jr z, .multihit
+	cp EFFECT_DOUBLE_HIT
+	jr z, .multihit
+	cp EFFECT_POISON_MULTI_HIT
+	jr z, .multihit
+	cp EFFECT_BEAT_UP ; if you haven't already fixed this bug
+	jr z, .multihit   ; add these 2 lines as well
++	cp EFFECT_TRIPLE_KICK
++	jr z, .multihit
+	jp EndMoveEffect
+
+.multihit
+	call BattleCommand_RaiseSub
+	jp EndMoveEffect
+```
+
+As a bonus, don't forget to fix the bug where Triple Kick can fail to raise a substitute after hitting just like Beat Up. Discovered this while I was implementing the new behavior \:D
 
 If you notice an oversight in the code or experience a glitch while playing, please let me know!
 Discord: @ImJustHutch 
