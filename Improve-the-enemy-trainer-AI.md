@@ -1016,7 +1016,7 @@ That's as far as this tutorial is going to carry you. Take some time to go throu
 
 `AI_OPPORTUNIST` - When the AI's HP gets low, avoid "stall" moves. Used to flavor non-boss trainers, but could work on bosses.
 
-`AI_AGGRESSIVE` - Roll damage for each of the AI's moves against the current target and prefer the one that did the most damage, if any. Test rolls can miss or crit, skewing damage prediction for that turn, although missing effectively acts as an accuracy prediction. Used together with `AI_RISKY` to find the overall best damaging move.
+`AI_AGGRESSIVE` - Check damage for each of the AI's moves against the current target and prefer the one that did the most damage, if any. Used together with `AI_RISKY` to find the overall best damaging move.
 
 `AI_CAUTIOUS` - If the first turn has already passed, stop trying for status moves to focus on damage.
 
