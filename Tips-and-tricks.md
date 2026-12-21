@@ -625,7 +625,7 @@ And then you'll have to add a second colon to `GetItemHeldEffect` in [engine/bat
 	...
 ```
 
-Then you can delete `data/items/heal_hp.asm`.
+Make sure to update the parameters from EnergyPowder & Energy Root in `data/items/attribues.asm` to 50 & 200 respectively. Then you can delete `data/items/heal_hp.asm`.
 
 Even in vanilla GSC the parameter of full-healing items is `-1`, so if we find that value as a parameter we know to use `MAX_STAT_VALUE`.
 
