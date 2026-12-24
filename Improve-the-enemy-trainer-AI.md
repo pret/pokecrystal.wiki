@@ -11,9 +11,10 @@ The AI, or the behavior of computer-controlled trainers, is much better in Gen I
 7. [Only sometimes favor reckless moves](#7-only-sometimes-favor-reckless-moves)
 8. [Encourage moves based on weather](#8-encourage-moves-based-on-weather)
 9. [Replace Sleep check with Leech Seed check in AI_Status](#9-replace-sleep-check-with-leech-seed-check-in-ai_status)
-10. [Delve into Smart AI routines](#10-delve-into-smart-ai-routines)
-11. [Summary of all AI layers](#11-summary-of-all-ai-layers)
-12. [See also](#12-see-also)
+10. [Improve AI damage prediction](#10-improve-ai-damage-prediction)
+11. [Delve into Smart AI routines](#11-delve-into-smart-ai-routines)
+12. [Summary of all AI layers](#12-summary-of-all-ai-layers)
+13. [See also](#13-see-also)
 
 ## 1. Gen II AI For Dummies
 
@@ -574,20 +575,17 @@ AI_Aggressive:
 	pop bc
 	pop de
 	pop hl
--	jr c, .checkmove2
-+	jr c, .maybe_discourage
++	jr nc, .discourage
++	call AI_50_50
+	jr c, .checkmove2
 
 ; If we made it this far, discourage this move.
 +.discourage
 	inc [hl]
 	jr .checkmove2
-
+-
 -.done
 -	ret
-+.maybe_discourage
-+	call AI_50_50
-+	jr c, .discourage
-+	jr .checkmove2
 
 ...
 ```
@@ -761,7 +759,327 @@ AI_Status:
 
 It's important to understand that, because the AI's Pokémon will always be on the enemy side of the battlefield, it can always assume that the enemy Pokémon is the "user" of a move and the player's Pokémon is the "target." Functions outside the context of the AI can't make the same assumption, so they have to check whose turn it is to see who should be the "user" and the "target." The player's Pokémon's types are stored in `wBattleMonType1` and `wBattleMonType2`, while the AI's are in `wEnemyMonType1` and `wEnemyMonType2`. And there are plenty of other bytes that store the rest of their characteristics.
 
-## 10. Delve into Smart AI routines
+## 10. Improve AI damage prediction
+
+We've talked about how `AI_AGGRESSIVE` makes an exception for "reckless" moves, and how it's better at predicting damage than `AI_TYPES`, but let's take a closer look at how it predicts the damage of each move. It calls `AIDamageCalc`, which resides in the same file—[engine/battle/ai/scoring.asm](../blob/master/engine/battle/ai/scoring.asm)—and looks like this:
+
+```
+AIDamageCalc:
+	ld a, 1
+	ldh [hBattleTurn], a
+	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
+	ld de, 1
+	ld hl, ConstantDamageEffects
+	call IsInArray
+	jr nc, .notconstant
+	callfar BattleCommand_ConstantDamage
+	ret
+
+.notconstant
+	callfar EnemyAttackDamage
+	callfar BattleCommand_DamageCalc
+	callfar BattleCommand_Stab
+	ret
+```
+
+Functions whose names start with `BattleCommand_` are the ones called by the special scripting commands used in [data/moves/effects.asm](../blob/master/data/moves/effects.asm). We can compare `AIDamageCalc` to one of the move effects found there to get an idea of what the AI's damage prediction does and doesn't do:
+
+```
+NormalHit:
+	checkobedience
+	usedmovetext
+	doturn
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	checkhit
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	checkfaint
+	buildopponentrage
+	kingsrock
+	endmove
+```
+
+Directly corresponding are `damagecalc` and `stab` (and for static damage moves such as Dragon Rage, `constantdamage`), while missing from `AIDamageCalc` are things like `critical`, `damagevariation`, and `checkhit`. What all of this amounts to is that `AIDamageCalc` gives no consideration to the accuracy or critical hit chance of a move when predicting its damage, so it will always pick a higher-powered but less-accurate move over one with slightly less power but perfect accuracy, and it will not consider if a high-crit-chance move like Slash might crit and deal more damage than another move because of that. Furthermore, when a move is used, there is some random fluctuation applied to its damage output in the form of a multiplier ranging from 85% to 100% (this is what `damagevariation` does), but `AIDamageCalc` ignores that and always assumes a max damage roll for every move that it predicts.
+
+It's hard to say whether some checks for accuracy, crit chance, and damage variation would be objective improvements over this system. We all know that despite the odds, it always *feels* like the computer gets better luck than the player, and would therefore not be too concerned about a move's accuracy. Less subjectively, assuming max damage rolls probably makes sense for the purposes of comparing moves to each other, since funky damage rolls skewing the AI's preference for moves that are close in power is not really going to help it out. This is another area where you're going to have to exercise your personal judgement to decide exactly what you want to do.
+
+...But there *are* some changes we can make that are pure improvements. Observe this clause in `AI_Aggressive`:
+
+```
+; Ignore this move if its power is 0 or 1.
+; Moves such as Seismic Toss, Hidden Power,
+; Counter and Fissure have a base power of 1.
+	ld a, [wEnemyMoveStruct + MOVE_POWER]
+	cp 2
+	jr c, .checkmove2
+```
+
+In this case, "ignore this move" means that the move won't be discouraged even if our escapades with `AIDamageCalc` deemed it to be inferior to the highest-damaging move that the enemy knows. In the case of moves that have 0 base power, that makes sense because `AI_Aggressive` is really only concerned with ranking damaging moves in comparison to each other, and leaves the ranking of non-damaging moves up to other layers. But who's ever heard of a move with a base power of 1? Well, as the comment explains, a value of 1 is used as a sneaky sort of marker for moves whose power works in some sort of unusual way, such as Seismic Toss, Counter, etc. The 1 isn't actually *used* as a base power value, but it can be *read* out of that move data slot in order for `AI_Aggressive` to differentiate these weird moves from normal ones.
+
+Already, you may have spotted a contradiction. If moves like Seismic Toss are filtered out in this way, then why does `AIDamageCalc` go to the trouble of differentiating between normal moves and "constant damage" ones, which would include Seismic Toss? That's because `AIDamageCalc` is not only used by `AI_Aggressive`, but also by `AI_Risky`, which makes no such exceptions.
+
+That said, if `AIDamageCalc` is already capable of properly predicting damage for these kinds of moves, why don't we just let `AI_Aggressive` use that information like `AI_Risky` does?
+
+Edit `AI_Aggressive` in [engine/battle/ai/scoring.asm](../blob/master/engine/battle/ai/scoring.asm):
+
+```diff
+...
+
+; Ignore this move if it is the highest damaging one.
+	cp c
+	ld a, [de]
+	inc de
+	inc hl
+	jr z, .checkmove2
+
+	call AIGetEnemyMove
+
++; Bypass 1-power check for ConstantDamageEffects.
++	push hl
++	push de
++	push bc
++	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
++	ld hl, ConstantDamageEffects
++	call IsInByteArray
++	pop bc
++	pop de
++	pop hl
++	jr c, .reckless
+
+; Ignore this move if its power is 0 or 1.
+-; Moves such as Seismic Toss, Hidden Power,
+-; Counter and Fissure have a base power of 1.
+	ld a, [wEnemyMoveStruct + MOVE_POWER]
+	cp 2
+	jr c, .checkmove2
+
++.reckless
+; 50% chance to ignore this move if it is reckless.
+	push hl
+	push de
+	push bc
+	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
+	ld hl, RecklessMoves
+	ld de, 1
+	call IsInArray
+	pop bc
+	pop de
+	pop hl
+	jr nc, .discourage
+	call AI_50_50
+	jr c, .checkmove2
+
+; If we made it this far, discourage this move.
+.discourage
+	inc [hl]
+	jr .checkmove2
+
+...
+```
+
+If we look at what the `ConstantDamageEffects` list actually consists of back in [data/battle/ai/constant_damage_effects.asm](../blob/master/data/battle/ai/constant_damage_effects.asm)...
+
+```
+; AIDamageCalc uses BattleCommand_ConstantDamage
+; to calculate damage for these instead of
+; BattleCommand_DamageCalc and BattleCommand_Stab.
+
+ConstantDamageEffects:
+	db EFFECT_SUPER_FANG
+	db EFFECT_STATIC_DAMAGE
+	db EFFECT_LEVEL_DAMAGE
+	db EFFECT_PSYWAVE
+	db -1 ; end
+```
+
+...we see that Psywave is included, whose damage is pretty random, so damage prediction won't really work right for that particular move, but that was already true for `AIDamageCalc`'s use in `AI_Risky`. If you care about Psywave enough for this to bother you, then you can probably come up with a solution yourself, but in practice Psywave is unlikely to be on the moveset of a trainer who's supposed to be particularly strong. And while that sounds glib, it actually raises an important point: if you put a bunch of clauses into the AI for unique moves, only for those moves to never appear on any AI trainer's movesets, then you've just wasted a lot of time, haven't you? On the other hand, if you're anything like me, you're constantly fiddling with enemy movesets, so any move might suddenly make an appearance. Whichever philosophy makes more sense to you, it can be applied to any of the suggested edits in this tutorial.
+
+Anyway, now `AI_Aggressive` can tell that, say, Dragon Rage is stronger than Sonicboom, instead of just throwing up its hands and saying "pick randomly between them" when no other moves are stronger than those.
+
+We can extend this even further if we want to. Take a move like Flail, for example. Its effect looks like this:
+
+```
+Reversal:
+	checkobedience
+	usedmovetext
+	doturn
+	constantdamage
+	stab
+	checkhit
+	moveanim
+	failuretext
+	applydamage
+	supereffectivetext
+	checkfaint
+	buildopponentrage
+	kingsrock
+	endmove
+```
+
+Alright, so it's named after Reversal instead of Flail; I tend to think of Flail first, but whatever. These two moves are unusual in that they use `constantdamage` followed by `stab`. A move like Dragon Rage doesn't get the Same-Type Attack Bonus (STAB); it does 40 damage regardless of whether it's being used by a dragon. This oddity of Flail/Reversal is more or less arbitrary—Game Freak just decided to put their unique damage calculation inside of `BattleCommand_ConstantDamage` for whatever reason. But it does mean that if we want `AIDamageCalc` to know how to handle them, we'll have to add onto it.
+
+Edit `AIDamageCalc` in [engine/battle/ai/scoring.asm](../blob/master/engine/battle/ai/scoring.asm):
+
+```diff
+...
+
+AIDamageCalc:
+	ld a, 1
+	ldh [hBattleTurn], a
+	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
++	cp EFFECT_REVERSAL
++	jr z, .reversal
+	ld de, 1
+	ld hl, ConstantDamageEffects
+	call IsInArray
+	jr nc, .notconstant
+	callfar BattleCommand_ConstantDamage
+	ret
+
+.notconstant
+	callfar EnemyAttackDamage
+	callfar BattleCommand_DamageCalc
+	callfar BattleCommand_Stab
+	ret
++
++.reversal
++	callfar BattleCommand_ConstantDamage
++	callfar BattleCommand_Stab
++	ret
+
+...
+```
+
+Okay, that's done, but now we've got a problem. Well, sort of. If we add `EFFECT_REVERSAL` into the `ConstantDamageEffects` list, then it will be checked for here in `AIDamageCalc` as part of checking that list... *Technically* that doesn't matter because we've already checked for it before we get there, but in other cases you might want to retain the option to differentiate between these two lists. Fortunately, there's an easy trick for that.
+
+Edit [data/battle/ai/constant_damage_effects.asm](../blob/master/data/battle/ai/constant_damage_effects.asm):
+
+```diff
+; AIDamageCalc uses BattleCommand_ConstantDamage
+; to calculate damage for these instead of
+; BattleCommand_DamageCalc and BattleCommand_Stab.
+
++SemiConstantEffects:
++	db EFFECT_REVERSAL
+ConstantDamageEffects:
+	db EFFECT_SUPER_FANG
+	db EFFECT_STATIC_DAMAGE
+	db EFFECT_LEVEL_DAMAGE
+	db EFFECT_PSYWAVE
+	db -1 ; end
+```
+
+What we're doing here is allowing the new `SemiConstantEffects` list to fall through into the existing `ConstantDamageEffects` list, allowing the former to include all items on the latter, but the latter to remain unchanged. This happens because the upper list has no `db -1 ; end` marker.
+
+So now, `EFFECT_REVERSAL` is part of `SemiConstantEffects`, but *not* part of `ConstantDamageEffects`. That means we don't need to change anything else in `AIDamageCalc`; we just have to make our final change under `AI_Aggressive`.
+
+```diff
+...
+
+-; Bypass 1-power check for ConstantDamageEffects.
++; Bypass 1-power check for SemiConstantEffects.
+	push hl
+	push de
+	push bc
+	ld a, [wEnemyMoveStruct + MOVE_EFFECT]
+-	ld hl, ConstantDamageEffects
++	ld hl, SemiConstantEffects
+	call IsInByteArray
+	pop bc
+	pop de
+	pop hl
+	jr c, .reckless
+
+...
+```
+
+You can repeat this method to add handling for even more unusual moves, such as Return, Frustration, and Super Fang. Look at their effects in [data/moves/effects.asm](../blob/master/data/moves/effects.asm), figure out which commands need to be called for them in `AIDamageCalc`, and add them to the handy new `SemiConstantEffects` list, and you'll be done.
+
+Here's yet another consideration we can make in this section: what if one of the AI's moves—in particular, the one that `AI_Aggressive` picks as the best—has run out of PP? What will the AI do in that case? It turns out that Game Freak didn't account for this, and `AI_Aggressive` will still pick that move as the best one, but because the move can't actually be used, it will kind of just pick randomly between its other moves, depending on what other layers are doing. It's unable to determine a "second-best" move, if you will. But we can fix that!
+
+Edit `AI_Aggressive` again, but higher up this time:
+
+```diff
+...
+
+; Figure out which attack does the most damage and put it in c.
+	ld hl, wEnemyMonMoves
+	ld bc, 0
+	ld de, 0
+.checkmove
+	inc b
+	ld a, b
+	cp NUM_MOVES + 1
+	jr z, .gotstrongestmove
+
+	ld a, [hli]
+	and a
+	jr z, .gotstrongestmove
+
++; Ignore moves that have no PP left.
++	ld [wEnemyMonStatus + 1], a
++	ld a, b
++	push hl
++	ld hl, wEnemyMonPP
++.pp_loop
++	dec a
++	jr z, .got_pp
++	inc hl
++	jr .pp_loop
++.got_pp
++	ld a, [hl]
++	and PP_MASK
++	pop hl
++	jr z, .checkmove
++	ld a, [wEnemyMonStatus + 1]
+
+	push hl
+	push de
+	push bc
+	call AIGetEnemyMove
+	ld a, [wEnemyMoveStruct + MOVE_POWER]
+	and a
+	jr z, .nodamage
+	call AIDamageCalc
+	pop bc
+	pop de
+	pop hl
+
+; Update current move if damage is highest so far
+	ld a, [wCurDamage + 1]
+	cp e
+	ld a, [wCurDamage]
+	sbc d
+	jr c, .checkmove
+
+	ld a, [wCurDamage + 1]
+	ld e, a
+	ld a, [wCurDamage]
+	ld d, a
+	ld c, b
+	jr .checkmove
+
+.nodamage
+	pop bc
+	pop de
+	pop hl
+	jr .checkmove
+
+...
+```
+
+This code uses the existing loop count stored in `b` in order to find which moveslot to check the PP of. However, I have to explain something rather silly that I did.
+
+When we get past this new code, `AIGetEnemyMove` needs a move ID value stored in `a` in order to do its thing. Problem is, our new PP loop uses `a` (specifically, it copies `b` into `a` in order to avoid changing the value in `b`). Normally, we would solve this by using `push af` to save the value of `a` to the stack, and `pop af` to retrieve it after we're done. You can see `hl`, `de`, and `bc` being pushed and popped around here. Problem is, the "f" in `af` stands for "flags," as in the `z` and `c` flags that we might be using to decide whether or not to make jumps with `jp` or `jr`. At the end of the PP loop, we have `jr z, .checkmove`, and that `z` is determined inside the loop, so pushing and popping `af` won't quite work here, because `pop af` would retrieve the old value of the flags and overwrite our carefully-determined `z`. Long story short, our other options keep getting eliminated like that until we need to store the value of `a` in a WRAM byte in order to preserve it. Instead of creating a new byte just for this one rather specific purpose, I made use of one that was already lying around: both player and enemy Pokémon have a completely unused byte present in their data structure, located right after the one that stores their status. This byte is so unused that it doesn't even have a name assigned to it (at least not in the battle struct; it has a name involving "Unused" elsewhere), so I had to identify it using `wEnemyMonStatus + 1`. Whether you consider this a clever solution, incredibly stupid, both, or neither, at least now `AI_Aggressive` will be able to find a second-best or third-best move in the event of one or more of its moves running out of PP.
+
+## 11. Delve into Smart AI routines
 
 The `AI_SMART` layer is the most complex one because it's composed of a bunch of sub-layers. First, you'll notice this table:
 
@@ -903,7 +1221,7 @@ AI_Smart_Selfdestruct:
 
 Here we see the `inc [hl]` instead of `dec [hl]`. This routine goes to lengths to find a good time to use Selfdestruct (or Explosion) and avoid using it otherwise, which is why it was weird that the effect was listed in "reckless" moves, effectively favoring it in `AI_AGGRESSIVE`.
 
-There are a whole lot of Smart routines in here already, some with problems like we saw with Sleep, and some that are fine. By looking at different ones, you can learn how to encourage and discourage moves under different circumstances. It's all up to you how much you want to adjust any of this to your own preferences. Not only is it a lot to cover in a tutorial, but as with the move lists, there's a lot of subjective judgement involved.
+There are a whole lot of Smart routines in here already, some with problems like we saw with Sleep, and some that are fine. By looking at different ones, you can learn how to encourage and discourage moves under different circumstances. It's all up to you how much you want to adjust any of this to your own preferences. Not only is it a lot to cover in a tutorial, but once again there's a lot of subjective judgement involved.
 
 If you do get into making new Smart routines, you will likely get a bank overflow error when you try to build the ROM. There's only so much space in one memory bank, so you're limited in what you can do. However, since Smart routines are all dealing with modifying move scores, there's a lot of code repeated in them that could be shared instead in order to save space. Here's one example:
 
@@ -1002,7 +1320,7 @@ If you're going to be adding a lot of new moves into your hack, then you'll *hav
 
 That's as far as this tutorial is going to carry you. Take some time to go through all of those Smart routines and see what clever tricks you can come up with. Or don't—obviously, the game mostly works fine with Game Freak's original AI preferences. And even if you do add new moves without giving them specific Smart AI routines, it just means that the AI will use them when all of its other moves receive a higher score, so they won't go completely unused. But putting your own unique touches onto AI behavior can give your hack its own flavor in a subtle yet important way.
 
-## 11. Summary of all AI layers
+## 12. Summary of all AI layers
 
 `AI_BASIC` - Avoid unambiguous mistakes.
 
@@ -1024,7 +1342,7 @@ That's as far as this tutorial is going to carry you. Take some time to go throu
 
 `AI_RISKY` - Hugely favor any move that will KO the player this turn, except for risky moves like Selfdestruct. Together with `AI_AGGRESSIVE`, this will find the best damaging move to use this turn.
 
-## 12. See also
+## 13. See also
 
 [Add a new AI layer](Add-a-new-AI-layer)
 
